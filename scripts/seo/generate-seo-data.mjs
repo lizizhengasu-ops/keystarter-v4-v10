@@ -128,6 +128,9 @@ function buildSitemap(baseXml, articles, products) {
     "https://keys-starter.com/guide/sql-server-2022-licensing",
     "https://keys-starter.com/guide/activate-windows-error-codes",
     "https://keys-starter.com/guide/activate-office-2021",
+    // 2026-10-14 (external audit P0-5): SPA /account is a logged-out homepage
+    // duplicate, force-noindexed at the edge (worker v2.47) - must not be listed.
+    "https://keys-starter.com/account",
   ]);
   const prodMod = new Map(products.map((p) => [p.slug, p.lastmod]));
   for (const block of base.matchAll(/<url>[\s\S]*?<\/url>/g)) {
