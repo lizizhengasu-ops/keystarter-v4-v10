@@ -701,3 +701,60 @@ PRODUCT_DETAILS['windows-10-pro-official'] = {
     { l: 'Internet', v: 'Required for updates and activation' },
   ],
 };
+
+PRODUCT_DETAILS['bundle-win11-office-2021'] = {
+  desc: 'The complete genuine setup in one order: Windows 11 Pro OEM plus Office 2021 Professional Plus, delivered as two keys by email within minutes. Pay once, activate both - no subscription fees.',
+  tags: ['Windows 11 Pro', 'Office 2021 Pro Plus', 'Two Keys, One Order', 'No Subscription', 'Bundle'],
+  features: [
+    'Genuine Windows 11 Pro OEM key for one PC - lifetime activation',
+    'Genuine Office 2021 Professional Plus key: Word, Excel, PowerPoint, Outlook, OneNote, Publisher, Access',
+    'Both keys delivered by email in a single order',
+    'One-time purchase - no subscriptions, no renewals',
+    '14-day refund guarantee and lifetime activation support on both products',
+  ],
+  requirements: [
+    { l: 'OS', v: 'Windows 11 (Pro key) - meets Office 2021 requirements automatically' },
+    { l: 'CPU', v: '1.6 GHz or faster, 2+ cores recommended' },
+    { l: 'RAM', v: '4 GB minimum, 8 GB recommended' },
+    { l: 'Storage', v: '64 GB (Windows) + 4 GB (Office) available space' },
+    { l: 'Internet', v: 'Internet required for installation and activation' },
+  ],
+};
+
+PRODUCT_DETAILS['windows-11-pro-5pc'] = {
+  desc: 'Five genuine Windows 11 Pro OEM keys in one order - ideal for small teams, families, or IT refresh rounds. All five keys are delivered by email within minutes.',
+  tags: ['5 Keys, One Order', 'Windows 11 Pro', 'Small Teams', 'No Subscription', 'Volume Value'],
+  features: [
+    'Five separate Windows 11 Pro OEM keys - activate five PCs',
+    'All keys delivered by email in a single order',
+    'Perpetual licenses with lifetime activation',
+    'Ideal for small business, family and workshop installs',
+    '14-day refund guarantee and lifetime activation support',
+  ],
+  requirements: [
+    { l: 'OS', v: 'Windows 11 Pro (clean install or upgrade path from activated Windows 10)' },
+    { l: 'CPU', v: '1 GHz or faster, 2+ cores, 64-bit compatible' },
+    { l: 'RAM', v: '4 GB minimum' },
+    { l: 'Storage', v: '64 GB or larger' },
+    { l: 'TPM', v: 'TPM 2.0 and Secure Boot capable hardware' },
+  ],
+};
+
+PRODUCT_DETAILS['office-2021-3pc'] = {
+  desc: 'Three genuine Office 2021 Professional Plus keys in one order - cover three PCs with the classic Office suite, no subscription fees.',
+  tags: ['3 Keys, One Order', 'Office 2021 Pro Plus', 'Perpetual License', 'No Subscription', 'Volume Value'],
+  features: [
+    'Three separate Office 2021 Professional Plus keys - activate three PCs',
+    'All keys delivered by email in a single order',
+    'Word, Excel, PowerPoint, Outlook, OneNote, Publisher, Access',
+    'Perpetual licenses - one-time purchase, no subscription',
+    '14-day refund guarantee and lifetime activation support',
+  ],
+  requirements: [
+    { l: 'OS', v: 'Windows 11, Windows 10, or Windows Server 2019 or newer' },
+    { l: 'CPU', v: '1.6 GHz or faster, 2+ cores recommended' },
+    { l: 'RAM', v: '4 GB minimum, 8 GB recommended' },
+    { l: 'Storage', v: '4 GB available disk space per PC' },
+    { l: 'Internet', v: 'Internet required for installation and activation' },
+  ],
+};

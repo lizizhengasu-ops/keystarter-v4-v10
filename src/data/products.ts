@@ -1,4 +1,4 @@
-export const products = [
+const baseProducts = [
   // === OEM Direct (Official Microsoft) - WC IDs 652-655 ===
   { slug: 'windows-11-pro-official', n: 'Windows 11 Pro OEM Key Official', p: 49, c: '#7c3aed', d: 'Official Microsoft order - screenshot delivery', specs: { version: 'Windows 11 Pro', platform: 'PC / 64-bit', lang: 'Multi-language', activation: 'Digital License', type: 'Microsoft Direct OEM', support: 'Lifetime' } },
   { slug: 'windows-10-pro-official', n: 'Windows 10 Pro OEM Key Official', p: 49, c: '#7fba00', d: 'Official Microsoft order - screenshot delivery', specs: { version: 'Windows 10 Pro', platform: 'PC / 64-bit', lang: 'Multi-language', activation: 'Digital License', type: 'Microsoft Direct OEM', support: 'Lifetime' } },
@@ -36,3 +36,21 @@ export const products = [
   { slug: 'sql-svr-2019-runtime', n: 'SQL Svr Std RUNTIME 2019 IoT', p: 189, c: '#6d28d9', d: 'SQL Server 2019 runtime license - sticker delivery', specs: { version: 'SQL Svr 2019 Runtime', platform: 'Server', lang: 'Multi-language', activation: 'Digital License', type: 'Enterprise SQL', support: 'Lifetime' } },
   { slug: 'sql-svr-2022-runtime', n: 'SQL Svr Std RUNTIME 2022 IoT', p: 229, c: '#6d28d9', d: 'SQL Server 2022 runtime license - sticker delivery', specs: { version: 'SQL Svr 2022 Runtime', platform: 'Server', lang: 'Multi-language', activation: 'Digital License', type: 'Enterprise SQL', support: 'Lifetime' } },
 ];
+
+// === Bundles (audit P1-4, 2026-10-14; price = sum of components per user) ===
+// Launch gate: production bundles stay hidden until the keystarter_key_pool is
+// stocked with real bundle key pairs - staging flow validated 2026-10-14
+// (order 1189 showed the email plugin allocates keys per product slug, so the
+// bundle SKU needs its own pool entries before any real order ships).
+// Flip BUNDLES_ENABLED to true + fill woo-ids PROD IDs on launch day.
+export const BUNDLES_ENABLED = false;
+
+const bundleProducts = [
+  { slug: 'bundle-win11-office-2021', n: 'Windows 11 Pro + Office 2021 Pro Plus Bundle', p: 76, c: '#7c3aed', d: 'Two genuine keys, one order - email delivery', specs: { version: 'Windows 11 Pro + Office 2021 Pro Plus', platform: 'Windows PC', lang: 'Multi-language', activation: 'Digital License', type: 'Bundle (2 keys)', support: 'Lifetime' } },
+  { slug: 'windows-11-pro-5pc', n: 'Windows 11 Pro OEM 5-PC Pack', p: 90, c: '#7c3aed', d: '5 activation keys in one order - email delivery', specs: { version: 'Windows 11 Pro', platform: 'PC / 64-bit', lang: 'Multi-language', activation: 'Digital License', type: 'Multi-PC Pack (5 keys)', support: 'Lifetime' } },
+  { slug: 'office-2021-3pc', n: 'Office 2021 Professional Plus 3-PC Pack', p: 174, c: '#D83B01', d: '3 activation keys in one order - email delivery', specs: { version: 'Office 2021 Pro Plus', platform: 'Windows PC', lang: 'English', activation: 'Digital License', type: 'Multi-PC Pack (3 keys)', support: 'Lifetime' } },
+];
+
+export const products: Array<{ slug: string; [k: string]: any }> = BUNDLES_ENABLED
+  ? [...baseProducts, ...bundleProducts]
+  : baseProducts;

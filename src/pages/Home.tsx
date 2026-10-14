@@ -253,6 +253,12 @@ const [activeTab, setActiveTab] = useState('all');
 const filteredSkus = PREMIUM_SKUS.filter(sku =>
     inSiteCatalog(sku.id) && (activeTab === 'all' || sku.category === activeTab)
   );
+// Audit P1-11 (2026-10-14): tab counts were hardcoded (13/8/2/3) and drifted
+// from the live catalog; compute them from the same predicate as the grid.
+const catalogSkus = PREMIUM_SKUS.filter(sku => inSiteCatalog(sku.id));
+const windowsCount = catalogSkus.filter(s => s.category === "windows").length;
+const officeCount = catalogSkus.filter(s => s.category === "office").length;
+const serverCount = catalogSkus.filter(s => s.category === "server").length;
 
   return (
     <div className="overflow-x-hidden bg-[#f5f5f7] text-[#1d1d1f] antialiased font-sans">
@@ -511,30 +517,30 @@ const filteredSkus = PREMIUM_SKUS.filter(sku =>
                 onClick={() => setActiveTab('all')} 
                 className={`px-6 py-2 rounded-full text-xs font-semibold transition ${activeTab === 'all' ? 'bg-[#1d1d1f] text-white' : 'text-[#6e6e73] hover:text-black'}`}
               >
-                All Products (13)
+                All Products ({catalogSkus.length})
               </button>
               <button 
                 onClick={() => setActiveTab('windows')} 
                 className={`px-6 py-2 rounded-full text-xs font-semibold transition ${activeTab === 'windows' ? 'bg-[#1d1d1f] text-white' : 'text-[#6e6e73] hover:text-black'}`}
               >
-                Windows (8)
+                Windows ({windowsCount})
               </button>
               <button 
                 onClick={() => setActiveTab('office')} 
                 className={`px-6 py-2 rounded-full text-xs font-semibold transition ${activeTab === 'office' ? 'bg-[#1d1d1f] text-white' : 'text-[#6e6e73] hover:text-black'}`}
               >
-                Office (2)
+                Office ({officeCount})
               </button>
               <button 
                 onClick={() => setActiveTab('server')} 
                 className={`px-6 py-2 rounded-full text-xs font-semibold transition ${activeTab === 'server' ? 'bg-[#1d1d1f] text-white' : 'text-[#6e6e73] hover:text-black'}`}
               >
-                Server / SQL (3)
+                Server / SQL ({serverCount})
               </button>
             </div>
           </div>
 
-          {/* 13 SKU Grid with Preserved Premium Copy */}
+          {/* Featured SKU grid (catalogSkus) with preserved premium copy */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredSkus.map((sku, i) => (
               <div 

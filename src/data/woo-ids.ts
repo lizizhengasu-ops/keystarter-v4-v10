@@ -16,6 +16,9 @@ const WC_IDS: Record<string, number> = {
   "win-svr-iot-2019": 667, "sql-svr-2019-runtime": 668,
   "sql-svr-2022-runtime": 669,
   "testms": 1013,
+  // audit P1-4 bundles (2026-10-14): staging IDs only (1185-1187 on staging.keys-starter.com).
+  // PRODUCTION IDs pending: launch blocked on key-pool stocking (bundle needs its own
+  // keystarter_key_pool entries with real key pairs) - see worklog audit-remaining-batch.
 };
 
 export function getWooId(slug: string): number | undefined {
