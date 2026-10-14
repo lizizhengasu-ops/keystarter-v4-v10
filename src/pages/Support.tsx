@@ -5,12 +5,12 @@ import { QuickAnswer } from "../components/QuickAnswer";
 
 
 const topics = [
-  {n:"Activation", d:"How to activate your Windows, Office, or Server license."},
-  {n:"Installation", d:"Step-by-step installation guides for all Microsoft products."},
-  {n:"Licensing", d:"Understanding digital licenses, retail vs OEM, and transfer policies."},
-  {n:"Account", d:"Managing your orders, keys, and account settings."},
-  {n:"Payments", d:"Payment methods, invoices, and billing questions."},
-  {n:"Refunds", d:"Our 14-day refund policy and refund process."},
+  {n:"Activation", d:"How to activate your Windows, Office, or Server license.", href:"/guide/activate-windows-error-codes"},
+  {n:"Installation", d:"Step-by-step installation guides for all Microsoft products.", href:"/blog/how-to-install-windows-11-pro"},
+  {n:"Licensing", d:"Understanding digital licenses, retail vs OEM, and transfer policies.", href:"/guide/digital-license-vs-product-key"},
+  {n:"Account", d:"Managing your orders, keys, and account settings.", href:"/account"},
+  {n:"Payments", d:"Payment methods, invoices, and billing questions.", href:"/faq"},
+  {n:"Refunds", d:"Our 14-day refund policy and refund process.", href:"/refund"},
 ];
 
 export default function SupportPage() {
@@ -90,10 +90,10 @@ export default function SupportPage() {
         <h2 className="text-xl font-bold mb-4">{t("support.topics")}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
           {topics.map((tp,i) => (
-            <div key={i} className="bg-white rounded-2xl p-5 border border-[#e8e8ed]">
+            <a key={i} href={tp.href} className="bg-white rounded-2xl p-5 border border-[#e8e8ed] block hover:border-[#7c3aed] transition-colors">
               <h3 className="font-semibold text-sm mb-1">{tp.n}</h3>
               <p className="text-xs text-[#6e6e73]">{tp.d}</p>
-            </div>
+            </a>
           ))}
         </div>
         <div className="bg-white rounded-2xl p-6 border border-[#e8e8ed] text-center">

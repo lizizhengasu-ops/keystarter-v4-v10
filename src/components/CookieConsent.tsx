@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { updateConsent } from "../tracking";
 
 const CONSENT_KEY = "ks_cookie_consent";
+const BANNER_ID = "ks-cookie-banner";
 
 export default function CookieConsent() {
   const { t } = useTranslation();
@@ -12,6 +13,9 @@ export default function CookieConsent() {
   useEffect(() => {
     const t = setTimeout(() => {
       try {
+        // P0-13: never render a second live instance (stale baked markup or
+        // accidental remount must not stack banners — dead copies swallow clicks).
+        if (document.getElementById(BANNER_ID)) return;
         const saved = localStorage.getItem(CONSENT_KEY);
         if (!saved) {
           setVisible(true);
@@ -38,7 +42,7 @@ export default function CookieConsent() {
   if (!visible) return null;
 
   return (
-    <Portal><div className="fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-[#e8e8ed] shadow-[0_-4px_12px_rgba(0,0,0,0.06)] p-4">
+    <Portal><div id={BANNER_ID} className="fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-[#e8e8ed] shadow-[0_-4px_12px_rgba(0,0,0,0.06)] p-4">
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <p className="text-xs text-[#515154] leading-relaxed text-center sm:text-left">
           {t("cookie_banner.text", "This site uses cookies to improve your experience and for analytics.")}{" "}

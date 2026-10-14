@@ -169,12 +169,17 @@ export function useWooCart() {
   const buyNow = useCallback(async (slug: string, name: string, price: number) => {
     addToCart(slug, name, price, 1);
     pushEvent("begin_checkout", { currency: "USD", items: [{ item_id: slug, item_name: name, quantity: 1, price }] });
-    if (debounceRef.current) {
-      clearTimeout(debounceRef.current);
-      debounceRef.current = null;
+    try {
+      if (debounceRef.current) {
+        clearTimeout(debounceRef.current);
+        debounceRef.current = null;
+      }
+      await syncPending();
+    } finally {
+      // P1-14: navigate regardless of sync outcome — a slow/failed sync must
+      // never leave the click without any response (checkout owns the error UX).
+      window.location.href = api('/checkout-sync.php?items=') + encodeURIComponent(JSON.stringify([{ slug, qty: 1 }]));
     }
-    await syncPending();
-    window.location.href = api('/checkout-sync.php?items=') + encodeURIComponent(JSON.stringify([{ slug, qty: 1 }]));
   }, [addToCart, syncPending]);
 
   const clearCart = useCallback(() => {

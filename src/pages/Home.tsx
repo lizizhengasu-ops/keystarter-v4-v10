@@ -480,7 +480,9 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                  <div className="flex items-baseline justify-between mb-4">
                    <div>
                       <span className="text-2xl font-extrabold text-[#ff6b35]">{String.fromCharCode(0x0024)}{sku.price}</span>
+                      {" "}
                       <span className="text-xs text-[#6e6e73] line-through ml-1.5">{String.fromCharCode(0x0024)}{sku.originalPrice}</span>
+                      {" "}
                      <span className="text-[10px] font-semibold text-orange-600 ml-2">Special Offer</span>
                    </div>
                  </div>
@@ -782,7 +784,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
               <div className="text-3xl mb-4">📡</div>
               <h3 className="text-base font-bold mb-2">{t("support.server_title")}</h3>
               <p className="text-xs text-[#6e6e73] leading-relaxed mb-4">{t("support.server_desc")}</p>
-              <button onClick={() => showToast("Our 24/7 tech team is ready. Apply below for compliance consultation.", "ℹ️")} className="text-xs font-semibold text-[#7c3aed] hover:underline text-left focus:outline-none">{t("home.support.contact_expert")} &gt;</button>
+              <button onClick={() => window.open("https://wa.me/" + SITE.whatsappNumber + "?text=" + encodeURIComponent("Hello KeyStarter, I need help with my license."), "_blank")} className="text-xs font-semibold text-[#7c3aed] hover:underline text-left focus:outline-none">{t("home.support.contact_expert")} &gt;</button>
             </div>
           </div>
 
@@ -829,7 +831,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
             {blogPosts.length === 0 ? (
               <div className="md:col-span-3 text-center text-sm text-[#6e6e73] py-8">Loading latest articles...</div>
             ) : blogPosts.slice(0, 3).map(post => (
-              <a key={post.id} href={post.link} className="block bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden group">
+              <a key={post.id} href={`/blog/${post.slug || post.id}`} className="block bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden group">
                 <div className="p-5">
                   <h3 className="text-base font-semibold text-[#1d1d1f] group-hover:text-[#7c3aed] transition-colors mb-2 line-clamp-2">{stripTags(post.title.rendered)}</h3>
                   <div className="text-xs text-[#6e6e73] leading-relaxed line-clamp-3 mb-3">{stripTags(post.excerpt.rendered)}</div>
