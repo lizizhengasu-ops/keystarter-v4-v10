@@ -4,7 +4,7 @@ import { useCart } from "../data/CartContext";
 import Portal from "../Portal";
 
 export default function WooCartFlyout({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { cart, checkout, refresh, openCart } = useCart();
+  const { cart, checkout, refresh, openCart, increaseQty, syncError, flushCart } = useCart();
 
   // Background verification when cart opens — always before early return
   useEffect(() => { if (open) refresh(); }, [open, refresh]);
@@ -25,6 +25,13 @@ export default function WooCartFlyout({ open, onClose }: { open: boolean; onClos
           Your Bag ({cart.items_count})
         </p>
 
+        {syncError && (
+          <div className="flex items-center justify-between text-xs text-[#b91c1c] bg-[#fef2f2] border border-[#fecaca] rounded-lg p-2 mb-3">
+            <span>Some items aren't synced.</span>
+            <button onClick={() => flushCart()} className="font-semibold underline hover:text-[#7f1d1d]">Retry</button>
+          </div>
+        )}
+
         {cart.loading ? (
           <p className="text-xs text-[#6e6e73]">Loading...</p>
         ) : cart.items.length === 0 ? (
@@ -40,8 +47,13 @@ export default function WooCartFlyout({ open, onClose }: { open: boolean; onClos
                   <p className="text-xs font-semibold text-[#1d1d1f] truncate">
                     {item.name}
                   </p>
-                  <p className="text-xs text-[#6e6e73]">
-                    Qty: {item.quantity}
+                  <p className="text-xs text-[#6e6e73] flex items-center gap-2">
+                    Qty {item.quantity}
+                    <button
+                      onClick={() => increaseQty(item.slug)}
+                      aria-label={`Increase quantity of ${item.name}`}
+                      className="w-5 h-5 rounded-md border border-[#d2d2d7] leading-none text-[#1d1d1f] hover:bg-[#f5f5f7] transition cursor-pointer"
+                    >+</button>
                   </p>
                 </div>
                 <p className="text-sm font-bold text-[#1d1d1f] flex-shrink-0">

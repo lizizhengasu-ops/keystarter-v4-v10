@@ -18,6 +18,7 @@ export type WCItem = {
   slug: string;
   name: string;
   quantity: number;
+  price?: number;
   totals: { line_total: string; line_subtotal?: string };
   images?: { src: string }[];
 };
@@ -78,6 +79,7 @@ function xhr(method: string, url: string, body?: any): Promise<any> {
 
 export function useWooCart() {
   const [cart, setCart] = useState<WCCart>(loadCart);
+  const [syncError, setSyncError] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pendingRef = useRef<{ slug: string; qty: number }[]>([]);
 
@@ -86,27 +88,39 @@ export function useWooCart() {
       const d = await xhr("GET", API);
       const wcCart = parseCartFromApi(d);
       const current = loadCart();
-      // Keep local items that have not been synced yet (WC cart empty or missing them)
-      const merged = { ...wcCart, items: [...wcCart.items] };
-      current.items.forEach((li) => {
-        const inApi = wcCart.items.some((ai) => ai.id !== 0 && ai.id === li.id);
-        if (!inApi && li.slug) {
-          merged.items.push(li);
-          merged.items_count += li.quantity;
-        }
-      });
+      // P0-12: Woo cart is authoritative; keep ONLY local items still waiting
+      // to be synced (pending). The old merge never removed — a synced-away or
+      // emptied server cart left ghost items in the drawer forever.
+      const pendingSlugs = new Set(pendingRef.current.map((p) => p.slug));
+      const apiSlugs = new Set(wcCart.items.map((i) => i.slug));
+      const kept = current.items.filter((li) => li.slug && pendingSlugs.has(li.slug) && !apiSlugs.has(li.slug));
+      const merged = {
+        ...wcCart,
+        items: [...wcCart.items, ...kept],
+        items_count: wcCart.items_count + kept.reduce((s: number, i: WCItem) => s + i.quantity, 0),
+      };
       if (JSON.stringify(current) !== JSON.stringify(merged)) {
         saveCart(merged);
         setCart(merged);
       }
-    } catch { /* silent fail - keep local cart */ }
+    } catch { /* network fail - keep local cart */ }
   }, []);
 
   const syncPending = useCallback(async () => {
     if (pendingRef.current.length === 0) return;
     const items = [...pendingRef.current];
-    pendingRef.current = [];
-    try { await xhr("POST", SYNC, { items }); } catch { /* keep local cart */ }
+    // P0-12: retry once and only clear on success — the old code cleared the
+    // queue BEFORE posting, so a failed POST silently dropped the sync and the
+    // drawer diverged from /cart without any user-visible signal.
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        await xhr("POST", SYNC, { items });
+        pendingRef.current = pendingRef.current.filter((p) => !items.some((i) => i.slug === p.slug));
+        setSyncError(false);
+        return;
+      } catch { /* retry */ }
+    }
+    setSyncError(true);
   }, []);
 
   const addToCart = useCallback((slug: string, name: string, price: number, qty = 1) => {
@@ -127,7 +141,7 @@ export function useWooCart() {
             : i
         );
       } else {
-        newItems = [...prev.items, { id: WC_IDS[slug] || 0, slug, name, quantity: qty, totals: { line_total: String(qty * price * 100) } }];
+        newItems = [...prev.items, { id: WC_IDS[slug] || 0, slug, name, price, quantity: qty, totals: { line_total: String(qty * price * 100) } }];
       }
       const nc = { items: newItems, items_count: newItems.reduce((s, i) => s + i.quantity, 0), total: String(newItems.reduce((s, i) => s + parseInt(i.totals.line_total), 0)), currency: "USD", loading: false };
       saveCart(nc);
@@ -182,10 +196,27 @@ export function useWooCart() {
     }
   }, [addToCart, syncPending]);
 
+  // P0-12: drawer increment. cart-sync.php is add-only (qty clamped >=1), so
+  // a server-backed decrement/remove needs a user-approved endpoint change —
+  // until then only "+" syncs; "-" is intentionally not offered in the drawer.
+  const increaseQty = useCallback((slug: string) => {
+    setCart(prev => {
+      const items = prev.items.map(i => i.slug === slug
+        ? { ...i, quantity: i.quantity + 1, totals: { ...i.totals, line_total: String((parseInt(i.totals.line_total) || 0) + Math.round((i.price || 0) * 100)) } }
+        : i);
+      const nc = { items, items_count: items.reduce((s, i) => s + i.quantity, 0), total: String(items.reduce((s, i) => s + parseInt(i.totals.line_total || "0"), 0)), currency: "USD", loading: false };
+      saveCart(nc);
+      return nc;
+    });
+    pendingRef.current.push({ slug, qty: 1 });
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    debounceRef.current = setTimeout(() => { syncPending(); }, 250);
+  }, [syncPending]);
+
   const clearCart = useCallback(() => {
     saveCart(EMPTY);
     setCart(EMPTY);
   }, []);
 
-  return { cart, addToCart, checkout, buyNow, openCart, flushCart, clearCart, refresh };
+  return { cart, addToCart, checkout, buyNow, openCart, flushCart, clearCart, refresh, increaseQty, syncError };
 }

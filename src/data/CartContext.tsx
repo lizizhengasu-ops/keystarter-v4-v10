@@ -11,6 +11,8 @@ export interface CartContextType {
   flushCart: () => Promise<void>;
   clearCart: () => void;
   refresh: () => Promise<void>;
+  increaseQty: (slug: string) => void;
+  syncError: boolean;
 }
 
 // oxlint-disable-next-line react/only-export-components
