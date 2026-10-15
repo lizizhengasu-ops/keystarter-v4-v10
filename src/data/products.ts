@@ -38,12 +38,10 @@ const baseProducts = [
 ];
 
 // === Bundles (audit P1-4, 2026-10-14; price = sum of components per user) ===
-// Launch gate: production bundles stay hidden until the keystarter_key_pool is
-// stocked with real bundle key pairs - staging flow validated 2026-10-14
-// (order 1189 showed the email plugin allocates keys per product slug, so the
-// bundle SKU needs its own pool entries before any real order ships).
-// Flip BUNDLES_ENABLED to true + fill woo-ids PROD IDs on launch day.
-export const BUNDLES_ENABLED = false;
+// LIVE since 2026-10-14: bundle fulfillment draws keys from component pools
+// (ks-auto-keys + email-api bundle-draw logic, staging order 1190 verified).
+// BUNDLES_ENABLED flipped true at production launch 2026-10-14.
+export const BUNDLES_ENABLED = true;
 
 const bundleProducts = [
   { slug: 'bundle-win11-office-2021', n: 'Windows 11 Pro + Office 2021 Pro Plus Bundle', p: 76, c: '#7c3aed', d: 'Two genuine keys, one order - email delivery', specs: { version: 'Windows 11 Pro + Office 2021 Pro Plus', platform: 'Windows PC', lang: 'Multi-language', activation: 'Digital License', type: 'Bundle (2 keys)', support: 'Lifetime' } },

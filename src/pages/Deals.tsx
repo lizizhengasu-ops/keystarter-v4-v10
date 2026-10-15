@@ -11,12 +11,11 @@ const COUPONS: Array<{ code: string; value: string; terms: string }> = [
 ];
 
 const DEAL_ITEMS: Array<{ to: string; name: string; blurb: string }> = [
-  // Bundle/multi-PC cards go live here when the key pool is stocked (staging
-  // flow validated 2026-10-14; production launch blocked on key inventory).
+  { to: "/product/bundle-win11-office-2021", name: "Windows 11 Pro + Office 2021 Bundle", blurb: "Two genuine keys, one order - the complete setup for one PC" },
+  { to: "/product/windows-11-pro-5pc", name: "Windows 11 Pro 5-PC Pack", blurb: "Five activation keys in one order for small teams" },
+  { to: "/product/office-2021-3pc", name: "Office 2021 Pro Plus 3-PC Pack", blurb: "Three perpetual Office keys, no subscription" },
   { to: "/product/windows-11-pro", name: "Windows 11 Pro OEM Key", blurb: "Instant email delivery, lifetime activation" },
-  { to: "/product/windows-11-home", name: "Windows 11 Home OEM Key", blurb: "The genuine upgrade for one device" },
   { to: "/product/office-2021-pro-plus", name: "Office 2021 Pro Plus", blurb: "Classic Office suite, one-time purchase" },
-  { to: "/product/windows-10-pro", name: "Windows 10 Pro OEM Key", blurb: "For devices not ready for Windows 11" },
 ];
 
 export default function Deals(): React.ReactElement {

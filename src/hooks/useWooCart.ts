@@ -69,7 +69,15 @@ function xhr(method: string, url: string, body?: any): Promise<any> {
     x.setRequestHeader("Content-Type", "application/json");
     x.timeout = 20000;
     x.onload = () => {
-      try { ok(JSON.parse(x.responseText)); } catch { ok({}); }
+      // P0-12: a 5xx from the WP backend (php-fpm saturation windows) must be
+      // treated as FAILURE — the old code parsed any response as success, so a
+      // failed cart-sync POST silently cleared the pending queue.
+      if (x.status < 200 || x.status >= 300) { fail(new Error("HTTP " + x.status)); return; }
+      try {
+        const d = JSON.parse(x.responseText);
+        if (d && d.ok === false) { fail(new Error("api error")); return; }
+        ok(d);
+      } catch { ok({}); }
     };
     x.onerror = () => fail(x.statusText);
     x.ontimeout = () => fail(new Error("timeout"));
@@ -82,29 +90,6 @@ export function useWooCart() {
   const [syncError, setSyncError] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pendingRef = useRef<{ slug: string; qty: number }[]>([]);
-
-  const refresh = useCallback(async () => {
-    try {
-      const d = await xhr("GET", API);
-      const wcCart = parseCartFromApi(d);
-      const current = loadCart();
-      // P0-12: Woo cart is authoritative; keep ONLY local items still waiting
-      // to be synced (pending). The old merge never removed — a synced-away or
-      // emptied server cart left ghost items in the drawer forever.
-      const pendingSlugs = new Set(pendingRef.current.map((p) => p.slug));
-      const apiSlugs = new Set(wcCart.items.map((i) => i.slug));
-      const kept = current.items.filter((li) => li.slug && pendingSlugs.has(li.slug) && !apiSlugs.has(li.slug));
-      const merged = {
-        ...wcCart,
-        items: [...wcCart.items, ...kept],
-        items_count: wcCart.items_count + kept.reduce((s: number, i: WCItem) => s + i.quantity, 0),
-      };
-      if (JSON.stringify(current) !== JSON.stringify(merged)) {
-        saveCart(merged);
-        setCart(merged);
-      }
-    } catch { /* network fail - keep local cart */ }
-  }, []);
 
   const syncPending = useCallback(async () => {
     if (pendingRef.current.length === 0) return;
@@ -122,6 +107,35 @@ export function useWooCart() {
     }
     setSyncError(true);
   }, []);
+
+  const refresh = useCallback(async () => {
+    try {
+      // P0-12: flush unsynced ops BEFORE reconciling, and if the flush is
+      // failing, trust the local cart — never wipe it against a stale Woo view.
+      if (pendingRef.current.length > 0) {
+        await syncPending();
+        if (pendingRef.current.length > 0) return;
+      }
+      const d = await xhr("GET", API);
+      const wcCart = parseCartFromApi(d);
+      const current = loadCart();
+      // Woo cart is authoritative; keep ONLY local items still waiting to be
+      // synced. The old merge never removed — a synced-away or emptied server
+      // cart left ghost items in the drawer forever.
+      const pendingSlugs = new Set(pendingRef.current.map((p) => p.slug));
+      const apiSlugs = new Set(wcCart.items.map((i) => i.slug));
+      const kept = current.items.filter((li) => li.slug && pendingSlugs.has(li.slug) && !apiSlugs.has(li.slug));
+      const merged = {
+        ...wcCart,
+        items: [...wcCart.items, ...kept],
+        items_count: wcCart.items_count + kept.reduce((s: number, i: WCItem) => s + i.quantity, 0),
+      };
+      if (JSON.stringify(current) !== JSON.stringify(merged)) {
+        saveCart(merged);
+        setCart(merged);
+      }
+    } catch { /* network fail - keep local cart */ }
+  }, [syncPending]);
 
   const addToCart = useCallback((slug: string, name: string, price: number, qty = 1) => {
     pushEvent("add_to_cart", {
