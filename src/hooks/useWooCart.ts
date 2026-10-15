@@ -90,6 +90,11 @@ export function useWooCart() {
   const [syncError, setSyncError] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pendingRef = useRef<{ slug: string; qty: number }[]>([]);
+  // P0-12: bumped on every local mutation. A GET /cart that was already in
+  // flight when the user changed something must NOT clobber the newer local
+  // state when its (older) server view arrives — WP latency makes this race
+  // routine (observed live: increment reverted from 2 to 1).
+  const localGen = useRef(0);
 
   const syncPending = useCallback(async () => {
     if (pendingRef.current.length === 0) return;
@@ -116,7 +121,9 @@ export function useWooCart() {
         await syncPending();
         if (pendingRef.current.length > 0) return;
       }
+      const gen = localGen.current;
       const d = await xhr("GET", API);
+      if (gen !== localGen.current) return; // local changed mid-flight — discard stale server view
       const wcCart = parseCartFromApi(d);
       const current = loadCart();
       // Woo cart is authoritative; keep ONLY local items still waiting to be
@@ -138,6 +145,7 @@ export function useWooCart() {
   }, [syncPending]);
 
   const addToCart = useCallback((slug: string, name: string, price: number, qty = 1) => {
+    localGen.current++;
     pushEvent("add_to_cart", {
       currency: "USD",
       value: price * qty,
@@ -214,6 +222,7 @@ export function useWooCart() {
   // a server-backed decrement/remove needs a user-approved endpoint change —
   // until then only "+" syncs; "-" is intentionally not offered in the drawer.
   const increaseQty = useCallback((slug: string) => {
+    localGen.current++;
     setCart(prev => {
       const items = prev.items.map(i => i.slug === slug
         ? { ...i, quantity: i.quantity + 1, totals: { ...i.totals, line_total: String((parseInt(i.totals.line_total) || 0) + Math.round((i.price || 0) * 100)) } }
