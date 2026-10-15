@@ -133,6 +133,9 @@ function buildSitemap(baseXml, articles, products) {
     "https://keys-starter.com/account",
   ]);
   const prodMod = new Map(products.map((p) => [p.slug, p.lastmod]));
+  const present = new Set(
+    Array.from(base.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1])
+  );
   for (const block of base.matchAll(/<url>[\s\S]*?<\/url>/g)) {
     const b = block[0];
     const loc = b.match(/<loc>([^<]+)<\/loc>/)?.[1] || "";
@@ -144,6 +147,16 @@ function buildSitemap(baseXml, articles, products) {
       } else {
         blocks.push(b);
       }
+    }
+  }
+  // audit P1-4 (2026-10-14): append WC products missing from the base sitemap
+  // (new SKUs never entered the static base — e.g. the bundle launch; without
+  // this, new product URLs were invisible to the sitemap forever).
+  for (const p of products) {
+    const url = "https://keys-starter.com/product/" + p.slug;
+    if (!present.has(url)) {
+      const lastmod = p.lastmod || new Date().toISOString().slice(0, 10);
+      blocks.push(`<url><loc>${url}</loc><lastmod>${lastmod}</lastmod><priority>0.9</priority></url>`);
     }
   }
   // 2026-10-10 (GSC coverage triage): these expired-news slugs are noindexed at
