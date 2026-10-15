@@ -40,7 +40,7 @@ const DEFAULTS: SiteConfig = {
   whatsappNumber: "14807647544",
   whatsappText: "Hello KeyStarter, I have a question about your products.",
   gaId: "G-SVM4WGFYKD",
-  defaultTitle: "KeyStarter — Genuine Software Licenses",
+  defaultTitle: "KeyStarter - Buy Genuine Windows & Office Keys Online",
   defaultDesc:
     "Buy genuine Windows 11/10 Pro, Office, IoT and Server license keys at KeyStarter. Instant email delivery, lifetime support, secure checkout.",
   logoSrc: "/keystarter-logo.svg",

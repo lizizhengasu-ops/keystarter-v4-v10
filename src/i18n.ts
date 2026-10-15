@@ -31,7 +31,7 @@ i18n
 i18n.on("languageChanged", (lng) => {
   if (typeof document !== "undefined") {
     document.documentElement.lang = lng || "en";
-    document.title = i18n.t("seo.title", "KeyStarter — Genuine Software Licenses");
+    document.title = i18n.t("seo.title", "KeyStarter - Buy Genuine Windows & Office Keys Online");
   }
 });
 

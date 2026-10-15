@@ -32,7 +32,7 @@ export default function LanguageSwitcher() {
             <button key={code} onClick={function() {
               i18n.changeLanguage(code).then(function() {
                 document.documentElement.lang = code;
-                document.title = i18n.t("seo.title", "KeyStarter — Genuine Software Licenses");
+                document.title = i18n.t("seo.title", "KeyStarter - Buy Genuine Windows & Office Keys Online");
               });
               setOpen(false);
             }}
