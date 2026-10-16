@@ -131,6 +131,11 @@ function buildSitemap(baseXml, articles, products) {
     // 2026-10-14 (external audit P0-5): SPA /account is a logged-out homepage
     // duplicate, force-noindexed at the edge (worker v2.47) - must not be listed.
     "https://keys-starter.com/account",
+    // 2026-10-15 (SEO主线 sess_ccbfae47): internal payment-test SKUs - noindexed
+    // at the edge, excluded from every product endpoint (AGENTS.md data-hygiene
+    // rule); the WC append would otherwise re-list them on every regeneration.
+    "https://keys-starter.com/product/testms",
+    "https://keys-starter.com/product/testms2",
   ]);
   const prodMod = new Map(products.map((p) => [p.slug, p.lastmod]));
   const present = new Set(
@@ -152,7 +157,13 @@ function buildSitemap(baseXml, articles, products) {
   // audit P1-4 (2026-10-14): append WC products missing from the base sitemap
   // (new SKUs never entered the static base — e.g. the bundle launch; without
   // this, new product URLs were invisible to the sitemap forever).
+  // 2026-10-15 (SEO主线 sess_ccbfae47): internal payment-test SKUs must never be
+  // listed - they are noindexed at the edge and excluded from every product
+  // endpoint (AGENTS.md data-hygiene rule); the WC append above would re-add
+  // them on every regeneration.
+  const EXCLUDED_PRODUCT_SLUGS = new Set(["testms", "testms2"]);
   for (const p of products) {
+    if (EXCLUDED_PRODUCT_SLUGS.has(p.slug)) continue;
     const url = "https://keys-starter.com/product/" + p.slug;
     if (!present.has(url)) {
       const lastmod = p.lastmod || new Date().toISOString().slice(0, 10);
