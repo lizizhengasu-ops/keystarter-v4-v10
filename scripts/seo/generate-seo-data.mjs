@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const API = "https://keys-starter.com/wp-json/wp/v2/posts?per_page=100&status=publish&_fields=slug,title,date,modified,excerpt,link,featured_media";
+const API = "https://keys-starter.com/wp-json/wp/v2/posts?per_page=100&status=publish&orderby=date&order=desc&_fields=slug,title,date,modified,excerpt,link,featured_media";
 
 function decodeHtml(s) {
   if (!s) return "";
@@ -35,9 +35,20 @@ function truncate(s, n) {
 }
 
 async function fetchPosts() {
-  const res = await fetch(API, { headers: { "User-Agent": "Mozilla/5.0 (KeyStarter SEO build script)" } });
-  if (!res.ok) throw new Error("WP posts fetch failed: " + res.status);
-  return res.json();
+  // 2026-10-16: paginate - the site passed 100 published posts and every post
+  // beyond page 1 was being silently dropped from blog-articles.ts/sitemap.
+  const out = [];
+  let page = 1;
+  while (page <= 5) {
+    const res = await fetch(API + "&page=" + page, { headers: { "User-Agent": "Mozilla/5.0 (KeyStarter SEO build script)" } });
+    if (!res.ok) throw new Error("WP posts fetch failed: " + res.status);
+    const items = await res.json();
+    if (!Array.isArray(items) || items.length === 0) break;
+    out.push(...items);
+    if (items.length < 100) break;
+    page += 1;
+  }
+  return out;
 }
 
 // Card-size cover (medium_large ≈768w) per post; missing covers are not fatal.
@@ -169,6 +180,26 @@ function buildSitemap(baseXml, articles, products) {
       const lastmod = p.lastmod || new Date().toISOString().slice(0, 10);
       blocks.push(`<url><loc>${url}</loc><lastmod>${lastmod}</lastmod><priority>0.9</priority></url>`);
     }
+  }
+  // 2026-10-17 (sitemap completeness audit): the base carry-forward never adds
+  // NEW non-blog URLs, so live money pages (compares, downloads, black-friday)
+  // and the four good product categories can silently stay out of the sitemap
+  // forever. Maintain the catalog here: add any missing entry on every run.
+  const CATALOG_URLS = [
+    "https://keys-starter.com/product-category/windows",
+    "https://keys-starter.com/product-category/office",
+    "https://keys-starter.com/product-category/server-sql",
+    "https://keys-starter.com/product-category/iot-enterprise",
+    "https://keys-starter.com/downloads",
+    "https://keys-starter.com/black-friday",
+    "https://keys-starter.com/compare/windows-server-2025-vs-2022",
+    "https://keys-starter.com/compare/office-2021-vs-microsoft-365",
+    "https://keys-starter.com/compare/oem-vs-retail",
+    "https://keys-starter.com/compare/windows-11-pro-vs-home",
+    "https://keys-starter.com/compare/windows-iot-enterprise-vs-windows-11-pro",
+  ];
+  for (const u of CATALOG_URLS) {
+    if (!present.has(u)) blocks.push(`<url><loc>${u}</loc></url>`);
   }
   // 2026-10-10 (GSC coverage triage): these expired-news slugs are noindexed at
   // the edge (worker NOINDEX_BLOG_SLUGS + Rank Math) - a sitemap must not list
