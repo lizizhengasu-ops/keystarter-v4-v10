@@ -66,7 +66,7 @@ export default function AboutPage() {
           <h1 className="text-3xl font-bold mb-2">{t("about.title")}</h1>
           <p className="text-[#86868b] mb-6 text-lg max-w-2xl">{t("about.desc")}</p>
           <div className="flex flex-wrap gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#7c3aed] text-white">Microsoft Gold Partner</span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#7c3aed] text-white">Microsoft AppSource Listed</span>
             <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#e8e8ed] text-[#515154]">{t("about.badge_distributor")}</span>
             <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#e8e8ed] text-[#515154]">{t("about.badge_integration")}</span>
           </div>
@@ -137,7 +137,7 @@ export default function AboutPage() {
           <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e8e8ed]">
             <p className="text-xs text-[#86868b] mt-4 text-center max-w-xl mx-auto">{t("about.cert_desc")}</p>
             <div className="flex flex-wrap justify-center gap-2 mt-5">
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#7c3aed]/10 text-[#7c3aed]">Microsoft Gold Partner</span>
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#7c3aed]/10 text-[#7c3aed]">Microsoft AppSource Listed</span>
               <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#7c3aed]/10 text-[#7c3aed]">Kylin</span>
               <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#7c3aed]/10 text-[#7c3aed]">UOS</span>
               <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#7c3aed]/10 text-[#7c3aed]">Acronis</span>

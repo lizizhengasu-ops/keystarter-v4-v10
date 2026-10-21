@@ -225,7 +225,31 @@ function Layout({ children }: { children: any }) {
               <Link to="/privacy" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#c4b5fd] hover:text-[#c4b5fd] transition">{t("footer.privacy")}</Link>
               <Link to="/terms" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#c4b5fd] hover:text-[#c4b5fd] transition">{t("footer.terms")}</Link>
               <Link to="/refund" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#c4b5fd] hover:text-[#c4b5fd] transition">{t("footer.refund")}</Link>
+              <Link to="/cookies" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#c4b5fd] hover:text-[#c4b5fd] transition">{t("footer.cookies", "Cookies")}</Link>
             </div>
+          </div>
+        </div>
+        {/* Crawl-path leverage: sitewide footer links to core guides, categories
+            and support pages (GSC coverage stuck-page rescue batch). */}
+        <div className="border-b border-white/10 mb-8 pb-8">
+          <h2 className="text-[13px] font-bold uppercase tracking-wider text-white mb-3">Popular</h2>
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            <Link to="/product-category/windows" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#c4b5fd] hover:text-[#c4b5fd] transition">Windows Keys</Link>
+            <Link to="/product-category/office" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#c4b5fd] hover:text-[#c4b5fd] transition">Office Keys</Link>
+            <Link to="/product-category/server-sql" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#c4b5fd] hover:text-[#c4b5fd] transition">Server &amp; SQL Keys</Link>
+            <Link to="/product-category/iot-enterprise" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#c4b5fd] hover:text-[#c4b5fd] transition">IoT Enterprise</Link>
+            <Link to="/product/office-2019-pro-plus" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#c4b5fd] hover:text-[#c4b5fd] transition">Office 2019 Pro Plus</Link>
+            <Link to="/support" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#c4b5fd] hover:text-[#c4b5fd] transition">Support Center</Link>
+            <Link to="/blog/enterprise-bulk-windows-office-buying-process" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#c4b5fd] hover:text-[#c4b5fd] transition">Bulk Buying Process</Link>
+            <Link to="/blog/how-to-activate-office-2021-phone" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#c4b5fd] hover:text-[#c4b5fd] transition">Activate Office by Phone</Link>
+            <Link to="/blog/how-to-download-windows-10-iso-official" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#c4b5fd] hover:text-[#c4b5fd] transition">Windows 10 ISO Download</Link>
+            <Link to="/blog/is-office-2021-still-worth-buying" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#c4b5fd] hover:text-[#c4b5fd] transition">Is Office 2021 Still Worth It?</Link>
+            <Link to="/blog/safe-microsoft-key-buying-risks-guide" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#c4b5fd] hover:text-[#c4b5fd] transition">Safe Buying Guide</Link>
+            <Link to="/blog/windows-11-pro-key-buying-guide-2026" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#c4b5fd] hover:text-[#c4b5fd] transition">Windows 11 Pro Buying Guide</Link>
+            <Link to="/blog/windows-key-blocked-0xc004c060-fix" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#c4b5fd] hover:text-[#c4b5fd] transition">Fix Error 0xC004C060</Link>
+            <Link to="/guide/multilingual-region-keys" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#c4b5fd] hover:text-[#c4b5fd] transition">Multilingual &amp; Region Keys</Link>
+            <Link to="/guide/sql-server-2022-licensing" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#c4b5fd] hover:text-[#c4b5fd] transition">SQL Server 2022 Licensing</Link>
+            <Link to="/guide/windows-server-2025-licensing" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#c4b5fd] hover:text-[#c4b5fd] transition">Windows Server 2025 Licensing</Link>
           </div>
         </div>
         <div className="border-b border-white/10 mb-8 pb-8 text-center">
@@ -233,7 +257,7 @@ function Layout({ children }: { children: any }) {
           <p className="text-sm text-white mb-4">{t("footer.newsletter")}</p>
           <div className="flex max-w-sm mx-auto gap-2">
             <input id="newsletter-email" name="email" aria-label="Email" type="email" placeholder={t("footer.email_placeholder")} className="flex-1 min-h-[44px] px-3 py-2 rounded-lg text-sm bg-white/10 border border-white/15 text-white placeholder-white/80 focus:outline-none focus:border-[#7c3aed]" />
-            <button onClick={function(){ const el=document.getElementById("newsletter-email") as HTMLInputElement | null; if(el&&el.value){ pushEvent("lead",{form_name:"footer_newsletter",email_present:true}); fetch(api("/api/consumer/newsletter"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:el.value})}).then(function(r){return r.json()}).then(function(d){ el.value=""; alert(d.message||"Subscribed!"); }).catch(function(){ alert("Error. Please try again."); }); } }} className="min-h-[44px] bg-[#7c3aed] text-white px-4 py-2 rounded-lg text-xs font-semibold hover:bg-[#6d28d9] transition border-none cursor-pointer">{t("footer.subscribe")}</button>
+            <button onClick={function(){ const el=document.getElementById("newsletter-email") as HTMLInputElement | null; if(el&&el.value){ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())){ alert("Please enter a valid email address."); el.focus(); return; } pushEvent("lead",{form_name:"footer_newsletter",email_present:true}); fetch(api("/api/consumer/newsletter"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:el.value.trim()})}).then(function(r){return r.json()}).then(function(d){ el.value=""; alert(d.message||"Subscribed!"); }).catch(function(){ alert("Error. Please try again."); }); } }} className="min-h-[44px] bg-[#7c3aed] text-white px-4 py-2 rounded-lg text-xs font-semibold hover:bg-[#6d28d9] transition border-none cursor-pointer">{t("footer.subscribe")}</button>
           </div>
         </div>
         <div className="flex flex-col items-center justify-between gap-6 pb-8 mb-8 border-b border-white/10 md:flex-row text-center md:text-left">

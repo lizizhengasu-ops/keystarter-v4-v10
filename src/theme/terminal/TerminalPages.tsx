@@ -51,7 +51,7 @@ export function TerminalChangelog() {
 
 const FAQS = [
   { q: "How fast is delivery?", a: "Keys are emailed within 10 minutes of payment, usually in 2-4 minutes." },
-  { q: "Are your keys genuine?", a: "Yes. Keys are sourced through authorized channels and verified before sale." },
+  { q: "Are your keys genuine?", a: "Yes. Keys are sourced through vetted OEM channels and verified before sale." },
   { q: "What does the refund cover?", a: "Keys that fail to activate through no fault of the buyer are replaced or refunded within 14 days." },
   { q: "Can I use a key on multiple PCs?", a: "OEM keys are licensed for one PC. Retail keys may be transferred under Microsoft rules." },
   { q: "Do you support businesses?", a: "Yes. Volume pricing, invoices and dedicated support are available through the B2B team." },

@@ -36,7 +36,7 @@ function licenseTypeFor(type: string): { label: string; summary: string; can: st
   if (type === "Microsoft Direct OEM" || type === "OEM") {
     return {
       label: "OEM (Original Equipment Manufacturer) License",
-      summary: "An OEM license is sold per device, activates for the lifetime of that device, and receives official Windows/Office updates. It is sourced through authorized Microsoft partner channels.",
+      summary: "An OEM license is sold per device, activates for the lifetime of that device, and receives official Windows/Office updates. It is sourced through OEM partner channels.",
       can: ["Activate 1 PC for its lifetime", "Receive official security and feature updates", "Reinstall on the same device as often as needed"],
       cannot: ["Be moved to a different PC after activation", "Be resold or transferred after activation"],
     };

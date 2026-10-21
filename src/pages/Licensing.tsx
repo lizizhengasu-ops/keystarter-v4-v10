@@ -102,7 +102,7 @@ export default function LicensingPage() {
                 <span className="mt-0.5 w-7 h-7 rounded-lg bg-[#7c3aed]/10 text-[#7c3aed] text-xs font-bold flex items-center justify-center flex-shrink-0">9</span>
                 <h2 className="text-lg font-bold text-[#1d1d1f] pt-0.5">Genuine vs. Unofficial Keys</h2>
               </div>
-              <p className="mb-4 pl-10">Before you buy, check whether the key comes from an authorized channel. Unofficial or separated channel keys carry real compliance and support risks.</p>
+              <p className="mb-4 pl-10">Before you buy, check whether the key comes from a legitimate channel. Unofficial or separated channel keys carry real compliance and support risks.</p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pl-10">
                 <div className="rounded-2xl border border-[#fde68a] bg-[#fffbeb] p-5">
                   <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#fef3c7] text-[#b45309] mb-3">Unofficial / Channel Keys</span>

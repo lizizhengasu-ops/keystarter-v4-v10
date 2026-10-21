@@ -26,7 +26,7 @@ export function TerminalHeader({ onSearch, onCart, cartCount }: { onSearch: () =
   return (
     <>
       <div className="announce promo">
-        <span className="promo-msg ks-mono">KEYSTARTER TERMINAL - AUTHORIZED PARTNER</span>
+        <span className="promo-msg ks-mono">KEYSTARTER TERMINAL - GENUINE LICENSES</span>
         <span>Save up to 40% &middot; 10-minute delivery &middot; 14-day refund</span>
         <Link to="/products">Shop deals</Link>
       </div>
@@ -35,7 +35,7 @@ export function TerminalHeader({ onSearch, onCart, cartCount }: { onSearch: () =
         <div className="wrap header-in">
           <Link className="brand" to="/" aria-label="KeyStarter home">
             <img className="brand-logo" src="/terminal/logos/keystarter-logo.svg" alt="KeyStarter" />
-            <span>KeyStarter<small>KEYSTARTER TERMINAL - AUTHORIZED PARTNER</small></span>
+            <span>KeyStarter<small>KEYSTARTER TERMINAL - GENUINE LICENSES</small></span>
           </Link>
           <nav className="nav">
             {NAV.map(n => <Link key={n.t} to={n.to}>{n.t}</Link>)}
@@ -90,7 +90,7 @@ export function TerminalFooter() {
         <div>
           <Link className="brand" to="/">
             <img className="brand-logo" src="/terminal/logos/keystarter-logo.svg" alt="KeyStarter" />
-            <span>KeyStarter<small>KEYSTARTER TERMINAL - AUTHORIZED PARTNER</small></span>
+            <span>KeyStarter<small>KEYSTARTER TERMINAL - GENUINE LICENSES</small></span>
           </Link>
           <p className="footer-lede">Genuine Microsoft licenses with verified activation, 10-minute delivery and a 14-day refund guarantee.</p>
           <div className="pay"><span>VISA</span><span>MASTERCARD</span><span>PAYPAL</span><span>AMEX</span></div>
@@ -123,7 +123,7 @@ export function TerminalFooter() {
       </div>
       <div className="wrap footer-bottom">
         <span>&copy; 2026 KeyStarter Terminal v3.0. All rights reserved.</span>
-        <span className="ks-mono">Authorized channel &middot; verified activation</span>
+        <span className="ks-mono">Genuine keys &middot; verified activation</span>
       </div>
     </footer>
   );

@@ -88,7 +88,7 @@ export default function TerminalHome() {
           <div className="kst-terminal craft-telemetry-map tablet" data-craft="telemetry-map">
             <div className="kst-terminal-head"><span className="kst-dot"></span><span className="kst-dot"></span><span className="kst-dot"></span><span>KS::LICENSE-CONSOLE</span></div>
             <div className="kst-terminal-body">
-              <div className="kst-line"><span className="prompt">$</span><span>issue --product windows-11-pro --channel authorized</span></div>
+              <div className="kst-line"><span className="prompt">$</span><span>issue --product windows-11-pro --channel verified</span></div>
               <div className="kst-line"><span className="prompt">&gt;</span><span className="ok">ACTIVATION CHECK ................. PASS</span></div>
               <div className="kst-line"><span className="prompt">&gt;</span><span className="ok">DELIVERY SLOT .................... 10 MIN</span></div>
               <div className="kst-line"><span className="prompt">&gt;</span><span className="key">XXXXX-XXXXX-XXXXX-XXXXX-XXXXX</span></div>
@@ -161,7 +161,7 @@ export default function TerminalHome() {
           <div>
             <span className="eyebrow">Licensed ecosystem</span>
             <h2 className="h2">{count || 28} premium genuine licenses</h2>
-            <p className="lead" style={{ marginTop: 14 }}>Windows, Office, Server, SQL and IoT editions sourced through authorized channels, each verified before it reaches your inbox.</p>
+            <p className="lead" style={{ marginTop: 14 }}>Windows, Office, Server, SQL and IoT editions sourced through vetted OEM channels, each verified before it reaches your inbox.</p>
             <div className="kst-cta" style={{ marginTop: 22 }}><Link className="btn btn-accent" to="/products">Browse the catalog</Link></div>
           </div>
           <div>

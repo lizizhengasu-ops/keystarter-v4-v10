@@ -22,7 +22,7 @@ interface CatMeta {
 
 const CATEGORIES: Record<string, CatMeta> = {
   windows: {
-    qa: "Genuine Windows 10 and 11 license keys from an authorized Microsoft channel reseller. Every Home and Pro key — OEM, official retail and volume editions — is delivered by email within 10 minutes, activates for the lifetime of one PC, and is covered by a 14-day replacement-or-refund guarantee if activation fails.",
+    qa: "Genuine Windows 10 and 11 license keys sourced via OEM, retail and volume channels. Every Home and Pro key is delivered by email within 10 minutes, activates for the lifetime of one PC, and is covered by a 14-day replacement-or-refund guarantee if activation fails.",
     h1: "Windows License Keys — Windows 10 & 11",
     lead: "Genuine Windows 10 & 11 keys — instant email delivery, verified activation, 14-day refund guarantee.",
     copyHtml: `<p>Genuine <strong>Windows 10 and Windows 11 license keys</strong> for Home and Pro editions, sourced through official Microsoft channels and verified for online or phone activation. Every key is delivered to your email within 2–10 minutes of payment and includes lifetime activation on 1 PC.</p>

@@ -60,7 +60,7 @@ export default function TermsPage() {
                 <span className="mt-0.5 w-7 h-7 rounded-lg bg-[#7c3aed]/10 text-[#7c3aed] text-xs font-bold flex items-center justify-center flex-shrink-0">2</span>
                 <h2 className="text-lg font-bold text-[#1d1d1f] pt-0.5">About KeyStarter</h2>
               </div>
-              <p className="mb-3 last:mb-0 pl-10">KeyStarter is an independent software reseller that sells genuine Microsoft license keys, including Windows, Office, Server, SQL Server, and IoT Enterprise products. We are an authorized channel partner and are not affiliated with, sponsored by, or endorsed by Microsoft Corporation.</p>
+              <p className="mb-3 last:mb-0 pl-10">KeyStarter is an independent software reseller that sells genuine Microsoft license keys, including Windows, Office, Server, SQL Server, and IoT Enterprise products. We are not affiliated with, sponsored by, or endorsed by Microsoft Corporation.</p>
             </section>
             <section id="s3" className="scroll-mt-24 border-b border-[#f5f5f7] last:border-0 pb-6 mb-6">
               <div className="flex items-start gap-3 mb-3">

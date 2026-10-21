@@ -112,8 +112,8 @@ const ROUTE_META: Record<string, PageMeta> = {
       "Keys that fail to activate through no fault of the buyer are replaced or refunded within 14 days. See the full policy and process.",
   },
   "/cookies": {
-    title: "Cookie Policy — KeyStarter",
-    description: "How KeyStarter uses cookies on its website.",
+    title: "Cookie Policy — How KeyStarter Uses Cookies & Tracking",
+    description: "How KeyStarter uses essential, analytics and third-party cookies, and how to manage your cookie choices.",
   },
   "/disclaimer": {
     title: "Disclaimer — KeyStarter",
@@ -327,7 +327,11 @@ export default function SeoManager() {
     if (!edgeOwned) {
       document.title = meta.title;
       upsertMeta("name", "description", meta.description);
-      setCanonical(`${SITE}${path}`);
+      // P1-10: a ?lang= page is a distinct language variant — canonical must be
+      // self-referencing WITH the param (worker hreflang cross-links handle the
+      // cluster); stripping it told Google every translated view duplicates /.
+      const langParam = new URLSearchParams(window.location.search).get("lang");
+      setCanonical(langParam ? `${SITE}${path}?lang=${encodeURIComponent(langParam)}` : `${SITE}${path}`);
       upsertMeta("property", "og:title", meta.title);
       upsertMeta("property", "og:description", meta.description);
       upsertMeta("property", "og:url", `${SITE}${path}`);

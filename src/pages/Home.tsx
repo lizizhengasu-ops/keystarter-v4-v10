@@ -385,10 +385,10 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
             <h2 className="text-2xl font-bold tracking-tight text-[#1d1d1f] mt-2">{t("home.enterprise.partners_title")}</h2>
           </div>
           <div className="flex flex-wrap justify-center gap-2 mb-8">
-            <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold bg-[#7c3aed] text-white">Microsoft Gold Partner</span>
-            <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#e8e8ed] text-[#515154]">Kylin / UOS Authorized Channel</span>
-            <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#e8e8ed] text-[#515154]">Acronis Authorized</span>
-            <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#e8e8ed] text-[#515154]">Trellix Authorized</span>
+            <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold bg-[#7c3aed] text-white">Microsoft AppSource Listed</span>
+            <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#e8e8ed] text-[#515154]">OEM / Volume channels</span>
+            <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#e8e8ed] text-[#515154]">Enterprise volume quotes</span>
+            <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#e8e8ed] text-[#515154]">SAM audit support</span>
           </div>
         </div>
         <div className="relative">
