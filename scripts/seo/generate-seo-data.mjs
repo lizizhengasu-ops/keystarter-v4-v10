@@ -41,7 +41,13 @@ async function fetchPosts() {
   let page = 1;
   while (page <= 5) {
     const res = await fetch(API + "&page=" + page, { headers: { "User-Agent": "Mozilla/5.0 (KeyStarter SEO build script)" } });
-    if (!res.ok) throw new Error("WP posts fetch failed: " + res.status);
+    if (!res.ok) {
+      // WP returns 400 (rest_post_invalid_page_number) when the next page does
+      // not exist - hit at exact 100-post multiples (post #100 boundary hit,
+      // 2026-10-21). That is the end of the list, not an error.
+      if (res.status === 400 && page > 1) break;
+      throw new Error("WP posts fetch failed: " + res.status);
+    }
     const items = await res.json();
     if (!Array.isArray(items) || items.length === 0) break;
     out.push(...items);
