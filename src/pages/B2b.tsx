@@ -145,8 +145,8 @@ export default function B2bPage() {
           ))}
         </div>
         <div className="mb-16">
-          <h2 className="text-2xl font-bold mb-2">Licensing Portfolio - Windows, Office, Server &amp; IoT</h2>
-          <p className="text-xs text-[#6e6e73] mb-8">Windows, Linux, Kylin and UOS operating systems, plus middleware, databases, office and security, backup, CAD and cloud through vetted supply channels. All B2B orders include compliance documentation and audit support.</p>
+          <h2 className="text-2xl font-bold mb-2">Windows, Office, Server &amp; IoT Licensing — and the Ecosystems We Support</h2>
+          <p className="text-xs text-[#6e6e73] mb-8">We license Microsoft Windows, Office, Server and IoT keys. The brands below are the environments, databases and cloud platforms our solutions are compatible with and can be deployed on (we are not an authorized reseller of the non-Microsoft brands shown). All B2B orders include compliance documentation and audit support.</p>
           <SoftwarePortfolio />
         </div>
         <div className="mb-16">
