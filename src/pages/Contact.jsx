@@ -141,7 +141,7 @@ export default function ContactPage() {
                 <li>Reply to every inquiry within 24 hours (business orders: priority channel)</li>
                 <li>License keys delivered by email within 10 minutes of payment</li>
                 <li>Failed activation: free key replacement, or refund within 14 days</li>
-                <li>VAT invoices and compliance documentation on request for business orders</li>
+                <li>Official invoices and licensing-records documentation on request for business orders</li>
               </ul>
               <div className="text-xs mt-3">WhatsApp (business quotes): <a className="text-[#7c3aed] hover:underline" href={"https://wa.me/" + SITE.whatsappNumber} target="_blank" rel="noopener noreferrer">+{SITE.whatsappNumber}</a></div>
             </div>

@@ -331,7 +331,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
               { num: "100%", label: t("hero.trust.verification") }
             ] : [
               { num: t("home.enterprise.vat_label"), label: t("home.enterprise.dedicated_invoice") },
-              { num: t("home.enterprise.enterprise_label"), label: "Volume Licensing" },
+              { num: t("home.enterprise.enterprise_label"), label: "Volume Pricing" },
               { num: t("home.enterprise.po_terms"), label: t("home.enterprise.corporate_transfer") },
               { num: t("home.enterprise.support_247"), label: t("home.enterprise.sla_manager") }
             ]).map((s, i) => (
@@ -348,7 +348,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
 
       <QuickAnswer>
         <p>
-          <strong>KeyStarter is a third-party reseller of genuine Microsoft software licenses for individuals and businesses.</strong> Every Windows, Office, IoT and Server key is sourced through vetted supply channels, delivered by email within 10 minutes, and backed by a 14-day refund policy if activation fails. Businesses get volume pricing from 5 keys, VAT invoices, PO purchasing and compliance documentation — individuals get instant checkout. Browse the catalog below or request a <a href="/b2b" className="text-[#7c3aed] hover:underline">volume quote</a>.
+          <strong>KeyStarter is a third-party reseller of genuine Microsoft software licenses for individuals and businesses.</strong> Every Windows, Office, IoT and Server key is sourced through vetted supply channels, delivered by email within 10 minutes, and backed by a 14-day refund policy if activation fails. Businesses get volume pricing from 5 keys, official invoices, PO purchasing and documentation for your licensing records — individuals get instant checkout. Browse the catalog below or request a <a href="/b2b" className="text-[#7c3aed] hover:underline">volume quote</a>.
         </p>
       </QuickAnswer>
 
@@ -625,7 +625,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                 Enterprise Compliance & {t("home.compare.audit")}
               </h2>
               <p className="text-sm text-[#6e6e73] leading-relaxed mb-8">
-                When facing a Microsoft SAM Audit, opaque procurement chains put enterprises at risk. We provide Volume Licensing certificates and genuine keys for 100% compliance at low cost, avoiding legal penalties.
+                Microsoft SAM Audits reward clean procurement records. We supply genuine keys with tiered volume pricing, and every order comes with invoices and delivery records for your licensing files.
               </p>
 
               <div className="space-y-4">

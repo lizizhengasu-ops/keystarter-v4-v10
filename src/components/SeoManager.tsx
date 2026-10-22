@@ -55,9 +55,9 @@ const ROUTE_META: Record<string, PageMeta> = {
       "Shop best sellers, read the blog, subscribe for updates and request a B2B quote at KeyStarter.",
   },
   "/b2b": {
-    title: "B2B License Keys & Volume Licensing — Custom Quotes | KeyStarter",
+    title: "Microsoft License Keys for Business — Volume Pricing & Custom Quotes | KeyStarter",
     description:
-      "Buy B2B license keys in volume: genuine Windows, Office, IoT and Server keys for teams of 5 to 5,000 — custom quotes in 24h, compliance documentation and dedicated support.",
+      "Buy Microsoft license keys in volume for business: genuine Windows, Office, IoT and Server keys for teams of 5 to 5,000 — custom quotes in 24h, official invoices and dedicated support.",
   },
   "/about": {
     title: "About KeyStarter",
@@ -416,10 +416,10 @@ export default function SeoManager() {
         {
           "@type": "Service",
           "@id": `${SITE}/b2b#service`,
-          name: "Enterprise Volume Licensing",
-          serviceType: "Microsoft software volume licensing",
+          name: "Microsoft Licensing for Business",
+          serviceType: "Genuine Microsoft license key supply for business",
           description:
-            "Volume Microsoft licensing for businesses from 5 to 5,000+ seats: tiered pricing from 5 keys, VAT invoices, PO-based purchasing, wire transfer, CSV key delivery and compliance documentation for SAM audits. Custom quotes within 24 hours.",
+            "Genuine Microsoft keys for businesses from 5 to 5,000+ seats: tiered volume pricing from 5 keys, official invoices, PO-based purchasing, wire transfer, CSV key delivery and documentation for your licensing records. Custom quotes within 24 hours.",
           provider: { "@id": ORG_ID },
           areaServed: "Worldwide",
           url: `${SITE}/b2b`,
@@ -428,7 +428,7 @@ export default function SeoManager() {
         faqNode(`${SITE}/b2b#faq`, B2B_FAQS, CONTENT_UPDATED),
         breadcrumbNode(`${SITE}/b2b#breadcrumb`, [
           { name: "Home", url: `${SITE}/` },
-          { name: "B2B & Volume Licensing", url: `${SITE}/b2b` },
+          { name: "Business / B2B Licensing", url: `${SITE}/b2b` },
         ]),
       ];
     } else if (path === "/faq") {

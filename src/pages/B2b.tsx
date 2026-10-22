@@ -8,7 +8,7 @@ import { CONTENT_UPDATED_LABEL } from "../data/content-meta";
 
 
 const solutions = [
-  {n:"Volume Licensing", d:"Microsoft Enterprise Agreement and Open License programs for organizations of all sizes."},
+  {n:"Volume Pricing", d:"Tiered discounts for teams from 5 seats, quoted per order across Windows, Office, Server and IoT."},
   {n:"Dedicated Support", d:"Priority technical support with dedicated account management."},
   {n:"Bulk Discounts", d:"Volume-based pricing with increasing discounts for larger orders."},
   {n:"Custom Deployment", d:"Enterprise-wide deployment planning and assistance."},
@@ -122,7 +122,7 @@ export default function B2bPage() {
         <div className="max-w-3xl mx-auto px-6 py-10">
           <h2 id="b2b-qa-heading" className="text-xs font-semibold uppercase tracking-wider text-[#7c3aed] mb-3">Quick Answer</h2>
           <p className="text-sm leading-relaxed text-[#1d1d1f]">
-            <strong>KeyStarter supplies volume Microsoft licenses to businesses from 5 to 5,000+ seats.</strong> Orders include tiered volume pricing from 5 keys, a VAT invoice for every purchase, PO-based procurement, wire transfer for orders above 20 keys, CSV key delivery for automated provisioning, and compliance documentation for software asset management (SAM) audits. Custom quotes are returned within 24 hours, and keys that fail to activate are replaced free of charge or refunded within 14 days.
+            <strong>KeyStarter supplies Microsoft licenses to businesses from 5 to 5,000+ seats.</strong> Orders include tiered volume pricing from 5 keys, an official invoice for every purchase, PO-based procurement, wire transfer for orders above 20 keys, CSV key delivery for automated provisioning, and documentation for your licensing records. Custom quotes are returned within 24 hours, and keys that fail activation are covered — contact us with your order details and we'll make it right, by replacement or refund.
           </p>
           <div className="text-[11px] text-[#86868b] mt-3">Content last updated: {CONTENT_UPDATED_LABEL}</div>
         </div>
@@ -146,7 +146,7 @@ export default function B2bPage() {
             </div>
             <div>
               <p className="font-bold text-[#1d1d1f] mb-1">Small &amp; mid-size offices</p>
-              Replace full-price retail boxes across 5-50 seats with tiered volume pricing, VAT invoices and PO-based purchasing.
+              Replace full-price retail boxes across 5-50 seats with tiered volume pricing, official invoices and PO-based purchasing.
             </div>
             <div>
               <p className="font-bold text-[#1d1d1f] mb-1">Embedded &amp; IoT builders</p>
@@ -220,7 +220,7 @@ export default function B2bPage() {
             { s: "1", t: "Request a quote", d: "Form below or WhatsApp — company, seat count, product mix." },
             { s: "2", t: "Written quote in 24h", d: "Tiered pricing per your volume band, valid and itemized." },
             { s: "3", t: "Pay your way", d: "Card checkout; wire transfer for orders above 20 keys; PO-based procurement supported." },
-            { s: "4", t: "Keys in minutes", d: "Email delivery with formatted key list, CSV export on request, VAT invoice included." },
+            { s: "4", t: "Keys in minutes", d: "Email delivery with formatted key list, CSV export on request, official invoice included." },
           ].map((step) => (
             <div key={step.s} className="bg-white rounded-2xl border border-[#e8e8ed] p-5">
               <span className="inline-flex w-7 h-7 rounded-full bg-[#7c3aed] text-white text-xs font-bold items-center justify-center mb-3">{step.s}</span>
@@ -313,7 +313,7 @@ export default function B2bPage() {
         </div>
       </div>
       <section className="max-w-7xl mx-auto px-6 pb-16">
-        <h2 className="text-base font-bold mb-4">B2B &amp; Volume Licensing FAQ</h2>
+        <h2 className="text-base font-bold mb-4">B2B &amp; Volume Pricing FAQ</h2>
         <div className="space-y-2">
           {B2B_FAQS.map((f, i) => (
             <details key={i} className="bg-white rounded-xl border border-[#e8e8ed] p-4">

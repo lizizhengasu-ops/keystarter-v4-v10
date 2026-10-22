@@ -75,7 +75,7 @@ export default function AboutPage() {
 
       <QuickAnswer title="Our Commitments">
         <p>
-          <strong>KeyStarter commits to four service standards on every order: keys delivered by email within 10 minutes of payment, activation support responses within 24 hours, free replacement for any key that fails to activate, and a refund within 14 days when a replacement cannot resolve the issue.</strong> Business customers additionally receive VAT invoices, PO-based purchasing and compliance documentation suitable for software asset management audits. These commitments apply to every Windows, Office, IoT and Server license sold on this site, and they are the same standards our <a href="/support">support center</a> and <a href="/refund">refund policy</a> are written against.
+          <strong>KeyStarter commits to four service standards on every order: keys delivered by email within 10 minutes of payment, activation support responses within 24 hours, free replacement for any key that fails to activate, and a refund within 14 days when a replacement cannot resolve the issue.</strong> Business customers additionally receive official invoices, PO-based purchasing and documentation for their licensing records. These commitments apply to every Windows, Office, IoT and Server license sold on this site, and they are the same standards our <a href="/support">support center</a> and <a href="/refund">refund policy</a> are written against.
         </p>
         <p className="text-[11px] text-[#86868b] mt-3">Content last updated: {CONTENT_UPDATED_LABEL}</p>
       </QuickAnswer>

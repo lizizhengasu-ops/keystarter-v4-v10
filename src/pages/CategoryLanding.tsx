@@ -47,7 +47,7 @@ const CATEGORIES: Record<string, CatMeta> = {
 <p>Both editions activate online and keep working offline forever — this is a perpetual license, not a subscription. Questions before buying? See <a href="/support">support</a> or our <a href="/blog">Office licensing guides</a>.</p>`,
   },
   "server-sql": {
-    qa: "Windows Server IoT and SQL Server Runtime keys for business workloads, licensed through volume channels. 16-core Standard editions cover two physical processors, runtime editions serve embedded applications, and every order includes compliance documentation — with volume pricing and VAT invoices from 5 keys.",
+    qa: "Windows Server IoT and SQL Server Runtime keys for business workloads. 16-core Standard editions cover two physical processors, runtime editions serve embedded applications, and every order includes documentation for your licensing records — with volume pricing and official invoices from 5 keys.",
     h1: "Windows Server & SQL Server Keys — IoT & Runtime Editions",
     lead: "Windows Server IoT & SQL Server Runtime keys with volume pricing and compliance documentation.",
     copyHtml: `<p>Genuine <strong>Windows Server IoT (Standard, 16-core)</strong> and <strong>SQL Server Runtime</strong> keys for 2019 and 2022 — the licensing editions designed for embedded, kiosk, industrial and dedicated-purpose deployments. Keys ship by email in minutes and activate through official Microsoft channels.</p>
