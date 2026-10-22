@@ -218,9 +218,8 @@ export function useWooCart() {
     }
   }, [addToCart, syncPending]);
 
-  // P0-12: drawer increment. cart-sync.php is add-only (qty clamped >=1), so
-  // a server-backed decrement/remove needs a user-approved endpoint change —
-  // until then only "+" syncs; "-" is intentionally not offered in the drawer.
+  // P0-12: drawer increment/decrement/remove. cart-sync v2 contract:
+  // qty > 0 adds that many; qty < 0 decreases; qty == 0 removes the line.
   const increaseQty = useCallback((slug: string) => {
     localGen.current++;
     setCart(prev => {
@@ -236,10 +235,44 @@ export function useWooCart() {
     debounceRef.current = setTimeout(() => { syncPending(); }, 250);
   }, [syncPending]);
 
+  const decreaseQty = useCallback((slug: string) => {
+    localGen.current++;
+    let removing = false;
+    setCart(prev => {
+      const target = prev.items.find(i => i.slug === slug);
+      if (!target) return prev;
+      removing = target.quantity <= 1;
+      const items = removing
+        ? prev.items.filter(i => i.slug !== slug)
+        : prev.items.map(i => i.slug === slug
+            ? { ...i, quantity: i.quantity - 1, totals: { ...i.totals, line_total: String((parseInt(i.totals.line_total) || 0) - Math.round((i.price || 0) * 100)) } }
+            : i);
+      const nc = { items, items_count: items.reduce((s, i) => s + i.quantity, 0), total: String(items.reduce((s, i) => s + parseInt(i.totals.line_total || "0"), 0)), currency: "USD", loading: false };
+      saveCart(nc);
+      return nc;
+    });
+    pendingRef.current.push({ slug, qty: -1 });
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    debounceRef.current = setTimeout(() => { syncPending(); }, 250);
+  }, [syncPending]);
+
+  const removeItem = useCallback((slug: string) => {
+    localGen.current++;
+    setCart(prev => {
+      const items = prev.items.filter(i => i.slug !== slug);
+      const nc = { items, items_count: items.reduce((s, i) => s + i.quantity, 0), total: String(items.reduce((s, i) => s + parseInt(i.totals.line_total || "0"), 0)), currency: "USD", loading: false };
+      saveCart(nc);
+      return nc;
+    });
+    pendingRef.current.push({ slug, qty: 0 });
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    debounceRef.current = setTimeout(() => { syncPending(); }, 250);
+  }, [syncPending]);
+
   const clearCart = useCallback(() => {
     saveCart(EMPTY);
     setCart(EMPTY);
   }, []);
 
-  return { cart, addToCart, checkout, buyNow, openCart, flushCart, clearCart, refresh, increaseQty, syncError };
+  return { cart, addToCart, checkout, buyNow, openCart, flushCart, clearCart, refresh, increaseQty, decreaseQty, removeItem, syncError };
 }

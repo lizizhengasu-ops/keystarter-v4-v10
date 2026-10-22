@@ -4,7 +4,7 @@ import { useCart } from "../data/CartContext";
 import Portal from "../Portal";
 
 export default function WooCartFlyout({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { cart, checkout, refresh, openCart, increaseQty, syncError, flushCart } = useCart();
+  const { cart, checkout, refresh, openCart, increaseQty, decreaseQty, removeItem, syncError, flushCart } = useCart();
 
   // Background verification when cart opens — always before early return
   useEffect(() => { if (open) refresh(); }, [open, refresh]);
@@ -50,10 +50,20 @@ export default function WooCartFlyout({ open, onClose }: { open: boolean; onClos
                   <p className="text-xs text-[#6e6e73] flex items-center gap-2">
                     Qty {item.quantity}
                     <button
+                      onClick={() => decreaseQty(item.slug)}
+                      aria-label={`Decrease quantity of ${item.name}`}
+                      className="w-5 h-5 rounded-md border border-[#d2d2d7] leading-none text-[#1d1d1f] hover:bg-[#f5f5f7] transition cursor-pointer"
+                    >−</button>
+                    <button
                       onClick={() => increaseQty(item.slug)}
                       aria-label={`Increase quantity of ${item.name}`}
                       className="w-5 h-5 rounded-md border border-[#d2d2d7] leading-none text-[#1d1d1f] hover:bg-[#f5f5f7] transition cursor-pointer"
                     >+</button>
+                    <button
+                      onClick={() => removeItem(item.slug)}
+                      aria-label={`Remove ${item.name}`}
+                      className="text-[#ff3b30] hover:underline ml-1"
+                    >Remove</button>
                   </p>
                 </div>
                 <p className="text-sm font-bold text-[#1d1d1f] flex-shrink-0">

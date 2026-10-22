@@ -12,6 +12,8 @@ export interface CartContextType {
   clearCart: () => void;
   refresh: () => Promise<void>;
   increaseQty: (slug: string) => void;
+  decreaseQty: (slug: string) => void;
+  removeItem: (slug: string) => void;
   syncError: boolean;
 }
 

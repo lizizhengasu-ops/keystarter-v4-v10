@@ -116,7 +116,7 @@ export default function B2bPage() {
       <div id="enterprise-b2b" className="bg-gradient-to-r from-[#6d28d9] to-[#1a1a2e] text-white px-6 sm:px-12 py-20 text-center">
         <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-4">{t("b2b.title")}</h1>
         <p className="text-lg font-light max-w-2xl mx-auto mb-8">{t("b2b.desc")}</p>
-        <a href={"mailto:" + SITE.supportEmail + "?subject=Enterprise%20B2B%20Inquiry"} className="inline-block bg-white text-[#6d28d9] px-8 py-3 rounded-xl font-semibold text-sm no-underline hover:bg-gray-100 transition">{t("b2b.contact")}</a>
+        <a href="#quote-form" className="inline-block bg-white text-[#6d28d9] px-8 py-3 rounded-xl font-semibold text-sm no-underline hover:bg-gray-100 transition">{t("b2b.contact")}</a>
       </div>
       <section aria-labelledby="b2b-qa-heading" className="bg-white border-b border-[#e8e8ed]">
         <div className="max-w-3xl mx-auto px-6 py-10">
@@ -134,6 +134,102 @@ export default function B2bPage() {
         <span>Dedicated activation support</span>
         <span>Compliance &amp; audit documentation</span>
       </div>
+
+      {/* Who is this for */}
+      <section className="max-w-7xl mx-auto px-6 pt-12">
+        <div className="bg-white rounded-2xl border border-[#e8e8ed] p-6">
+          <h2 className="text-lg font-bold mb-4">Who Is KeyStarter B2B For?</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs text-[#6e6e73] leading-relaxed">
+            <div>
+              <p className="font-bold text-[#1d1d1f] mb-1">IT teams &amp; MSPs</p>
+              Provision client fleets and employee machines with keys delivered by email plus CSV export for automated install tools.
+            </div>
+            <div>
+              <p className="font-bold text-[#1d1d1f] mb-1">Small &amp; mid-size offices</p>
+              Replace full-price retail boxes across 5-50 seats with tiered volume pricing, VAT invoices and PO-based purchasing.
+            </div>
+            <div>
+              <p className="font-bold text-[#1d1d1f] mb-1">Embedded &amp; IoT builders</p>
+              License fixed-function devices — kiosks, terminals, industrial panels — with OEM paths that bind to the deployed image.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* License-type comparison (question H2) */}
+      <section className="max-w-7xl mx-auto px-6 pt-12">
+        <h2 className="text-2xl font-bold mb-2">Which License Types Fit Business Deployment?</h2>
+        <p className="text-xs text-[#6e6e73] mb-6">The three Microsoft license families behave differently once machines change hands. Match the column to how your fleet is managed — or request a quote and we map each seat to the right SKU.</p>
+        <div className="overflow-x-auto bg-white rounded-2xl border border-[#e8e8ed]">
+          <table className="w-full text-xs min-w-[640px]">
+            <thead>
+              <tr className="border-b border-[#e8e8ed] text-left text-[#1d1d1f]">
+                <th className="p-4 font-bold w-[18%]"> </th>
+                <th className="p-4 font-bold">OEM</th>
+                <th className="p-4 font-bold">Retail</th>
+                <th className="p-4 font-bold">Volume</th>
+              </tr>
+            </thead>
+            <tbody className="text-[#6e6e73]">
+              <tr className="border-b border-[#e8e8ed]">
+                <td className="p-4 font-bold text-[#1d1d1f]">Best for</td>
+                <td className="p-4">New builds, refurbs, fixed-function devices</td>
+                <td className="p-4">Single machines that may need to move</td>
+                <td className="p-4">Teams from 5 seats with central purchasing</td>
+              </tr>
+              <tr className="border-b border-[#e8e8ed]">
+                <td className="p-4 font-bold text-[#1d1d1f]">Machine binding</td>
+                <td className="p-4">Tied to the first PC it activates on</td>
+                <td className="p-4">Transferable to another machine</td>
+                <td className="p-4">Assigned per your license agreement</td>
+              </tr>
+              <tr>
+                <td className="p-4 font-bold text-[#1d1d1f]">Typical buyer</td>
+                <td className="p-4">System builders, refurbishers, kiosk &amp; IoT</td>
+                <td className="p-4">Small offices, individual professionals</td>
+                <td className="p-4">IT departments, MSPs, growing teams</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-xs text-[#6e6e73] mt-3">
+          Dig deeper: <a href="/blog/windows-iot-licensing-models-oem-vs-volume" className="text-[#7c3aed] hover:underline">IoT licensing models (OEM vs volume)</a> · <a href="/compare/oem-vs-retail" className="text-[#7c3aed] hover:underline">OEM vs retail comparison</a> · <a href="/blog/bulk-windows-licenses-business" className="text-[#7c3aed] hover:underline">bulk Windows licenses for business</a>
+        </p>
+      </section>
+
+      {/* Volume pricing (question H2) */}
+      <section className="max-w-7xl mx-auto px-6 pt-12">
+        <h2 className="text-2xl font-bold mb-2">How Does Volume Pricing Work?</h2>
+        <p className="text-xs text-[#6e6e73] mb-6">Discounts are tiered by order size and quoted per request — we don't publish a generic price list because Microsoft SKU pricing moves. Send your seat count and product mix, and you get a written tiered quote within 24 hours.</p>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {["5-20 Units", "21-50 Units", "51-200 Units", "200+ Units"].map((b) => (
+            <div key={b} className="bg-white rounded-2xl border border-[#e8e8ed] p-5 text-center">
+              <p className="text-sm font-bold">{b}</p>
+              <p className="text-xs text-[#6e6e73] mt-1">Tiered volume discount</p>
+              <a href="#quote-form" className="inline-block mt-3 text-xs font-semibold text-[#7c3aed] hover:underline">Request pricing →</a>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Invoicing / PO / delivery (question H2) */}
+      <section className="max-w-7xl mx-auto px-6 pt-12">
+        <h2 className="text-2xl font-bold mb-6">How Do Invoicing, Purchase Orders &amp; Delivery Work?</h2>
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          {[
+            { s: "1", t: "Request a quote", d: "Form below or WhatsApp — company, seat count, product mix." },
+            { s: "2", t: "Written quote in 24h", d: "Tiered pricing per your volume band, valid and itemized." },
+            { s: "3", t: "Pay your way", d: "Card checkout; wire transfer for orders above 20 keys; PO-based procurement supported." },
+            { s: "4", t: "Keys in minutes", d: "Email delivery with formatted key list, CSV export on request, VAT invoice included." },
+          ].map((step) => (
+            <div key={step.s} className="bg-white rounded-2xl border border-[#e8e8ed] p-5">
+              <span className="inline-flex w-7 h-7 rounded-full bg-[#7c3aed] text-white text-xs font-bold items-center justify-center mb-3">{step.s}</span>
+              <p className="text-sm font-bold mb-1">{step.t}</p>
+              <p className="text-xs text-[#6e6e73] leading-relaxed">{step.d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
       <div className="max-w-7xl mx-auto px-6 py-16">
         <h2 className="text-2xl font-bold mb-8">{t("b2b.solutions")}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
@@ -163,7 +259,7 @@ export default function B2bPage() {
             ))}
           </div>
         </div>
-        <div className="text-center py-12 border-t border-[#e8e8ed]">
+        <div id="quote-form" className="text-center py-12 border-t border-[#e8e8ed]">
           <h2 className="text-2xl font-bold mb-4">{t("b2b.ready")}</h2>
   {formStatus === "sent" ? (
     <div className="text-center">
@@ -231,6 +327,9 @@ export default function B2bPage() {
             </details>
           ))}
         </div>
+        <p className="text-xs text-[#6e6e73] mt-6">
+          More licensing guides: <a href="/compare/windows-server-2025-vs-2022" className="text-[#7c3aed] hover:underline">Windows Server 2025 vs 2022</a> · <a href="/compare/office-2021-vs-microsoft-365" className="text-[#7c3aed] hover:underline">Office 2021 vs Microsoft 365</a> · <a href="/support" className="text-[#7c3aed] hover:underline">activation &amp; support center</a>
+        </p>
       </section>
     </div>
   );
