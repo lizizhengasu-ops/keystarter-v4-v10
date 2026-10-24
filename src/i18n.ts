@@ -31,7 +31,14 @@ i18n
 i18n.on("languageChanged", (lng) => {
   if (typeof document !== "undefined") {
     document.documentElement.lang = lng || "en";
-    document.title = i18n.t("seo.title", "KeyStarter - Buy Genuine Windows & Office Keys Online");
+    // Only the home route owns this translated SEO title. Inner pages
+    // (product/blog/...) get their title from SeoManager per route — an
+    // unconditional reset here used to wipe it to the home title whenever
+    // the visitor switched language on an inner page.
+    const path = window.location.pathname.replace(/\/+$/, "") || "/";
+    if (path === "/") {
+      document.title = i18n.t("seo.title", "KeyStarter - Buy Genuine Windows & Office Keys Online");
+    }
   }
 });
 

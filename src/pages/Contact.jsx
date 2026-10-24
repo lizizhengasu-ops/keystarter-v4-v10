@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { SITE } from "../site-config";
+import { SITE, api } from "../site-config";
 
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -28,7 +28,7 @@ export default function ContactPage() {
     if (form.honeypot_website) return;
     setFs("sending");
     try {
-      const r = await fetch("/wp-json/keystarter/v1/send-email", {
+      const r = await fetch(api("/wp-json/keystarter/v1/send-email"), {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({
@@ -40,7 +40,7 @@ export default function ContactPage() {
           message: "<p><b>Name:</b> " + form.name + "</p><p><b>Email:</b> " + form.email + "</p><p><b>Subject:</b> " + form.subject + "</p><p><b>Message:</b> " + form.message + "</p>"
         })
       });
-      fetch("/wp-json/keystarter/v1/send-email", {
+      fetch(api("/wp-json/keystarter/v1/send-email"), {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({
