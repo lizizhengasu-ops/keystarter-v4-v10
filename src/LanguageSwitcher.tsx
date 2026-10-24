@@ -31,8 +31,10 @@ export default function LanguageSwitcher() {
           {available.map(function(code) { return (
             <button key={code} onClick={function() {
               i18n.changeLanguage(code).then(function() {
+                // No document.title here: i18n.ts's languageChanged handler
+                // owns the title reset (home route only) — an unconditional
+                // reset in this .then wiped inner-page route titles (O5 audit).
                 document.documentElement.lang = code;
-                document.title = i18n.t("seo.title", "KeyStarter - Buy Genuine Windows & Office Keys Online");
               });
               setOpen(false);
             }}
