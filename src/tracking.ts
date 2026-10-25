@@ -64,6 +64,18 @@ let initialized = false;
 export function initTracking() {
   if (initialized) return;
   initialized = true;
+
+  // Data-hygiene guards (2026-10-25 user directive): GA4/GTM must only ever see
+  // production traffic. 1) Hostname allowlist — localhost dev, staging and
+  // direct-IP access initialize nothing (supersedes the staging-only exclusion
+  // with a single production whitelist). 2) Automation guard —
+  // navigator.webdriver === true (Playwright/Lighthouse/PSI runners) is skipped;
+  // real browsers always report false/undefined, so there is zero false
+  // positive. Both run before any handler is registered.
+  const GA_ALLOWED_HOSTNAMES = ["keys-starter.com", "www.keys-starter.com"];
+  if (!GA_ALLOWED_HOSTNAMES.includes(window.location.hostname)) return;
+  if (navigator.webdriver === true) return;
+
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || gtag;
   const params = new URLSearchParams(window.location.search);
