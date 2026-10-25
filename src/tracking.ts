@@ -162,12 +162,18 @@ export function updateConsent(accepted: boolean) {
 
 export function pushEvent(name: string, params: Record<string, unknown> = {}) {
   if (!name) return;
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({
-    event: name,
+  // gtag.js (loaded directly, no GTM container on this site) consumes dataLayer
+  // entries in array command format. The previous object shape `{event: name}`
+  // is the GTM-container format and was silently ignored by gtag.js — zero
+  // frontend key events ever reached GA4 (E7, docs/chatroom/research/
+  // E7-ga4-keyevents-20261025.md). Queued arrays flush once gtag.js loads;
+  // when initTracking is skipped (hostname/webdriver guards) nothing loads and
+  // nothing is ever sent, preserving the data-hygiene semantics.
+  const test = isTestMode();
+  gtag("event", name, {
     event_id: makeEventId(),
-    ...(isTestMode() ? { test: "1" } : {}),
-    ...(isTestMode() ? { debug_mode: true } : {}),
+    ...(test ? { test: "1" } : {}),
+    ...(test ? { debug_mode: true } : {}),
     ...params,
   });
 }
