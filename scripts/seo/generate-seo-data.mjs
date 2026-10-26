@@ -215,6 +215,12 @@ function buildSitemap(baseXml, articles, products) {
     "windows-microsoft-ai-news-2026-09-18",
     "windows-microsoft-ai-news-2026-09-21",
     "windows-11-tips-tricks-2026-09-15",
+    // 2026-10-26 (E17/W1 completion): these expired-August news posts were
+    // edge-noindexed by worker v2.53 PRUNE_NOINDEX on 10-15 but the sitemap
+    // step was skipped - a sitemap must not list noindexed URLs. Same gap the
+    // testms cleanup (85aa8d7) closed for products; ref E17 report W1.
+    "windows-microsoft-ai-news-2026-08-12",
+    "windows-microsoft-ai-news-2026-08-10b",
   ]);
   const articleBlocks = articles
     .filter((a) => !EXCLUDED_SLUGS.has(a.slug))
