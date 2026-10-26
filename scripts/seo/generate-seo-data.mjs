@@ -198,8 +198,15 @@ function buildSitemap(baseXml, articles, products) {
     "https://keys-starter.com/product-category/iot-enterprise",
     "https://keys-starter.com/downloads",
     "https://keys-starter.com/black-friday",
-    "https://keys-starter.com/compare/windows-server-2025-vs-2022",
-    "https://keys-starter.com/compare/office-2021-vs-microsoft-365",
+    // 2026-10-26 (E20): the two compare URLs below were REMOVED from this list.
+    // They never existed: worker COMPARE_PAGES only serves oem-vs-retail,
+    // windows-11-pro-vs-home, windows-iot-enterprise-vs-windows-11-pro and the
+    // two IoT entries; these slugs were added by b360703 (10-19) from a
+    // sitemap_audit.py STATIC_ROUTES list that assumed phantom pages. Edge
+    // returns hard 404 (worker notFound). The equivalent content lives at
+    // /blog/windows-server-2025-vs-2022 and /blog/office-2021-vs-microsoft-365
+    // (both live, both in sitemap). Listing 404s in a sitemap wastes crawl
+    // budget and contradicts the sitemap-canonical contract.
     "https://keys-starter.com/compare/oem-vs-retail",
     "https://keys-starter.com/compare/windows-11-pro-vs-home",
     "https://keys-starter.com/compare/windows-iot-enterprise-vs-windows-11-pro",

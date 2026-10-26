@@ -328,7 +328,10 @@ export default function B2bPage() {
           ))}
         </div>
         <p className="text-xs text-[#6e6e73] mt-6">
-          More licensing guides: <a href="/compare/windows-server-2025-vs-2022" className="text-[#7c3aed] hover:underline">Windows Server 2025 vs 2022</a> · <a href="/compare/office-2021-vs-microsoft-365" className="text-[#7c3aed] hover:underline">Office 2021 vs Microsoft 365</a> · <a href="/support" className="text-[#7c3aed] hover:underline">activation &amp; support center</a>
+          {/* 2026-10-26 (E20): /compare/<slug> variants of these two pages never
+              existed (worker COMPARE_PAGES has no such entries, edge 404s); the
+              live pages are the /blog/ counterparts. Links fixed to /blog/. */}
+          More licensing guides: <a href="/blog/windows-server-2025-vs-2022" className="text-[#7c3aed] hover:underline">Windows Server 2025 vs 2022</a> · <a href="/blog/office-2021-vs-microsoft-365" className="text-[#7c3aed] hover:underline">Office 2021 vs Microsoft 365</a> · <a href="/support" className="text-[#7c3aed] hover:underline">activation &amp; support center</a>
         </p>
       </section>
     </div>
