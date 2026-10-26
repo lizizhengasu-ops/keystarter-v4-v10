@@ -221,6 +221,15 @@ function buildSitemap(baseXml, articles, products) {
     // testms cleanup (85aa8d7) closed for products; ref E17 report W1.
     "windows-microsoft-ai-news-2026-08-12",
     "windows-microsoft-ai-news-2026-08-10b",
+    // 2026-10-26 (E17/W2, user-approved): 5 expired-August news posts, 90d
+    // impressions <=10 all zero clicks, published >60d. Full three-step prune
+    // (worker v2.56 PRUNE_NOINDEX + WP rank_math_robots + this list).
+    // Ref E17 report S2/W2; ref v2.41 (10-09) mechanism precedent.
+    "windows-microsoft-ai-news-2026-08-19",
+    "windows-microsoft-ai-news-2026-08-13",
+    "windows-microsoft-ai-news-2026-08-14",
+    "windows-microsoft-ai-news-2026-08-18",
+    "windows-microsoft-ai-news-2026-08-27",
   ]);
   const articleBlocks = articles
     .filter((a) => !EXCLUDED_SLUGS.has(a.slug))
