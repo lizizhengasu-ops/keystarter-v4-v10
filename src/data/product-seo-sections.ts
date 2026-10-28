@@ -65,4 +65,10 @@ export const PRODUCT_SEO_SECTIONS: Record<string, { h: string; body: string }[]>
       body: 'Yes — Office 2021 Professional Plus installs and activates on both Windows 10 and Windows 11, and it keeps working on PCs still running Windows 10 after its October 2025 end of support: that deadline applies to Windows itself, not to Office. Pairing it with a Pro edition adds BitLocker, Remote Desktop host and domain join to the same machine — see our <a href="/product/windows-11-pro" class="text-[#6d28d9] font-semibold">Windows 11 Pro key</a> if you are upgrading the OS alongside Office.',
     },
   ],
+  "win-11-iot-2024-entry": [
+    {
+      h: "Windows 11 IoT Enterprise LTSC 2024 Price & Buying Guide",
+      body: 'The price of this Windows 11 IoT Enterprise LTSC 2024 Entry key is shown live at the top of this page and confirmed again at checkout — one per-device OEM license, no subscription and no renewals across the full 10-year LTSC support lifecycle. Add it to your cart or use Buy Now and the key arrives by email within minutes, with activation support and the same money-back guarantee as every KeyStarter order. Want the full context before you order? The <a href="/blog/windows-iot-enterprise-vs-windows-11-pro" class="text-[#6d28d9] font-semibold">Windows 11 IoT Enterprise LTSC price &amp; buying guide</a> inside our IoT Enterprise vs Windows 11 Pro comparison covers licensing, servicing and which tier fits your device, and the <a href="/blog/how-to-install-windows-11-iot-ltsc-2024" class="text-[#6d28d9] font-semibold">Windows 11 IoT LTSC 2024 install guide</a> walks installation and activation step by step.',
+    },
+  ],
 };
