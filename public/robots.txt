@@ -48,6 +48,7 @@ Allow: /
 
 # Site map + AI-readable content map
 Sitemap: https://keys-starter.com/sitemap.xml
+Sitemap: https://keys-starter.com/news-sitemap.xml
 # llms.txt: https://keys-starter.com/llms.txt
 
 User-agent: *
