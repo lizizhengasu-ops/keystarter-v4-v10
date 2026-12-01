@@ -126,12 +126,12 @@ function Layout({ children }: { children: any }) {
       ) : (
       <nav className="nav-fade fixed top-0 z-50 w-full h-12 bg-white/75 border-b border-[#e8e8ed] backdrop-blur-[20px]">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8 h-full flex items-center justify-between">
-                    <button onClick={()=>setNavOpen(true)} className="md:hidden text-[#1d1d1f]/70 hover:text-[#1d1d1f] transition-colors mr-2" aria-label="Menu">
+                    <button onClick={()=>setNavOpen(true)} className="md:hidden min-w-11 min-h-11 flex items-center justify-center text-[#1d1d1f]/70 hover:text-[#1d1d1f] transition-colors mr-1" aria-label="Menu">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
 <Link to="/" className="flex items-center space-x-2 v5-card-light rounded-lg px-2 -ml-2" aria-label={SITE.siteName + " Home"}>
             <KeyStarterLogo />
-            <span className="text-sm font-semibold tracking-tight text-[#1d1d1f]">{t("brand.name")}</span>
+            <span className="max-[420px]:hidden text-sm font-semibold tracking-tight text-[#1d1d1f]">{t("brand.name")}</span>
             <span className="hidden sm:inline bg-blue-50 text-[#1E3A5F] text-xs font-semibold px-1.5 py-0.5 rounded border border-blue-200">{t("brand.partner")}</span>
           </Link>
           <div className="hidden md:flex items-center space-x-6 text-xs font-medium text-[#1d1d1f]/80">
@@ -154,15 +154,15 @@ function Layout({ children }: { children: any }) {
 </>
             )}
           </div>
-          <div className="flex items-center space-x-4">
-            <button onClick={()=>setSearchOpen(true)} className="text-[#1d1d1f]/70 hover:text-[#1d1d1f] transition-colors" aria-label="Search">
+          <div className="flex items-center space-x-1 sm:space-x-4">
+            <button onClick={()=>setSearchOpen(true)} className="min-w-11 min-h-11 flex items-center justify-center text-[#1d1d1f]/70 hover:text-[#1d1d1f] transition-colors" aria-label="Search">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             </button>
           <LanguageSwitcher />
-              <a href="/my-account/" className="text-[#1d1d1f]/70 hover:text-[#1d1d1f] transition-colors" aria-label={t("nav.account")}>
+              <a href="/my-account/" className="min-w-11 min-h-11 flex items-center justify-center text-[#1d1d1f]/70 hover:text-[#1d1d1f] transition-colors" aria-label={t("nav.account")}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
               </a>
-            <button onClick={() => { flushCart(); setCartOpen(true); }} className="relative text-[#1d1d1f]/70 hover:text-[#1d1d1f] transition-colors" aria-label="Cart">
+            <button onClick={() => { flushCart(); setCartOpen(true); }} className="relative min-w-11 min-h-11 flex items-center justify-center text-[#1d1d1f]/70 hover:text-[#1d1d1f] transition-colors" aria-label="Cart">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M6 2L3 6v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="16" y1="10" x2="16" y2="14"/><line x1="8" y1="10" x2="8" y2="14"/></svg>
                 {cart.items_count > 0 && (
                   <span className="absolute -top-1.5 -right-1.5 bg-[#1E3A5F] text-white text-xs font-bold w-4 h-4 rounded-full flex items-center justify-center">

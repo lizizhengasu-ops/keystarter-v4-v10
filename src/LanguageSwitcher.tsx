@@ -23,7 +23,7 @@ export default function LanguageSwitcher() {
 
   return (
     <div ref={ref} className="relative">
-      <button onClick={function() { setOpen(!open); }} className="text-[#1d1d1f]/70 hover:text-[#1E3A5F] text-xs font-semibold transition-colors uppercase tracking-wide" aria-label="Switch language">
+      <button onClick={function() { setOpen(!open); }} className="min-w-11 min-h-11 flex items-center justify-center px-1 text-[#1d1d1f]/70 hover:text-[#1E3A5F] text-xs font-semibold transition-colors uppercase tracking-wide" aria-label="Switch language">
         {LANG_NAMES[i18n.language] || i18n.language}
       </button>
       {open && (

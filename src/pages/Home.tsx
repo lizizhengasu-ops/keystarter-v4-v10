@@ -282,7 +282,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
 
       {}
       {/* Hero Section - Platinum Digital Style */}
-      <section id="hero" className="relative min-h-[560px] flex items-center justify-center overflow-hidden bg-[#161617] pt-32 pb-20">
+      <section id="hero" className="relative min-h-[440px] md:min-h-[560px] flex items-center justify-center overflow-hidden bg-[#161617] pt-20 md:pt-32 pb-12 md:pb-20">
         <div className="absolute inset-0 overflow-hidden">
           <img className="hidden md:block absolute inset-0 w-full h-full object-cover opacity-70 brightness-[0.98] hero-hd-zoom" src="/videos/enterprise-bg-hd.webp" alt="" fetchPriority="high" loading={typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches ? "eager" : "lazy"} />
           <div className="absolute inset-0 bg-gradient-to-b from-[#161617]/65 via-[#161617]/50 to-[#161617]/75" />
@@ -337,7 +337,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
             ]).map((s, i) => (
               <div key={i} className="px-4 py-5 text-center">
                 <div className="text-xl md:text-2xl font-extrabold text-[#c2410c] tabular-nums">{s.num}</div>
-                <div className="text-[10px] md:text-[11px] font-semibold uppercase text-white/70 mt-1.5 tracking-wide">{s.label}</div>
+                <div className="text-xs md:text-[11px] font-semibold uppercase text-white/70 mt-1.5 tracking-wide">{s.label}</div>
               </div>
             ))}
           </div>
@@ -434,7 +434,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                   ))}
                 </div>
                 <p className="text-xs text-[#1d1d1f]/80 leading-relaxed mb-3 italic">&ldquo;{t.text}&rdquo;</p>
-                <p className="text-[11px] font-semibold text-[#1d1d1f]">- {t.name}</p>
+                <p className="text-xs font-semibold text-[#1d1d1f]">- {t.name}</p>
               </div>
             ))}
           </div>
@@ -476,7 +476,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                  </ul>
                </div>
               <div className="border-t border-[#f5f5f7] pt-4 mt-auto">
-                    <p className="text-[10px] text-orange-600 font-semibold mb-2">Limit 10 per customer</p>
+                    <p className="text-xs text-orange-600 font-semibold mb-2">Limit 10 per customer</p>
                  <div className="flex items-baseline justify-between mb-4">
                    <div>
                       <span className="text-2xl font-extrabold text-[#ff6b35]">{String.fromCharCode(0x0024)}{sku.price}</span>
@@ -887,7 +887,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                 </div>
                 <div className="p-4">
                   <h3 className="text-sm font-bold text-[#1d1d1f]">{item.title}</h3>
-                  <p className="text-[11px] text-[#6e6e73] mt-1 leading-relaxed">{item.desc}</p>
+                  <p className="text-xs text-[#6e6e73] mt-1 leading-relaxed">{item.desc}</p>
                 </div>
               </div>
             ))}

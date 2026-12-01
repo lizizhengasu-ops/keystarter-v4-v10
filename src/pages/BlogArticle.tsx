@@ -38,7 +38,7 @@ export default function BlogArticlePage() {
         <Link to="/blog" className="text-sm text-[#1E3A5F] hover:underline mb-6 inline-block">&larr; {t("blog.back")}</Link>
         <h1 className="text-3xl font-bold mb-4">{stripTags(article.title.rendered)}</h1>
         <p className="text-sm text-[#6e6e73] mb-6">Reviewed against Microsoft documentation · Sources linked · Updated monthly · <Link to="/about" className="text-[#1E3A5F] hover:underline">About the KeyStarter team</Link></p>
-        <div className="text-sm text-[#1d1d1f] leading-relaxed [content-visibility:auto] [contain-intrinsic-size:auto_700px]" dangerouslySetInnerHTML={{__html: sanitizeHtml(article.content.rendered)}} />
+        <div className="article-body text-sm text-[#1d1d1f] leading-relaxed [content-visibility:auto] [contain-intrinsic-size:auto_700px]" dangerouslySetInnerHTML={{__html: sanitizeHtml(article.content.rendered)}} />
       </div>
     </div>
   );

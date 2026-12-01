@@ -124,7 +124,7 @@ export default function B2bPage() {
           <p className="text-sm leading-relaxed text-[#1d1d1f]">
             <strong>KeyStarter supplies Microsoft licenses to businesses from 5 to 5,000+ seats.</strong> Orders include tiered volume pricing from 5 keys, an official invoice for every purchase, PO-based procurement, wire transfer for orders above 20 keys, CSV key delivery for automated provisioning, and documentation for your licensing records. Custom quotes are returned within 24 hours, and keys that fail activation are covered — contact us with your order details and we'll make it right, by replacement or refund.
           </p>
-          <div className="text-[11px] text-[#86868b] mt-3">Content last updated: {CONTENT_UPDATED_LABEL}</div>
+          <div className="text-xs text-[#86868b] mt-3">Content last updated: {CONTENT_UPDATED_LABEL}</div>
         </div>
       </section>
       <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 px-6 pt-6 text-xs font-medium text-[#1d1d1f]/80">
@@ -259,7 +259,7 @@ export default function B2bPage() {
             ))}
           </div>
         </div>
-        <div id="quote-form" className="text-center py-12 border-t border-[#e8e8ed]">
+        <div id="quote-form" className="text-center py-12 pb-32 md:pb-12 border-t border-[#e8e8ed]">
           <h2 className="text-2xl font-bold mb-4">{t("b2b.ready")}</h2>
   {formStatus === "sent" ? (
     <div className="text-center">
@@ -272,7 +272,7 @@ export default function B2bPage() {
       <div style={{position:"absolute",left:"-9999px"}} aria-hidden="true">
         <input tabIndex={-1} aria-hidden="true" value={form.honeypot_website} onChange={e=>setForm({...form,honeypot_website:e.target.value})} />
       </div>
-                  <input type="text" name="company" aria-label="Company / Organization Name" placeholder="Company / Organization Name" value={form.company} onChange={e=>setForm({...form,company:e.target.value})} required autoFocus
+                  <input type="text" name="company" aria-label="Company / Organization Name" placeholder="Company / Organization Name" value={form.company} onChange={e=>setForm({...form,company:e.target.value})} required
         className="w-full p-3 border border-[#e8e8ed] rounded-xl text-sm" />
       {errors.company && <p className="text-red-500 text-xs">{errors.company}</p>}
       
@@ -296,7 +296,7 @@ export default function B2bPage() {
         className="w-full p-3 border border-[#e8e8ed] rounded-xl text-sm" />
       {errors.phone && <p className="text-red-500 text-xs">{errors.phone}</p>}
                   
-              <div className="flex gap-3">
+              <div className="flex flex-col gap-3 sm:flex-row">
                 <button type="submit" disabled={formStatus==="sending"}
                   className="flex-1 bg-[#1E3A5F] text-white py-3 rounded-xl font-semibold hover:bg-[#152A47] transition disabled:opacity-50">
                   {formStatus==="sending" ? "Sending..." : "Get Free Custom Quote"}

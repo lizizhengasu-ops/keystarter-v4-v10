@@ -44,7 +44,7 @@ export default function CookieConsent() {
   return (
     <Portal><div id={BANNER_ID} className="fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-[#e8e8ed] shadow-[0_-4px_12px_rgba(0,0,0,0.06)] p-4">
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p className="text-xs text-[#515154] leading-relaxed text-center sm:text-left">
+        <p className="text-xs text-[#515154] leading-relaxed text-center sm:text-left pr-16 sm:pr-0">
           {t("cookie_banner.text", "This site uses cookies to improve your experience and for analytics.")}{" "}
           <a href="/privacy" className="text-[#1E3A5F] underline underline-offset-2 hover:text-[#152A47]">{t("cookie_banner.privacy", "Privacy Policy")}</a>
           {t("cookie_banner.and", " and ")}

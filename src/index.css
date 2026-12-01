@@ -117,6 +117,26 @@ section, footer {
 @keyframes navFade { from { opacity: 0; transform: translateY(-44px); } to { opacity: 1; transform: none; } }
 .nav-fade { animation: navFade 0.5s ease-out; }
 
+/* Mobile adaptation audit 2026-12-01 (F-1/F-4/F-10): mobile-only containment + tap targets.
+   Desktop unchanged — every rule below lives inside max-width:767px. */
+@media (max-width: 767px) {
+  /* F-1: article body — comparison tables scroll instead of being cut off;
+     long tokens (code, registry paths, version numbers) wrap instead of clipping;
+     flex rows (author byline, stat boxes) wrap instead of overflowing. */
+  .article-body table { display: block; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+  .article-body pre { overflow-x: auto; max-width: 100%; }
+  .article-body { overflow-wrap: anywhere; }
+  .article-body div[style*="display:flex"] { flex-wrap: wrap; }
+  .article-body div[style*="display:flex"] > div { min-width: 0; }
+  /* F-4: back-to-top 44px on mobile (desktop stays 40px). */
+  .back-top { width: 44px; height: 44px; }
+  /* F-10: review-form tap targets 44px on mobile (desktop keeps 20px stars / 38px inputs). */
+  .review-stars button { min-width: 44px; min-height: 44px; }
+  .review-form input, .review-form textarea { min-height: 44px; }
+  .review-form button[type="submit"] { min-height: 44px; }
+  .review-form p { font-size: 12px; }
+}
+
 /* Readability: cap paragraph measure on content pages (45-75ch craft rule). */
 main p { max-width: 72ch; }
 footer p { max-width: 72ch; margin-left: auto; margin-right: auto; }

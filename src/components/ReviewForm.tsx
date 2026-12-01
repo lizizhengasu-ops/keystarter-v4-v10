@@ -41,8 +41,8 @@ export default function ReviewForm({ productId, theme = "light" }: { productId: 
   const inputBg = theme === "terminal" ? "#0a0c11" : "#ffffff";
 
   return (
-    <form onSubmit={submit} style={{ borderColor: border, background: inputBg }} className="rounded-xl border p-4 space-y-3">
-      <div className="flex items-center gap-1" role="radiogroup" aria-label="Your rating">
+    <form onSubmit={submit} style={{ borderColor: border, background: inputBg }} className="review-form rounded-xl border p-4 space-y-3">
+      <div className="review-stars flex items-center gap-1" role="radiogroup" aria-label="Your rating">
         {[1, 2, 3, 4, 5].map(v => (
           <button
             key={v}
