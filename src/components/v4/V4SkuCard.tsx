@@ -37,7 +37,7 @@ export default function V4SkuCard(props: any) {
       <div className='flex items-center justify-between pt-4 border-t border-[#f5f5f7]'>
         <span className='text-xl font-bold text-[#1d1d1f]'>{price}</span>
         <button onClick={function() { onAdd(p); }}
-                className='bg-[#7c3aed] hover:bg-[#6d28d9] text-white text-xs font-medium px-5 py-2 rounded-full transition'>
+                className='bg-[#1E3A5F] hover:bg-[#152A47] text-white text-xs font-medium px-5 py-2 rounded-full transition'>
           Add to Cart
         </button>
       </div>

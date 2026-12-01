@@ -84,7 +84,7 @@ export default function ContactPage() {
                 <p className="text-green-600 font-semibold text-lg mb-2">✓ Thank you!</p>
                 <p className="text-sm text-[#86868b] mb-4">We'll respond within 24 hours.</p>
                 <button onClick={resetForm}
-                  className="bg-[#7c3aed] text-white px-6 py-2.5 rounded-xl font-semibold hover:bg-[#6d28d9] transition border-none cursor-pointer text-sm">
+                  className="bg-[#1E3A5F] text-white px-6 py-2.5 rounded-xl font-semibold hover:bg-[#152A47] transition border-none cursor-pointer text-sm">
                   Send Another Message
                 </button>
               </div>
@@ -123,7 +123,7 @@ export default function ContactPage() {
                   {errs.message && <p className="text-red-500 text-xs mt-1">{errs.message}</p>}
                 </div>
                 <button type="submit" disabled={fs==="sending"}
-                  className="w-full bg-[#7c3aed] text-white py-3 rounded-xl font-semibold border-none cursor-pointer hover:bg-[#6d28d9] transition disabled:opacity-50 text-sm">
+                  className="w-full bg-[#1E3A5F] text-white py-3 rounded-xl font-semibold border-none cursor-pointer hover:bg-[#152A47] transition disabled:opacity-50 text-sm">
                   {fs==="sending" ? "Sending..." : t("contact.send")}
                 </button>
                 {fs === "error" && <p className="text-red-500 text-sm text-center mt-3">{errorMsg}<br/><span className="text-xs">Or email admin@keys-starter.com directly</span></p>}
@@ -143,7 +143,7 @@ export default function ContactPage() {
                 <li>Failed activation: free key replacement, or refund within 14 days</li>
                 <li>Official invoices and licensing-records documentation on request for business orders</li>
               </ul>
-              <div className="text-xs mt-3">WhatsApp (business quotes): <a className="text-[#7c3aed] hover:underline" href={"https://wa.me/" + SITE.whatsappNumber} target="_blank" rel="noopener noreferrer">+{SITE.whatsappNumber}</a></div>
+              <div className="text-xs mt-3">WhatsApp (business quotes): <a className="text-[#1E3A5F] hover:underline" href={"https://wa.me/" + SITE.whatsappNumber} target="_blank" rel="noopener noreferrer">+{SITE.whatsappNumber}</a></div>
             </div>
           </div>
         </div>

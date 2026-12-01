@@ -19,7 +19,7 @@
    light text and a real touch target for the deals link. */
 .announce { background: #0d1118; color: #a8b0bf; }
 .announce .promo-msg { color: #8b93a7; }
-.announce a { color: #a78bfa; padding: 4px 8px; }
+.announce a { color: #B9C9E2; padding: 4px 8px; }
 
 /* The hero console panel is always dark (#0c1018) but plain line text
    inherited the light-theme ink (near-black) — invisible. */
@@ -27,7 +27,7 @@
 .kst-terminal-head span { color: #8b93a7; }
 .kst-line .key { color: #e6e9f0; }
 .kst-line .dim { color: #9aa3b5; }
-.kst-terminal .prompt { color: #a78bfa; }
+.kst-terminal .prompt { color: #B9C9E2; }
 .kst-best .slab-card .btn-ghost { color: var(--ks-ink); border-color: var(--ks-line); }
 
 /* Product-card star glyphs rendered in the dark-theme warn amber on white
@@ -43,7 +43,7 @@
    head and ghost button inherit light-theme ink — dark on dark. The card
    interiors carry their own colors; light up only what sits on the band. */
 .kst-best { color: #e6e9f0; }
-.kst-best .eyebrow { color: #a78bfa; }
+.kst-best .eyebrow { color: #B9C9E2; }
 .kst-best h2, .kst-best h3, .kst-best .h2 { color: #f6f7f9; }
 .kst-best .btn-ghost { color: #e6e9f0; border-color: #2a3140; }
 .kst-best .btn-ghost:hover { border-color: #4b5675; background: rgba(255, 255, 255, 0.04); }

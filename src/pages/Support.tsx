@@ -90,7 +90,7 @@ export default function SupportPage() {
         <h2 className="text-xl font-bold mb-4">{t("support.topics")}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
           {topics.map((tp,i) => (
-            <a key={i} href={tp.href} className="bg-white rounded-2xl p-5 border border-[#e8e8ed] block hover:border-[#7c3aed] transition-colors">
+            <a key={i} href={tp.href} className="bg-white rounded-2xl p-5 border border-[#e8e8ed] block hover:border-[#1E3A5F] transition-colors">
               <h3 className="font-semibold text-sm mb-1">{tp.n}</h3>
               <p className="text-xs text-[#6e6e73]">{tp.d}</p>
             </a>
@@ -102,7 +102,7 @@ export default function SupportPage() {
     <div className="text-center">
     <p className="text-green-600 font-semibold text-sm">Thank you! We will respond within 24 hours.</p>
     <button onClick={()=>{setForm({name:"",email:"",phone:"",subject:"",message:"",honeypot_website:""});setFormStatus("");setErrors({});}}
-      className="mt-3 bg-[#7c3aed] text-white px-5 py-2 rounded-xl text-xs font-semibold border-none cursor-pointer hover:bg-[#6d28d9] transition">{t("support.send_another")}</button>
+      className="mt-3 bg-[#1E3A5F] text-white px-5 py-2 rounded-xl text-xs font-semibold border-none cursor-pointer hover:bg-[#152A47] transition">{t("support.send_another")}</button>
     </div>
   ) : (
     <form onSubmit={handleSubmit} className="max-w-md mx-auto text-left space-y-4">
@@ -123,7 +123,7 @@ export default function SupportPage() {
         className="w-full p-3 border border-[#e8e8ed] rounded-xl text-sm resize-none" />
       {errors.message && <p className="text-red-500 text-xs -mt-2">{errors.message}</p>}
               <button type="submit" disabled={formStatus==="sending"}
-                className="w-full bg-[#7c3aed] text-white py-3 rounded-xl font-semibold hover:bg-[#6d28d9] transition disabled:opacity-50">
+                className="w-full bg-[#1E3A5F] text-white py-3 rounded-xl font-semibold hover:bg-[#152A47] transition disabled:opacity-50">
                 {formStatus==="sending" ? "Sending..." : "Send Request"}
               </button>
               {formStatus === "error" && <p className="text-red-500 text-sm text-center">{errorMsg}<br/><span className="text-xs">{t("support.email_admin_direct")}</span></p>}

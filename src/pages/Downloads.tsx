@@ -11,22 +11,22 @@ export default function DownloadsPage() {
           <div className="bg-white rounded-xl p-6 border border-[#e2e6eb]">
             <h2 className="font-bold text-lg mb-2">Windows 11 ISO</h2>
             <p className="text-sm text-[#5b6270] mb-4">Download the official Windows 11 media creation tool.</p>
-            <a href="https://www.microsoft.com/software-download/windows11" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#635bff] hover:underline">Open Microsoft &rarr;</a>
+            <a href="https://www.microsoft.com/software-download/windows11" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#1E3A5F] hover:underline">Open Microsoft &rarr;</a>
           </div>
           <div className="bg-white rounded-xl p-6 border border-[#e2e6eb]">
             <h2 className="font-bold text-lg mb-2">Windows 10 ISO</h2>
             <p className="text-sm text-[#5b6270] mb-4">Download the official Windows 10 media creation tool.</p>
-            <a href="https://www.microsoft.com/software-download/windows10" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#635bff] hover:underline">Open Microsoft &rarr;</a>
+            <a href="https://www.microsoft.com/software-download/windows10" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#1E3A5F] hover:underline">Open Microsoft &rarr;</a>
           </div>
           <div className="bg-white rounded-xl p-6 border border-[#e2e6eb]">
             <h2 className="font-bold text-lg mb-2">Office install</h2>
             <p className="text-sm text-[#5b6270] mb-4">Sign in at office.com/setup to install Office after activation.</p>
-            <a href="https://setup.office.com/" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#635bff] hover:underline">Open office.com &rarr;</a>
+            <a href="https://setup.office.com/" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#1E3A5F] hover:underline">Open office.com &rarr;</a>
           </div>
           <div className="bg-white rounded-xl p-6 border border-[#e2e6eb]">
             <h2 className="font-bold text-lg mb-2">Server &amp; SQL</h2>
             <p className="text-sm text-[#5b6270] mb-4">Evaluation center and official downloads for Server and SQL.</p>
-            <a href="https://www.microsoft.com/evalcenter/" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#635bff] hover:underline">Open Eval Center &rarr;</a>
+            <a href="https://www.microsoft.com/evalcenter/" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#1E3A5F] hover:underline">Open Eval Center &rarr;</a>
           </div>
         </div>
 

@@ -45,7 +45,7 @@ export default function BFHomeModule(): React.ReactElement {
       <div className="max-w-6xl mx-auto px-4 py-10">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div className="max-w-xl">
-            <p className="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-[#7c3aed] mb-3">
+            <p className="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-[#1E3A5F] mb-3">
               Black Friday · Nov 27-30
             </p>
             <h2 className="text-2xl sm:text-3xl font-extrabold mb-2">
@@ -58,7 +58,7 @@ export default function BFHomeModule(): React.ReactElement {
           </div>
           <Link
             to="/black-friday"
-            className="inline-flex items-center justify-center min-h-[48px] px-6 rounded-xl bg-[#7c3aed] text-white font-bold hover:bg-[#6d28d9] transition whitespace-nowrap"
+            className="inline-flex items-center justify-center min-h-[48px] px-6 rounded-xl bg-[#1E3A5F] text-white font-bold hover:bg-[#152A47] transition whitespace-nowrap"
           >
             Get early access →
           </Link>

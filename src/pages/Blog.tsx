@@ -70,7 +70,7 @@ export default function BlogPage() {
     <div className="bg-[#f5f5f7] text-[#1d1d1f] antialiased px-6 py-12">
       <div className="max-w-5xl mx-auto">
         {/* Hero */}
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#7c3aed] via-[#5b21b6] to-[#0078d4] text-white px-8 py-12 mb-8 shadow-xl">
+        <div className="relative overflow-hidden rounded-3xl bg-[#1E3A5F] text-white px-8 py-12 mb-8 shadow-xl">
           <div className="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-white/10 blur-3xl" />
           <div className="absolute right-24 bottom-0 w-40 h-40 rounded-full bg-white/10 blur-2xl" />
           <div className="relative flex items-center gap-3 mb-4">
@@ -97,7 +97,7 @@ export default function BlogPage() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t("blog.search", "Search by title or keyword...")}
-          className="w-full rounded-2xl border border-[#e8e8ed] bg-white px-5 py-3 text-sm shadow-sm placeholder:text-[#a0a0a8] focus:border-[#7c3aed] focus:outline-none focus:ring-2 focus:ring-[#ede9fe] mb-8"
+          className="w-full rounded-2xl border border-[#e8e8ed] bg-white px-5 py-3 text-sm shadow-sm placeholder:text-[#a0a0a8] focus:border-[#1E3A5F] focus:outline-none focus:ring-2 focus:ring-[#B9C9E2] mb-8"
         />
 
         <div className="bg-white rounded-2xl border border-[#e8e8ed] shadow-sm p-5 mb-8">
@@ -111,9 +111,9 @@ export default function BlogPage() {
               onChange={(e) => setEmail(e.target.value)}
               aria-label="Email"
               placeholder={t("footer.email_placeholder", "Your email address")}
-              className="flex-1 px-4 py-3 rounded-xl border border-[#e8e8ed] text-sm min-h-[44px] focus:outline-none focus:border-[#7c3aed]"
+              className="flex-1 px-4 py-3 rounded-xl border border-[#e8e8ed] text-sm min-h-[44px] focus:outline-none focus:border-[#1E3A5F]"
             />
-            <button type="submit" className="bg-[#7c3aed] hover:bg-[#6d28d9] text-white font-semibold px-6 py-3 rounded-xl text-sm min-h-[44px] transition cursor-pointer">
+            <button type="submit" className="bg-[#1E3A5F] hover:bg-[#152A47] text-white font-semibold px-6 py-3 rounded-xl text-sm min-h-[44px] transition cursor-pointer">
               {t("footer.subscribe", "Subscribe")}
             </button>
           </form>
@@ -132,7 +132,7 @@ export default function BlogPage() {
                 <Link
                   key={p.id}
                   to={"/blog/" + p.slug}
-                  className="group bg-white rounded-2xl overflow-hidden border border-[#e8e8ed] shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-[#c4b5fd] transition-all duration-200"
+                  className="group bg-white rounded-2xl overflow-hidden border border-[#e8e8ed] shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-[#B9C9E2] transition-all duration-200"
                 >
                   <div className="aspect-video overflow-hidden bg-[#f0f0f2]">
                     {cover ? (
@@ -155,8 +155,8 @@ export default function BlogPage() {
                         className={
                           "text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full " +
                           (isDaily
-                            ? "bg-[#7c3aed] text-white"
-                            : "bg-[#f1edfb] text-[#7c3aed]")
+                            ? "bg-[#1E3A5F] text-white"
+                            : "bg-[#f1edfb] text-[#1E3A5F]")
                         }
                       >
                         {isDaily ? "Windows AI News" : "Windows Guide"}
@@ -165,13 +165,13 @@ export default function BlogPage() {
                         {new Date(p.date).toLocaleDateString()}
                       </span>
                     </div>
-                    <h2 className="text-lg font-bold mb-2 text-[#1d1d1f] group-hover:text-[#6d28d9] transition-colors line-clamp-2">
+                    <h2 className="text-lg font-bold mb-2 text-[#1d1d1f] group-hover:text-[#152A47] transition-colors line-clamp-2">
                       {title}
                     </h2>
                     <p className="text-sm text-[#6e6e73] mb-4 line-clamp-2">
                       {stripTags(p.excerpt.rendered).substring(0, 140)}
                     </p>
-                    <span className="text-sm text-[#7c3aed] font-semibold group-hover:underline">
+                    <span className="text-sm text-[#1E3A5F] font-semibold group-hover:underline">
                       {t("blog.read_more")} &rarr;
                     </span>
                   </div>

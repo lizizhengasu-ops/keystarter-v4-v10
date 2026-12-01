@@ -61,7 +61,7 @@ export default function ReviewForm({ productId, theme = "light" }: { productId: 
         type="submit"
         disabled={status === "sending"}
         className="rounded-lg px-4 py-2 text-sm font-bold transition disabled:opacity-50"
-        style={{ background: "#635bff", color: "#fff", border: "none", cursor: "pointer" }}
+        style={{ background: "#1E3A5F", color: "#fff", border: "none", cursor: "pointer" }}
       >
         {status === "sending" ? "Sending…" : "Submit Review"}
       </button>

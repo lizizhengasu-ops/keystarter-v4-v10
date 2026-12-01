@@ -24,7 +24,7 @@ export function ProductComparison({ group }: { group: ComparisonGroup | null }) 
             <div className="flex gap-2 flex-wrap justify-end flex-1">
               {group.columns.map((col: any, ci: number) => (
                 <span key={ci} className="text-center min-w-[60px] px-2.5">
-                  <span className="text-sm font-bold text-[#7c3aed]">${col.price}</span>
+                  <span className="text-sm font-bold text-[#1E3A5F]">${col.price}</span>
                   {col.badge && <span className="block text-xs text-[#6e6e73] mt-0.5">{col.badge}</span>}
                 </span>
               ))}

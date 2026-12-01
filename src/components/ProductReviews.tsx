@@ -29,7 +29,7 @@ export function ProductReviews({ reviews, t }: { reviews: Review[]; t: (k: strin
             disabled={page <= 1}>Prev</button>
           {pgArr.map((p) => (
             <button key={p} onClick={() => setPage(p)}
-              className={"v5-btn min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-xs rounded-lg px-3 py-1.5 transition " + (p == page ? "bg-[#7c3aed] text-white font-semibold" : "text-[#6e6e73] border border-[#e8e8ed] hover:bg-white")}>
+              className={"v5-btn min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-xs rounded-lg px-3 py-1.5 transition " + (p == page ? "bg-[#1E3A5F] text-white font-semibold" : "text-[#6e6e73] border border-[#e8e8ed] hover:bg-white")}>
               {p}
             </button>
           ))}
@@ -40,7 +40,7 @@ export function ProductReviews({ reviews, t }: { reviews: Review[]; t: (k: strin
       )}
       {reviews.length > 5 && (
         <button onClick={() => { setShowAll(!showAll); setPage(1); }}
-          className="v5-btn mt-4 min-h-[44px] inline-flex items-center justify-center text-xs text-[#7c3aed] font-semibold border border-[#7c3aed]/20 rounded-lg px-4 py-2 hover:bg-[#7c3aed]/5 transition">
+          className="v5-btn mt-4 min-h-[44px] inline-flex items-center justify-center text-xs text-[#1E3A5F] font-semibold border border-[#1E3A5F]/20 rounded-lg px-4 py-2 hover:bg-[#1E3A5F]/5 transition">
           {showAll ? "Hide Reviews" : "View All Reviews (" + reviews.length + ")"}
         </button>
       )}

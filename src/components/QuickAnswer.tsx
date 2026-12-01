@@ -9,7 +9,7 @@ export function QuickAnswer({ title = "Quick Answer", children }: { title?: stri
   return (
     <section aria-labelledby="quick-answer-heading" className="bg-white border-b border-[#e8e8ed]">
       <div className="max-w-3xl mx-auto px-6 py-10">
-        <h2 id="quick-answer-heading" className="text-xs font-semibold uppercase tracking-wider text-[#7c3aed] mb-3">{title}</h2>
+        <h2 id="quick-answer-heading" className="text-xs font-semibold uppercase tracking-wider text-[#1E3A5F] mb-3">{title}</h2>
         <div className="text-sm leading-relaxed text-[#1d1d1f]">{children}</div>
       </div>
     </section>

@@ -74,13 +74,13 @@ export default function WooCartFlyout({ open, onClose }: { open: boolean; onClos
             <a
               href="/cart/"
               onClick={(e) => { e.preventDefault(); e.stopPropagation(); openCart(); }}
-              className="block text-center text-sm font-semibold bg-[#7c3aed] text-white py-2.5 rounded-xl mt-4 no-underline hover:bg-[#6d28d9] transition"
+              className="block text-center text-sm font-semibold bg-[#1E3A5F] text-white py-2.5 rounded-xl mt-4 no-underline hover:bg-[#152A47] transition"
             >
               View Cart
             </a>
             <button
               onClick={(e) => { e.stopPropagation(); checkout(); }}
-              className="block w-full text-center text-xs text-[#7c3aed] mt-2 no-underline hover:underline cursor-pointer bg-transparent border-none"
+              className="block w-full text-center text-xs text-[#1E3A5F] mt-2 no-underline hover:underline cursor-pointer bg-transparent border-none"
             >
               Checkout
             </button>

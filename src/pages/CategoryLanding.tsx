@@ -101,7 +101,7 @@ export default function CategoryLandingPage() {
         <div className="max-w-3xl mx-auto px-6 py-24 text-center">
           <h1 className="text-3xl font-bold mb-3">Category not found</h1>
           <p className="text-[#6e6e73] mb-8">Browse the full catalog instead.</p>
-          <Link to="/products" className="inline-block bg-[#7c3aed] text-white text-sm font-semibold px-6 py-3 rounded-xl">All Products</Link>
+          <Link to="/products" className="inline-block bg-[#1E3A5F] text-white text-sm font-semibold px-6 py-3 rounded-xl">All Products</Link>
         </div>
       </div>
     );
@@ -114,7 +114,7 @@ export default function CategoryLandingPage() {
 
   return (
     <div className="bg-[#f5f5f7] text-[#1d1d1f] antialiased">
-      <div className="bg-gradient-to-r from-[#7c3aed] via-[#6d28d9] to-[#6d28d9] text-white px-6 sm:px-12 py-16 text-center">
+      <div className="bg-[#1E3A5F] text-white px-6 sm:px-12 py-16 text-center">
         <nav className="text-xs text-white/70 mb-4" aria-label="Breadcrumb">
           <Link to="/" className="hover:text-white">Home</Link><span className="mx-2">/</span><span className="text-white/90">{meta.h1.split("—")[0].trim()}</span>
         </nav>
@@ -137,7 +137,7 @@ export default function CategoryLandingPage() {
         <div
           className="bg-white rounded-2xl border border-[#e8e8ed] p-6 sm:p-8 text-[15px] leading-7 text-[#3a3a3c]
             [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_li]:mb-2
-            [&_a]:text-[#7c3aed] [&_a]:underline [&_a]:underline-offset-2"
+            [&_a]:text-[#1E3A5F] [&_a]:underline [&_a]:underline-offset-2"
           dangerouslySetInnerHTML={{ __html: meta.copyHtml }}
         />
       </div>
@@ -191,9 +191,9 @@ export default function CategoryLandingPage() {
                     {isSpecial && <CountdownTimer className="mb-3" />}
                     <div className="flex gap-2">
                       <button onClick={(e) => { e.stopPropagation(); addToCart(x.slug, x.name, x.price); }}
-                        className={"flex-1 border-2 text-xs font-semibold py-2 rounded-xl transition " + (isSpecial ? "border-[#c2410c] text-[#c2410c] hover:bg-orange-50" : "border-[#7c3aed] text-[#7c3aed] hover:bg-[#f5f3ff]")}>{t("product.add_to_cart")}</button>
+                        className={"flex-1 border-2 text-xs font-semibold py-2 rounded-xl transition " + (isSpecial ? "border-[#c2410c] text-[#c2410c] hover:bg-orange-50" : "border-[#1E3A5F] text-[#1E3A5F] hover:bg-[#f5f3ff]")}>{t("product.add_to_cart")}</button>
                       <button onClick={(e) => { e.stopPropagation(); buyNow(x.slug, x.name, x.price); }}
-                        className={"flex-1 text-white text-xs font-semibold py-2 rounded-xl transition " + (isSpecial ? "bg-[#c2410c] hover:bg-[#b03a09]" : "bg-[#7c3aed] hover:bg-[#6d28d9]")}>{t('product.buy_now', 'Buy Now')}</button>
+                        className={"flex-1 text-white text-xs font-semibold py-2 rounded-xl transition " + (isSpecial ? "bg-[#c2410c] hover:bg-[#b03a09]" : "bg-[#1E3A5F] hover:bg-[#152A47]")}>{t('product.buy_now', 'Buy Now')}</button>
                     </div>
                   </div>
                 </div>

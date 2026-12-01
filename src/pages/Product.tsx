@@ -152,8 +152,8 @@ const [reviews, setReviews] = useState([]);
         <div className="grid grid-cols-1 gap-2">
           {details.features.map(function(f:string,i:number){return(
             <div key={i} className="flex items-start gap-3 p-3 rounded-xl bg-white border border-[#e8e8ed] shadow-sm">
-              <div className="w-8 h-8 rounded-lg bg-[#7c3aed]/10 flex items-center justify-center flex-shrink-0">
-                <svg className="w-4 h-4 text-[#7c3aed]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-8 h-8 rounded-lg bg-[#1E3A5F]/10 flex items-center justify-center flex-shrink-0">
+                <svg className="w-4 h-4 text-[#1E3A5F]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7"/>
                 </svg>
               </div>
@@ -196,9 +196,9 @@ const [reviews, setReviews] = useState([]);
       <div className="mt-6 border-t border-[#e8e8ed] pt-6">
         <h2 className="text-base font-bold mb-4">How It Works</h2>
         <div className="grid grid-cols-3 gap-4">
-          <div className="text-center"><div className="w-10 h-10 mx-auto rounded-full bg-[#7c3aed]/10 flex items-center justify-center mb-2"><span className="text-sm font-bold text-[#7c3aed]">1</span></div><div className="text-xs font-semibold mb-1">Purchase & Pay</div><div className="text-xs text-[#6e6e73]">Complete secure checkout via PayPal or Stripe</div></div>
-          <div className="text-center"><div className="w-10 h-10 mx-auto rounded-full bg-[#7c3aed]/10 flex items-center justify-center mb-2"><span className="text-sm font-bold text-[#7c3aed]">2</span></div><div className="text-xs font-semibold mb-1">Receive Instantly</div><div className="text-xs text-[#6e6e73]">License key delivered to your email within minutes</div></div>
-          <div className="text-center"><div className="w-10 h-10 mx-auto rounded-full bg-[#7c3aed]/10 flex items-center justify-center mb-2"><span className="text-sm font-bold text-[#7c3aed]">3</span></div><div className="text-xs font-semibold mb-1">Activate & Enjoy</div><div className="text-xs text-[#6e6e73]">Follow email instructions to activate your license</div></div>
+          <div className="text-center"><div className="w-10 h-10 mx-auto rounded-full bg-[#1E3A5F]/10 flex items-center justify-center mb-2"><span className="text-sm font-bold text-[#1E3A5F]">1</span></div><div className="text-xs font-semibold mb-1">Purchase & Pay</div><div className="text-xs text-[#6e6e73]">Complete secure checkout via PayPal or Stripe</div></div>
+          <div className="text-center"><div className="w-10 h-10 mx-auto rounded-full bg-[#1E3A5F]/10 flex items-center justify-center mb-2"><span className="text-sm font-bold text-[#1E3A5F]">2</span></div><div className="text-xs font-semibold mb-1">Receive Instantly</div><div className="text-xs text-[#6e6e73]">License key delivered to your email within minutes</div></div>
+          <div className="text-center"><div className="w-10 h-10 mx-auto rounded-full bg-[#1E3A5F]/10 flex items-center justify-center mb-2"><span className="text-sm font-bold text-[#1E3A5F]">3</span></div><div className="text-xs font-semibold mb-1">Activate & Enjoy</div><div className="text-xs text-[#6e6e73]">Follow email instructions to activate your license</div></div>
         </div>
       </div>
     </div>
@@ -210,7 +210,7 @@ const [reviews, setReviews] = useState([]);
       {details && details.tags && details.tags.length > 0 && (
         <div className="flex flex-wrap gap-1.5 mt-3">
           {details.tags.map(function(tag:string,i:number){return(
-            <span key={i} className="bg-[#7c3aed]/10 text-[#7c3aed] rounded-full px-2.5 py-1 text-xs font-medium">{tag}</span>
+            <span key={i} className="bg-[#1E3A5F]/10 text-[#1E3A5F] rounded-full px-2.5 py-1 text-xs font-medium">{tag}</span>
           );})}
         </div>
       )}
@@ -233,7 +233,7 @@ const [reviews, setReviews] = useState([]);
               key={i}
               type="button"
               onClick={() => setImgIdx(i)}
-              className={`w-24 h-20 rounded-lg overflow-hidden border-2 bg-white flex items-center justify-center transition ${i === imgIdx ? "border-[#7c3aed]" : "border-[#e8e8ed] hover:border-[#c4b5fd]"}`}
+              className={`w-24 h-20 rounded-lg overflow-hidden border-2 bg-white flex items-center justify-center transition ${i === imgIdx ? "border-[#1E3A5F]" : "border-[#e8e8ed] hover:border-[#B9C9E2]"}`}
             >
               <img src={src} alt="" className="w-full h-full object-contain p-1" />
             </button>
@@ -242,8 +242,8 @@ const [reviews, setReviews] = useState([]);
       )}
     </div>
   ) : (
-    <div className="w-full aspect-[4/3] rounded-2xl bg-gradient-to-br from-[#7c3aed]/10 to-[#6d28d9]/10 flex items-center justify-center">
-      <span className="text-8xl font-bold text-[#7c3aed]/20">{product ? product.name[0] : ""}</span>
+    <div className="w-full aspect-[4/3] rounded-2xl bg-[#E8EEF5] flex items-center justify-center">
+      <span className="text-8xl font-bold text-[#1E3A5F]/20">{product ? product.name[0] : ""}</span>
     </div>
   );
 
@@ -308,9 +308,9 @@ const [reviews, setReviews] = useState([]);
     <div className="bg-[#f5f5f7] text-[#1d1d1f] antialiased">
       <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-6 py-4 text-xs text-[#6e6e73]">
         <ol className="flex flex-wrap items-center gap-2">
-          <li><Link to="/" className="hover:text-[#7c3aed] transition">Home</Link></li>
+          <li><Link to="/" className="hover:text-[#1E3A5F] transition">Home</Link></li>
           <li aria-hidden="true">/</li>
-          <li><Link to="/products" className="hover:text-[#7c3aed] transition">Products</Link></li>
+          <li><Link to="/products" className="hover:text-[#1E3A5F] transition">Products</Link></li>
           <li aria-hidden="true">/</li>
           <li aria-current="page" className="text-[#1d1d1f]">{displayProduct?.name || slug}</li>
         </ol>
@@ -330,7 +330,7 @@ const [reviews, setReviews] = useState([]);
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
         <div>{imageBlock}</div>
         <div>
-          <div className="text-xs text-[#7c3aed] font-semibold uppercase tracking-wider mb-2">{t("product.genuine_digital")}</div>
+          <div className="text-xs text-[#1E3A5F] font-semibold uppercase tracking-wider mb-2">{t("product.genuine_digital")}</div>
           <h1 className="text-3xl font-bold mb-2">{h1Override || displayProduct!.name}</h1>
           <div className="flex items-center gap-2 mb-4">
             {(() => {
@@ -339,7 +339,7 @@ const [reviews, setReviews] = useState([]);
               const off = hasReg && reg ? Math.round((1 - displayProduct!.price / reg) * 100) : 0;
               return (
                 <>
-                  <span className="text-2xl font-extrabold text-[#7c3aed]">
+                  <span className="text-2xl font-extrabold text-[#1E3A5F]">
                     {new Intl.NumberFormat("en",{style:"currency",currency:"USD"}).format(displayProduct!.price)}
                   </span>
                   {hasReg && reg ? <span className="text-xs text-[#6e6e73] line-through">{new Intl.NumberFormat("en",{style:"currency",currency:"USD"}).format(reg)}</span> : null}
@@ -352,24 +352,24 @@ const [reviews, setReviews] = useState([]);
 
 
           <button onClick={() => addToCart(displayProduct!.slug, displayProduct!.name, displayProduct!.price)}
-            className="v5-btn w-full min-h-[44px] inline-flex items-center justify-center bg-[#7c3aed] hover:bg-[#6d28d9] text-white font-semibold py-3.5 rounded-xl transition mb-2">
+            className="v5-btn w-full min-h-[44px] inline-flex items-center justify-center bg-[#1E3A5F] hover:bg-[#152A47] text-white font-semibold py-3.5 rounded-xl transition mb-2">
             {t("product.add_to_cart")}
           </button>
           <button onClick={() => buyNow(displayProduct!.slug, displayProduct!.name, displayProduct!.price)}
             className="v5-btn w-full min-h-[44px] inline-flex items-center justify-center bg-[#c2410c] hover:bg-[#b03a09] text-white font-semibold py-3.5 rounded-xl transition mb-2">
             {t("product.buy_now", "Buy Now")}
           </button>
-          <div className="grid grid-cols-3 gap-2 mt-2 px-1"><div className="text-center py-2 rounded-lg bg-[#7c3aed]/5 border border-[#7c3aed]/20"><svg className="w-4 h-4 mx-auto text-[#7c3aed] mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg><div className="text-xs font-semibold text-green-700">Secure Checkout</div><div className="text-xs text-[#7c3aed]">SSL Encrypted</div></div><div className="text-center py-2 rounded-lg bg-[#7c3aed]/5 border border-[#7c3aed]/20"><svg className="w-4 h-4 mx-auto text-[#7c3aed] mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><div className="text-xs font-semibold text-[#7c3aed]">Instant Delivery</div><div className="text-xs text-[#7c3aed]">Within 10 Minutes</div></div><div className="text-center py-2 rounded-lg bg-[#7c3aed]/5 border border-[#7c3aed]/20"><svg className="w-4 h-4 mx-auto text-[#7c3aed] mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><div className="text-xs font-semibold text-[#7c3aed]">Genuine License</div><div className="text-xs text-[#7c3aed]">100% Authentic</div></div></div>
+          <div className="grid grid-cols-3 gap-2 mt-2 px-1"><div className="text-center py-2 rounded-lg bg-[#1E3A5F]/5 border border-[#1E3A5F]/20"><svg className="w-4 h-4 mx-auto text-[#1E3A5F] mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg><div className="text-xs font-semibold text-green-700">Secure Checkout</div><div className="text-xs text-[#1E3A5F]">SSL Encrypted</div></div><div className="text-center py-2 rounded-lg bg-[#1E3A5F]/5 border border-[#1E3A5F]/20"><svg className="w-4 h-4 mx-auto text-[#1E3A5F] mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><div className="text-xs font-semibold text-[#1E3A5F]">Instant Delivery</div><div className="text-xs text-[#1E3A5F]">Within 10 Minutes</div></div><div className="text-center py-2 rounded-lg bg-[#1E3A5F]/5 border border-[#1E3A5F]/20"><svg className="w-4 h-4 mx-auto text-[#1E3A5F] mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><div className="text-xs font-semibold text-[#1E3A5F]">Genuine License</div><div className="text-xs text-[#1E3A5F]">100% Authentic</div></div></div>
           <div className="grid grid-cols-2 gap-2 mt-3 px-1">
-            <div className="text-center py-2 rounded-lg bg-[#7c3aed]/5 border border-[#7c3aed]/20">
-              <div className="text-xs font-semibold text-[#7c3aed]">14-Day Refund</div>
-              <div className="text-xs text-[#7c3aed]">No activation risk</div>
+            <div className="text-center py-2 rounded-lg bg-[#1E3A5F]/5 border border-[#1E3A5F]/20">
+              <div className="text-xs font-semibold text-[#1E3A5F]">14-Day Refund</div>
+              <div className="text-xs text-[#1E3A5F]">No activation risk</div>
             </div>
-            <div className="text-center py-2 rounded-lg bg-[#7c3aed]/5 border border-[#7c3aed]/20">
-              <div className="text-xs font-semibold text-[#7c3aed]">Activation Success</div>
-              <div className="text-xs text-[#7c3aed]">Verified keys</div>
+            <div className="text-center py-2 rounded-lg bg-[#1E3A5F]/5 border border-[#1E3A5F]/20">
+              <div className="text-xs font-semibold text-[#1E3A5F]">Activation Success</div>
+              <div className="text-xs text-[#1E3A5F]">Verified keys</div>
             </div>
-            <a href="#product-faq" className="col-span-2 min-h-[44px] flex items-center justify-center text-xs font-semibold text-[#7c3aed] border border-[#7c3aed]/30 rounded-lg hover:bg-[#f5f3ff] transition">FAQ &amp; Help</a>
+            <a href="#product-faq" className="col-span-2 min-h-[44px] flex items-center justify-center text-xs font-semibold text-[#1E3A5F] border border-[#1E3A5F]/30 rounded-lg hover:bg-[#f5f3ff] transition">FAQ &amp; Help</a>
           </div>
         </div>
       </div>
@@ -395,7 +395,7 @@ const [reviews, setReviews] = useState([]);
               <div className="md:col-span-2 mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <section aria-labelledby="license-type-heading" className="bg-white rounded-2xl border border-[#e8e8ed] p-6">
                   <h2 id="license-type-heading" className="text-base font-bold mb-1">License Type</h2>
-                  <div className="text-xs text-[#7c3aed] font-semibold mb-2">{lt.label}</div>
+                  <div className="text-xs text-[#1E3A5F] font-semibold mb-2">{lt.label}</div>
                   <p className="text-xs leading-relaxed text-[#6e6e73] mb-4">{lt.summary}</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
@@ -418,12 +418,12 @@ const [reviews, setReviews] = useState([]);
                 </section>
                 <section aria-labelledby="activation-guarantee-heading" className="bg-white rounded-2xl border border-[#e8e8ed] p-6">
                   <h2 id="activation-guarantee-heading" className="text-base font-bold mb-1">If Activation Fails</h2>
-                  <div className="text-xs text-[#7c3aed] font-semibold mb-2">Free replacement · 14-day refund · 24h support response</div>
+                  <div className="text-xs text-[#1E3A5F] font-semibold mb-2">Free replacement · 14-day refund · 24h support response</div>
                   <div className="text-[11px] text-[#86868b] mb-2">Content last updated: {CONTENT_UPDATED_LABEL}</div>
                   <ol className="space-y-2.5">
                     {ACTIVATION_STEPS.map((s, i) => (
                       <li key={i} className="flex items-start gap-3 text-xs leading-relaxed text-[#1d1d1f]">
-                        <span className="w-5 h-5 rounded-full bg-[#7c3aed]/10 text-[#7c3aed] text-[10px] font-bold flex items-center justify-center flex-shrink-0 mt-0.5">{i + 1}</span>
+                        <span className="w-5 h-5 rounded-full bg-[#1E3A5F]/10 text-[#1E3A5F] text-[10px] font-bold flex items-center justify-center flex-shrink-0 mt-0.5">{i + 1}</span>
                         {s}
                       </li>
                     ))}
@@ -439,19 +439,19 @@ const [reviews, setReviews] = useState([]);
       {displayProduct && (
         <QuickAnswer>
           <p>
-            <strong>{displayProduct.name} is a genuine {displayProduct.specs?.type || "Microsoft"} license delivered by email within 10 minutes of purchase.</strong> The key activates {displayProduct.specs?.activation === "Digital License" ? "via digital license" : displayProduct.specs?.activation} on {displayProduct.specs?.platform || "your device"}, includes lifetime support, and is covered by our activation guarantee: if the key fails to activate through no fault of yours, we replace it free of charge or refund you within 14 days. Buying for a team? <a href="/b2b" className="text-[#7c3aed] hover:underline">Request a volume quote</a> — 5+ keys qualify for tiered pricing with VAT invoices.
+            <strong>{displayProduct.name} is a genuine {displayProduct.specs?.type || "Microsoft"} license delivered by email within 10 minutes of purchase.</strong> The key activates {displayProduct.specs?.activation === "Digital License" ? "via digital license" : displayProduct.specs?.activation} on {displayProduct.specs?.platform || "your device"}, includes lifetime support, and is covered by our activation guarantee: if the key fails to activate through no fault of yours, we replace it free of charge or refund you within 14 days. Buying for a team? <a href="/b2b" className="text-[#1E3A5F] hover:underline">Request a volume quote</a> — 5+ keys qualify for tiered pricing with VAT invoices.
           </p>
         </QuickAnswer>
       )}
 
       {displayProduct && (
         <section aria-labelledby="volume-quote-heading" className="max-w-7xl mx-auto px-6 py-10">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#6d28d9] to-[#1a1a2e] text-white px-6 py-6">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl bg-[#1E3A5F] text-white px-6 py-6">
             <div>
               <h2 id="volume-quote-heading" className="text-base font-bold mb-1">Need 5 or more licenses?</h2>
               <p className="text-xs text-white/80">Volume pricing from 5 keys · VAT invoices · PO purchasing · CSV bulk delivery · custom quote in 24h</p>
             </div>
-            <a href="/b2b#enterprise-b2b" className="flex-shrink-0 bg-white text-[#6d28d9] px-6 py-3 rounded-xl text-xs font-bold no-underline hover:bg-gray-100 transition">Get a Volume Quote</a>
+            <a href="/b2b#enterprise-b2b" className="flex-shrink-0 bg-white text-[#152A47] px-6 py-3 rounded-xl text-xs font-bold no-underline hover:bg-gray-100 transition">Get a Volume Quote</a>
           </div>
         </section>
       )}
@@ -461,14 +461,14 @@ const [reviews, setReviews] = useState([]);
           <h2 id="related-guides-heading" className="text-base font-bold mb-3">Related Guides</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             {relatedGuides.map(function(g){return(
-              <a key={g.href} href={g.href} className="group flex items-start gap-3 p-4 rounded-xl bg-white border border-[#e8e8ed] shadow-sm hover:border-[#7c3aed]/40 transition">
-                <div className="w-8 h-8 rounded-lg bg-[#7c3aed]/10 flex items-center justify-center flex-shrink-0">
-                  <svg className="w-4 h-4 text-[#7c3aed]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <a key={g.href} href={g.href} className="group flex items-start gap-3 p-4 rounded-xl bg-white border border-[#e8e8ed] shadow-sm hover:border-[#1E3A5F]/40 transition">
+                <div className="w-8 h-8 rounded-lg bg-[#1E3A5F]/10 flex items-center justify-center flex-shrink-0">
+                  <svg className="w-4 h-4 text-[#1E3A5F]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                   </svg>
                 </div>
                 <div>
-                  <div className="text-xs font-semibold text-[#1d1d1f] group-hover:text-[#7c3aed] transition">{g.title}</div>
+                  <div className="text-xs font-semibold text-[#1d1d1f] group-hover:text-[#1E3A5F] transition">{g.title}</div>
                   <div className="text-xs text-[#6e6e73] mt-0.5">{g.desc}</div>
                 </div>
               </a>
@@ -490,7 +490,7 @@ const [reviews, setReviews] = useState([]);
       {!displayProduct && (
         <div className="max-w-7xl mx-auto px-6 pb-16 text-center py-20">
           <div className="text-lg text-[#6e6e73]">{t("notfound.title")}</div>
-          <Link to="/" className="text-sm text-[#7c3aed] hover:underline mt-4 inline-block">{t("notfound.back")}</Link>
+          <Link to="/" className="text-sm text-[#1E3A5F] hover:underline mt-4 inline-block">{t("notfound.back")}</Link>
         </div>
       )}
     </div>

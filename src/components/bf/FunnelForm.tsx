@@ -56,7 +56,7 @@ export default function FunnelForm({ source = "bf_vip" }: { source?: string }): 
         <button
           type="submit"
           disabled={state === "sending"}
-          className="min-h-[44px] px-4 rounded-lg bg-[#7c3aed] text-white text-sm font-bold hover:bg-[#6d28d9] transition disabled:opacity-60"
+          className="min-h-[44px] px-4 rounded-lg bg-[#1E3A5F] text-white text-sm font-bold hover:bg-[#152A47] transition disabled:opacity-60"
         >
           {state === "sending" ? "..." : "Get early access"}
         </button>

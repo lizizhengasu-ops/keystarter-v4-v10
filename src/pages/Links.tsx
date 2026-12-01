@@ -33,13 +33,13 @@ export default function LinksPage() {
         <p className="text-sm text-[#6e6e73] mb-10">Genuine Microsoft licenses, instant delivery.</p>
 
         <div className="space-y-4">
-          <Link to={withUtm("/products")} className="block bg-white rounded-2xl p-5 border border-[#e8e8ed] hover:border-[#7c3aed]/40 transition min-h-[56px] flex items-center">
+          <Link to={withUtm("/products")} className="block bg-white rounded-2xl p-5 border border-[#e8e8ed] hover:border-[#1E3A5F]/40 transition min-h-[56px] flex items-center">
             <span className="text-base font-bold">Shop Best Sellers</span>
           </Link>
-          <Link to={withUtm("/blog")} className="block bg-white rounded-2xl p-5 border border-[#e8e8ed] hover:border-[#7c3aed]/40 transition min-h-[56px] flex items-center">
+          <Link to={withUtm("/blog")} className="block bg-white rounded-2xl p-5 border border-[#e8e8ed] hover:border-[#1E3A5F]/40 transition min-h-[56px] flex items-center">
             <span className="text-base font-bold">Read the Blog</span>
           </Link>
-          <Link to={withUtm("/b2b")} className="block bg-white rounded-2xl p-5 border border-[#e8e8ed] hover:border-[#7c3aed]/40 transition min-h-[56px] flex items-center">
+          <Link to={withUtm("/b2b")} className="block bg-white rounded-2xl p-5 border border-[#e8e8ed] hover:border-[#1E3A5F]/40 transition min-h-[56px] flex items-center">
             <span className="text-base font-bold">B2B &amp; Bulk Inquiry</span>
           </Link>
         </div>
@@ -55,9 +55,9 @@ export default function LinksPage() {
               onChange={(e) => setEmail(e.target.value)}
               aria-label="Email"
               placeholder="your@email.com"
-              className="flex-1 px-4 py-3 rounded-xl border border-[#e8e8ed] text-sm min-h-[44px] focus:outline-none focus:border-[#7c3aed]"
+              className="flex-1 px-4 py-3 rounded-xl border border-[#e8e8ed] text-sm min-h-[44px] focus:outline-none focus:border-[#1E3A5F]"
             />
-            <button type="submit" className="bg-[#7c3aed] hover:bg-[#6d28d9] text-white font-semibold px-6 py-3 rounded-xl text-sm min-h-[44px] transition cursor-pointer">
+            <button type="submit" className="bg-[#1E3A5F] hover:bg-[#152A47] text-white font-semibold px-6 py-3 rounded-xl text-sm min-h-[44px] transition cursor-pointer">
               Subscribe
             </button>
           </form>

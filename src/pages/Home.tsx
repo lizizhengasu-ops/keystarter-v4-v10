@@ -21,7 +21,7 @@ import { stripTags } from "../utils/html";
 import { pushEvent } from "../tracking";
 
 
-const WindowsIcon = ({ colorClass = "text-[#7c3aed]" }) => (
+const WindowsIcon = ({ colorClass = "text-[#1E3A5F]" }) => (
   <svg className={`w-8 h-8 ${colorClass}`} viewBox="0 0 24 24" fill="currentColor">
     <path d="M0 3.449L9.75 2.1v9.45H0V3.449zM0 12.45h9.75v9.45L0 20.551v-8.1zM10.8 1.95L24 0v11.55H10.8V1.95zM10.8 12.45H24v11.55l-13.2-1.95v-9.6z" />
   </svg>
@@ -34,7 +34,7 @@ const OfficeIcon = () => (
 );
 
 const DatabaseIcon = () => (
-  <svg className="w-8 h-8 text-[#8f00ff]" viewBox="0 0 24 24" fill="currentColor">
+  <svg className="w-8 h-8 text-[#3D7AB8]" viewBox="0 0 24 24" fill="currentColor">
     <path d="M12 2C6.48 2 2 4.02 2 6.5s4.48 4.5 10 4.5 10-2.02 10-4.5S17.52 2 12 2zm0 6.5c-4.42 0-8-1.34-8-3s3.58-3 8-3 8 1.34 8 3-3.58 3-8 3zm0 1c-5.52 0-10-1.52-10-3.5v3.5c0 1.98 4.42 3.5 10 3.5s10-1.52 10-3.5V6c0 1.98-4.48 3.5-10 3.5zm0 4.5c-4.42 0-8-1.34-8-3s3.58-3 8-3 8 1.34 8 3-3.58 3-8 3zm0 1c-5.52 0-10-1.52-10-3.5v3.5c0 1.98 4.42 3.5 10 3.5s10-1.52 10-3.5v-3.5c0 1.98-4.48 3.5-10 3.5zm0 4.5c-4.42 0-8-1.34-8-3s3.58-3 8-3 8 1.34 8 3-3.58 3-8 3z" />
   </svg>
 );
@@ -76,7 +76,7 @@ const TRUST_ITEMS = [
   { icon: "delivery", bg: "#c2410c", title: "Instant Delivery", desc: "Global instant delivery within 10 minutes" },
   { icon: "genuine", bg: "#00aa13", title: "100% Genuine", desc: "Direct Microsoft channel licenses" },
   { icon: "refund", bg: "#2563eb", title: "14-Day Refund", desc: "No activation failure risk guarantee" },
-  { icon: "ssl", bg: "#7c3aed", title: "SSL Encrypted", desc: "256-bit TLS encrypted checkout" }
+  { icon: "ssl", bg: "#1E3A5F", title: "SSL Encrypted", desc: "256-bit TLS encrypted checkout" }
 ];
 
 // Safari (all versions, incl. iOS 27) never shipped requestIdleCallback — an
@@ -263,13 +263,13 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
   return (
     <div className="overflow-x-hidden bg-[#f5f5f7] text-[#1d1d1f] antialiased font-sans">
       {showOffer && (
-        <div className="relative bg-gradient-to-r from-[#7c3aed] to-[#7c3aed] text-white">
+        <div className="relative bg-[#1E3A5F] text-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
             <div className="flex items-center gap-3 text-sm">
               <span className="font-semibold whitespace-nowrap">{heroPersona==="retail" ? t("home.offer.title") : t("home.enterprise.hero_title")}</span>
               <span className="hidden sm:inline text-white/80">{heroPersona==="retail" ? t("home.offer.desc") : t("home.enterprise.hero_desc")}</span>
-              <button onClick={() => heroPersona==="retail" ? scrollToSection("special-offer") : window.location.href="/b2b#enterprise-b2b"} className="bg-white text-[#7c3aed] text-xs font-bold px-4 py-1.5 rounded-full hover:bg-blue-50 transition flex-shrink-0">{heroPersona==="retail" ? t("home.offer.cta") : t("home.enterprise.hero_cta")}</button>
-              <a href="/black-friday" className="hidden lg:inline-flex items-center gap-1 bg-white text-[#7c3aed] text-xs font-bold px-3.5 py-1.5 rounded-full hover:bg-blue-50 transition flex-shrink-0 whitespace-nowrap">🔥 Black Friday early access →</a>
+              <button onClick={() => heroPersona==="retail" ? scrollToSection("special-offer") : window.location.href="/b2b#enterprise-b2b"} className="bg-white text-[#1E3A5F] text-xs font-bold px-4 py-1.5 rounded-full hover:bg-blue-50 transition flex-shrink-0">{heroPersona==="retail" ? t("home.offer.cta") : t("home.enterprise.hero_cta")}</button>
+              <a href="/black-friday" className="hidden lg:inline-flex items-center gap-1 bg-white text-[#1E3A5F] text-xs font-bold px-3.5 py-1.5 rounded-full hover:bg-blue-50 transition flex-shrink-0 whitespace-nowrap">🔥 Black Friday early access →</a>
             </div>
             <button onClick={() => setShowOffer(false)} className="text-white/50 hover:text-white transition ml-2 flex-shrink-0" aria-label={t("home.offer.dismiss")}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -292,11 +292,11 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
         <div className="relative z-10 max-w-4xl px-4 mx-auto text-center">
           {/* Persona Tabs */}
           <div className="inline-flex bg-white/10 border border-white/20 p-1 rounded-full mb-8">
-            <button onClick={() => setHeroPersona("retail")} className={"px-5 py-2 text-xs font-bold rounded-full transition " + (heroPersona==="retail" ? "bg-[#7c3aed] text-white" : "text-white/70 hover:text-white")}>{String.fromCodePoint(0x1F464)} {t("home.persona.retail")}</button>
-            <button onClick={() => setHeroPersona("enterprise")} className={"px-5 py-2 text-xs font-bold rounded-full transition " + (heroPersona==="enterprise" ? "bg-[#7c3aed] text-white" : "text-white/70 hover:text-white")}>{String.fromCodePoint(0x1F3E2)} {t("home.persona.enterprise")}</button>
+            <button onClick={() => setHeroPersona("retail")} className={"px-5 py-2 text-xs font-bold rounded-full transition " + (heroPersona==="retail" ? "bg-[#1E3A5F] text-white" : "text-white/70 hover:text-white")}>{String.fromCodePoint(0x1F464)} {t("home.persona.retail")}</button>
+            <button onClick={() => setHeroPersona("enterprise")} className={"px-5 py-2 text-xs font-bold rounded-full transition " + (heroPersona==="enterprise" ? "bg-[#1E3A5F] text-white" : "text-white/70 hover:text-white")}>{String.fromCodePoint(0x1F3E2)} {t("home.persona.enterprise")}</button>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide mb-4 bg-white text-[#7c3aed] border border-[#d1d5db]">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide mb-4 bg-white text-[#1E3A5F] border border-[#d1d5db]">
             {heroPersona==="retail" ? t("home.retail.portal_title") : t("home.enterprise.heading")}
           </span>
 
@@ -308,7 +308,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-12">
-            <button onClick={() => scrollToSection(heroPersona==="retail" ? "special-offer" : "business")} className="w-full sm:w-auto inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold bg-[#7c3aed] text-white hover:bg-[#6d28d9] transition shadow-lg shadow-purple-500/10 text-center">
+            <button onClick={() => scrollToSection(heroPersona==="retail" ? "special-offer" : "business")} className="w-full sm:w-auto inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold bg-[#1E3A5F] text-white hover:bg-[#152A47] transition shadow-lg shadow-purple-500/10 text-center">
               {heroPersona==="retail" ? t("hero.cta") : t("home.enterprise.compliance_btn")}
             </button>
             <button onClick={() => window.location.href="/b2b#enterprise-b2b"} className="w-full sm:w-auto inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold bg-white/10 text-white border border-white/20 hover:bg-white/20 transition text-center">
@@ -348,22 +348,22 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
 
       <QuickAnswer>
         <p>
-          <strong>KeyStarter is a third-party reseller of genuine Microsoft software licenses for individuals and businesses.</strong> Every Windows, Office, IoT and Server key is sourced through vetted supply channels, delivered by email within 10 minutes, and backed by a 14-day refund policy if activation fails. Businesses get volume pricing from 5 keys, official invoices, PO purchasing and documentation for your licensing records — individuals get instant checkout. Browse the catalog below or request a <a href="/b2b" className="text-[#7c3aed] hover:underline">volume quote</a>.
+          <strong>KeyStarter is a third-party reseller of genuine Microsoft software licenses for individuals and businesses.</strong> Every Windows, Office, IoT and Server key is sourced through vetted supply channels, delivered by email within 10 minutes, and backed by a 14-day refund policy if activation fails. Businesses get volume pricing from 5 keys, official invoices, PO purchasing and documentation for your licensing records — individuals get instant checkout. Browse the catalog below or request a <a href="/b2b" className="text-[#1E3A5F] hover:underline">volume quote</a>.
         </p>
       </QuickAnswer>
 
       {/* G9 orphan page internal links (R21/R53) */}
       <div className="max-w-4xl mx-auto px-4 py-3 text-xs text-[#6e6e73]">
         <span className="font-semibold text-[#1d1d1f]">Guides &amp; Comparisons: </span>
-        <a href="/compare/oem-vs-retail" className="text-[#7c3aed] hover:underline">OEM vs Retail License</a>
+        <a href="/compare/oem-vs-retail" className="text-[#1E3A5F] hover:underline">OEM vs Retail License</a>
         <span className="mx-1.5">·</span>
-        <a href="/compare/windows-11-pro-vs-home" className="text-[#7c3aed] hover:underline">Windows 11 Pro vs Home</a>
+        <a href="/compare/windows-11-pro-vs-home" className="text-[#1E3A5F] hover:underline">Windows 11 Pro vs Home</a>
         <span className="mx-1.5">·</span>
-        <a href="/compare/windows-iot-enterprise-vs-windows-11-pro" className="text-[#7c3aed] hover:underline">IoT Enterprise vs Pro</a>
+        <a href="/compare/windows-iot-enterprise-vs-windows-11-pro" className="text-[#1E3A5F] hover:underline">IoT Enterprise vs Pro</a>
         <span className="mx-1.5">·</span>
-        <a href="/guide/activate-windows-error-codes" className="text-[#7c3aed] hover:underline">Activation Error Codes</a>
+        <a href="/guide/activate-windows-error-codes" className="text-[#1E3A5F] hover:underline">Activation Error Codes</a>
         <span className="mx-1.5">·</span>
-        <a href="/guide/digital-license-vs-product-key" className="text-[#7c3aed] hover:underline">Digital License vs Product Key</a>
+        <a href="/guide/digital-license-vs-product-key" className="text-[#1E3A5F] hover:underline">Digital License vs Product Key</a>
       </div>
 
       {heroPersona === "enterprise" && (
@@ -371,8 +371,8 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
         <h2 className="text-2xl font-bold tracking-tight text-[#1d1d1f] mb-4">{t("home.enterprise.cta_title")}</h2>
         <p className="text-sm text-[#6e6e73] mb-6 max-w-xl mx-auto">{t("home.enterprise.cta_desc")}</p>
         <div className="flex justify-center gap-4 flex-wrap items-center">
-          <a href={"mailto:" + SITE.supportEmail} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold bg-[#7c3aed] text-white hover:bg-[#6d28d9] transition cursor-pointer no-underline">Contact Enterprise Sales</a>
-          <span className="text-sm text-[#7c3aed] font-semibold">{SITE.supportEmail}</span>
+          <a href={"mailto:" + SITE.supportEmail} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold bg-[#1E3A5F] text-white hover:bg-[#152A47] transition cursor-pointer no-underline">Contact Enterprise Sales</a>
+          <span className="text-sm text-[#1E3A5F] font-semibold">{SITE.supportEmail}</span>
         </div>
       </section>
       )}
@@ -381,11 +381,11 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
       <section className="py-12 bg-white border-b border-[#e8e8ed] overflow-hidden">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="text-center mb-8">
-            <span className="text-xs font-semibold text-[#7c3aed] tracking-wider uppercase">{t("home.enterprise.trusted_title")}</span>
+            <span className="text-xs font-semibold text-[#1E3A5F] tracking-wider uppercase">{t("home.enterprise.trusted_title")}</span>
             <h2 className="text-2xl font-bold tracking-tight text-[#1d1d1f] mt-2">{t("home.enterprise.partners_title")}</h2>
           </div>
           <div className="flex flex-wrap justify-center gap-2 mb-8">
-            <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold bg-[#7c3aed] text-white">Microsoft AppSource Listed</span>
+            <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold bg-[#1E3A5F] text-white">Microsoft AppSource Listed</span>
             <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#e8e8ed] text-[#515154]">OEM / Volume channels</span>
             <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#e8e8ed] text-[#515154]">Enterprise volume quotes</span>
             <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#e8e8ed] text-[#515154]">SAM audit support</span>
@@ -394,7 +394,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
         <div className="relative">
           <div className="flex animate-scroll gap-6 px-4" style={{width:"max-content"}}>
             {[...CLIENTS, ...CLIENTS].map((c, i) => (
-              <div key={i} className="flex-shrink-0 w-[220px] sm:w-[260px] bg-[#fafafa] rounded-2xl p-6 border border-[#e8e8ed] text-center shadow-sm hover:border-[#7c3aed]/30 transition-colors">
+              <div key={i} className="flex-shrink-0 w-[220px] sm:w-[260px] bg-[#fafafa] rounded-2xl p-6 border border-[#e8e8ed] text-center shadow-sm hover:border-[#1E3A5F]/30 transition-colors">
                 <img src={`/assets/images/about/clients/${c.file}`} alt={`${c.name} logo`} className="h-10 max-w-[10rem] object-contain mx-auto mb-3" loading="lazy" />
                 <div className="text-sm font-bold text-[#1d1d1f] mb-1">{c.name}</div>
                 <div className="text-[11px] text-[#6e6e73]">{c.industry}</div>
@@ -418,7 +418,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
       <section id="testimonials" className={`py-12 bg-white border-b border-[#f5f5f7] ${heroPersona!=="retail"?"persona-hidden":""}`}>
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="text-center mb-8">
-            <span className="text-xs font-semibold text-[#7c3aed] tracking-wider uppercase">Why Our Customers Trust Us</span>
+            <span className="text-xs font-semibold text-[#1E3A5F] tracking-wider uppercase">Why Our Customers Trust Us</span>
             <h2 className="text-2xl font-bold tracking-tight text-[#1d1d1f] mt-2">Real reviews from verified buyers</h2>
           </div>
         </div>
@@ -581,7 +581,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                       <span className="text-xs text-[#6e6e73] line-through ml-1.5">${getLiveData(sku).originalPrice}</span>
                     </div>
                     {sku.auditInfo && (
-                      <span className="text-[11px] text-[#7c3aed] font-medium">✓ {String(t('home.sku.'+sku.id.replace(/-/g,'')+'.audit', sku.auditInfo))}</span>
+                      <span className="text-[11px] text-[#1E3A5F] font-medium">✓ {String(t('home.sku.'+sku.id.replace(/-/g,'')+'.audit', sku.auditInfo))}</span>
                     )}
                   </div>
                   {SPECIAL_OFFER_IDS.includes(sku.id) && <CountdownTimer className="mb-4" />}
@@ -589,13 +589,13 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                   <div className="flex gap-2 relative z-20">
                     <button 
                       onClick={(e) => { e.stopPropagation(); addToCart(sku.id, sku.title, getLiveData(sku).price) }} 
-                      className="flex-1 border-2 border-[#7c3aed] text-[#7c3aed] hover:bg-blue-50 text-xs font-semibold py-2.5 rounded-xl transition"
+                      className="flex-1 border-2 border-[#1E3A5F] text-[#1E3A5F] hover:bg-blue-50 text-xs font-semibold py-2.5 rounded-xl transition"
                     >
                       {t('product.add_to_cart', 'Add to Cart')}
                     </button>
                     <button 
                       onClick={(e) => { e.stopPropagation(); buyNow(sku.id, sku.title, getLiveData(sku).price) }} 
-                      className="flex-1 bg-[#7c3aed] hover:bg-[#6d28d9] text-white text-xs font-semibold py-2.5 rounded-xl transition"
+                      className="flex-1 bg-[#1E3A5F] hover:bg-[#152A47] text-white text-xs font-semibold py-2.5 rounded-xl transition"
                     >
                       {t('product.buy_now', 'Buy Now')}
                     </button>
@@ -611,14 +611,14 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
       {/* B2B Section */}
       <section id="business" className={`relative py-24 bg-[#161617] text-white overflow-hidden ${heroPersona!=="enterprise"?"persona-hidden":""}`}>
         <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-blue-500/5 rounded-full blur-[140px] pointer-events-none"></div>
-        <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-purple-500/5 rounded-full blur-[120px] pointer-events-none"></div>
+        <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-[#1E3A5F]/5 rounded-full blur-[120px] pointer-events-none"></div>
 
         <div className="relative z-10 px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-16 lg:grid-cols-2 items-center">
             
             {/* Business value propositions */}
             <div>
-              <span className="text-[#7c3aed] text-xs font-bold tracking-wider uppercase bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">
+              <span className="text-[#1E3A5F] text-xs font-bold tracking-wider uppercase bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">
                 {t("home.enterprise.compliance_section_title")}
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mt-6 mb-6 leading-tight">
@@ -630,7 +630,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
 
               <div className="space-y-4">
                 <div className="flex space-x-4 v5-card-light bg-white/5 p-4 rounded-xl border border-white/10 hover:border-blue-500/40 transition duration-300">
-                  <div className="text-[#7c3aed] text-xl pt-0.5">🛡️</div>
+                  <div className="text-[#1E3A5F] text-xl pt-0.5">🛡️</div>
                   <div>
                     <h3 className="text-sm font-semibold">{t("home.enterprise.compliance_verified_label")}</h3>
                     <p className="text-xs text-[#6e6e73] mt-1">{t("home.compare.enterprise_desc")}</p>
@@ -654,13 +654,13 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
               <form onSubmit={handleB2BSubmit} className="space-y-4">
                 <div>
                   <label className="block text-xs font-medium text-[#1d1d1f] mb-1">{t("home.b2b.company")}</label>
-                  <input type="text" name="company" required placeholder="e.g. TechCorp Solutions Ltd." className="w-full px-3 py-2 text-sm bg-[#f5f5f7] border border-[#d2d2d7] rounded-lg focus:outline-none focus:border-[#7c3aed] transition" />
+                  <input type="text" name="company" required placeholder="e.g. TechCorp Solutions Ltd." className="w-full px-3 py-2 text-sm bg-[#f5f5f7] border border-[#d2d2d7] rounded-lg focus:outline-none focus:border-[#1E3A5F] transition" />
                 </div>
                 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-medium text-[#1d1d1f] mb-1">{t("home.b2b.employees")}</label>
-                    <select name="units" aria-label="Estimated licenses" className="w-full px-3 py-2 text-sm bg-[#f5f5f7] border border-[#d2d2d7] rounded-lg focus:outline-none focus:border-[#7c3aed] transition">
+                    <select name="units" aria-label="Estimated licenses" className="w-full px-3 py-2 text-sm bg-[#f5f5f7] border border-[#d2d2d7] rounded-lg focus:outline-none focus:border-[#1E3A5F] transition">
                       <option>5 - 20 Units</option>
                       <option>21 - 50 Units</option>
                       <option>51 - 100 Units</option>
@@ -669,7 +669,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                   </div>
                   <div>
                     <label className="block text-xs font-medium text-[#1d1d1f] mb-1">{t("home.b2b.needs")}</label>
-                    <select name="product" aria-label="Primary product needs" className="w-full px-3 py-2 text-sm bg-[#f5f5f7] border border-[#d2d2d7] rounded-lg focus:outline-none focus:border-[#7c3aed] transition">
+                    <select name="product" aria-label="Primary product needs" className="w-full px-3 py-2 text-sm bg-[#f5f5f7] border border-[#d2d2d7] rounded-lg focus:outline-none focus:border-[#1E3A5F] transition">
                       <option>{t("home.b2b.windows")}</option>
                       <option>{t("home.b2b.m365")}</option>
                       <option>{t("home.b2b.server")}</option>
@@ -681,16 +681,16 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-medium text-[#1d1d1f] mb-1">{t("home.b2b.contact_name")}</label>
-                    <input type="text" name="contact" required placeholder="Mr. Zhang" className="w-full px-3 py-2 text-sm bg-[#f5f5f7] border border-[#d2d2d7] rounded-lg focus:outline-none focus:border-[#7c3aed] transition" />
+                    <input type="text" name="contact" required placeholder="Mr. Zhang" className="w-full px-3 py-2 text-sm bg-[#f5f5f7] border border-[#d2d2d7] rounded-lg focus:outline-none focus:border-[#1E3A5F] transition" />
                   </div>
                   <div>
                     <label className="block text-xs font-medium text-[#1d1d1f] mb-1">{t("home.b2b.phone")}</label>
-                    <input type="text" name="phone" required placeholder="manager@company.com" className="w-full px-3 py-2 text-sm bg-[#f5f5f7] border border-[#d2d2d7] rounded-lg focus:outline-none focus:border-[#7c3aed] transition" />
+                    <input type="text" name="phone" required placeholder="manager@company.com" className="w-full px-3 py-2 text-sm bg-[#f5f5f7] border border-[#d2d2d7] rounded-lg focus:outline-none focus:border-[#1E3A5F] transition" />
                   </div>
                 </div>
 
                 <div className="flex gap-3">
-                  <button type="submit" className="flex-1 bg-[#7c3aed] hover:bg-[#6d28d9] text-white text-xs font-bold py-3.5 rounded-lg transition shadow-lg shadow-blue-500/10">
+                  <button type="submit" className="flex-1 bg-[#1E3A5F] hover:bg-[#152A47] text-white text-xs font-bold py-3.5 rounded-lg transition shadow-lg shadow-blue-500/10">
                     Get Free Custom Quote
                   </button>
                   <button type="button" onClick={handleB2BWhatsApp} className="flex-1 inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1faa55] text-white text-xs font-bold py-3.5 rounded-lg transition shadow-lg shadow-green-500/10">
@@ -711,7 +711,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
       <section id="compare" className="py-20 bg-white">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto mb-16 text-center">
-            <p className="text-xs font-semibold text-[#7c3aed] tracking-wider uppercase mb-2">{t("home.compare.title")}</p>
+            <p className="text-xs font-semibold text-[#1E3A5F] tracking-wider uppercase mb-2">{t("home.compare.title")}</p>
             <h2  className="text-3xl font-bold tracking-tight text-[#1d1d1f]">{t("home.compare.subtitle")}</h2>
             <p className="text-sm text-[#6e6e73] mt-3">Compare editions to find the most cost-effective option.</p>
           </div>
@@ -762,7 +762,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
       <section id="support" className="py-20 bg-[#f5f5f7]">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto mb-16 text-center">
-            <span className="text-xs font-semibold text-[#7c3aed] tracking-wider uppercase mb-2">{t("home.support.help_guides")}</span>
+            <span className="text-xs font-semibold text-[#1E3A5F] tracking-wider uppercase mb-2">{t("home.support.help_guides")}</span>
             <h2  className="text-3xl font-bold tracking-tight text-[#1d1d1f]">{t("home.support.tech_center")}</h2>
             <p className="text-sm text-[#6e6e73] mt-3">{t("home.b2b.self_service")}</p>
           </div>
@@ -772,19 +772,19 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
               <div className="text-3xl mb-4">🔑</div>
               <h3 className="text-base font-bold mb-2">{t("home.support.activation_faq")}</h3>
               <p className="text-xs text-[#6e6e73] leading-relaxed mb-4">{t("home.support.activation_guide")}</p>
-              <button onClick={() => scrollToSection('portal')} className="text-xs font-semibold text-[#7c3aed] hover:underline focus:outline-none text-left">Go to User Portal{' > '}</button>
+              <button onClick={() => scrollToSection('portal')} className="text-xs font-semibold text-[#1E3A5F] hover:underline focus:outline-none text-left">Go to User Portal{' > '}</button>
             </div>
             <div className="bg-white v5-card-light rounded-2xl border border-[#e8e8ed] p-6">
               <div className="text-3xl mb-4">📦</div>
               <h3 className="text-base font-bold mb-2">{t("support.download_title")}</h3>
               <p className="text-xs text-[#6e6e73] leading-relaxed mb-4">{t("support.download_desc")}</p>
-              <a href="https://setup.office.com" target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-[#7c3aed] hover:underline">{t("home.support.activation_link")}{' > '}</a>
+              <a href="https://setup.office.com" target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-[#1E3A5F] hover:underline">{t("home.support.activation_link")}{' > '}</a>
             </div>
             <div className="bg-white v5-card-light rounded-2xl border border-[#e8e8ed] p-6">
               <div className="text-3xl mb-4">📡</div>
               <h3 className="text-base font-bold mb-2">{t("support.server_title")}</h3>
               <p className="text-xs text-[#6e6e73] leading-relaxed mb-4">{t("support.server_desc")}</p>
-              <button onClick={() => window.open("https://wa.me/" + SITE.whatsappNumber + "?text=" + encodeURIComponent("Hello KeyStarter, I need help with my license."), "_blank")} className="text-xs font-semibold text-[#7c3aed] hover:underline text-left focus:outline-none">{t("home.support.contact_expert")} &gt;</button>
+              <button onClick={() => window.open("https://wa.me/" + SITE.whatsappNumber + "?text=" + encodeURIComponent("Hello KeyStarter, I need help with my license."), "_blank")} className="text-xs font-semibold text-[#1E3A5F] hover:underline text-left focus:outline-none">{t("home.support.contact_expert")} &gt;</button>
             </div>
           </div>
 
@@ -800,7 +800,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                   <div key={n} className={idx === 0 ? "pt-4 first:pt-0" : "pt-4"}>
                     <button
                       onClick={() => toggleFAQ(n)}
-                      className="w-full flex items-center justify-between font-semibold text-sm text-[#1d1d1f] hover:text-[#7c3aed] focus:outline-none transition"
+                      className="w-full flex items-center justify-between font-semibold text-sm text-[#1d1d1f] hover:text-[#1E3A5F] focus:outline-none transition"
                     >
                       <span>{item.q}</span>
                       <span className={`transform transition-transform duration-200 text-xs ${openFaqId === n ? 'rotate-180' : ''}`}>▼</span>
@@ -823,7 +823,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
       <section id="blog-preview" className={`py-20 bg-[#f5f5f7] ${heroPersona!=="retail"?"persona-hidden":""}`}>
         <div className="max-w-4xl px-4 mx-auto">
           <div className="text-center mb-12">
-            <span className="text-xs font-semibold text-[#7c3aed] tracking-wider uppercase mb-2">{t("blog.section_label")}</span>
+            <span className="text-xs font-semibold text-[#1E3A5F] tracking-wider uppercase mb-2">{t("blog.section_label")}</span>
             <h2 className="text-3xl font-bold tracking-tight text-[#1d1d1f]">{t("home.blog.guides_resources")}</h2>
             <p className="text-sm text-[#6e6e73] mt-3 max-w-2xl mx-auto">{t("blog.section_desc")}</p>
           </div>
@@ -833,15 +833,15 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
             ) : blogPosts.slice(0, 3).map(post => (
               <a key={post.id} href={`/blog/${post.slug || post.id}`} className="block bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden group">
                 <div className="p-5">
-                  <h3 className="text-base font-semibold text-[#1d1d1f] group-hover:text-[#7c3aed] transition-colors mb-2 line-clamp-2">{stripTags(post.title.rendered)}</h3>
+                  <h3 className="text-base font-semibold text-[#1d1d1f] group-hover:text-[#1E3A5F] transition-colors mb-2 line-clamp-2">{stripTags(post.title.rendered)}</h3>
                   <div className="text-xs text-[#6e6e73] leading-relaxed line-clamp-3 mb-3">{stripTags(post.excerpt.rendered)}</div>
-                  <span className="text-xs text-[#7c3aed] font-medium">{t("home.blog.read_more")}</span>
+                  <span className="text-xs text-[#1E3A5F] font-medium">{t("home.blog.read_more")}</span>
                 </div>
               </a>
             ))}
           </div>
           <div className="text-center mt-10">
-            <a href="/blog" className="inline-flex items-center gap-2 text-sm font-medium text-[#7c3aed] hover:text-[#7c3aed] transition-colors">
+            <a href="/blog" className="inline-flex items-center gap-2 text-sm font-medium text-[#1E3A5F] hover:text-[#1E3A5F] transition-colors">
               View All Articles
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
@@ -852,7 +852,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
       <section id="portal" className={`py-20 bg-white border-t border-[#e8e8ed] ${heroPersona!=="retail"?"persona-hidden":""}`}>
         <div className="max-w-4xl px-4 mx-auto">
           <div className="text-center mb-12">
-            <span className="text-xs font-semibold text-[#7c3aed] tracking-wider uppercase mb-2">{t("portal.label")}</span>
+            <span className="text-xs font-semibold text-[#1E3A5F] tracking-wider uppercase mb-2">{t("portal.label")}</span>
             <h2  className="text-3xl font-bold tracking-tight text-[#1d1d1f]">{t("portal.title")}</h2>
             <p className="text-sm text-[#6e6e73] mt-2">{t("portal.desc")}</p>
           </div>
@@ -861,7 +861,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
             <div className="text-center py-10">
               <h3 className="text-sm font-bold text-[#1d1d1f] mb-2">{t("portal.title")}</h3>
               <p className="text-xs text-[#6e6e73] mb-4">{t("portal.desc")}</p>
-              <button onClick={() => window.location.href="/account"} className="inline-block bg-[#7c3aed] text-white text-xs font-semibold px-5 py-2.5 rounded-xl border-none cursor-pointer hover:bg-[#6d28d9] transition">{t("account.signin")}</button>
+              <button onClick={() => window.location.href="/account"} className="inline-block bg-[#1E3A5F] text-white text-xs font-semibold px-5 py-2.5 rounded-xl border-none cursor-pointer hover:bg-[#152A47] transition">{t("account.signin")}</button>
             </div>
           </div>
         </div>
@@ -875,12 +875,12 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-5">
             {TRUST_ITEMS.map((item, i) => (
-              <div key={i} className="group bg-[#f5f5f7] rounded-2xl border border-[#e8e8ed] overflow-hidden transition hover:border-[#7c3aed]/40 hover:shadow-md">
+              <div key={i} className="group bg-[#f5f5f7] rounded-2xl border border-[#e8e8ed] overflow-hidden transition hover:border-[#1E3A5F]/40 hover:shadow-md">
                 <div className="flex h-32 items-center justify-center bg-white border-b border-[#e8e8ed]">
                   {item.img ? (
                     <img src={item.img} alt={item.alt || item.title} loading="lazy" className="max-h-12 max-w-[130px] object-contain" />
                   ) : (
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl text-white" style={{ backgroundColor: item.bg || "#7c3aed" }}>
+                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl text-white" style={{ backgroundColor: item.bg || "#1E3A5F" }}>
                       <TrustIcon type={String(item.icon || "")} />
                     </div>
                   )}

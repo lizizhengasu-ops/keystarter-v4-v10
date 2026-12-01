@@ -43,7 +43,7 @@ export interface SPAProduct {
    regularPrice: apiItem.prices?.regular_price ? parseFloat(apiItem.prices.regular_price) / 100 : 0,
    description: apiItem.description || apiItem.short_description || local?.d || "",
    specs: local?.specs || DEFAULT_SPECS,
-   color: local?.c || "#7c3aed",
+   color: local?.c || "#1E3A5F",
    category: apiItem.categories?.[0]?.name || "",
    categorySlugs: (apiItem.categories || []).map((c: any) => c.slug).filter(Boolean),
    image: apiItem.images?.[0]?.src || "",
@@ -65,7 +65,7 @@ export interface SPAProduct {
    regularPrice: apiItem.regular_price ? parseFloat(apiItem.regular_price) / 100 : 0,
    description: apiItem.short_description || apiItem.description || local?.d || "",
      specs: local?.specs || DEFAULT_SPECS,
-     color: local?.c || "#7c3aed",
+     color: local?.c || "#1E3A5F",
      category: apiItem.categories?.[0]?.name || "",
      categorySlugs: (apiItem.categories || []).map((c: any) => c.slug).filter(Boolean),
      image: apiItem.images?.[0]?.src || "",
@@ -104,7 +104,7 @@ export async function fetchProducts(lang = "en", useV3 = false): Promise<SPAProd
        regularPrice: 0,
        description: p.d,
        specs: p.specs || DEFAULT_SPECS,
-       color: p.c || "#7c3aed",
+       color: p.c || "#1E3A5F",
      }));
    }
  }

@@ -66,7 +66,7 @@ export default function StorePage() {
 
   return (
     <div className="bg-[#f5f5f7] text-[#1d1d1f] antialiased">
-      <div className="bg-gradient-to-r from-[#7c3aed] via-[#6d28d9] to-[#6d28d9] text-white px-6 sm:px-12 py-20 text-center">
+      <div className="bg-[#1E3A5F] text-white px-6 sm:px-12 py-20 text-center">
         <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-4">{t("store.title")}</h1>
         <p className="text-lg font-light max-w-2xl mx-auto">Browse by category. Each card includes a genuine delivery guarantee for worry-free compliance.</p>
       </div>
@@ -152,9 +152,9 @@ export default function StorePage() {
                   {isSpecial && <CountdownTimer className="mb-3" />}
                   <div className="flex gap-2">
                     <button onClick={(e) => { e.stopPropagation(); addToCart(x.slug, x.name, x.price); }}
-                      className={"flex-1 border-2 text-xs font-semibold py-2 rounded-xl transition " + (isSpecial ? "border-[#c2410c] text-[#c2410c] hover:bg-orange-50" : "border-[#7c3aed] text-[#7c3aed] hover:bg-[#f5f3ff]")}>{t("product.add_to_cart")}</button>
+                      className={"flex-1 border-2 text-xs font-semibold py-2 rounded-xl transition " + (isSpecial ? "border-[#c2410c] text-[#c2410c] hover:bg-orange-50" : "border-[#1E3A5F] text-[#1E3A5F] hover:bg-[#f5f3ff]")}>{t("product.add_to_cart")}</button>
                     <button onClick={(e) => { e.stopPropagation(); buyNow(x.slug, x.name, x.price); }}
-                      className={"flex-1 text-white text-xs font-semibold py-2 rounded-xl transition " + (isSpecial ? "bg-[#c2410c] hover:bg-[#b03a09]" : "bg-[#7c3aed] hover:bg-[#6d28d9]")}>{t('product.buy_now', 'Buy Now')}</button>
+                      className={"flex-1 text-white text-xs font-semibold py-2 rounded-xl transition " + (isSpecial ? "bg-[#c2410c] hover:bg-[#b03a09]" : "bg-[#1E3A5F] hover:bg-[#152A47]")}>{t('product.buy_now', 'Buy Now')}</button>
                   </div>
                 </div>
               </div>

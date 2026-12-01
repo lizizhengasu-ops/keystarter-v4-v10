@@ -37,13 +37,13 @@ export default function BlackFriday(): React.ReactElement {
     <div className="min-h-screen bg-[#0b1020] text-white" data-testid="bf-page">
       <TrustBar />
       <header className="max-w-5xl mx-auto px-4 pt-12 pb-6 text-center">
-        <p className="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest bg-[#7c3aed] mb-5">
+        <p className="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest bg-[#1E3A5F] mb-5">
           Black Friday 2026 — Early Access
         </p>
         <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
           Genuine Microsoft keys,
           <br />
-          <span className="text-[#a78bfa]">Black Friday prices.</span>
+          <span className="text-[#B9C9E2]">Black Friday prices.</span>
         </h1>
         <p className="text-[#9ca3af] max-w-2xl mx-auto mb-6">
           Join the early-access list and get our Black Friday Windows &amp; Office key deals
@@ -60,7 +60,7 @@ export default function BlackFriday(): React.ReactElement {
             { v: c.mins, l: "mins" },
           ].map((x) => (
             <div key={x.l} className="bg-[#111827] rounded-xl py-4 border border-[#1f2937]">
-              <div className="text-2xl sm:text-3xl font-extrabold text-[#a78bfa]">{x.v}</div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-[#B9C9E2]">{x.v}</div>
               <div className="text-xs text-[#9ca3af] uppercase">{x.l}</div>
             </div>
           ))}
@@ -76,11 +76,11 @@ export default function BlackFriday(): React.ReactElement {
             <Link
               key={d.to}
               to={d.to}
-              className="block bg-[#111827] border border-[#1f2937] rounded-xl p-5 hover:border-[#7c3aed] transition"
+              className="block bg-[#111827] border border-[#1f2937] rounded-xl p-5 hover:border-[#1E3A5F] transition"
             >
               <div className="font-bold mb-1">{d.name}</div>
               <div className="text-sm text-[#9ca3af]">{d.blurb}</div>
-              <div className="text-[#a78bfa] text-sm font-semibold mt-3">View details →</div>
+              <div className="text-[#B9C9E2] text-sm font-semibold mt-3">View details →</div>
             </Link>
           ))}
         </div>
