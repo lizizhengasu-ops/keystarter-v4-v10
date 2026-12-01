@@ -20,7 +20,7 @@ export default function NavDrawer({ open, onClose, isHomepage }: NavDrawerProps)
   if (!open) return null;
 
   const links: { label: string; to: string; bf?: boolean }[] = [
-    { label: t("nav.black_friday", "🔥 Black Friday early access"), to: "/black-friday", bf: true },
+    { label: t("nav.black_friday", "Black Friday early access"), to: "/black-friday", bf: true },
     { label: t("nav.account", "My Account"), to: "/account" },
     { label: t("nav.store"), to: "/#store" },
     { label: isHomepage ? t("nav.enterprise", "Enterprise / B2B") : t("nav.enterprise_short", "Enterprise"), to: isHomepage ? "/#business" : "/b2b" },

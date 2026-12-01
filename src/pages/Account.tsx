@@ -186,7 +186,7 @@ const handleRegister = async (e: any) => {
 
                               <span className="text-yellow-600 font-medium">�?Pending</span>
 
-                            ) : <span className="text-[#6e6e73]">📦 Physical</span>}
+                            ) : <span className="text-[#6e6e73]">Physical</span>}
 
                           </td>
 

@@ -60,7 +60,7 @@ const PREMIUM_SKUS: any[] = [
   {id:'windows-10-home-official',category:'windows',title:'Windows 10 Home OEM Key Official',subtitle:'Official Microsoft order - screenshot delivery',price:39,originalPrice:139.00,tag:'Microsoft Official',type:'Microsoft Direct OEM',features:['Official Microsoft direct order','Delivery with order screenshot','Lifetime OEM activation'],icon:<WindowsIcon colorClass="text-[#00a4ef]" />},
   {id:'windows-11-pro',category:'windows',title:'Windows 11 Pro OEM Key',subtitle:'Special price - email delivery',price:18,originalPrice:199.00,tag:'Special Price',type:'OEM',features:['OEM license for 1 PC - lifetime activation','Email delivery','Official ISO downloads & updates'],icon:<WindowsIcon />},
   {id:'windows-10-pro',category:'windows',title:'Windows 10 Pro OEM Key',subtitle:'Special price - email delivery',price:18,originalPrice:149.00,tag:'Special Price',type:'OEM',features:['OEM license for 1 PC - lifetime activation','Email delivery','Official ISO downloads & updates'],icon:<WindowsIcon colorClass="text-[#7fba00]" />},
-  {id:'windows-11-home',category:'windows',title:'Windows 11 Home OEM Key',subtitle:'Special price - email delivery',price:13,originalPrice:139.00,tag:'Special Price',type:'OEM',features:['OEM license for 1 PC - home use','Email delivery','Seamless updates & support'],icon:<WindowsIcon colorClass="text-[#00a4ef]" />},
+  {id:'windows-11-home',category:'windows',title:'Windows 11 Home OEM Key',subtitle:'Special price - email delivery',price:13,originalPrice:139.00,tag:'Special Price',type:'OEM',features:['OEM license for 1 PC - home use','Email delivery','Free updates & support'],icon:<WindowsIcon colorClass="text-[#00a4ef]" />},
   {id:'windows-10-home',category:'windows',title:'Windows 10 Home OEM Key',subtitle:'Special price - email delivery',price:13,originalPrice:139.00,tag:'Special Price',type:'OEM',features:['OEM license for 1 PC - home use','Email delivery','Official updates & support'],icon:<WindowsIcon colorClass="text-[#00a4ef]" />},
   {id:'office-2019-pro-plus',category:'office',title:'Office 2019 Professional Plus',subtitle:'1 Device - lifetime license',price:48,originalPrice:439.00,tag:'Special Price',type:'Perpetual License',features:['Classic Office suite for 1 device','Word,Excel,PowerPoint,Outlook & more','Lifetime license, no subscription'],icon:<OfficeIcon />},
   {id:'office-2021-pro-plus',category:'office',title:'Office 2021 Professional Plus',subtitle:'1 Device - latest classic Office',price:58,originalPrice:439.00,tag:'Special Price',type:'Perpetual License',features:['Latest Office classic suite for 1 PC','Word,Excel,PowerPoint,Outlook & more','Lifetime license, no subscription'],icon:<OfficeIcon />},
@@ -269,7 +269,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
               <span className="font-semibold whitespace-nowrap">{heroPersona==="retail" ? t("home.offer.title") : t("home.enterprise.hero_title")}</span>
               <span className="hidden sm:inline text-white/80">{heroPersona==="retail" ? t("home.offer.desc") : t("home.enterprise.hero_desc")}</span>
               <button onClick={() => heroPersona==="retail" ? scrollToSection("special-offer") : window.location.href="/b2b#enterprise-b2b"} className="bg-white text-[#1E3A5F] text-xs font-bold px-4 py-1.5 rounded-full hover:bg-blue-50 transition flex-shrink-0">{heroPersona==="retail" ? t("home.offer.cta") : t("home.enterprise.hero_cta")}</button>
-              <a href="/black-friday" className="hidden lg:inline-flex items-center gap-1 bg-white text-[#1E3A5F] text-xs font-bold px-3.5 py-1.5 rounded-full hover:bg-blue-50 transition flex-shrink-0 whitespace-nowrap">🔥 Black Friday early access →</a>
+              <a href="/black-friday" className="hidden lg:inline-flex items-center gap-1 bg-white text-[#1E3A5F] text-xs font-bold px-3.5 py-1.5 rounded-full hover:bg-blue-50 transition flex-shrink-0 whitespace-nowrap">Black Friday early access →</a>
             </div>
             <button onClick={() => setShowOffer(false)} className="text-white/50 hover:text-white transition ml-2 flex-shrink-0" aria-label={t("home.offer.dismiss")}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -292,8 +292,8 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
         <div className="relative z-10 max-w-4xl px-4 mx-auto text-center">
           {/* Persona Tabs */}
           <div className="inline-flex bg-white/10 border border-white/20 p-1 rounded-full mb-8">
-            <button onClick={() => setHeroPersona("retail")} className={"px-5 py-2 text-xs font-bold rounded-full transition " + (heroPersona==="retail" ? "bg-[#1E3A5F] text-white" : "text-white/70 hover:text-white")}>{String.fromCodePoint(0x1F464)} {t("home.persona.retail")}</button>
-            <button onClick={() => setHeroPersona("enterprise")} className={"px-5 py-2 text-xs font-bold rounded-full transition " + (heroPersona==="enterprise" ? "bg-[#1E3A5F] text-white" : "text-white/70 hover:text-white")}>{String.fromCodePoint(0x1F3E2)} {t("home.persona.enterprise")}</button>
+            <button onClick={() => setHeroPersona("retail")} className={"px-5 py-2 text-xs font-bold rounded-full transition " + (heroPersona==="retail" ? "bg-[#1E3A5F] text-white" : "text-white/70 hover:text-white")}><svg className="w-3.5 h-3.5 inline-block -mt-0.5 mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>{t("home.persona.retail")}</button>
+            <button onClick={() => setHeroPersona("enterprise")} className={"px-5 py-2 text-xs font-bold rounded-full transition " + (heroPersona==="enterprise" ? "bg-[#1E3A5F] text-white" : "text-white/70 hover:text-white")}><svg className="w-3.5 h-3.5 inline-block -mt-0.5 mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>{t("home.persona.enterprise")}</button>
           </div>
 
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide mb-4 bg-white text-[#1E3A5F] border border-[#d1d5db]">
@@ -308,7 +308,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-12">
-            <button onClick={() => scrollToSection(heroPersona==="retail" ? "special-offer" : "business")} className="w-full sm:w-auto inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold bg-[#1E3A5F] text-white hover:bg-[#152A47] transition shadow-lg shadow-purple-500/10 text-center">
+            <button onClick={() => scrollToSection(heroPersona==="retail" ? "special-offer" : "business")} className="w-full sm:w-auto inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold bg-[#1E3A5F] text-white hover:bg-[#152A47] transition shadow-lg shadow-[#1E3A5F]/10 text-center">
               {heroPersona==="retail" ? t("hero.cta") : t("home.enterprise.compliance_btn")}
             </button>
             <button onClick={() => window.location.href="/b2b#enterprise-b2b"} className="w-full sm:w-auto inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold bg-white/10 text-white border border-white/20 hover:bg-white/20 transition text-center">
@@ -554,7 +554,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <span className={`text-[11px] font-bold tracking-wide uppercase px-2.5 py-1 rounded border ${SPECIAL_OFFER_IDS.includes(sku.id)?"bg-orange-50 text-orange-600 border-orange-200":"bg-green-50 text-green-700 border-green-200"}`}>
-                      ⚡ {String(t('home.sku.'+sku.id.replace(/-/g,'')+'.tag', sku.tag))}
+                      {String(t('home.sku.'+sku.id.replace(/-/g,'')+'.tag', sku.tag))}
                     </span>
                     <span className="text-xs text-[#6e6e73]">{String(t('home.sku.'+sku.id.replace(/-/g,'')+'.type', sku.type))}</span>
                   </div>
@@ -630,14 +630,14 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
 
               <div className="space-y-4">
                 <div className="flex space-x-4 v5-card-light bg-white/5 p-4 rounded-xl border border-white/10 hover:border-blue-500/40 transition duration-300">
-                  <div className="text-[#1E3A5F] text-xl pt-0.5">🛡️</div>
+                  <div className="w-8 h-8 rounded-lg bg-[#1E3A5F]/10 flex items-center justify-center shrink-0"><svg className="w-4 h-4 text-[#1E3A5F]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
                   <div>
                     <h3 className="text-sm font-semibold">{t("home.enterprise.compliance_verified_label")}</h3>
                     <p className="text-xs text-[#6e6e73] mt-1">{t("home.compare.enterprise_desc")}</p>
                   </div>
                 </div>
                 <div className="flex space-x-4 v5-card-light bg-white/5 p-4 rounded-xl border border-white/10 hover:border-blue-500/40 transition duration-300">
-                  <div className="text-[#34c759] text-xl pt-0.5">💰</div>
+                  <div className="w-8 h-8 rounded-lg bg-[#1E3A5F]/10 flex items-center justify-center shrink-0"><svg className="w-4 h-4 text-[#1E3A5F]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div>
                   <div>
                     <h3 className="text-sm font-semibold">{t("home.enterprise.volume_pricing_title")}</h3>
                     <p className="text-xs text-[#6e6e73] mt-1">{t("home.enterprise.compliance_flexible")}</p>
@@ -698,7 +698,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                     Get Quote by WhatsApp
                   </button>
                 </div>
-                <p className="text-[10px] text-center text-[#6e6e73] mt-3">🔒 Your privacy is protected by GDPR and Chinese data protection laws. Never shared with third parties.</p>
+                <p className="text-[10px] text-center text-[#6e6e73] mt-3">Your privacy is protected by GDPR and Chinese data protection laws. Never shared with third parties.</p>
               </form>
             </div>
 
@@ -769,19 +769,19 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
             <div className="bg-white v5-card-light rounded-2xl border border-[#e8e8ed] p-6">
-              <div className="text-3xl mb-4">🔑</div>
+              <div className="w-8 h-8 rounded-lg bg-[#1E3A5F]/10 flex items-center justify-center mb-4"><svg className="w-4 h-4 text-[#1E3A5F]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></div>
               <h3 className="text-base font-bold mb-2">{t("home.support.activation_faq")}</h3>
               <p className="text-xs text-[#6e6e73] leading-relaxed mb-4">{t("home.support.activation_guide")}</p>
               <button onClick={() => scrollToSection('portal')} className="text-xs font-semibold text-[#1E3A5F] hover:underline focus:outline-none text-left">Go to User Portal{' > '}</button>
             </div>
             <div className="bg-white v5-card-light rounded-2xl border border-[#e8e8ed] p-6">
-              <div className="text-3xl mb-4">📦</div>
+              <div className="w-8 h-8 rounded-lg bg-[#1E3A5F]/10 flex items-center justify-center mb-4"><svg className="w-4 h-4 text-[#1E3A5F]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M16.5 9.4L7.55 4.24"/><path strokeLinecap="round" strokeLinejoin="round" d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
               <h3 className="text-base font-bold mb-2">{t("support.download_title")}</h3>
               <p className="text-xs text-[#6e6e73] leading-relaxed mb-4">{t("support.download_desc")}</p>
               <a href="https://setup.office.com" target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-[#1E3A5F] hover:underline">{t("home.support.activation_link")}{' > '}</a>
             </div>
             <div className="bg-white v5-card-light rounded-2xl border border-[#e8e8ed] p-6">
-              <div className="text-3xl mb-4">📡</div>
+              <div className="w-8 h-8 rounded-lg bg-[#1E3A5F]/10 flex items-center justify-center mb-4"><svg className="w-4 h-4 text-[#1E3A5F]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div>
               <h3 className="text-base font-bold mb-2">{t("support.server_title")}</h3>
               <p className="text-xs text-[#6e6e73] leading-relaxed mb-4">{t("support.server_desc")}</p>
               <button onClick={() => window.open("https://wa.me/" + SITE.whatsappNumber + "?text=" + encodeURIComponent("Hello KeyStarter, I need help with my license."), "_blank")} className="text-xs font-semibold text-[#1E3A5F] hover:underline text-left focus:outline-none">{t("home.support.contact_expert")} &gt;</button>
@@ -790,7 +790,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
 
           {/* Interactive Collapsible FAQ */}
           <div className="max-w-3xl mx-auto bg-white rounded-2xl border border-[#e8e8ed] p-8">
-            <h3 className="text-lg font-bold mb-6 text-center text-[#1d1d1f]">🤔 Your Top Concerns About Genuine Software, Answered</h3>
+            <h3 className="text-lg font-bold mb-6 text-center text-[#1d1d1f]">Your Top Concerns About Genuine Software, Answered</h3>
             
             <div className="space-y-4 divide-y divide-[#f5f5f7]">
               
