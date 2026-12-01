@@ -1,4 +1,10 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+
+/* de-AI: scan live source only — auto-detection also picks up stale
+   .bak snapshots, .mimosa hook-state copies and preview explorations,
+   which re-inject dead purple utilities into the bundle. */
+@source "./**/*.{html,js,ts,jsx,tsx,css,json}";
+@source "../index.html";
 
 :root {
   --v4-blue: #1E3A5F;
