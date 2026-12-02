@@ -33,8 +33,10 @@ const ENTRIES = [
   { to: "/blog/how-to-download-windows-10-iso-official", label: "Still on Windows 10?", sub: "ISO + ESU options" },
 ];
 
-export default function BFHomeModule(): React.ReactElement {
+export default function BFHomeModule(): React.ReactElement | null {
   const c = useCountdown();
+  // Promo ended 2026-11-30: hide the module instead of showing a 0/0/0 countdown.
+  if (Date.now() > BF_END) return null;
   return (
     <section
       aria-label="Black Friday deals"
