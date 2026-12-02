@@ -123,7 +123,7 @@ section, footer {
   /* F-1: article body — comparison tables scroll instead of being cut off;
      long tokens (code, registry paths, version numbers) wrap instead of clipping;
      flex rows (author byline, stat boxes) wrap instead of overflowing. */
-  .article-body table { display: block; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+  .article-body table { display: block; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; overflow-wrap: normal; }
   .article-body pre { overflow-x: auto; max-width: 100%; }
   .article-body { overflow-wrap: anywhere; }
   .article-body div[style*="display:flex"] { flex-wrap: wrap; }
