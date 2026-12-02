@@ -124,6 +124,15 @@ section, footer {
      long tokens (code, registry paths, version numbers) wrap instead of clipping;
      flex rows (author byline, stat boxes) wrap instead of overflowing. */
   .article-body table { display: block; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; overflow-wrap: normal; }
+  /* F-1b: balance comparison tables on mobile (2026-12-02, Tony: "不平衡").
+     Measured on staging (390px): columns were 99/124/104/133 — the "Check price"
+     button column was widest while "Why it stands out" wrapped to 3 lines and
+     its header cell was empty. Cell padding/button padding are inline styles,
+     so the overrides need !important. */
+  .article-body table th, .article-body table td { padding: 0.6rem 0.5rem !important; }
+  .article-body tr[style*="linear-gradient"] th { white-space: nowrap; }
+  .article-body tr[style*="linear-gradient"] th:empty::after { content: "Price"; }
+  .article-body table td a[style*="inline-block"] { padding: 0.35rem 0.55rem !important; font-size: 0.75rem !important; }
   .article-body pre { overflow-x: auto; max-width: 100%; }
   .article-body { overflow-wrap: anywhere; }
   .article-body div[style*="display:flex"] { flex-wrap: wrap; }
