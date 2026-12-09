@@ -44,9 +44,11 @@ export default function BlogPage() {
   // scripts/seo/generate-seo-data.mjs. Any failure, timeout, or empty
   // result silently keeps the static list; the page never blanks.
   useEffect(() => {
-    const signal = AbortSignal.timeout(5000);
     (async () => {
       try {
+        // Inside try: on a browser without AbortSignal.timeout this throws
+        // and is caught below, leaving the static list in place.
+        const signal = AbortSignal.timeout(5000);
         const FIELDS = "id,slug,title,excerpt,date,featured_media";
         const base = api(
           "/wp-json/wp/v2/posts?per_page=100&status=publish&orderby=date&order=desc&_fields=" +
