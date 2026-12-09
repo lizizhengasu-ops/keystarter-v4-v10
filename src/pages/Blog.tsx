@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { stripTags } from "../utils/html";
@@ -33,10 +33,72 @@ function coverOf(p: Post): string | undefined {
 
 export default function BlogPage() {
   const { t } = useTranslation();
-  const [posts] = useState<Post[]>(STATIC_POSTS);
+  const [posts, setPosts] = useState<Post[]>(STATIC_POSTS);
   const [query, setQuery] = useState("");
   const [email, setEmail] = useState("");
   const [newsStatus, setNewsStatus] = useState("");
+
+  // /blog list freshness (2026-12-09): the bundled catalog is the initial
+  // paint and the fallback — the posts API refreshes it on mount so new
+  // articles appear without a rebuild. Pagination + cover pick mirror
+  // scripts/seo/generate-seo-data.mjs. Any failure, timeout, or empty
+  // result silently keeps the static list; the page never blanks.
+  useEffect(() => {
+    const signal = AbortSignal.timeout(5000);
+    (async () => {
+      try {
+        const FIELDS = "id,slug,title,excerpt,date,featured_media";
+        const base = api(
+          "/wp-json/wp/v2/posts?per_page=100&status=publish&orderby=date&order=desc&_fields=" +
+            FIELDS
+        );
+        const all: any[] = [];
+        for (let page = 1; page <= 5; page++) {
+          const res = await fetch(base + "&page=" + page, { signal });
+          if (!res.ok) break;
+          const items = await res.json();
+          if (!Array.isArray(items) || items.length === 0) break;
+          all.push(...items);
+          if (items.length < 100) break;
+        }
+        if (!all.length) return;
+        // Card-size covers, same pick as generate-seo-data.mjs; fall back to
+        // the static catalog's cover for posts the media batch does not cover.
+        const staticCover = new Map(STATIC_POSTS.map((p) => [p.slug, p.cover]));
+        const ids = [...new Set(all.map((p) => p.featured_media).filter(Boolean))];
+        const covers = new Map<number, string>();
+        if (ids.length) {
+          const mres = await fetch(
+            api(
+              "/wp-json/wp/v2/media?per_page=100&include=" +
+                ids.join(",") +
+                "&_fields=id,source_url,media_details"
+            ),
+            { signal }
+          );
+          if (mres.ok) {
+            for (const m of await mres.json()) {
+              const sizes = m.media_details?.sizes || {};
+              const pick =
+                sizes.medium_large?.source_url || sizes.large?.source_url || m.source_url;
+              if (pick) covers.set(m.id, pick);
+            }
+          }
+        }
+        const fresh: Post[] = all.map((p) => ({
+          id: p.id,
+          title: { rendered: p.title?.rendered || p.slug },
+          excerpt: { rendered: p.excerpt?.rendered || "" },
+          slug: p.slug,
+          date: p.date,
+          cover: covers.get(p.featured_media) || staticCover.get(p.slug),
+        }));
+        if (fresh.length) setPosts(fresh);
+      } catch {
+        // Silent fallback to the static list.
+      }
+    })();
+  }, []);
 
   const subscribe = (e: any) => {
     e.preventDefault();
