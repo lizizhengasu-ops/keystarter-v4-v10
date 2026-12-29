@@ -54,6 +54,7 @@ export function TerminalB2b() {
           </ul>
           <div className="cta">
             <a className="btn btn-amber btn-lg" href="#quote">Get a Free Custom Quote</a>
+            <a className="btn btn-ghost btn-lg" href="/resellers">Buying to resell? Reseller Programme</a>
             <a className="btn btn-ghost btn-lg" href={"mailto:" + SITE.supportEmail}>Email {SITE.supportEmail}</a>
             <a className="btn btn-ghost btn-lg" href={"https://wa.me/" + SITE.whatsappNumber} target="_blank" rel="noopener">Get Quote by WhatsApp</a>
           </div>

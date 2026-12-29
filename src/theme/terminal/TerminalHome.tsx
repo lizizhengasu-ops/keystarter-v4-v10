@@ -218,7 +218,8 @@ export default function TerminalHome() {
             <span className="eyebrow">Enterprise compliance</span>
             <h2 className="h2">Compliance &amp; SAM audit support</h2>
             <p>Clean invoices, licensing documentation and audit-ready records for enterprise estates.</p>
-            <Link className="btn btn-accent" to="/b2b">Talk to the B2B team</Link>
+            <Link className="btn btn-accent" to="/b2b">Talk to the B2B team</Link>{" "}
+            <Link className="btn btn-ghost" to="/resellers">Resell with us</Link>
           </div>
           {quoteSent ? (
             <div className="b2b-quick"><h3>Request received</h3><p className="muted">Our B2B team will reply within one business day.</p></div>

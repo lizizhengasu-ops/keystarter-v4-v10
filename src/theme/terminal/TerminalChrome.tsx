@@ -9,6 +9,7 @@ const NAV = [
   { t: "Products", to: "/products" },
   { t: "Compare", to: "/products#compare" },
   { t: "Enterprise", to: "/b2b" },
+  { t: "Resellers", to: "/resellers" },
   { t: "Support", to: "/support" },
   { t: "Blog", to: "/blog" },
 ];
@@ -102,6 +103,7 @@ export function TerminalFooter() {
           <Link to="/products">Office</Link>
           <Link to="/products">Server / SQL</Link>
           <Link to="/b2b">Enterprise / B2B</Link>
+          <Link to="/resellers">Resellers</Link>
         </div>
         <div>
           <h4>Support</h4>
@@ -114,6 +116,7 @@ export function TerminalFooter() {
         <div>
           <h4>Company</h4>
           <Link to="/about">About</Link>
+          <Link to="/resellers">Reseller Programme</Link>
           <Link to="/licensing">Licensing</Link>
           <Link to="/blog">Blog</Link>
           <Link to="/privacy">Privacy</Link>

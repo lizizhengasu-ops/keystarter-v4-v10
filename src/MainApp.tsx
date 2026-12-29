@@ -12,6 +12,7 @@ const StorePage = lazy(() => import("./pages/Store"));
 const ProductPage = lazy(() => import("./pages/Product"));
 const SupportPage = lazy(() => import("./pages/Support"));
 const B2bPage = lazy(() => import("./pages/B2b"));
+const ResellersPage = lazy(() => import("./pages/Resellers"));
 const BlogPage = lazy(() => import("./pages/Blog"));
 const BlogArticlePage = lazy(() => import("./pages/BlogArticle"));
 import AnimInit from "./animations";
@@ -140,6 +141,7 @@ function Layout({ children }: { children: any }) {
                 <Link to="/products" className="hover:text-[#1E3A5F] transition-colors">{t("nav.products", "Products")}</Link>
                 <a href="/#store" className="hover:text-[#1E3A5F] transition-colors">{t("nav.store")}</a>
                 <a href="/#business" aria-label="Enterprise B2B licensing section" className="hover:text-[#1E3A5F] transition-colors">{t("nav.enterprise")}</a>
+                <Link to="/resellers" className="hover:text-[#1E3A5F] transition-colors">{t("nav.resellers", "Resellers")}</Link>
                 <a href="/#compare" className="hover:text-[#1E3A5F] transition-colors">{t("nav.compare")}</a>
                 <a href="/#support" className="hover:text-[#1E3A5F] transition-colors">{t("nav.support")}</a>
                 <a href="/#portal" className="hover:text-[#1E3A5F] transition-colors">{t("nav.portal")}</a>
@@ -149,6 +151,7 @@ function Layout({ children }: { children: any }) {
               <>
                 <Link to="/products" className="hover:text-[#1E3A5F] transition-colors">{t("nav.products", "Products")}</Link>
                 <Link to="/b2b" className="hover:text-[#1E3A5F] transition-colors">{t("nav.enterprise")}</Link>
+                <Link to="/resellers" className="hover:text-[#1E3A5F] transition-colors">{t("nav.resellers", "Resellers")}</Link>
                <Link to="/support" className="hover:text-[#1E3A5F] transition-colors">{t("nav.support")}</Link>
                 <Link to="/blog" className="hover:text-[#1E3A5F] transition-colors">Blog</Link>
 </>
@@ -199,6 +202,7 @@ function Layout({ children }: { children: any }) {
               <Link to="/products" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Products</Link>
               <a href="/#store" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("nav.store")}</a>
               <Link to="/b2b" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("nav.enterprise")}</Link>
+              <Link to="/resellers" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("nav.resellers", "Resellers")}</Link>
             </div>
           </div>
           <div>
@@ -216,6 +220,7 @@ function Layout({ children }: { children: any }) {
               <Link to="/blog" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("nav.blog")}</Link>
               <Link to="/links" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Quick Links</Link>
               <Link to="/about" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.about")}</Link>
+              <Link to="/resellers" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Reseller Programme</Link>
               <Link to="/contact" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.contact")}</Link>
             </div>
           </div>
@@ -311,6 +316,7 @@ export default function App() {
             <Route path="/account" element={<AccountPage />} />
             <Route path="/support" element={KS_TERMINAL ? <TerminalSupportPage /> : <SupportPage />} />
             <Route path="/b2b" element={KS_TERMINAL ? <TerminalB2bPage /> : <B2bPage />} />
+            <Route path="/resellers" element={<ResellersPage />} />
             <Route path="/blog" element={KS_TERMINAL ? <TerminalBlogPage /> : <BlogPage />} />
             <Route path="/blog/:slug" element={<BlogArticlePage />} />
             <Route path="/faq" element={KS_TERMINAL ? <TerminalFaqPage /> : <FaqPage />} />

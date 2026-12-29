@@ -117,6 +117,7 @@ export default function B2bPage() {
         <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-4">{t("b2b.title")}</h1>
         <p className="text-lg font-light max-w-2xl mx-auto mb-8">{t("b2b.desc")}</p>
         <a href="#quote-form" className="inline-block bg-white text-[#152A47] px-8 py-3 rounded-xl font-semibold text-sm no-underline hover:bg-gray-100 transition">{t("b2b.contact")}</a>
+        <p className="text-sm font-light mt-6">Buying to resell? <a href="/resellers" className="text-white font-semibold underline underline-offset-4 hover:text-[#B9C9E2]">See our Reseller Programme — trade pricing after approval</a></p>
       </div>
       <section aria-labelledby="b2b-qa-heading" className="bg-white border-b border-[#e8e8ed]">
         <div className="max-w-3xl mx-auto px-6 py-10">
@@ -331,7 +332,7 @@ export default function B2bPage() {
           {/* 2026-10-26 (E20): /compare/<slug> variants of these two pages never
               existed (worker COMPARE_PAGES has no such entries, edge 404s); the
               live pages are the /blog/ counterparts. Links fixed to /blog/. */}
-          More licensing guides: <a href="/blog/windows-server-2025-vs-2022" className="text-[#1E3A5F] hover:underline">Windows Server 2025 vs 2022</a> · <a href="/blog/office-2021-vs-microsoft-365" className="text-[#1E3A5F] hover:underline">Office 2021 vs Microsoft 365</a> · <a href="/support" className="text-[#1E3A5F] hover:underline">activation &amp; support center</a>
+          Buying to resell rather than deploy? <a href="/resellers" className="text-[#1E3A5F] hover:underline">Reseller Programme &amp; trade pricing</a> · More licensing guides: <a href="/blog/windows-server-2025-vs-2022" className="text-[#1E3A5F] hover:underline">Windows Server 2025 vs 2022</a> · <a href="/blog/office-2021-vs-microsoft-365" className="text-[#1E3A5F] hover:underline">Office 2021 vs Microsoft 365</a> · <a href="/support" className="text-[#1E3A5F] hover:underline">activation &amp; support center</a>
         </p>
       </section>
     </div>

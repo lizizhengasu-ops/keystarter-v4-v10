@@ -64,3 +64,14 @@ export const B2B_FAQS: FAQItem[] = [
   {q:"Can these licenses be used for client and customer deployments?", a:"Yes, for the scenarios each license type supports: MSPs and IT teams use OEM and retail keys to provision machines they administer — new builds, refurbs and fixed-function devices — where an OEM key binds to the first machine it activates on. For estates where licenses must move between machines frequently, retail or volume paths fit better. Describe your fleet in the quote form and we recommend the right option per seat."},
   {q:"What compliance documentation comes with a B2B order?", a:"Every business order includes an official invoice and a key delivery record, plus documentation for your licensing records, and our team can help with documentation questions about your order."}
 ];
+
+// Reseller programme FAQ (2026-12-29). No public discount/commission figures:
+// trade pricing is confirmed after approval, per product line and volume.
+export const RESELLER_FAQS: FAQItem[] = [
+  {q:"How do I get reseller (trade) pricing?", a:"Apply with your company details, country, website or sales channel and expected monthly volume. Applications are reviewed individually, and approved resellers receive a wholesale price list for the product lines and volumes they applied for. We reply within one business day."},
+  {q:"Is there a minimum order or monthly volume?", a:"There is no published minimum to apply. Volume pricing starts from 5 keys, and your expected monthly volume is part of how trade pricing is quoted — tell us your realistic volume and we price against it."},
+  {q:"How fast are keys delivered to resellers?", a:"Keys are delivered by email, typically within 10 minutes for standard orders after payment is confirmed. Bulk orders can be supplied as a formatted key list with CSV export for automated provisioning."},
+  {q:"Do reseller orders include an invoice?", a:"Yes. Every order includes an official invoice and a key delivery record for your licensing and accounting files. PO-based purchasing is supported, and wire transfer is available for larger orders."},
+  {q:"What happens if a key fails to activate for my customer?", a:"Our standard policy applies: keys that fail to activate through no fault of the buyer are replaced free of charge or refunded within 14 days. Activation guides and our support team are available for escalation."},
+  {q:"Can I set my own resale prices?", a:"Yes — approved resellers buy at trade pricing and sell at prices they set for their market. Licences must be resold in line with Microsoft's licence terms for each product, and you must present yourself accurately as an independent reseller, not as Microsoft or a Microsoft authorized distributor."}
+];

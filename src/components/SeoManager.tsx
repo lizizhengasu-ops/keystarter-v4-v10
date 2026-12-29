@@ -5,7 +5,7 @@ import { DEFAULT_OG_IMAGE, PRODUCT_OG_IMAGES } from "../data/product-og-images";
 import { BLOG_ARTICLES } from "../data/blog-articles";
 import { EDGE_PRODUCT_META, EDGE_BLOG_INDEX, EDGE_PRODUCTS_INDEX } from "../data/seo-edge";
 import { SITE as SITE_CONFIG } from "../site-config";
-import { SITE_FAQS, B2B_FAQS, GENERIC_FAQS, FAQ_BY_SERIES } from "../data/faq";
+import { SITE_FAQS, B2B_FAQS, RESELLER_FAQS, GENERIC_FAQS, FAQ_BY_SERIES } from "../data/faq";
 import { HOME_FAQS } from "../data/home-faqs";
 import { CONTENT_UPDATED } from "../data/content-meta";
 import { FAQ_SERIES_MAP } from "../data/product-comparison";
@@ -73,6 +73,11 @@ const ROUTE_META: Record<string, PageMeta> = {
     title: "Volume Licensing for Business | KeyStarter",
     description:
       "Buy Microsoft license keys in volume: genuine Windows, Office, IoT and Server keys for teams of 5 to 5,000+, custom quotes in 24h and VAT invoices.",
+  },
+  "/resellers": {
+    title: "Become a Reseller | Wholesale Microsoft Licence Keys — KeyStarter",
+    description:
+      "Resell genuine Windows, Office, Server and IoT licence keys with trade pricing confirmed after approval, bulk CSV delivery, official invoices and activation support.",
   },
   "/about": {
     title: "About KeyStarter",
@@ -444,6 +449,26 @@ export default function SeoManager() {
         breadcrumbNode(`${SITE}/b2b#breadcrumb`, [
           { name: "Home", url: `${SITE}/` },
           { name: "Business / B2B Licensing", url: `${SITE}/b2b` },
+        ]),
+      ];
+    } else if (path === "/resellers") {
+      jsonLd = [
+        {
+          "@type": "Service",
+          "@id": `${SITE}/resellers#service`,
+          name: "KeyStarter Reseller Programme",
+          serviceType: "Wholesale Microsoft licence key supply for resellers",
+          description:
+            "Trade pricing for approved resellers across Windows, Office, Server, SQL and IoT licence keys: bulk orders from 5 to 5,000+ seats, email and CSV delivery, official invoices and 14-day refund or replacement. Pricing confirmed after application review.",
+          provider: { "@id": ORG_ID },
+          areaServed: "Worldwide",
+          url: `${SITE}/resellers`,
+          dateModified: CONTENT_UPDATED,
+        },
+        faqNode(`${SITE}/resellers#faq`, RESELLER_FAQS, CONTENT_UPDATED),
+        breadcrumbNode(`${SITE}/resellers#breadcrumb`, [
+          { name: "Home", url: `${SITE}/` },
+          { name: "Reseller Programme", url: `${SITE}/resellers` },
         ]),
       ];
     } else if (path === "/faq") {

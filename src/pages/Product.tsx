@@ -378,6 +378,7 @@ const [reviews, setReviews] = useState([]);
               <div className="text-xs text-[#1E3A5F]">Verified keys</div>
             </div>
             <a href="#product-faq" className="col-span-2 min-h-[44px] flex items-center justify-center text-xs font-semibold text-[#1E3A5F] border border-[#1E3A5F]/30 rounded-lg hover:bg-[#E8EEF5] transition">FAQ &amp; Help</a>
+            <p className="col-span-2 text-center text-xs text-[#6e6e73] pt-1">Trade &amp; reseller pricing available — <a href="/resellers" className="text-[#1E3A5F] font-semibold hover:underline">apply as a reseller</a></p>
           </div>
         </div>
       </div>

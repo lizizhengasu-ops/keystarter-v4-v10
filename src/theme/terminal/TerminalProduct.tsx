@@ -110,6 +110,7 @@ export default function TerminalProduct() {
               <span className="pay-badge kst-pay-badge">PAYPAL</span>
               <span className="pay-badge kst-pay-badge">AMEX</span>
             </div>
+            <p className="pdp-msg kst-pdp-msg">Trade &amp; reseller pricing available — <Link to="/resellers">apply as a reseller</Link></p>
 
             <div className="pdp-trust kst-pdp-trust">
               <div className="item kst-item">

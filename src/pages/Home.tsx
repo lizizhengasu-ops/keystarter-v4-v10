@@ -627,6 +627,10 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
               <p className="text-sm text-[#6e6e73] leading-relaxed mb-8">
                 Microsoft SAM Audits reward clean procurement records. We supply genuine keys with tiered volume pricing, and every order comes with invoices and delivery records for your licensing files.
               </p>
+              <p className="text-sm leading-relaxed mb-8">
+                <a href="/resellers" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold bg-[#1E3A5F] text-white hover:bg-[#152A47] transition no-underline">Resell with us — apply for trade pricing →</a>
+                <span className="block text-xs text-[#6e6e73] mt-3">IT providers, computer stores and integrators: wholesale pricing confirmed after approval.</span>
+              </p>
 
               <div className="space-y-4">
                 <div className="flex space-x-4 v5-card-light bg-white/5 p-4 rounded-xl border border-white/10 hover:border-blue-500/40 transition duration-300">
