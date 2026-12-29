@@ -7,7 +7,7 @@ import { api } from "../site-config";
 import { products } from "../data/products";
 import { useCart } from "../data/CartContext";
 import { PRODUCT_DETAILS } from "../data/product-details";
-import { PRODUCT_SEO_SECTIONS, SEO_H1_OVERRIDES } from "../data/product-seo-sections";
+import { PRODUCT_SEO_SECTIONS, SEO_H1_OVERRIDES, PRODUCT_FIT_NOTES } from "../data/product-seo-sections";
 import { PRODUCT_IMAGES } from "../data/product-images";
 import { GENERIC_FAQS, FAQ_BY_SERIES } from "../data/faq";
 import { COMPARISON_GROUPS, COMPARISON_MAP, FAQ_SERIES_MAP } from "../data/product-comparison";
@@ -79,11 +79,11 @@ const GUIDE_FAMILY: { match: (slug: string) => boolean; guides: { href: string; 
     match: (s) => /^windows-1[01]-(pro|home)(-official)?$/.test(s),
     guides: [
       { href: "/blog/windows-11-pro-key-buying-guide-2026", title: "How to Buy a Windows 11 Pro Key in 2026", desc: "Prices, risks and how to spot a safe seller" },
-      { href: "/blog/how-to-activate-windows-11", title: "How to Activate Windows 11", desc: "Step-by-step activation with a product key" },
+      { href: "/guide/activate-windows-11", title: "How to Activate Windows 11", desc: "Step-by-step activation with a product key" },
       { href: "/blog/windows-11-pro-vs-home-which-one-do-you-need", title: "Windows 11 Pro vs Home", desc: "Which edition fits your PC" },
       { href: "/compare/windows-11-pro-vs-home", title: "Pro vs Home Comparison Table", desc: "Feature-by-feature breakdown" },
       { href: "/blog/best-windows-license-buying-guide-2026", title: "Best Windows License Buying Guide", desc: "OEM, retail and volume licensing explained" },
-      { href: "/guide/activate-windows-error-codes", title: "Windows Activation Error Codes", desc: "Fixes for 0xC004F074 and other codes" },
+      { href: "/blog/windows-activation-failure-causes-fixes", title: "Windows Activation Error Codes", desc: "Fixes for 0xC004F074 and other codes" },
     ],
   },
   {
@@ -108,11 +108,11 @@ const GUIDE_FAMILY: { match: (slug: string) => boolean; guides: { href: string; 
     match: (s) => /^office-/.test(s),
     guides: [
       { href: "/guide/activate-office-troubleshooting", title: "Office Activation Troubleshooting", desc: "Fix unlicensed-product banners" },
-      { href: "/blog/office-2026-vs-microsoft-365", title: "Office 2026 vs Microsoft 365", desc: "One-time license or subscription" },
-      { href: "/guide/activate-office-2021", title: "Activate Office 2021 Pro Plus", desc: "Step-by-step 2021 activation guide" },
-      { href: "/guide/activate-windows-error-codes", title: "Activation Error Code Fixes", desc: "0xC004F074 and common Office errors" },
-      { href: "/blog/how-to-install-office-2026", title: "How to Install Office 2026", desc: "Download and setup walkthrough" },
-      { href: "/guide/digital-license-vs-product-key", title: "Digital License vs Product Key", desc: "How each activation method works" },
+      { href: "/blog/office-2024-vs-microsoft-365", title: "Office 2024 vs Microsoft 365", desc: "One-time license or subscription" },
+      { href: "/blog/how-to-activate-office-2021-phone", title: "Activate Office 2021 Pro Plus", desc: "Step-by-step 2021 activation guide" },
+      { href: "/blog/windows-activation-failure-causes-fixes", title: "Activation Error Code Fixes", desc: "0xC004F074 and common Office errors" },
+      { href: "/blog/how-to-install-office-2024", title: "How to Install Office 2024", desc: "Download and setup walkthrough" },
+      { href: "/blog/digital-license-vs-product-key", title: "Digital License vs Product Key", desc: "How each activation method works" },
     ],
   },
 ];
@@ -448,7 +448,7 @@ const [reviews, setReviews] = useState([]);
       {displayProduct && (
         <QuickAnswer>
           <p>
-            <strong>{displayProduct.name} is a genuine {displayProduct.specs?.type || "Microsoft"} license delivered by email, typically within 10 minutes of purchase.</strong> The key activates {displayProduct.specs?.activation === "Digital License" ? "via digital license" : displayProduct.specs?.activation} on {displayProduct.specs?.platform || "your device"}, includes lifetime support, and is covered by our activation guarantee: if the key fails to activate through no fault of yours, we replace it free of charge or refund you within 14 days. Buying for a team? <a href="/b2b" className="text-[#1E3A5F] hover:underline">Request a volume quote</a> — 5+ keys qualify for tiered pricing with VAT invoices.
+            <strong>{displayProduct.name} is a genuine {displayProduct.specs?.type || "Microsoft"} license delivered by email, typically within 10 minutes of purchase.</strong> {slug ? PRODUCT_FIT_NOTES[slug] : ""} The key activates {displayProduct.specs?.activation === "Digital License" ? "via digital license" : displayProduct.specs?.activation} on {displayProduct.specs?.platform || "your device"}, includes lifetime support, and is covered by our activation guarantee: if the key fails to activate through no fault of yours, we replace it free of charge or refund you within 14 days. Buying for a team? <a href="/b2b" className="text-[#1E3A5F] hover:underline">Request a volume quote</a> — 5+ keys qualify for tiered pricing with VAT invoices.
           </p>
         </QuickAnswer>
       )}

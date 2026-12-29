@@ -40,7 +40,7 @@ async function fetchPosts() {
   const out = [];
   let page = 1;
   while (page <= 5) {
-    const res = await fetch(API + "&page=" + page, { headers: { "User-Agent": "Mozilla/5.0 (KeyStarter SEO build script)" } });
+    const res = await fetch(API + "&page=" + page + "&kscb=" + Date.now(), { headers: { "User-Agent": "Mozilla/5.0 (KeyStarter SEO build script)" } }); // cache-bust: per-UA REST cache, CF purge does not clear it
     if (!res.ok) {
       // WP returns 400 (rest_post_invalid_page_number) when the next page does
       // not exist - hit at exact 100-post multiples (post #100 boundary hit,

@@ -24,7 +24,7 @@ PRODUCT_DETAILS['testms'] = {
 };
 
 PRODUCT_DETAILS['office-2021-pro-plus'] = {
-    desc: 'Perpetual Office 2021 Professional Plus for one PC. Includes Word, Excel, PowerPoint, Outlook, OneNote, Publisher, and Access with no subscription fees.',
+    desc: 'Perpetual Office 2021 Professional Plus for one PC. Includes Word, Excel, PowerPoint, Outlook, OneNote, Publisher, and Access with no subscription fees. Office 2021 support ended October 13, 2026.',
   tags: ['Word', 'Excel', 'PowerPoint', 'Outlook', 'Publisher + Access', 'No Subscription', '1 PC License'],
   features: [
     'Word 2021 with improved co-authoring and dark mode support',
@@ -98,7 +98,7 @@ PRODUCT_DETAILS['win-svr-iot-2022'] = {
 };
 
 PRODUCT_DETAILS['windows-10-pro'] = {
-    desc: 'Windows 10 Pro OEM key for advanced productivity. Includes BitLocker, Remote Desktop, Hyper-V, and Group Policy with lifetime activation.',
+    desc: 'Windows 10 Pro OEM key for hardware that stays on Windows 10. Includes BitLocker, Remote Desktop, Hyper-V, and Group Policy. Windows 10 support ended October 14, 2025; ESU or a Windows 11 migration should be planned.',
   tags: ['BitLocker', 'Remote Desktop', 'Hyper-V', 'Group Policy', 'WIP', 'Lifetime OEM'],
   features: [
     'BitLocker device encryption for comprehensive data security',
@@ -171,7 +171,7 @@ PRODUCT_DETAILS['windows-11-pro'] = {
     'Group Policy Management for centralized IT control',
     'Assigned Access for dedicated kiosk and single-app configurations',
     'Windows Information Protection for enterprise data security',
-    'Microsoft Remote Desktop Services for multi-user scenarios',
+    'Remote Desktop host for connecting into this PC (multi-user RDS is a Windows Server feature)',
   ],
   requirements: [
     { l: 'CPU', v: '1 GHz or faster, 2+ cores, 64-bit compatible processor' },
@@ -186,7 +186,7 @@ PRODUCT_DETAILS['windows-11-pro'] = {
   ],
 };
 PRODUCT_DETAILS['office-2019-pro-plus'] = {
-    desc: 'Perpetual Office 2019 Professional Plus for one PC. Includes Word, Excel, PowerPoint, Outlook, OneNote, Publisher, and Access with no recurring fees.',
+    desc: 'Perpetual Office 2019 Professional Plus for one PC. Includes Word, Excel, PowerPoint, Outlook, OneNote, Publisher, and Access with no recurring fees. Office 2019 support ended October 14, 2025.',
   tags: ['Word', 'Excel', 'PowerPoint', 'Outlook', 'Publisher + Access', 'No Subscription', '1 PC License'],
   features: [
     'Word 2019 with improved focus mode and learning tools',
@@ -307,7 +307,7 @@ PRODUCT_DETAILS['win-svr-iot-2025'] = {
 };
 
 PRODUCT_DETAILS['windows-10-home'] = {
-    desc: 'Windows 10 Home OEM key for everyday computing. Familiar Start menu, Windows Hello, Microsoft Edge, and DirectX 12 with lifetime activation.',
+    desc: 'Windows 10 Home OEM key for an older PC that stays on Windows 10. Familiar Start menu, Windows Hello, Microsoft Edge, and DirectX 12. Windows 10 support ended October 14, 2025.',
   tags: ['Start Menu', 'Windows Hello', 'Microsoft Edge', 'DirectX 12', 'Cortana', 'Lifetime OEM'],
   features: [
     'Familiar Start menu with Live Tiles',
