@@ -66,11 +66,11 @@
 /* Browser surfaces belong to the design (craft floor): focus + selection. */
 /* Accent text sat at 4.38:1 on the light bg — deepen one step for AA while
    staying visually in-family. */
-.ks-main, .kst-header, .site-footer { --ks-accent: #4f43e8; --ks-accent-ink: #ffffff; }
+.ks-main, .kst-header, .site-footer { --ks-accent: #1E3A5F; --ks-accent-ink: #ffffff; }
 .ks-main :focus-visible,
 .kst-header :focus-visible,
 .site-footer :focus-visible {
-  outline: 2px solid #635bff;
+  outline: 2px solid #1E3A5F;
   outline-offset: 2px;
   border-radius: 2px;
 }

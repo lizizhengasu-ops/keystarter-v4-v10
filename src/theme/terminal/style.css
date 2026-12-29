@@ -5,7 +5,7 @@
   --ks-muted: #5b6270;
   --ks-line: #e2e6eb;
   --ks-card: #ffffff;
-  --ks-accent: #635bff;
+  --ks-accent: #1E3A5F;
   --ks-accent-ink: #ffffff;
   --ks-soft: #f0f1f6;
   --ks-warn: #b45309;
@@ -447,7 +447,7 @@ input, select, textarea { font: inherit; color: inherit; }
   --ks-muted: #8b93a7;
   --ks-line: #1c2230;
   --ks-card: #10141d;
-  --ks-accent: #7c6cff;
+  --ks-accent: #1E3A5F;
   --ks-accent-ink: #ffffff;
   --ks-soft: #151b27;
   --ks-warn: #f59e0b;

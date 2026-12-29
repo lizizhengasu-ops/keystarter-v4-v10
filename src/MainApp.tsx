@@ -247,9 +247,9 @@ function Layout({ children }: { children: any }) {
             <Link to="/blog/safe-microsoft-key-buying-risks-guide" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Safe Buying Guide</Link>
             <Link to="/blog/windows-11-pro-key-buying-guide-2026" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Windows 11 Pro Buying Guide</Link>
             <Link to="/blog/windows-key-blocked-0xc004c060-fix" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Fix Error 0xC004C060</Link>
-            <Link to="/guide/multilingual-region-keys" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Multilingual &amp; Region Keys</Link>
-            <Link to="/guide/sql-server-2022-licensing" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">SQL Server 2022 Licensing</Link>
-            <Link to="/guide/windows-server-2025-licensing" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Windows Server 2025 Licensing</Link>
+            <Link to="/blog/windows-office-key-language-region" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Multilingual &amp; Region Keys</Link>
+            <Link to="/blog/sql-server-iot-licensing-guide" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">SQL Server 2022 Licensing</Link>
+            <Link to="/blog/windows-server-2025-vs-2022" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Windows Server 2025 Licensing</Link>
           </div>
         </div>
         <div className="border-b border-white/10 mb-8 pb-8 text-center">

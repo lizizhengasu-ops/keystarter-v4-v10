@@ -84,7 +84,7 @@ export default function TerminalHome() {
             <Link className="btn btn-accent btn-lg" to="/products">Shop Licenses Now</Link>
             <Link className="btn btn-ghost btn-lg" to="/b2b">Enterprise Licensing</Link>
           </div>
-          <div className="kst-trust"><span><b>50K+</b> activations</span><span><b>98.7%</b> satisfaction</span><span><b>10 min</b> delivery</span></div>
+          <div className="kst-trust"><span><b>14-day</b> refund guarantee</span><span><b>Email</b> key delivery</span><span><b>VAT</b> invoices available</span></div>
           <div className="kst-terminal craft-telemetry-map tablet" data-craft="telemetry-map">
             <div className="kst-terminal-head"><span className="kst-dot"></span><span className="kst-dot"></span><span className="kst-dot"></span><span>KS::LICENSE-CONSOLE</span></div>
             <div className="kst-terminal-body">

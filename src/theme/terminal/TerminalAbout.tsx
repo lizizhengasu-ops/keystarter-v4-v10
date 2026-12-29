@@ -13,9 +13,9 @@ export default function TerminalAbout() {
           <p style={{ marginTop: 14, fontSize: 16 }}>KeyStarter sells genuine Microsoft Windows, Office, IoT and Server licenses through vetted OEM channels. We focus on three things: verified keys, instant delivery and support that actually answers.</p>
         </div>
         <div className="about-stats kst-about-stats">
-          <div className="stat-card kst-stat-card"><b>50K+</b><span>Secure activations</span></div>
-          <div className="stat-card kst-stat-card"><b>98.7%</b><span>Customer satisfaction</span></div>
-          <div className="stat-card kst-stat-card"><b>10 min</b><span>Average delivery time</span></div>
+          <div className="stat-card kst-stat-card"><b>30</b><span>Products in catalog</span></div>
+          <div className="stat-card kst-stat-card"><b>14-day</b><span>Refund guarantee</span></div>
+          <div className="stat-card kst-stat-card"><b>Email</b><span>Key delivery</span></div>
           <div className="stat-card kst-stat-card"><b>6</b><span>Languages supported</span></div>
         </div>
         <div className="about-section kst-about-section">
@@ -46,7 +46,7 @@ export default function TerminalAbout() {
         <div className="about-badge-row kst-about-badge-row">
           <div className="about-badge kst-about-badge"><b>Microsoft AppSource Listed</b><span>Genuine keys &middot; verified activation</span></div>
           <div className="about-badge kst-about-badge"><b>8+ industries</b><span>Manufacturing, energy, transportation, healthcare and more</span></div>
-          <div className="about-badge kst-about-badge"><b>50K+</b><span>Successful activations</span></div>
+          <div className="about-badge kst-about-badge"><b>VAT</b><span>Invoices available</span></div>
         </div>
       </div>
     </main>

@@ -325,10 +325,10 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
           {/* Stats Grid */}
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-0 md:divide-x divide-white/20 bg-white/10 border border-white/20 rounded-lg shadow-sm overflow-hidden max-w-3xl mx-auto">
             {(heroPersona==="retail" ? [
-              { num: "10 Min", label: t("hero.trust.delivery") },
-              { num: "98.7%", label: t("hero.trust.satisfaction") },
-              { num: "50K+", label: t("hero.trust.activation") },
-              { num: "100%", label: t("hero.trust.verification") }
+              { num: "14-Day", label: "Refund Guarantee" },
+              { num: "Email", label: "Key Delivery" },
+              { num: "VAT", label: "Invoices Available" },
+              { num: "24h", label: "Support Response" }
             ] : [
               { num: t("home.enterprise.vat_label"), label: t("home.enterprise.dedicated_invoice") },
               { num: t("home.enterprise.enterprise_label"), label: "Volume Pricing" },

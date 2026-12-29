@@ -349,6 +349,12 @@ const [reviews, setReviews] = useState([]);
             })()}
           </div>
           {descBlock}
+          <div className="text-xs leading-relaxed text-[#1d1d1f] bg-white border border-[#e8e8ed] rounded-xl px-4 py-3 mb-3">
+            <p><strong>Total:</strong> the price above is for this item; any applicable taxes are calculated and shown at checkout before you pay. VAT invoices are available.</p>
+            <p><strong>License:</strong> {displayProduct!.specs?.type || "Microsoft"} license — see the License Type section below for what it covers and its limits.</p>
+            <p><strong>Delivery:</strong> by email, typically within 10 minutes after payment is confirmed.</p>
+            <p><strong>Refund:</strong> if the key fails to activate through no fault of yours, we replace it free or refund you — see the <a href="/refund" className="text-[#1E3A5F] font-semibold hover:underline">14-day refund policy</a>.</p>
+          </div>
 
 
           <button onClick={() => addToCart(displayProduct!.slug, displayProduct!.name, displayProduct!.price)}
@@ -359,7 +365,7 @@ const [reviews, setReviews] = useState([]);
             className="v5-btn w-full min-h-[44px] inline-flex items-center justify-center bg-[#c2410c] hover:bg-[#b03a09] text-white font-semibold py-3.5 rounded-xl transition mb-2">
             {t("product.buy_now", "Buy Now")}
           </button>
-          <div className="grid grid-cols-3 gap-2 mt-2 px-1"><div className="text-center py-2 rounded-lg bg-[#1E3A5F]/5 border border-[#1E3A5F]/20"><svg className="w-4 h-4 mx-auto text-[#1E3A5F] mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg><div className="text-xs font-semibold text-green-700">Secure Checkout</div><div className="text-xs text-[#1E3A5F]">SSL Encrypted</div></div><div className="text-center py-2 rounded-lg bg-[#1E3A5F]/5 border border-[#1E3A5F]/20"><svg className="w-4 h-4 mx-auto text-[#1E3A5F] mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><div className="text-xs font-semibold text-[#1E3A5F]">Instant Delivery</div><div className="text-xs text-[#1E3A5F]">Within 10 Minutes</div></div><div className="text-center py-2 rounded-lg bg-[#1E3A5F]/5 border border-[#1E3A5F]/20"><svg className="w-4 h-4 mx-auto text-[#1E3A5F] mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><div className="text-xs font-semibold text-[#1E3A5F]">Genuine License</div><div className="text-xs text-[#1E3A5F]">100% Authentic</div></div></div>
+          <div className="grid grid-cols-3 gap-2 mt-2 px-1"><div className="text-center py-2 rounded-lg bg-[#1E3A5F]/5 border border-[#1E3A5F]/20"><svg className="w-4 h-4 mx-auto text-[#1E3A5F] mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg><div className="text-xs font-semibold text-green-700">Secure Checkout</div><div className="text-xs text-[#1E3A5F]">SSL Encrypted</div></div><div className="text-center py-2 rounded-lg bg-[#1E3A5F]/5 border border-[#1E3A5F]/20"><svg className="w-4 h-4 mx-auto text-[#1E3A5F] mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><div className="text-xs font-semibold text-[#1E3A5F]">Instant Delivery</div><div className="text-xs text-[#1E3A5F]">Typically within 10 minutes</div></div><div className="text-center py-2 rounded-lg bg-[#1E3A5F]/5 border border-[#1E3A5F]/20"><svg className="w-4 h-4 mx-auto text-[#1E3A5F] mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><div className="text-xs font-semibold text-[#1E3A5F]">Genuine License</div><div className="text-xs text-[#1E3A5F]">100% Authentic</div></div></div>
           <div className="grid grid-cols-2 gap-2 mt-3 px-1">
             <div className="text-center py-2 rounded-lg bg-[#1E3A5F]/5 border border-[#1E3A5F]/20">
               <svg className="w-4 h-4 mx-auto text-[#1E3A5F] mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
@@ -371,7 +377,7 @@ const [reviews, setReviews] = useState([]);
               <div className="text-xs font-semibold text-[#1E3A5F]">Activation Success</div>
               <div className="text-xs text-[#1E3A5F]">Verified keys</div>
             </div>
-            <a href="#product-faq" className="col-span-2 min-h-[44px] flex items-center justify-center text-xs font-semibold text-[#1E3A5F] border border-[#1E3A5F]/30 rounded-lg hover:bg-[#f5f3ff] transition">FAQ &amp; Help</a>
+            <a href="#product-faq" className="col-span-2 min-h-[44px] flex items-center justify-center text-xs font-semibold text-[#1E3A5F] border border-[#1E3A5F]/30 rounded-lg hover:bg-[#E8EEF5] transition">FAQ &amp; Help</a>
           </div>
         </div>
       </div>
@@ -441,7 +447,7 @@ const [reviews, setReviews] = useState([]);
       {displayProduct && (
         <QuickAnswer>
           <p>
-            <strong>{displayProduct.name} is a genuine {displayProduct.specs?.type || "Microsoft"} license delivered by email within 10 minutes of purchase.</strong> The key activates {displayProduct.specs?.activation === "Digital License" ? "via digital license" : displayProduct.specs?.activation} on {displayProduct.specs?.platform || "your device"}, includes lifetime support, and is covered by our activation guarantee: if the key fails to activate through no fault of yours, we replace it free of charge or refund you within 14 days. Buying for a team? <a href="/b2b" className="text-[#1E3A5F] hover:underline">Request a volume quote</a> — 5+ keys qualify for tiered pricing with VAT invoices.
+            <strong>{displayProduct.name} is a genuine {displayProduct.specs?.type || "Microsoft"} license delivered by email, typically within 10 minutes of purchase.</strong> The key activates {displayProduct.specs?.activation === "Digital License" ? "via digital license" : displayProduct.specs?.activation} on {displayProduct.specs?.platform || "your device"}, includes lifetime support, and is covered by our activation guarantee: if the key fails to activate through no fault of yours, we replace it free of charge or refund you within 14 days. Buying for a team? <a href="/b2b" className="text-[#1E3A5F] hover:underline">Request a volume quote</a> — 5+ keys qualify for tiered pricing with VAT invoices.
           </p>
         </QuickAnswer>
       )}

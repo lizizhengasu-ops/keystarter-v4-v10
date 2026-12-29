@@ -28,16 +28,16 @@ const ROUTE_META: Record<string, PageMeta> = {
     description: "Genuine Windows 10 and 11 license keys: Home, Pro, Official and IoT editions. Instant email delivery and verified activation.",
   },
   "/product-category/office": {
-    title: "Office License Keys — Office 2019 & 2021 Professional Plus | KeyStarter",
-    description: "Genuine Office 2019 and 2021 Professional Plus keys: perpetual licenses, instant delivery and lifetime activation.",
+    title: "Office License Keys — 2019 & 2021 Pro Plus | KeyStarter",
+    description: "Genuine Office 2019 and 2021 Professional Plus license keys: perpetual licenses for 1 PC, instant email delivery, lifetime activation and a 14-day refund guarantee.",
   },
   "/product-category/server-sql": {
-    title: "Windows Server & SQL License Keys — Volume Pricing | KeyStarter",
-    description: "Windows Server 2019/2022/2025 and SQL Server runtime keys: IoT editions, volume pricing and compliance documentation.",
+    title: "Windows Server & SQL License Keys | KeyStarter",
+    description: "Windows Server 2019, 2022 and 2025 plus SQL Server runtime license keys: IoT editions, volume pricing, compliance documentation and email delivery.",
   },
   "/product-category/iot-enterprise": {
-    title: "Windows IoT Enterprise License Keys — LTSC Editions | KeyStarter",
-    description: "Windows 10/11 IoT Enterprise LTSC keys: Value, High End and Entry editions with 10-year lifecycle support.",
+    title: "Windows IoT Enterprise License Keys | KeyStarter",
+    description: "Windows 10 and 11 IoT Enterprise LTSC license keys: Value, High End and Entry editions with long lifecycle support, email delivery and volume pricing.",
   },
   "/products": {
     title: "All Products — Genuine Windows, Office, IoT & Server Keys",
@@ -49,15 +49,30 @@ const ROUTE_META: Record<string, PageMeta> = {
     description:
       "Guides and updates from KeyStarter about Windows, Office and software licensing.",
   },
+  "/compare/oem-vs-retail": {
+    title: "OEM vs Retail Windows License | KeyStarter",
+    description:
+      "OEM vs Retail Windows licenses compared: transfer rights, hardware binding, support and price, so you can pick the right license type before buying.",
+  },
+  "/compare/windows-11-pro-vs-home": {
+    title: "Windows 11 Pro vs Home Compared | KeyStarter",
+    description:
+      "Windows 11 Pro vs Home compared: BitLocker, Remote Desktop, domain join, RAM limits (Home 128GB, Pro 2TB) and which edition fits your PC or business.",
+  },
+  "/compare/windows-iot-enterprise-vs-windows-11-pro": {
+    title: "Windows IoT Enterprise vs 11 Pro | KeyStarter",
+    description:
+      "Windows IoT Enterprise vs Windows 11 Pro: LTSC lifecycle, per-device licensing, fixed-purpose use and when IoT Enterprise is the right choice.",
+  },
   "/links": {
     title: "Quick Links — KeyStarter",
     description:
       "Shop best sellers, read the blog, subscribe for updates and request a B2B quote at KeyStarter.",
   },
   "/b2b": {
-    title: "Microsoft License Keys for Business — Volume Pricing & Custom Quotes | KeyStarter",
+    title: "Volume Licensing for Business | KeyStarter",
     description:
-      "Buy Microsoft license keys in volume for business: genuine Windows, Office, IoT and Server keys for teams of 5 to 5,000 — custom quotes in 24h, official invoices and dedicated support.",
+      "Buy Microsoft license keys in volume: genuine Windows, Office, IoT and Server keys for teams of 5 to 5,000+, custom quotes in 24h and VAT invoices.",
   },
   "/about": {
     title: "About KeyStarter",
@@ -67,12 +82,12 @@ const ROUTE_META: Record<string, PageMeta> = {
   "/support": {
     title: "Support Center — Activation, Licensing & Refund Help | KeyStarter",
     description:
-      "Get help with Windows, Office, IoT and Server license keys: activation, installation, refunds and account questions at KeyStarter.",
+      "Get help with Windows, Office, IoT and Server license keys at KeyStarter: activation errors, installation, refunds, invoices and account questions.",
   },
   "/faq": {
-    title: "FAQ — KeyStarter",
+    title: "FAQ — License Keys, Delivery & Refunds | KeyStarter",
     description:
-      "Answers to common questions about KeyStarter license keys, delivery and activation.",
+      "Answers about KeyStarter license keys: delivery time, activation, OEM vs Retail, refunds within 14 days, VAT invoices and volume orders for business.",
   },
   "/black-friday": {
     title: "Black Friday 2026 — Microsoft Key Deals, Early Access | KeyStarter",

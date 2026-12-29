@@ -197,16 +197,16 @@ export default function AboutPage() {
       <section className="px-6 pb-16">
         <div className="max-w-4xl mx-auto grid grid-cols-3 gap-6">
           <div className="bg-white rounded-2xl p-6 border border-[#e8e8ed] text-center">
-            <div className="text-3xl font-extrabold text-[#1E3A5F] mb-1">10K+</div>
-            <div className="text-xs text-[#86868b]">{t("about.stat_customers")}</div>
+            <div className="text-3xl font-extrabold text-[#1E3A5F] mb-1">30</div>
+            <div className="text-xs text-[#86868b]">Products in Catalog</div>
           </div>
           <div className="bg-white rounded-2xl p-6 border border-[#e8e8ed] text-center">
-            <div className="text-3xl font-extrabold text-[#1E3A5F] mb-1">5+</div>
-            <div className="text-xs text-[#86868b]">{t("about.stat_experience")}</div>
+            <div className="text-3xl font-extrabold text-[#1E3A5F] mb-1">5-5,000+</div>
+            <div className="text-xs text-[#86868b]">Seats per Business Order</div>
           </div>
           <div className="bg-white rounded-2xl p-6 border border-[#e8e8ed] text-center">
-            <div className="text-3xl font-extrabold text-[#1E3A5F] mb-1">99.9%</div>
-            <div className="text-xs text-[#86868b]">{t("about.stat_delivery")}</div>
+            <div className="text-3xl font-extrabold text-[#1E3A5F] mb-1">14-Day</div>
+            <div className="text-xs text-[#86868b]">Refund Guarantee</div>
           </div>
         </div>
         <div className="max-w-4xl mx-auto mt-10 text-center">
