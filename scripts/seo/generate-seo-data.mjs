@@ -196,6 +196,7 @@ function buildSitemap(baseXml, articles, products) {
     "https://keys-starter.com/product-category/office",
     "https://keys-starter.com/product-category/server-sql",
     "https://keys-starter.com/product-category/iot-enterprise",
+    "https://keys-starter.com/resellers", // 2026-12-29 reseller programme page (Tony approved)
     "https://keys-starter.com/downloads",
     "https://keys-starter.com/black-friday",
     // 2026-10-26 (E20): the two compare URLs below were REMOVED from this list.
