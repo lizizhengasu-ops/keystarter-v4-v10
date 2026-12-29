@@ -75,7 +75,7 @@
   border-radius: 2px;
 }
 .ks-main ::selection,
-.ks-main ::-moz-selection { background: rgba(99, 91, 255, 0.18); }
+.ks-main ::-moz-selection { background: rgba(30, 58, 95, 0.18); }
 
 /* Announce bar: two-part copy like the mockup, small screens keep the deal. */
 .announce { justify-content: center; gap: 10px; display: flex; align-items: center; }
