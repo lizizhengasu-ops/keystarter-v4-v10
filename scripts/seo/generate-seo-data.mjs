@@ -197,6 +197,15 @@ function buildSitemap(baseXml, articles, products) {
     "https://keys-starter.com/product-category/server-sql",
     "https://keys-starter.com/product-category/iot-enterprise",
     "https://keys-starter.com/resellers", // 2026-12-29 reseller programme page (Tony approved)
+    // 2026-12-30 UHC new assets (Tony approved): tools hub + 3 tools,
+    // licensing-rules tracker, b2b how-it-works. Registered so regen keeps
+    // them in the sitemap (210 -> 216).
+    "https://keys-starter.com/tools",
+    "https://keys-starter.com/tools/error-code-lookup",
+    "https://keys-starter.com/tools/license-chooser",
+    "https://keys-starter.com/tools/esu-checker",
+    "https://keys-starter.com/microsoft-licensing-rules",
+    "https://keys-starter.com/b2b/how-it-works",
     "https://keys-starter.com/downloads",
     "https://keys-starter.com/black-friday",
     // 2026-10-26 (E20): the two compare URLs below were REMOVED from this list.
