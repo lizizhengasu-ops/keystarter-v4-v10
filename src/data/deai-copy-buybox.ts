@@ -45,51 +45,51 @@ export const BUYBOX_COPY: Record<string, BuyboxCopy> = {
     buy: "One PC, perpetual, no monthly bill trailing behind it. Tax, where due, appears at checkout on top of the figure shown. The key is redeemed to your Microsoft account and the install signs in with that same account, so guard the credentials. Activation failure that is not your fault is covered by replacement or refund within 14 days of delivery.",
   },
   "win-11-iot-2024-entry": {
-    buy: "An Entry-tier IoT licence for one fixed-purpose device, delivered on a licence sticker rather than as a loose email key. The price above is per device before tax; checkout shows the full total. Entry tier means no BitLocker — check the tier notes below before ordering a fleet. A sticker key that will not activate through no fault of yours is replaced or refunded within 14 days of ordering.",
+    buy: "Entry tier, one fixed-purpose device, licence on a physical sticker rather than by email. Entry is the processor band — Atom and select Celeron class — not a cut-down edition; the LTSC 2024 feature set is identical at every tier, so match the licence to the exact CPU fitted. Figure above is per device before tax. A sticker key that refuses activation through no fault of yours is swapped or refunded within 14 days of ordering.",
     volume: "Rolling out kiosks or fixed-function terminals? Entry tier suits single-purpose boxes — ask for a fleet quote with CSV key records and VAT invoicing.",
   },
   "win-11-iot-2024-value": {
-    buy: "Value tier for one IoT device, supplied as a licence sticker. BitLocker is included at this tier; Device Guard and AppLocker are not. The figure above is per device, tax calculated at checkout. Activation trouble that is not your doing, raised within 14 days, is met with a fresh licence or a refund.",
+    buy: "Value tier for one IoT terminal, delivered as a licence sticker. This band covers mid-range processors such as Core i3 and i5; it is not a feature upgrade over Entry, since every tier runs the same LTSC 2024 system. Confirm your chip sits in this band or below before ordering. Per-device amount above, tax at checkout. Activation trouble that is not your doing, raised within 14 days, earns a fresh licence or your money back.",
     volume: "POS lanes and retail monitors usually land on Value tier. For five devices or more we quote per project, with a key register your auditors can file.",
   },
   "win-11-iot-2024-high-end": {
-    buy: "High End tier, one device, licence sticker delivery. This is the tier with BitLocker plus Device Guard and AppLocker for locked-down industrial or medical kit. Price shown is per device before tax. Activation failure through no fault of yours means we replace the licence or refund you within 14 days from payment.",
-    volume: "Building regulated devices where lockdown policy matters? High End fleets get project pricing, PO purchasing and a delivery record per serial number.",
+    buy: "High End tier, one device, sticker delivery. High End licenses Core i7, i9, Xeon and comparable processors; it buys no extra Windows features, because Entry and Value run the identical LTSC 2024 build. Choose it when the silicon demands it, or to standardise one tier across a line. Amount above is per device before tax. Activation failure through no fault of yours means replacement or refund within 14 days from payment.",
+    volume: "Building devices on high-performance processors? High End fleets get project pricing, PO purchasing and a delivery record per serial number.",
   },
   "win-11-iot-ml-entry": {
-    buy: "MultiLanguage Entry tier for one device that must speak more than one display language, delivered on a licence sticker. No BitLocker at Entry level — that starts at Value. The amount above is per device; tax is added at checkout where applicable. If the key will not activate and the blame is not yours, we swap it or refund you inside 14 days of ordering.",
+    buy: "MultiLanguage Entry tier for one device whose image must serve several display languages, supplied on a sticker. Entry is the low-power processor band and MultiLanguage the image variant; neither trims the LTSC feature set, which matches the other tiers exactly. Check the fitted CPU belongs in this band first. Pricing above is per device, tax added at checkout where applicable. A key that will not activate, where the blame is not yours, is exchanged or refunded inside 14 days.",
     volume: "Shipping the same kiosk into several language regions? MultiLanguage Entry keeps one image for every market — ask about fleet pricing.",
   },
   "win-11-iot-ml-value": {
-    buy: "MultiLanguage Value tier: one device, 30-plus display languages, BitLocker included, licence sticker in the box. Device Guard and AppLocker remain High End territory. Price above is per device before tax. Where activation fails through no fault of yours, a replacement or refund is sorted within 14 days of the order.",
+    buy: "MultiLanguage Value tier: one device, 30-plus display languages, licence sticker in the box. Value marks the mid-range processor class; the language pack is a deployment choice, and the LTSC 2024 system underneath is the same at Entry and High End. Verify the processor model against this band before ordering. Figure shown covers one device before tax. If activation fails and the fault is not yours, we sort a replacement or your money back inside 14 days of ordering.",
     volume: "Multi-region POS estates standardise on this tier. Five units upward, we quote with VAT invoices and a CSV of every key supplied.",
   },
   "win-11-iot-ml-high-end": {
-    buy: "The full MultiLanguage stack for one device — every display language pack, BitLocker, Device Guard and AppLocker — supplied as a licence sticker. The figure shown is per device, tax worked out at checkout. Should the key not activate through no fault of yours, replacement or refund is yours within 14 days, no quibbles.",
-    volume: "Global industrial or medical devices that need lockdown and languages together: project quotes, PO terms and per-device records on request.",
+    buy: "The MultiLanguage variant at High End tier, one device, licence sticker supplied. High End simply licenses the fastest processor band; the language image changes deployment, not capability, and the LTSC feature set stays identical across tiers. Send the exact CPU model if the band is in any doubt. Per-device amount above, tax worked out at checkout. Should the key not activate through no fault of yours, replacement or refund is yours within 14 days.",
+    volume: "Global industrial or medical devices on high-end processors that also need several languages: project quotes, PO terms and per-device records on request.",
   },
   "win-10-iot-2021-entry": {
-    buy: "Entry tier on the 2021 LTSC base, for one fixed-purpose device, delivered as a licence sticker. BitLocker is not part of Entry; it arrives at Value. Price above is per device before tax, with the checkout total shown before you pay. A key that simply will not activate, through no fault of yours, gets swapped or refunded inside 14 days from payment.",
+    buy: "Entry tier on the 2021 LTSC base, one fixed-purpose device, sticker delivery. Entry is the entry-level processor band for this release, not a reduced edition — Value and High End carry the same LTSC 2021 features. The deciding check is the chip inside, so confirm the model before ordering in quantity. Price above is per device before tax. A key that simply will not activate, through no fault of yours, gets swapped or refunded inside 14 days from payment.",
     volume: "Still standardising on LTSC 2021 hardware? Entry fleets for basic kiosks get volume quotes with a key register and VAT paperwork.",
   },
   "win-10-iot-2021-value": {
-    buy: "Value tier, LTSC 2021, one device, sticker delivery. You get BitLocker here; Device Guard and AppLocker wait at High End. The amount shown covers one device, tax added at checkout where it applies. If activation fails and it is not your fault, expect a replacement licence or your money back within 14 days of checkout.",
+    buy: "Value tier, LTSC 2021, one device, licence sticker included. This is the mid-range processor band — Core i3, i5 and AMD counterparts — while the operating system is unchanged from Entry or High End, feature for feature. It also covers chips in the band below, handy for mixed estates. Amount shown covers one device, tax added at checkout. If activation fails and it is not your fault, expect a replacement or refund within 14 days of checkout.",
     volume: "Retail and signage estates on 2021 hardware: five devices or more qualifies for project pricing and CSV bulk delivery records.",
   },
   "win-10-iot-2021-high-end": {
-    buy: "High End on LTSC 2021 for a single device, licence sticker supplied. BitLocker, Device Guard and AppLocker are all in at this tier, aimed at industrial and medical builds. Per-device price above, tax at checkout. If the key will not activate and the fault is not yours, we replace or refund within 14 days of buying.",
-    volume: "Locked-down 2021 devices in regulated settings: ask for fleet terms, PO purchasing and delivery records matched to your asset list.",
+    buy: "High End on LTSC 2021 for a single device, sticker supplied. The tier follows the processor: high-performance chips need this band, yet receive no additional features over the lower tiers on the same release. Standardising on High End across models is allowed if records stay simpler that way. Per-device price above, tax at checkout. If the key will not activate and the fault is not yours, we replace it or refund you within 14 days of buying.",
+    volume: "High-End-processor 2021 devices in regulated settings: ask for fleet terms, PO purchasing and delivery records matched to your asset list.",
   },
   "win-10-iot-2019-entry": {
-    buy: "Entry tier on the oldest LTSC base we still list, one device, licence sticker delivery. No BitLocker here, and the support clock is the shortest of the IoT range — read the notes below first. Price shown is per device before tax. Should the key fail to activate through no fault of yours, we replace it or return your payment within 14 days of purchase.",
+    buy: "Entry tier on the oldest LTSC base we still list, one device, licence sticker delivery. Entry names the low-power processor band; the LTSC 2019 feature set does not shrink here, though the support runway is the shortest of the range — read the notes below first. Confirm the CPU sits in this band before ordering. Price shown is per device before tax. Dead on arrival through no fault of yours? We exchange the sticker or return what you paid, provided you tell us inside 14 days of purchase.",
     volume: "Keeping a 2019-based device line alive a little longer? Entry volume quotes include the key register your compliance file needs.",
   },
   "win-10-iot-2019-value": {
-    buy: "Value tier, LTSC 2019, one device with sticker delivery and BitLocker included. Device Guard and AppLocker are High End features. The figure above is per device; checkout adds any tax before you commit. Trouble activating that is not your doing, reported inside 14 days, means a replacement sticker or a refund.",
+    buy: "Value tier, LTSC 2019, one device with sticker delivery. Value is the middle processor band of this generation, covering mid-range chips and the Entry band beneath, while the LTSC 2019 system stays identical at every tier. Match the licence to the processor actually fitted, not to a feature list. Figure above is per device; checkout adds tax before you commit. Trouble activating that is not your doing, reported inside 14 days, means a replacement sticker or your money back.",
     volume: "POS or monitor fleets pinned to 2019 hardware can still be quoted as a project, with VAT invoices and bulk key records.",
   },
   "win-10-iot-2019-high-end": {
-    buy: "High End tier on LTSC 2019: one device, licence sticker, BitLocker plus Device Guard and AppLocker for the strictest lockdown this generation offers. Per-device pricing above, tax calculated at checkout. Refusal to activate through no fault of yours, inside 14 days, earns a replacement licence or your money back.",
+    buy: "High End tier on LTSC 2019: one device, licence sticker in hand. This band exists for the fastest processors of that generation; it adds no features, because Entry and Value run the same LTSC 2019 build. Pick it when the chip requires it, and ask us to place an exact CPU model if unsure. Per-device pricing above, tax calculated at checkout. Refusal to activate through no fault of yours, inside 14 days, earns a replacement licence or full refund.",
     volume: "Industrial or medical kit that cannot leave the 2019 base yet: fleet pricing with PO terms and per-serial delivery records.",
   },
   "win-svr-iot-2025": {

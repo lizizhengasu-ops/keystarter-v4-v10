@@ -48,6 +48,7 @@ export default function LicensingPage() {
               </div>
               <p className="mb-3 last:mb-0 pl-10">Start with the honest part. This catalog sells OEM Windows keys (including listings marked Microsoft Direct OEM), perpetual Office 2019/2021 keys for one PC each, and IoT Enterprise and Server/SQL licences for fixed-purpose devices. It does not list transferable Retail Windows keys. No Microsoft 365 subscriptions either. And no Volume Licensing agreements. Retail and Volume are explained below because buyers compare against them when choosing, not because either of them is in the cart here.</p>
               <p className="mb-3 last:mb-0 pl-10">Every product is also subject to the Microsoft licence terms for that edition. Where this page and Microsoft's terms differ, Microsoft's terms govern. They govern your use of the software, full stop.</p>
+              <p className="mb-3 last:mb-0 pl-10">Two shortcuts before the detail: the <a href="/microsoft-licensing-rules" className="text-[#1E3A5F] underline">Microsoft licensing rules tracker</a> lists the current rule and support dates in one place, and the <a href="/tools/license-chooser" className="text-[#1E3A5F] underline">licence chooser</a> answers OEM, Retail or volume from three questions about your machine.</p>
             </section>
             <section id="s2" className="scroll-mt-24 border-b border-[#f5f5f7] last:border-0 pb-6 mb-6">
               <div className="flex items-start gap-3 mb-3">

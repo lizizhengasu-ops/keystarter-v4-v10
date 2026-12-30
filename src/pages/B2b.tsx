@@ -123,6 +123,7 @@ export default function B2bPage() {
           <h2 id="b2b-qa-heading" className="text-xs font-semibold uppercase tracking-wider text-[#1E3A5F] mb-3">How business ordering works</h2>
           <p className="text-sm leading-relaxed text-[#1d1d1f]">
             <strong>Send the seat count and product mix; the written quote comes back within 24 hours.</strong> Quotes start at 5 keys and run to fleet orders, priced per order rather than from a published table. Every order includes an invoice and a delivery record, PO purchasing is supported, larger orders can pay by wire, and keys arrive by email with CSV export on request. One limit worth knowing before you ask: a bulk order here is individual OEM, perpetual or IoT licences, not a Microsoft Volume agreement — if your estate needs agreement rights, the quote will say so. Any key in a business order that fails activation, through no fault of yours, is replaced or refunded within 14 days.</p>
+          <p className="text-sm mt-4"><a href="/b2b/how-it-works" className="text-[#1E3A5F] font-semibold underline underline-offset-4">How it works, step by step</a> — inquiry, quote, PO, delivery and the paperwork that comes with it.</p>
         </div>
       </section>
       <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 px-6 pt-6 text-xs font-medium text-[#1d1d1f]/80">

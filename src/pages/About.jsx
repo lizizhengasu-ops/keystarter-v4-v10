@@ -81,14 +81,14 @@ export default function AboutPage() {
       <section className="px-6 py-16">
         <div className="max-w-4xl mx-auto">
           <p className="text-xs font-semibold text-[#1E3A5F] uppercase mb-3">Who answers</p>
-          <h2 className="text-2xl font-bold mb-5">A named contact, not a ticket queue</h2>
+          <h2 className="text-2xl font-bold mb-5">A real person, not a ticket queue</h2>
           <div className="space-y-4 text-sm leading-relaxed text-[#515154]">
             <p>
               KeyStarter is run by Shenzhen LogiCtech Technology Co., Ltd. (深圳市络基刻科技有限公司) from
-              Shenzhen, China (GMT+8). The named contact for orders, licensing questions and
-              corrections is Mr Yan — write to{" "}
+              Shenzhen, China (GMT+8). Orders, licensing questions and corrections are read
+              by a real person on our support team — write to{" "}
               <a href="mailto:admin@keys-starter.com" className="text-[#1E3A5F] hover:underline">admin@keys-starter.com</a>{" "}
-              and a person here reads it. Replies land within 24 hours, Shenzhen time; order
+              and that person reads it. Replies land within 24 hours, Shenzhen time; order
               problems go first.
             </p>
             <p>

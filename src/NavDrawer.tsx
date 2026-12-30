@@ -28,6 +28,7 @@ export default function NavDrawer({ open, onClose, isHomepage }: NavDrawerProps)
     { label: t("nav.compare"), to: "/#compare" },
     { label: isHomepage ? t("nav.support", "Tech Support") : t("nav.support_short", "Support"), to: isHomepage ? "/#support" : "/support" },
     ...(isHomepage ? [{ label: t("nav.portal"), to: "/#portal" }] : []),
+    { label: t("nav.tools", "Tools"), to: "/tools" },
     { label: t("nav.blog"), to: "/blog" },
   ];
 

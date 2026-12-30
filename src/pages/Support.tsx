@@ -101,6 +101,7 @@ export default function SupportPage() {
           <h2 className="text-xl font-bold mb-3">Reading the error code</h2>
           <p className="mb-3">Codes beginning 0xC004 usually point at the licence or the activation channel: wrong edition, a key already bound to another board, or a machine that cannot reach Microsoft's activation servers. Type the key again by hand first — pasted text carries stray spaces — then confirm the installed edition matches the key, then run the Activation Troubleshooter and note what it reports.</p>
           <p>Office failures split differently. A perpetual key that will not redeem is often an account-region clash or a trial installation still claiming the file associations; a key that redeemed but will not activate usually means the wrong Office version is installed. Send the order number, the exact code and a screenshot of the error. That trio separates a five-minute fix from a replacement, and guessing without it wastes your afternoon and ours.</p>
+          <p className="mt-3">Have the code in front of you? Look it up first: the <a href="/tools/error-code-lookup" className="text-[#1E3A5F] underline">activation error code lookup</a> explains what each common code means and the next step, before you buy anything.</p>
         </div>
         <div className="bg-white rounded-2xl p-6 border border-[#e8e8ed] text-center">
           <h2 className="text-xl font-bold mb-2">{t("support.more")}</h2>

@@ -157,6 +157,7 @@ function Layout({ children }: { children: any }) {
                 <Link to="/b2b" className="hover:text-[#1E3A5F] transition-colors">{t("nav.enterprise")}</Link>
                 <Link to="/resellers" className="hover:text-[#1E3A5F] transition-colors">{t("nav.resellers", "Resellers")}</Link>
                <Link to="/support" className="hover:text-[#1E3A5F] transition-colors">{t("nav.support")}</Link>
+                <Link to="/tools" className="hover:text-[#1E3A5F] transition-colors">{t("nav.tools", "Tools")}</Link>
                 <Link to="/blog" className="hover:text-[#1E3A5F] transition-colors">Blog</Link>
 </>
             )}
@@ -207,6 +208,8 @@ function Layout({ children }: { children: any }) {
           <Link to="/refund" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.refund", "Refund")}</Link>
           <Link to="/terms" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.terms", "Terms")}</Link>
           <Link to="/privacy" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.privacy", "Privacy")}</Link>
+          <Link to="/tools" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("nav.tools", "Tools")}</Link>
+          <Link to="/microsoft-licensing-rules" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.licensing_rules", "Microsoft licensing rules")}</Link>
         </nav>
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-3">
