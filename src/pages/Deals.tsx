@@ -6,8 +6,8 @@ import { Link } from "react-router-dom";
  *  > Coupons) and mirrored here for humans + AI crawlers. No price math in
  *  this page (G4) - checkout applies real prices. */
 const COUPONS: Array<{ code: string; value: string; terms: string }> = [
-  { code: "WELCOME10", value: "10% off your first order", terms: "One use per customer. Applies to every product in the store." },
-  { code: "KEYFIVE", value: "$5 off orders over $100", terms: "One use per order. Stacks with bundle pricing - great for team packs." },
+  { code: "WELCOME10", value: "Coupon offer for your first order", terms: "One use per customer. Applies to every product in the store. Discount shown at checkout." },
+  { code: "KEYFIVE", value: "Coupon offer for larger orders", terms: "One use per order. Stacks with bundle pricing - great for team packs. Discount shown at checkout." },
 ];
 
 const DEAL_ITEMS: Array<{ to: string; name: string; blurb: string }> = [
@@ -33,8 +33,9 @@ export default function Deals(): React.ReactElement {
         <p className="text-[#6e6e73] max-w-2xl mx-auto">
           Two live coupon codes, bundle packs and the best-value genuine Microsoft
           keys - all delivered by email within 10 minutes with a 14-day refund
-          guarantee. Use code <strong>WELCOME10</strong> for 10% off your first
-          order or <strong>KEYFIVE</strong> for $5 off orders over $100.
+          guarantee. Use code <strong>WELCOME10</strong> on your first
+          order or <strong>KEYFIVE</strong> on larger orders - the discount
+          is shown at checkout.
         </p>
       </header>
 

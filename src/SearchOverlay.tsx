@@ -102,7 +102,6 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
                       <p style={{fontSize:15,fontWeight:600,color:"#1d1d1f",marginBottom:2}}>{p.n}</p>
                       <p style={{fontSize:12,color:"#6e6e73"}}>{p.d}</p>
                     </div>
-                    <p style={{fontSize:15,fontWeight:400,color:"#1E3A5F"}}>${p.p}</p>
                   </Link>
                 ))}
               </>

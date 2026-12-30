@@ -21,7 +21,7 @@ export const TESTIMONIALS = [
   {name:"Pat L.",stars:5,text:"Retired IT professional. Been in the industry 30 years. These are legitimate volume licensing keys. The pricing reflects real Microsoft partner discounts. Very impressed."},
   {name:"Megan R.",stars:4,text:"Bought Win 11 Home for my personal laptop. Everything works great. Only reason I am not giving 5 stars is the checkout process felt a bit basic. Still, great product for the price."},
   {name:"Jorge A.",stars:5,text:"International customer from Brazil. The English site was easy to navigate. Key worked in Portuguese Windows no problem. Delivery to my email was instant. Muito bom."},
-  {name:"Heather K.",stars:5,text:"Home school mom with 3 kids and 3 computers. I cannot afford retail prices. KeyStarter is a blessing. All three Windows keys were under 60 total. Kids are happy, I am happier."},
+  {name:"Heather K.",stars:5,text:"Home school mom with 3 kids and 3 computers. I cannot afford retail prices. KeyStarter is a blessing. All three Windows keys together cost less than I expected. Kids are happy, I am happier."},
   {name:"Derek W.",stars:5,text:"Wanted to try Windows 11 before committing. At 18 it was a no brainer. Ended up loving it and buying Office too. The bundle pricing would be nice but even separate it is cheap."},
   {name:"Catherine S.",stars:5,text:"Ordered Office 2021 Pro Plus for my real estate business. Need reliable software for contracts and spreadsheets. This delivers. No crashes, no activation popups, just works."},
 ];

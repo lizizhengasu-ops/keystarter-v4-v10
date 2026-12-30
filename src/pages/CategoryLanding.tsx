@@ -164,7 +164,7 @@ export default function CategoryLandingPage() {
             {catProducts.map((x, i) => {
               const isSpecial = SPECIAL_OFFER_IDS.includes(x.slug);
               const orig = isSpecial ? (SITE.priceAnchors?.[x.slug] || x.regularPrice || 0) : 0;
-              const off = orig > x.price ? Math.round((1 - x.price / orig) * 100) : 0;
+              const off = x.price > 0 && orig > x.price ? Math.round((1 - x.price / orig) * 100) : 0;
               return (
                 <div key={i} className={"bg-white rounded-2xl border p-5 flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden " + (isSpecial ? "border-[#ff6b35]/40" : "border-[#e8e8ed]")}>
                   {isSpecial && off > 0 && <div className="absolute top-0 right-0 bg-[#c2410c] text-white text-xs font-bold px-2 py-0.5 rounded-bl-lg">-{off}%</div>}
@@ -183,7 +183,7 @@ export default function CategoryLandingPage() {
                     <div className="flex items-baseline justify-between mb-2">
                       <div className="flex items-baseline gap-1.5">
                         <span className={"text-xl font-extrabold " + (isSpecial ? "text-[#c2410c]" : "text-[#1d1d1f]")}>
-                          {new Intl.NumberFormat("en", { style: "currency", currency: "USD" }).format(x.price)}
+                          {x.price > 0 ? new Intl.NumberFormat("en", { style: "currency", currency: "USD" }).format(x.price) : "See price"}
                         </span>
                         {off > 0 && <span className="text-xs text-[#6e6e73] line-through">{new Intl.NumberFormat("en", { style: "currency", currency: "USD" }).format(orig)}</span>}
                       </div>

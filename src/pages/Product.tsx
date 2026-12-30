@@ -340,7 +340,7 @@ const [reviews, setReviews] = useState([]);
               return (
                 <>
                   <span className="text-2xl font-extrabold text-[#1E3A5F]">
-                    {new Intl.NumberFormat("en",{style:"currency",currency:"USD"}).format(displayProduct!.price)}
+                    {displayProduct!.price > 0 ? new Intl.NumberFormat("en",{style:"currency",currency:"USD"}).format(displayProduct!.price) : "See checkout price"}
                   </span>
                   {hasReg && reg ? <span className="text-xs text-[#6e6e73] line-through">{new Intl.NumberFormat("en",{style:"currency",currency:"USD"}).format(reg)}</span> : null}
                   {hasReg && off > 0 && <span className="text-xs bg-green-100 text-green-700 font-bold px-2 py-0.5 rounded">Save {off}%</span>}

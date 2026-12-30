@@ -60,7 +60,7 @@ export function termRating(slug: string): { stars: string; score: string; count:
 }
 
 export function termPrice(n: number): string {
-  return "$" + Number(n || 0).toFixed(2);
+  return n > 0 ? "$" + Number(n).toFixed(2) : "See price";
 }
 
 export function termBadge(cat: string): string {

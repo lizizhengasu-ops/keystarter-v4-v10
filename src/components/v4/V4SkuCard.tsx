@@ -13,7 +13,7 @@ export default function V4SkuCard(props: any) {
   var specs = p.specs || {};
   var tags = [specs.platform, specs.lang, specs.activation, specs.support].filter(Boolean).slice(0, 4);
   var typeName = specs.type === 'OEM' ? 'OEM' : specs.type === 'Bundle' ? 'Bundle' : 'Retail';
-  var price = '$' + p.p.toFixed(2);
+  var price = p.p > 0 ? '$' + p.p.toFixed(2) : 'See price';
 
   return (
     <div className={'sku-card bg-white rounded-2xl border border-[#e8e8ed] p-6 transition-all duration-300 hover:shadow-[0_20px_40px_rgba(0,0,0,0.05)] hover:-translate-y-1 flex flex-col justify-between'}>

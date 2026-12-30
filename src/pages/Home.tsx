@@ -54,19 +54,19 @@ const TrustIcon = ({ type }: { type: string }) => {
 };
 
 const PREMIUM_SKUS: any[] = [
-  {id:'windows-11-pro-official',category:'windows',title:'Windows 11 Pro OEM Key Official',subtitle:'Official Microsoft order - screenshot delivery',price:49,originalPrice:199.00,tag:'Microsoft Official',type:'Microsoft Direct OEM',features:['Official Microsoft direct order','Delivery with order screenshot','Lifetime OEM activation'],icon:<WindowsIcon />},
-  {id:'windows-10-pro-official',category:'windows',title:'Windows 10 Pro OEM Key Official',subtitle:'Official Microsoft order - screenshot delivery',price:49,originalPrice:149.00,tag:'Microsoft Official',type:'Microsoft Direct OEM',features:['Official Microsoft direct order','Delivery with order screenshot','Lifetime OEM activation'],icon:<WindowsIcon colorClass="text-[#7fba00]" />},
-  {id:'windows-11-home-official',category:'windows',title:'Windows 11 Home OEM Key Official',subtitle:'Official Microsoft order - screenshot delivery',price:39,originalPrice:139.00,tag:'Microsoft Official',type:'Microsoft Direct OEM',features:['Official Microsoft direct order','Delivery with order screenshot','Lifetime OEM activation'],icon:<WindowsIcon colorClass="text-[#00a4ef]" />},
-  {id:'windows-10-home-official',category:'windows',title:'Windows 10 Home OEM Key Official',subtitle:'Official Microsoft order - screenshot delivery',price:39,originalPrice:139.00,tag:'Microsoft Official',type:'Microsoft Direct OEM',features:['Official Microsoft direct order','Delivery with order screenshot','Lifetime OEM activation'],icon:<WindowsIcon colorClass="text-[#00a4ef]" />},
-  {id:'windows-11-pro',category:'windows',title:'Windows 11 Pro OEM Key',subtitle:'Special price - email delivery',price:18,originalPrice:199.00,tag:'Special Price',type:'OEM',features:['OEM license for 1 PC - lifetime activation','Email delivery','Official ISO downloads & updates'],icon:<WindowsIcon />},
-  {id:'windows-10-pro',category:'windows',title:'Windows 10 Pro OEM Key',subtitle:'Special price - email delivery',price:18,originalPrice:149.00,tag:'Special Price',type:'OEM',features:['OEM license for 1 PC - lifetime activation','Email delivery','Official ISO downloads & updates'],icon:<WindowsIcon colorClass="text-[#7fba00]" />},
-  {id:'windows-11-home',category:'windows',title:'Windows 11 Home OEM Key',subtitle:'Special price - email delivery',price:13,originalPrice:139.00,tag:'Special Price',type:'OEM',features:['OEM license for 1 PC - home use','Email delivery','Free updates & support'],icon:<WindowsIcon colorClass="text-[#00a4ef]" />},
-  {id:'windows-10-home',category:'windows',title:'Windows 10 Home OEM Key',subtitle:'Special price - email delivery',price:13,originalPrice:139.00,tag:'Special Price',type:'OEM',features:['OEM license for 1 PC - home use','Email delivery','Official updates & support'],icon:<WindowsIcon colorClass="text-[#00a4ef]" />},
-  {id:'office-2019-pro-plus',category:'office',title:'Office 2019 Professional Plus',subtitle:'1 Device - lifetime license',price:48,originalPrice:439.00,tag:'Special Price',type:'Perpetual License',features:['Classic Office suite for 1 device','Word,Excel,PowerPoint,Outlook & more','Lifetime license, no subscription'],icon:<OfficeIcon />},
-  {id:'office-2021-pro-plus',category:'office',title:'Office 2021 Professional Plus',subtitle:'1 Device - latest classic Office',price:58,originalPrice:439.00,tag:'Special Price',type:'Perpetual License',features:['Latest Office classic suite for 1 PC','Word,Excel,PowerPoint,Outlook & more','Lifetime license, no subscription'],icon:<OfficeIcon />},
-  {id:'win-11-iot-2024-entry',category:'server',title:'Win 11 IoT Ent LTSC 2024 Entry',subtitle:'IoT device license - sticker delivery',price:45,originalPrice:160.00,tag:'IoT',type:'Enterprise IoT',features:['IoT Enterprise LTSC 2024 Edition','Sticker delivery + shipping','Device-bound activation'],icon:<DatabaseIcon />},
-  {id:'win-10-iot-2021-entry',category:'server',title:'Win 10 IoT Ent 2021 LTSC Entry',subtitle:'IoT device license - sticker delivery',price:45,originalPrice:160.00,tag:'IoT',type:'Enterprise IoT',features:['IoT Enterprise LTSC 2021 Edition','Sticker delivery + shipping','Device-bound activation'],icon:<DatabaseIcon />},
-  {id:'win-10-iot-2019-entry',category:'server',title:'Win 10 IoT Ent 2019 LTSC Entry',subtitle:'IoT device license - sticker delivery',price:45,originalPrice:160.00,tag:'IoT',type:'Enterprise IoT',features:['IoT Enterprise LTSC 2019 Edition','Sticker delivery + shipping','Device-bound activation'],icon:<DatabaseIcon />},
+  {id:'windows-11-pro-official',category:'windows',title:'Windows 11 Pro OEM Key Official',subtitle:'Official Microsoft order - screenshot delivery',price:0,originalPrice:0,tag:'Microsoft Official',type:'Microsoft Direct OEM',features:['Official Microsoft direct order','Delivery with order screenshot','Lifetime OEM activation'],icon:<WindowsIcon />},
+  {id:'windows-10-pro-official',category:'windows',title:'Windows 10 Pro OEM Key Official',subtitle:'Official Microsoft order - screenshot delivery',price:0,originalPrice:0,tag:'Microsoft Official',type:'Microsoft Direct OEM',features:['Official Microsoft direct order','Delivery with order screenshot','Lifetime OEM activation'],icon:<WindowsIcon colorClass="text-[#7fba00]" />},
+  {id:'windows-11-home-official',category:'windows',title:'Windows 11 Home OEM Key Official',subtitle:'Official Microsoft order - screenshot delivery',price:0,originalPrice:0,tag:'Microsoft Official',type:'Microsoft Direct OEM',features:['Official Microsoft direct order','Delivery with order screenshot','Lifetime OEM activation'],icon:<WindowsIcon colorClass="text-[#00a4ef]" />},
+  {id:'windows-10-home-official',category:'windows',title:'Windows 10 Home OEM Key Official',subtitle:'Official Microsoft order - screenshot delivery',price:0,originalPrice:0,tag:'Microsoft Official',type:'Microsoft Direct OEM',features:['Official Microsoft direct order','Delivery with order screenshot','Lifetime OEM activation'],icon:<WindowsIcon colorClass="text-[#00a4ef]" />},
+  {id:'windows-11-pro',category:'windows',title:'Windows 11 Pro OEM Key',subtitle:'Special price - email delivery',price:0,originalPrice:0,tag:'Special Price',type:'OEM',features:['OEM license for 1 PC - lifetime activation','Email delivery','Official ISO downloads & updates'],icon:<WindowsIcon />},
+  {id:'windows-10-pro',category:'windows',title:'Windows 10 Pro OEM Key',subtitle:'Special price - email delivery',price:0,originalPrice:0,tag:'Special Price',type:'OEM',features:['OEM license for 1 PC - lifetime activation','Email delivery','Official ISO downloads & updates'],icon:<WindowsIcon colorClass="text-[#7fba00]" />},
+  {id:'windows-11-home',category:'windows',title:'Windows 11 Home OEM Key',subtitle:'Special price - email delivery',price:0,originalPrice:0,tag:'Special Price',type:'OEM',features:['OEM license for 1 PC - home use','Email delivery','Free updates & support'],icon:<WindowsIcon colorClass="text-[#00a4ef]" />},
+  {id:'windows-10-home',category:'windows',title:'Windows 10 Home OEM Key',subtitle:'Special price - email delivery',price:0,originalPrice:0,tag:'Special Price',type:'OEM',features:['OEM license for 1 PC - home use','Email delivery','Official updates & support'],icon:<WindowsIcon colorClass="text-[#00a4ef]" />},
+  {id:'office-2019-pro-plus',category:'office',title:'Office 2019 Professional Plus',subtitle:'1 Device - lifetime license',price:0,originalPrice:0,tag:'Special Price',type:'Perpetual License',features:['Classic Office suite for 1 device','Word,Excel,PowerPoint,Outlook & more','Lifetime license, no subscription'],icon:<OfficeIcon />},
+  {id:'office-2021-pro-plus',category:'office',title:'Office 2021 Professional Plus',subtitle:'1 Device - latest classic Office',price:0,originalPrice:0,tag:'Special Price',type:'Perpetual License',features:['Latest Office classic suite for 1 PC','Word,Excel,PowerPoint,Outlook & more','Lifetime license, no subscription'],icon:<OfficeIcon />},
+  {id:'win-11-iot-2024-entry',category:'server',title:'Win 11 IoT Ent LTSC 2024 Entry',subtitle:'IoT device license - sticker delivery',price:0,originalPrice:0,tag:'IoT',type:'Enterprise IoT',features:['IoT Enterprise LTSC 2024 Edition','Sticker delivery + shipping','Device-bound activation'],icon:<DatabaseIcon />},
+  {id:'win-10-iot-2021-entry',category:'server',title:'Win 10 IoT Ent 2021 LTSC Entry',subtitle:'IoT device license - sticker delivery',price:0,originalPrice:0,tag:'IoT',type:'Enterprise IoT',features:['IoT Enterprise LTSC 2021 Edition','Sticker delivery + shipping','Device-bound activation'],icon:<DatabaseIcon />},
+  {id:'win-10-iot-2019-entry',category:'server',title:'Win 10 IoT Ent 2019 LTSC Entry',subtitle:'IoT device license - sticker delivery',price:0,originalPrice:0,tag:'IoT',type:'Enterprise IoT',features:['IoT Enterprise LTSC 2019 Edition','Sticker delivery + shipping','Device-bound activation'],icon:<DatabaseIcon />},
 ];
 const inSiteCatalog = (id: string) => !SITE.productSlugs || SITE.productSlugs.includes(id);
 const specialOfferSkus = PREMIUM_SKUS.filter(s => SPECIAL_OFFER_IDS.includes(s.id) && inSiteCatalog(s.id));
@@ -318,7 +318,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
 
           {heroPersona==="retail" && (
             <p className="text-white/75 text-xs mb-8 -mt-4 mx-auto w-fit text-center">
-              Genuine Windows &amp; Office keys from <span className="text-white font-bold">${Math.min(...products.filter((p) => !p.slug.startsWith("test")).map((p) => p.p))}</span> — instant email delivery, 14-day refund guarantee
+              Genuine Windows &amp; Office keys{apiProducts && apiProducts.length ? <> from <span className="text-white font-bold">${Math.min(...apiProducts.filter((p: any) => p.price > 0).map((p: any) => p.price))}</span></> : null} — instant email delivery, 14-day refund guarantee
             </p>
           )}
 
@@ -460,7 +460,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
               <div key={sku.id}
                 className="bg-white v5-card rounded-2xl border-2 border-[#ff6b35]/20 p-6 flex flex-col justify-between cursor-pointer hover:border-[#ff6b35]/50 hover:shadow-lg transition-all relative overflow-hidden">
                 <Link to={`/product/${sku.id}`} aria-label={sku.title} className="absolute inset-0 z-10" />
-                <div className="absolute top-0 right-0 bg-[#c2410c] text-white text-[9px] font-bold px-2 py-0.5 rounded-bl-lg">-{Math.round((1 - sku.price/sku.originalPrice)*100)}%</div>
+                {getLiveData(sku).originalPrice > getLiveData(sku).price && getLiveData(sku).price > 0 && <div className="absolute top-0 right-0 bg-[#c2410c] text-white text-[9px] font-bold px-2 py-0.5 rounded-bl-lg">-{Math.round((1 - getLiveData(sku).price/getLiveData(sku).originalPrice)*100)}%</div>}
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-[11px] font-bold tracking-wide uppercase px-2.5 py-1 bg-orange-50 text-orange-600 rounded border border-orange-200">{sku.tag}</span>
@@ -479,9 +479,9 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                     <p className="text-xs text-orange-600 font-semibold mb-2">Limit 10 per customer</p>
                  <div className="flex items-baseline justify-between mb-4">
                    <div>
-                      <span className="text-2xl font-extrabold text-[#ff6b35]">{String.fromCharCode(0x0024)}{sku.price}</span>
+                      <span className="text-2xl font-extrabold text-[#ff6b35]">{getLiveData(sku).price > 0 ? String.fromCharCode(0x0024) + getLiveData(sku).price : "See price"}</span>
                       {" "}
-                      <span className="text-xs text-[#6e6e73] line-through ml-1.5">{String.fromCharCode(0x0024)}{sku.originalPrice}</span>
+                      {getLiveData(sku).originalPrice > getLiveData(sku).price && getLiveData(sku).price > 0 && <span className="text-xs text-[#6e6e73] line-through ml-1.5">{String.fromCharCode(0x0024)}{getLiveData(sku).originalPrice}</span>}
                       {" "}
                      <span className="text-[10px] font-semibold text-orange-600 ml-2">Special Offer</span>
                    </div>
@@ -550,7 +550,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                 className={`bg-white v5-card rounded-2xl border ${SPECIAL_OFFER_IDS.includes(sku.id)?"border-[#ff6b35]/30":"border-[#e8e8ed]"} p-6 flex flex-col justify-between cursor-pointer hover:shadow-md transition-shadow relative`}
               >
                 <Link to={`/product/${sku.id}`} aria-label={sku.title} className="absolute inset-0 z-10" />
-                {SPECIAL_OFFER_IDS.includes(sku.id) && <div className="absolute top-0 right-0 bg-[#c2410c] text-white text-[9px] font-bold px-2 py-0.5 rounded-bl-lg">-{Math.round((1 - sku.price/sku.originalPrice)*100)}%</div>}
+                {SPECIAL_OFFER_IDS.includes(sku.id) && getLiveData(sku).originalPrice > getLiveData(sku).price && getLiveData(sku).price > 0 && <div className="absolute top-0 right-0 bg-[#c2410c] text-white text-[9px] font-bold px-2 py-0.5 rounded-bl-lg">-{Math.round((1 - getLiveData(sku).price/getLiveData(sku).originalPrice)*100)}%</div>}
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <span className={`text-[11px] font-bold tracking-wide uppercase px-2.5 py-1 rounded border ${SPECIAL_OFFER_IDS.includes(sku.id)?"bg-orange-50 text-orange-600 border-orange-200":"bg-green-50 text-green-700 border-green-200"}`}>
@@ -577,8 +577,8 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                   {SPECIAL_OFFER_IDS.includes(sku.id) && <p className="text-[10px] text-orange-600 font-semibold mb-2">Limit 10 per customer</p>}
                  <div className="flex items-baseline justify-between mb-4">
                     <div>
-                      <span className="text-2xl font-extrabold text-[#1d1d1f]">${getLiveData(sku).price}</span>
-                      <span className="text-xs text-[#6e6e73] line-through ml-1.5">${getLiveData(sku).originalPrice}</span>
+                      <span className="text-2xl font-extrabold text-[#1d1d1f]">{getLiveData(sku).price > 0 ? "$" + getLiveData(sku).price : "See price"}</span>
+                      {getLiveData(sku).originalPrice > getLiveData(sku).price && getLiveData(sku).price > 0 && <span className="text-xs text-[#6e6e73] line-through ml-1.5">${getLiveData(sku).originalPrice}</span>}
                     </div>
                     {sku.auditInfo && (
                       <span className="text-[11px] text-[#1E3A5F] font-medium">✓ {String(t('home.sku.'+sku.id.replace(/-/g,'')+'.audit', sku.auditInfo))}</span>

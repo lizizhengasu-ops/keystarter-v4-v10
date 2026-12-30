@@ -1,10 +1,10 @@
-export interface CompareColumn { slug: string; label: string; price: number; badge?: string; }
+export interface CompareColumn { slug: string; label: string; price?: number; badge?: string; }
 export interface CompareRow { label: string; values: Record<string, string>; }
 export interface ComparisonGroup { id: string; title: string; columns: CompareColumn[]; rows: CompareRow[]; }
 
 const WIN11_COMPARE: ComparisonGroup = {
   id: "windows-11", title: "Windows 11 Editions",
-  columns: [{slug:"windows-11-home",label:"Windows 11 Home",price:13,badge:"Best Value"},{slug:"windows-11-pro",label:"Windows 11 Pro",price:18,badge:""}],
+  columns: [{slug:"windows-11-home",label:"Windows 11 Home",badge:"Best Value"},{slug:"windows-11-pro",label:"Windows 11 Pro",badge:""}],
   rows: [
     {label:"BitLocker Encryption",values:{"windows-11-home":"No","windows-11-pro":"Yes"}},
     {label:"Remote Desktop",values:{"windows-11-home":"No","windows-11-pro":"Yes"}},
@@ -22,7 +22,7 @@ const WIN11_COMPARE: ComparisonGroup = {
 
 const WIN10_COMPARE: ComparisonGroup = {
   id: "windows-10", title: "Windows 10 Editions",
-  columns: [{slug:"windows-10-home",label:"Windows 10 Home",price:13,badge:"Best Value"},{slug:"windows-10-pro",label:"Windows 10 Pro",price:18,badge:""}],
+  columns: [{slug:"windows-10-home",label:"Windows 10 Home",badge:"Best Value"},{slug:"windows-10-pro",label:"Windows 10 Pro",badge:""}],
   rows: [
     {label:"BitLocker Encryption",values:{"windows-10-home":"No","windows-10-pro":"Yes"}},
     {label:"Remote Desktop",values:{"windows-10-home":"No","windows-10-pro":"Yes"}},
@@ -38,7 +38,7 @@ const WIN10_COMPARE: ComparisonGroup = {
 
 const OFFICE_COMPARE: ComparisonGroup = {
   id: "office", title: "Office Professional Plus",
-  columns: [{slug:"office-2019-pro-plus",label:"Office 2019",price:48,badge:"Best Value"},{slug:"office-2021-pro-plus",label:"Office 2021",price:58,badge:"Latest"}],
+  columns: [{slug:"office-2019-pro-plus",label:"Office 2019",badge:"Best Value"},{slug:"office-2021-pro-plus",label:"Office 2021",badge:"Latest"}],
   rows: [
     {label:"Includes Word/Excel/PPT",values:{"office-2019-pro-plus":"Yes","office-2021-pro-plus":"Yes"}},
     {label:"Outlook + Publisher + Access",values:{"office-2019-pro-plus":"Yes","office-2021-pro-plus":"Yes"}},
@@ -53,7 +53,7 @@ const OFFICE_COMPARE: ComparisonGroup = {
 
 const IOT2024_COMPARE: ComparisonGroup = {
   id: "iot-2024", title: "Windows 11 IoT Enterprise LTSC 2024",
-  columns: [{slug:"win-11-iot-2024-entry",label:"Entry",price:45,badge:"Basic"},{slug:"win-11-iot-2024-value",label:"Value",price:85,badge:"Popular"},{slug:"win-11-iot-2024-high-end",label:"High End",price:160,badge:"Full"}],
+  columns: [{slug:"win-11-iot-2024-entry",label:"Entry",badge:"Basic"},{slug:"win-11-iot-2024-value",label:"Value",badge:"Popular"},{slug:"win-11-iot-2024-high-end",label:"High End",badge:"Full"}],
   rows: [
     {label:"Min RAM",values:{"win-11-iot-2024-entry":"4 GB","win-11-iot-2024-value":"4 GB","win-11-iot-2024-high-end":"4 GB"}},
     {label:"Min Storage",values:{"win-11-iot-2024-entry":"64 GB","win-11-iot-2024-value":"64 GB","win-11-iot-2024-high-end":"64 GB"}},
@@ -67,7 +67,7 @@ const IOT2024_COMPARE: ComparisonGroup = {
 
 const IOT2021_COMPARE: ComparisonGroup = {
   id: "iot-2021", title: "Windows 10 IoT Enterprise LTSC 2021",
-  columns: [{slug:"win-10-iot-2021-entry",label:"Entry",price:45,badge:"Basic"},{slug:"win-10-iot-2021-value",label:"Value",price:85,badge:"Popular"},{slug:"win-10-iot-2021-high-end",label:"High End",price:160,badge:"Full"}],
+  columns: [{slug:"win-10-iot-2021-entry",label:"Entry",badge:"Basic"},{slug:"win-10-iot-2021-value",label:"Value",badge:"Popular"},{slug:"win-10-iot-2021-high-end",label:"High End",badge:"Full"}],
   rows: [
     {label:"Min RAM",values:{"win-10-iot-2021-entry":"2 GB","win-10-iot-2021-value":"2 GB","win-10-iot-2021-high-end":"4 GB"}},
     {label:"Min Storage",values:{"win-10-iot-2021-entry":"32 GB","win-10-iot-2021-value":"32 GB","win-10-iot-2021-high-end":"64 GB"}},
@@ -81,7 +81,7 @@ const IOT2021_COMPARE: ComparisonGroup = {
 
 const IOT2019_COMPARE: ComparisonGroup = {
   id: "iot-2019", title: "Windows 10 IoT Enterprise LTSC 2019",
-  columns: [{slug:"win-10-iot-2019-entry",label:"Entry",price:45,badge:"Basic"},{slug:"win-10-iot-2019-value",label:"Value",price:85,badge:"Popular"},{slug:"win-10-iot-2019-high-end",label:"High End",price:160,badge:"Full"}],
+  columns: [{slug:"win-10-iot-2019-entry",label:"Entry",badge:"Basic"},{slug:"win-10-iot-2019-value",label:"Value",badge:"Popular"},{slug:"win-10-iot-2019-high-end",label:"High End",badge:"Full"}],
   rows: [
     {label:"Min RAM",values:{"win-10-iot-2019-entry":"2 GB","win-10-iot-2019-value":"2 GB","win-10-iot-2019-high-end":"4 GB"}},
     {label:"Min Storage",values:{"win-10-iot-2019-entry":"32 GB","win-10-iot-2019-value":"32 GB","win-10-iot-2019-high-end":"64 GB"}},
@@ -95,7 +95,7 @@ const IOT2019_COMPARE: ComparisonGroup = {
 
 const IOTML_COMPARE: ComparisonGroup = {
   id: "iot-ml", title: "Windows 11 IoT Enterprise LTSC 2024 MultiLanguage",
-  columns: [{slug:"win-11-iot-ml-entry",label:"Entry",price:45,badge:"Basic"},{slug:"win-11-iot-ml-value",label:"Value",price:85,badge:"Popular"},{slug:"win-11-iot-ml-high-end",label:"High End",price:160,badge:"Full"}],
+  columns: [{slug:"win-11-iot-ml-entry",label:"Entry",badge:"Basic"},{slug:"win-11-iot-ml-value",label:"Value",badge:"Popular"},{slug:"win-11-iot-ml-high-end",label:"High End",badge:"Full"}],
   rows: [
     {label:"Min RAM",values:{"win-11-iot-ml-entry":"4 GB","win-11-iot-ml-value":"4 GB","win-11-iot-ml-high-end":"4 GB"}},
     {label:"Min Storage",values:{"win-11-iot-ml-entry":"64 GB","win-11-iot-ml-value":"64 GB","win-11-iot-ml-high-end":"64 GB"}},
@@ -110,7 +110,7 @@ const IOTML_COMPARE: ComparisonGroup = {
 
 const SERVER_COMPARE: ComparisonGroup = {
   id: "server", title: "Windows Server IoT Standard",
-  columns: [{slug:"win-svr-iot-2019",label:"Server 2019",price:789,badge:"Proven"},{slug:"win-svr-iot-2022",label:"Server 2022",price:850,badge:"Stable"},{slug:"win-svr-iot-2025",label:"Server 2025",price:944,badge:"Latest"}],
+  columns: [{slug:"win-svr-iot-2019",label:"Server 2019",badge:"Proven"},{slug:"win-svr-iot-2022",label:"Server 2022",badge:"Stable"},{slug:"win-svr-iot-2025",label:"Server 2025",badge:"Latest"}],
   rows: [
     {label:"Core License",values:{"win-svr-iot-2019":"16-core","win-svr-iot-2022":"16-core","win-svr-iot-2025":"16-core"}},
     {label:"Secured-core",values:{"win-svr-iot-2019":"No","win-svr-iot-2022":"Yes","win-svr-iot-2025":"Yes"}},
@@ -124,7 +124,7 @@ const SERVER_COMPARE: ComparisonGroup = {
 
 const SQL_COMPARE: ComparisonGroup = {
   id: "sql", title: "SQL Server Standard Runtime",
-  columns: [{slug:"sql-svr-2019-runtime",label:"SQL 2019",price:189,badge:"Stable"},{slug:"sql-svr-2022-runtime",label:"SQL 2022",price:229,badge:"Latest"}],
+  columns: [{slug:"sql-svr-2019-runtime",label:"SQL 2019",badge:"Stable"},{slug:"sql-svr-2022-runtime",label:"SQL 2022",badge:"Latest"}],
   rows: [
     {label:"Intelligent Query Processing",values:{"sql-svr-2019-runtime":"Basic","sql-svr-2022-runtime":"Enhanced"}},
     {label:"Big Data Clusters",values:{"sql-svr-2019-runtime":"Yes","sql-svr-2022-runtime":"Replaced by Fabric/LEDGER"}},

@@ -10,11 +10,11 @@ export interface ProductDetail {
 export const PRODUCT_DETAILS: Record<string, ProductDetail> = {};
 
 PRODUCT_DETAILS['testms'] = {
-    desc: 'Payment test product for checkout verification. Digital delivery. 0.10 USD test SKU.',
-  tags: ['Payment Test', '0.10 USD', 'Digital Delivery'],
+    desc: 'Payment test product for checkout verification. Digital delivery. test SKU.',
+  tags: ['Payment Test', 'Digital Delivery'],
   features: [
     'Payment test product',
-    '0.10 USD test SKU',
+    'test SKU',
     'Digital delivery',
   ],
   requirements: [

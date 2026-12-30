@@ -102,7 +102,7 @@ const ROUTE_META: Record<string, PageMeta> = {
   "/deals": {
     title: "Microsoft Key Deals & Coupons — Save on Genuine Licenses | KeyStarter",
     description:
-      "Live coupon codes and bundle deals on genuine Microsoft license keys: WELCOME10 saves 10% on your first order, bundle packs from $76, instant email delivery.",
+      "Live coupon codes and bundle deals on genuine Microsoft license keys: coupon offers for first and larger orders, bundle packs, instant email delivery. Discounts shown at checkout.",
   },
   "/contact": {
     title: "Contact — KeyStarter",

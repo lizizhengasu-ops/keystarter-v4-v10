@@ -202,7 +202,7 @@ export default function TerminalHome() {
                 <div>
                   <span className="tag">{termBadge(termCat(p.slug, p.category))}</span>
                   <h3>{p.name}</h3>
-                  <p>Save up to 40% vs retail list.</p>
+                  <p>Genuine license with email delivery.</p>
                   <b>from {termPrice(p.price)}</b>
                 </div>
               </Link>

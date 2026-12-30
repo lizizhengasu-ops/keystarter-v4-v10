@@ -28,7 +28,7 @@ export function TerminalHeader({ onSearch, onCart, cartCount }: { onSearch: () =
     <>
       <div className="announce promo">
         <span className="promo-msg ks-mono">KEYSTARTER TERMINAL - GENUINE LICENSES</span>
-        <span>Save up to 40% &middot; 10-minute delivery &middot; 14-day refund</span>
+        <span>Genuine licenses &middot; 10-minute delivery &middot; 14-day refund</span>
         <Link to="/products">Shop deals</Link>
       </div>
 
@@ -63,9 +63,9 @@ export function TerminalHeader({ onSearch, onCart, cartCount }: { onSearch: () =
           </div>
         </div>
         <div className="mega kst-mega">
-          <Link to="/product/windows-11-pro"><img src="/terminal/img/box-win11-pro.webp" alt="Windows 11 Pro" /><span>Windows 11 Pro</span><b>$18.00</b></Link>
-          <Link to="/product/office-2021-pro-plus"><img src="/terminal/img/box-office-2021.webp" alt="Office 2021" /><span>Office 2021</span><b>$58.00</b></Link>
-          <Link to="/product/win-svr-iot-2022"><img src="/terminal/img/pic-svr2022.webp" alt="Server 2022" /><span>Server 2022</span><b>$850.00</b></Link>
+          <Link to="/product/windows-11-pro"><img src="/terminal/img/box-win11-pro.webp" alt="Windows 11 Pro" /><span>Windows 11 Pro</span><b>See price</b></Link>
+          <Link to="/product/office-2021-pro-plus"><img src="/terminal/img/box-office-2021.webp" alt="Office 2021" /><span>Office 2021</span><b>See price</b></Link>
+          <Link to="/product/win-svr-iot-2022"><img src="/terminal/img/pic-svr2022.webp" alt="Server 2022" /><span>Server 2022</span><b>See price</b></Link>
         </div>
       </header>
 
