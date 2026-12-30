@@ -36,32 +36,40 @@ const CATEGORIES: Record<string, CatMeta> = {
   },
   office: {
     qa: "Genuine Office 2019 and 2021 Professional Plus keys: one-time purchases, not subscriptions. Each perpetual license activates Word, Excel, PowerPoint, Outlook and more on one Windows PC for life, is delivered by email within 10 minutes, and carries the same 14-day activation guarantee as every KeyStarter license.",
-    h1: "Office License Keys — 2019 & 2021 Professional Plus",
-    lead: "Perpetual Office 2019/2021 Professional Plus keys — one-time purchase, no Microsoft 365 subscription.",
+    h1: "Office License Key — 2019 & 2021 Professional Plus",
+    lead: "Buy a perpetual Office license key (2019/2021 Professional Plus) — one-time purchase, no Microsoft 365 subscription.",
     copyHtml: `<p>Genuine <strong>Microsoft Office 2019 and Office 2021 Professional Plus</strong> keys — one-time purchase, perpetual license, no Microsoft 365 subscription required. Includes Word, Excel, PowerPoint, Outlook, Access and Publisher, delivered by email within 2–10 minutes and activated through official Microsoft channels.</p>
 <p><strong>2019 or 2021?</strong></p>
 <ul>
 <li><strong>Office 2019 Professional Plus</strong> — proven and stable, fully compatible with Windows 10. Best value if your PC runs an older system.</li>
 <li><strong>Office 2021 Professional Plus</strong> — the newest perpetual edition, built for Windows 11, with updated in-app performance and dark-mode support. Recommended for new PCs.</li>
 </ul>
-<p>Both editions activate online and keep working offline forever — this is a perpetual license, not a subscription. Questions before buying? See <a href="/support">support</a> or our <a href="/blog">Office licensing guides</a>.</p>`,
+<p>Both editions activate online and keep working offline forever — this is a perpetual license, not a subscription.</p>
+<p><strong>How to choose your Office license key:</strong></p>
+<ul>
+<li><strong>Match the edition you install</strong> — a 2019 key activates Office 2019 and a 2021 key activates Office 2021; keys are not interchangeable between versions.</li>
+<li><strong>Perpetual vs subscription</strong> — these keys are paid once and keep working offline; Microsoft 365 is a separate subscription with cloud services.</li>
+<li><strong>One PC per key</strong> — each license covers one Windows PC, so count the machines you need before ordering.</li>
+</ul>
+<p>After purchase, follow <a href="/guide/activate-office-2019">our guide to activate Office</a> (2019, 2021 and 2024). Questions before buying? See <a href="/support">support</a> or our <a href="/blog/office-guides-comparison-hub">Office guides comparison hub</a>.</p>`,
   },
   "server-sql": {
     qa: "Windows Server IoT and SQL Server Runtime keys for business workloads. 16-core Standard editions cover two physical processors, runtime editions serve embedded applications, and every order includes documentation for your licensing records — with volume pricing and official invoices from 5 keys.",
-    h1: "Windows Server & SQL Server Keys — IoT & Runtime Editions",
-    lead: "Windows Server IoT & SQL Server Runtime keys with volume pricing and compliance documentation.",
+    h1: "Server SQL License Key — Windows Server & SQL Server",
+    lead: "Server SQL license key options: Windows Server IoT & SQL Server Runtime keys with volume pricing and compliance documentation.",
     copyHtml: `<p>Genuine <strong>Windows Server IoT (Standard, 16-core)</strong> and <strong>SQL Server Runtime</strong> keys for 2019 and 2022 — the licensing editions designed for embedded, kiosk, industrial and dedicated-purpose deployments. Keys ship by email in minutes and activate through official Microsoft channels.</p>
 <p><strong>Built for fleet and compliance work:</strong></p>
 <ul>
 <li><strong>Win Svr IoT Std 2019 / 2022, 16-core</strong> — IoT editions permit long-term, locked-down deployments that skip desktop-experience churn.</li>
 <li><strong>SQL Svr Std RUNTIME 2019 / 2022</strong> — SQL Server runtime licensing for ISVs and embedded solutions sold as part of a complete system.</li>
 </ul>
+<p><strong>CAL or Core licensing?</strong> Server licensing usually combines the server license itself with client access: count users or devices for CAL-based models, or license the physical cores for core-based models. Our guides walk through both: <a href="/blog/sql-server-2022-core-vs-server-cal-licensing">SQL Server core vs server+CAL licensing</a>, <a href="/blog/user-cal-vs-device-cal">User CAL vs Device CAL</a> and <a href="/blog/rds-cal-licensing-per-user-vs-per-device">RDS CAL per user vs per device</a>.</p>
 <p>Volume pricing and <strong>compliance documentation</strong> are available for business procurement — contact us through <a href="/b2b">B2B volume licensing</a> for quotes and invoices.</p>`,
   },
   "iot-enterprise": {
     qa: "Windows 10/11 IoT Enterprise LTSC keys built for commercial embedded devices. Entry, Value and High End tiers activate kiosks, POS terminals, medical and industrial hardware, carry a 10-year LTSC servicing lifecycle, and ship with compliance documentation — volume pricing available from 5 keys.",
-    h1: "Windows IoT Enterprise LTSC Keys — 2019 / 2021 / 2024",
-    lead: "LTSC long-term servicing keys for kiosks, industrial controllers and embedded fleets.",
+    h1: "IoT Enterprise License Key — Windows LTSC 2019 / 2021 / 2024",
+    lead: "Buy an IoT Enterprise license key: LTSC long-term servicing for kiosks, industrial controllers and embedded fleets.",
     copyHtml: `<p>Genuine <strong>Windows 10/11 IoT Enterprise LTSC</strong> keys in Entry, Value and High End tiers — the long-term servicing editions built for kiosks, POS terminals, industrial controllers, medical and signage devices that must not change underneath you.</p>
 <p><strong>Why LTSC for devices:</strong></p>
 <ul>
@@ -69,7 +77,13 @@ const CATEGORIES: Record<string, CatMeta> = {
 <li><strong>Three tiers</strong> — Entry for cost-sensitive fleets, Value for standard industrial PCs, High End for GPU/mission-critical hardware.</li>
 <li><strong>Fixed feature set</strong> — LTSC 2019 (Win10), 2021 (Win10), 2024 (Win11): pick the baseline your hardware is certified for and freeze it.</li>
 </ul>
-<p>Deploying more than a handful of devices? Ask for <a href="/b2b">volume pricing and compliance documentation</a> — invoices and documentation support included.</p>`,
+<p><strong>Entry, Value or High-End tier?</strong></p>
+<ul>
+<li><strong>Entry</strong> — cost-sensitive, single-purpose devices such as basic signage and simple kiosks.</li>
+<li><strong>Value</strong> — standard industrial PCs and POS terminals running everyday workloads.</li>
+<li><strong>High-End</strong> — performance hardware, GPU workloads and mission-critical machines.</li>
+</ul>
+<p>Pick the tier that matches the device hardware class, then pick the LTSC release (2019, 2021 or 2024) your hardware is certified for. Deploying more than a handful of devices? Ask for <a href="/b2b">volume pricing and compliance documentation</a> — invoices and documentation support included.</p>`,
   },
 };
 

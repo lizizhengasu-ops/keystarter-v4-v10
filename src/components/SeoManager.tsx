@@ -28,21 +28,21 @@ const ROUTE_META: Record<string, PageMeta> = {
     description: "Genuine Windows 10 and 11 license keys: Home, Pro, Official and IoT editions. Instant email delivery and verified activation.",
   },
   "/product-category/office": {
-    title: "Office License Keys — 2019 & 2021 Pro Plus | KeyStarter",
-    description: "Genuine Office 2019 and 2021 Professional Plus license keys: perpetual licenses for 1 PC, instant email delivery, lifetime activation and a 14-day refund guarantee.",
+    title: "Office License Key — 2019 & 2021 Pro Plus | KeyStarter",
+    description: "Buy an Office license key: genuine Office 2019 and 2021 Professional Plus, perpetual licenses for 1 PC, instant email delivery, lifetime activation and a 14-day refund guarantee.",
   },
   "/product-category/server-sql": {
-    title: "Windows Server & SQL License Keys | KeyStarter",
-    description: "Windows Server 2019, 2022 and 2025 plus SQL Server runtime license keys: IoT editions, volume pricing, compliance documentation and email delivery.",
+    title: "Server SQL License Key — Windows Server & SQL Server | KeyStarter",
+    description: "Server SQL license key options: Windows Server 2019, 2022 and 2025 plus SQL Server runtime keys, CAL and core licensing guidance, volume pricing and email delivery.",
   },
   "/product-category/iot-enterprise": {
-    title: "Windows IoT Enterprise License Keys | KeyStarter",
-    description: "Windows 10 and 11 IoT Enterprise LTSC license keys: Value, High End and Entry editions with long lifecycle support, email delivery and volume pricing.",
+    title: "IoT Enterprise License Key — Windows LTSC Editions | KeyStarter",
+    description: "Buy an IoT Enterprise license key: Windows 10 and 11 LTSC in Entry, Value and High-End tiers, 10-year lifecycle support, email delivery and volume pricing.",
   },
   "/products": {
-    title: "All Products — Genuine Windows, Office, IoT & Server Keys",
+    title: "Microsoft Product Keys — Windows, Office, IoT & Server | KeyStarter",
     description:
-      "Browse genuine Windows 11/10, Office 2019/2021, IoT and Server license keys with instant delivery, lifetime support and secure checkout.",
+      "Microsoft product keys for Windows 11/10, Office 2019/2021, IoT Enterprise and Server/SQL: genuine license keys with instant email delivery and secure checkout.",
   },
   "/blog": {
     title: "Blog — KeyStarter",

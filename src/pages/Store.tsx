@@ -68,7 +68,7 @@ export default function StorePage() {
     <div className="bg-[#f5f5f7] text-[#1d1d1f] antialiased">
       <div className="bg-[#1E3A5F] text-white px-6 sm:px-12 py-20 text-center">
         <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-4">{t("store.title")}</h1>
-        <p className="text-lg font-light max-w-2xl mx-auto">Browse by category. Each card includes a genuine delivery guarantee for worry-free compliance.</p>
+        <p className="text-lg font-light max-w-2xl mx-auto">Genuine Microsoft product keys for Windows, Office, IoT Enterprise and Server/SQL — instant email delivery and a genuine delivery guarantee for worry-free compliance.</p>
       </div>
       <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 px-6 pt-6 text-xs font-medium text-[#1d1d1f]/80">
         <span>Genuine OEM / Retail / Volume keys</span>
@@ -80,6 +80,18 @@ export default function StorePage() {
         <div className="flex flex-col items-center gap-2 rounded-2xl bg-orange-50 border-2 border-[#ff6b35]/30 px-6 py-4 shadow-[0_8px_24px_rgba(255,107,53,0.12)]">
           <span className="text-xs font-bold uppercase tracking-wider text-[#c2410c]">Limited Time Offer ends in</span>
           <CountdownTimer large />
+        </div>
+      </div>
+      <div className="max-w-4xl mx-auto px-6 pt-10">
+        <div className="bg-white rounded-2xl border border-[#e8e8ed] p-6 sm:p-8 text-[15px] leading-7 text-[#3a3a3c]">
+          <h2 className="text-lg font-bold mb-3">Microsoft product keys by category</h2>
+          <p className="mb-4">Every Microsoft product key below is a genuine license key delivered by email. Choose the category that matches your device: desktop and laptop editions, perpetual Office suites, fixed-purpose IoT devices, or server workloads.</p>
+          <ul className="list-disc pl-6 space-y-2">
+            <li><Link to="/product-category/windows" className="text-[#1E3A5F] underline underline-offset-2">Windows license keys</Link> — Windows 10 and 11 Home and Pro for PCs.</li>
+            <li><Link to="/product-category/office" className="text-[#1E3A5F] underline underline-offset-2">Office license key</Link> — perpetual Office 2019 and 2021 Professional Plus, no subscription.</li>
+            <li><Link to="/product-category/iot-enterprise" className="text-[#1E3A5F] underline underline-offset-2">IoT Enterprise license key</Link> — LTSC editions for kiosks, POS and embedded devices.</li>
+            <li><Link to="/product-category/server-sql" className="text-[#1E3A5F] underline underline-offset-2">Server SQL license key</Link> — Windows Server IoT and SQL Server Runtime for business workloads.</li>
+          </ul>
         </div>
       </div>
       <div className="max-w-7xl mx-auto px-6 py-16">
