@@ -80,6 +80,42 @@ export default function AboutPage() {
 
       <section className="px-6 py-16">
         <div className="max-w-4xl mx-auto">
+          <p className="text-xs font-semibold text-[#1E3A5F] uppercase mb-3">Who answers</p>
+          <h2 className="text-2xl font-bold mb-5">A named contact, not a ticket queue</h2>
+          <div className="space-y-4 text-sm leading-relaxed text-[#515154]">
+            <p>
+              KeyStarter is run by Shenzhen LogiCtech Technology Co., Ltd. (深圳市络基刻科技有限公司) from
+              Shenzhen, China (GMT+8). The named contact for orders, licensing questions and
+              corrections is Mr Yan — write to{" "}
+              <a href="mailto:admin@keys-starter.com" className="text-[#1E3A5F] hover:underline">admin@keys-starter.com</a>{" "}
+              and a person here reads it. Replies land within 24 hours, Shenzhen time; order
+              problems go first.
+            </p>
+            <p>
+              That timezone is worth knowing before you write: a message sent during European or
+              American working hours is answered the same Shenzhen day or the next morning, not
+              instantly. What we will not do is leave it unanswered — if a key fails to activate
+              through no fault of yours, the reply carries a replacement or a refund inside 14 days.
+            </p>
+          </div>
+          <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e8e8ed] mt-8">
+            <h3 className="text-sm font-bold mb-3">Corrections</h3>
+            <p className="text-sm leading-relaxed text-[#515154]">
+              Found something wrong on this site — a support date Microsoft has moved, a licensing
+              rule stated too loosely, a step that no longer matches the current Windows build?
+              Email{" "}
+              <a href="mailto:admin@keys-starter.com?subject=Correction%3A%20" className="text-[#1E3A5F] hover:underline">admin@keys-starter.com</a>{" "}
+              with the page address and what you found. We check it against Microsoft&rsquo;s
+              documentation, fix the page if you are right, and reply within 24 hours (GMT+8)
+              either way. Product pages say plainly what each key will not do; if one of those
+              lines is wrong, that is exactly the kind of correction we want to hear about.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-6 py-16">
+        <div className="max-w-4xl mx-auto">
           <p className="text-xs font-semibold text-[#1E3A5F] uppercase mb-3">{t("about.whoweare_label")}</p>
           <h2 className="text-2xl font-bold mb-5">{t("about.whoweare_title")}</h2>
           <div className="space-y-4 text-sm leading-relaxed text-[#515154]">

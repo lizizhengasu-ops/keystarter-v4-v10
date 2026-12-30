@@ -22,6 +22,7 @@ import { DEAI_COPY_IOT } from "../data/deai-copy-iot";
 import { DEAI_COPY_SERVER } from "../data/deai-copy-server";
 import { BUYBOX_COPY } from "../data/deai-copy-buybox";
 import { DEAI_NOTES } from "../data/deai-copy-notes";
+import { IncludesWont } from "../components/IncludesWont";
 
 // Per-SKU copy written for the de-AI batch (2026-12-30). Slugs without an
 // entry fall back to the existing description/series FAQ below.
@@ -373,6 +374,7 @@ const [reviews, setReviews] = useState([]);
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mt-8 pt-8 border-t border-[#e8e8ed]">
             {leftCol}
+          {slug ? <IncludesWont slug={slug} /> : null}
           {reqCol}
           {notesCol}
         </div>

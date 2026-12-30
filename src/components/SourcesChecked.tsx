@@ -1,0 +1,31 @@
+import { BLOG_SOURCES } from "../data/blog-sources";
+
+// "Sources checked" tail section for blog articles (UHC-assets batch,
+// 2026-12-30). Data-driven from blog-sources.ts; renders nothing for
+// articles with no verified entry, so an unchecked article never shows
+// a fabricated check date.
+export function SourcesChecked({ slug }: { slug: string }) {
+  const entry = BLOG_SOURCES[slug];
+  if (!entry || entry.sources.length === 0) return null;
+  return (
+    <section aria-labelledby="sources-checked-heading" className="mt-10 pt-6 border-t border-[#e8e8ed]">
+      <h2 id="sources-checked-heading" className="text-base font-bold mb-2">Sources checked</h2>
+      <p className="text-sm text-[#555] mb-3">
+        Checked against these official pages on {entry.checkedOn}. If Microsoft has changed
+        something since, the linked page wins — and tell us via the corrections address on
+        the About page so we can update the article.
+      </p>
+      <ul className="space-y-1.5">
+        {entry.sources.map(function (s, i) {
+          return (
+            <li key={i} className="text-sm leading-relaxed">
+              <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-[#1E3A5F] hover:underline">
+                {s.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
