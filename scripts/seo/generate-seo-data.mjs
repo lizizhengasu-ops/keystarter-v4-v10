@@ -251,6 +251,20 @@ function buildSitemap(baseXml, articles, products) {
     "windows-microsoft-ai-news-2026-08-23",
     "windows-microsoft-ai-news-2026-08-24",
     "windows-microsoft-ai-news-2026-08-25",
+    // 2026-12-30 (Tony-approved old-news noindex batch): 10 expired news
+    // posts 2026-08-26..09-23, >90d, zero impressions last 90d (GSC to
+    // 2026-12-28). Full three-step prune (worker v2.70 PRUNE_NOINDEX +
+    // WP rank_math_robots + this list).
+    "windows-microsoft-ai-news-2026-08-26",
+    "windows-microsoft-ai-news-2026-08-28",
+    "windows-microsoft-ai-news-2026-08-30",
+    "windows-microsoft-ai-news-2026-09-01",
+    "2026-09-04-windows-ai-news-roundup",
+    "2026-09-07-windows-ai-news-roundup",
+    "2026-09-14-windows-ai-news-roundup",
+    "windows-microsoft-ai-news-2026-09-16",
+    "windows-microsoft-ai-news-2026-09-17",
+    "windows-microsoft-ai-news-2026-09-23-2",
   ]);
   const articleBlocks = articles
     .filter((a) => !EXCLUDED_SLUGS.has(a.slug))
