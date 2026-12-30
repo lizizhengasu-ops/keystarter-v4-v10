@@ -63,11 +63,8 @@ export default function ReviewForm({ productId, theme = "light" }: { productId: 
         className="rounded-lg px-4 py-2 text-sm font-bold transition disabled:opacity-50"
         style={{ background: "#1E3A5F", color: "#fff", border: "none", cursor: "pointer" }}
       >
-        {status === "sending" ? "Sending…" : "Submit Review"}
+        {status === "sending" ? "Sending…" : "Submit"}
       </button>
-      <p className="text-[11px]" style={{ color: theme === "terminal" ? "#8b93a7" : "#6e6e73" }}>
-        Reviews are moderated. Add your order number to get a Verified badge.
-      </p>
     </form>
   );
 }

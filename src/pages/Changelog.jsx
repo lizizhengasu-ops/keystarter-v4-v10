@@ -1,10 +1,10 @@
 import { useTranslation } from "react-i18next";
 
 const versions = [
-  {v:"6.2.0", d:"AEO/GEO trust upgrade: dual-crawler robots policy, FAQ/Support/Contact/Changelog answer-first sections, category ItemList schema, heading hierarchy fixes"},
-  {v:"6.1.0", d:"License transparency on every product page: OEM/perpetual/IoT license terms, activation-failure three-step guarantee, volume quote entry"},
-  {v:"6.0.0", d:"AI search engine readiness: llms.txt content map, AI crawler access policy, unified Organization/Product/FAQ/Breadcrumb structured data"},
-  {v:"5.2.0", d:"Decision-chain blog series: OEM vs retail vs volume, safe key buying, SAM audit prep, bulk purchasing process, activation troubleshooting"},
+  {v:"6.2.0", d:"Answer-first sections on FAQ, Support, Contact and this page; category structured data; heading order cleaned up across templates"},
+  {v:"6.1.0", d:"Licence type and binding rule stated on every product page; volume quote entry for fleet orders"},
+  {v:"6.0.0", d:"Structured data unified across organisation, product, FAQ and breadcrumb markup; crawler policy documented"},
+  {v:"5.2.0", d:"Guide series on OEM against Retail and Volume, bulk purchasing, and activation error codes"},
   {v:"5.1.0", d:"Prerender snapshots for all routes and products - full content visible without JavaScript execution"},
   {v:"5.0.0", d:"Performance: mobile PSI 57 to 78, product image srcset variants, deferred analytics, nginx static caching"},
   {v:"4.2.0", d:"Conversion: hero price anchor, catalog-derived pricing, test-product exclusion"},
@@ -24,9 +24,10 @@ export default function ChangelogPage() {
       <div className="max-w-3xl mx-auto">
         <h1 className="text-3xl font-bold mb-2">{t("changelog.title")}</h1>
         <p className="text-[#86868b] mb-10">{t("changelog.desc")}</p>
+        <p className="text-sm text-[#3a3a3c] leading-7 mb-10">This page records storefront changes, not licence changes. Microsoft sets edition names, support dates and activation behaviour; we set how plainly those limits are stated before checkout. Entries run newest first, and the version number is the storefront build, unrelated to any Windows or Office release mentioned elsewhere on the site.</p>
         {versions.map((v,i) => (
           <div key={i} className="bg-white rounded-2xl p-6 border border-[#e8e8ed] mb-4">
-            <h2 className="text-xs font-bold text-[#0078d4] mb-1">{t("changelog.title")} {v.v}</h2>
+            <h2 className="text-xs font-bold text-[#0078d4] mb-1">v{v.v}</h2>
             <p className="text-sm text-[#1d1d1f]">{v.d}</p>
           </div>
         ))}

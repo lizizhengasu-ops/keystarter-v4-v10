@@ -10,13 +10,11 @@ import { CLIENTS } from '../data/clients';
 import { BLOG_ARTICLES } from "../data/blog-articles";
 import SoftwarePortfolio from '../components/SoftwarePortfolio';
 import { QuickAnswer } from "../components/QuickAnswer";
-import BFHomeModule from "../components/bf/BFHomeModule";
 import { HOME_FAQS } from "../data/home-faqs";
 import { useCart } from "../data/CartContext";
 import { products } from "../data/products";
 import { SPECIAL_OFFER_IDS } from "../data/constants";
 import ProductImage from "../components/ProductImage";
-import CountdownTimer from "../components/CountdownTimer";
 import { stripTags } from "../utils/html";
 import { pushEvent } from "../tracking";
 
@@ -54,29 +52,28 @@ const TrustIcon = ({ type }: { type: string }) => {
 };
 
 const PREMIUM_SKUS: any[] = [
-  {id:'windows-11-pro-official',category:'windows',title:'Windows 11 Pro OEM Key Official',subtitle:'Official Microsoft order - screenshot delivery',price:0,originalPrice:0,tag:'Microsoft Official',type:'Microsoft Direct OEM',features:['Official Microsoft direct order','Delivery with order screenshot','Lifetime OEM activation'],icon:<WindowsIcon />},
-  {id:'windows-10-pro-official',category:'windows',title:'Windows 10 Pro OEM Key Official',subtitle:'Official Microsoft order - screenshot delivery',price:0,originalPrice:0,tag:'Microsoft Official',type:'Microsoft Direct OEM',features:['Official Microsoft direct order','Delivery with order screenshot','Lifetime OEM activation'],icon:<WindowsIcon colorClass="text-[#7fba00]" />},
-  {id:'windows-11-home-official',category:'windows',title:'Windows 11 Home OEM Key Official',subtitle:'Official Microsoft order - screenshot delivery',price:0,originalPrice:0,tag:'Microsoft Official',type:'Microsoft Direct OEM',features:['Official Microsoft direct order','Delivery with order screenshot','Lifetime OEM activation'],icon:<WindowsIcon colorClass="text-[#00a4ef]" />},
-  {id:'windows-10-home-official',category:'windows',title:'Windows 10 Home OEM Key Official',subtitle:'Official Microsoft order - screenshot delivery',price:0,originalPrice:0,tag:'Microsoft Official',type:'Microsoft Direct OEM',features:['Official Microsoft direct order','Delivery with order screenshot','Lifetime OEM activation'],icon:<WindowsIcon colorClass="text-[#00a4ef]" />},
-  {id:'windows-11-pro',category:'windows',title:'Windows 11 Pro OEM Key',subtitle:'Special price - email delivery',price:0,originalPrice:0,tag:'Special Price',type:'OEM',features:['OEM license for 1 PC - lifetime activation','Email delivery','Official ISO downloads & updates'],icon:<WindowsIcon />},
-  {id:'windows-10-pro',category:'windows',title:'Windows 10 Pro OEM Key',subtitle:'Special price - email delivery',price:0,originalPrice:0,tag:'Special Price',type:'OEM',features:['OEM license for 1 PC - lifetime activation','Email delivery','Official ISO downloads & updates'],icon:<WindowsIcon colorClass="text-[#7fba00]" />},
-  {id:'windows-11-home',category:'windows',title:'Windows 11 Home OEM Key',subtitle:'Special price - email delivery',price:0,originalPrice:0,tag:'Special Price',type:'OEM',features:['OEM license for 1 PC - home use','Email delivery','Free updates & support'],icon:<WindowsIcon colorClass="text-[#00a4ef]" />},
-  {id:'windows-10-home',category:'windows',title:'Windows 10 Home OEM Key',subtitle:'Special price - email delivery',price:0,originalPrice:0,tag:'Special Price',type:'OEM',features:['OEM license for 1 PC - home use','Email delivery','Official updates & support'],icon:<WindowsIcon colorClass="text-[#00a4ef]" />},
-  {id:'office-2019-pro-plus',category:'office',title:'Office 2019 Professional Plus',subtitle:'1 Device - lifetime license',price:0,originalPrice:0,tag:'Special Price',type:'Perpetual License',features:['Classic Office suite for 1 device','Word,Excel,PowerPoint,Outlook & more','Lifetime license, no subscription'],icon:<OfficeIcon />},
-  {id:'office-2021-pro-plus',category:'office',title:'Office 2021 Professional Plus',subtitle:'1 Device - latest classic Office',price:0,originalPrice:0,tag:'Special Price',type:'Perpetual License',features:['Latest Office classic suite for 1 PC','Word,Excel,PowerPoint,Outlook & more','Lifetime license, no subscription'],icon:<OfficeIcon />},
-  {id:'win-11-iot-2024-entry',category:'server',title:'Win 11 IoT Ent LTSC 2024 Entry',subtitle:'IoT device license - sticker delivery',price:0,originalPrice:0,tag:'IoT',type:'Enterprise IoT',features:['IoT Enterprise LTSC 2024 Edition','Sticker delivery + shipping','Device-bound activation'],icon:<DatabaseIcon />},
-  {id:'win-10-iot-2021-entry',category:'server',title:'Win 10 IoT Ent 2021 LTSC Entry',subtitle:'IoT device license - sticker delivery',price:0,originalPrice:0,tag:'IoT',type:'Enterprise IoT',features:['IoT Enterprise LTSC 2021 Edition','Sticker delivery + shipping','Device-bound activation'],icon:<DatabaseIcon />},
-  {id:'win-10-iot-2019-entry',category:'server',title:'Win 10 IoT Ent 2019 LTSC Entry',subtitle:'IoT device license - sticker delivery',price:0,originalPrice:0,tag:'IoT',type:'Enterprise IoT',features:['IoT Enterprise LTSC 2019 Edition','Sticker delivery + shipping','Device-bound activation'],icon:<DatabaseIcon />},
+  {id:'windows-11-pro-official',category:'windows',title:'Windows 11 Pro OEM Key Official',subtitle:'Microsoft Direct OEM — order screenshot sent with the key',price:0,originalPrice:0,tag:'Microsoft Official',type:'Microsoft Direct OEM',features:['Order screenshot included in the delivery email','OEM: stays with the first motherboard','Match Home/Pro to the installed edition'],icon:<WindowsIcon />},
+  {id:'windows-10-pro-official',category:'windows',title:'Windows 10 Pro OEM Key Official',subtitle:'Microsoft Direct OEM — order screenshot sent with the key',price:0,originalPrice:0,tag:'Microsoft Official',type:'Microsoft Direct OEM',features:['Order screenshot included in the delivery email','OEM: stays with the first motherboard','Match Home/Pro to the installed edition'],icon:<WindowsIcon colorClass="text-[#7fba00]" />},
+  {id:'windows-11-home-official',category:'windows',title:'Windows 11 Home OEM Key Official',subtitle:'Microsoft Direct OEM — order screenshot sent with the key',price:0,originalPrice:0,tag:'Microsoft Official',type:'Microsoft Direct OEM',features:['Order screenshot included in the delivery email','OEM: stays with the first motherboard','Match Home/Pro to the installed edition'],icon:<WindowsIcon colorClass="text-[#00a4ef]" />},
+  {id:'windows-10-home-official',category:'windows',title:'Windows 10 Home OEM Key Official',subtitle:'Microsoft Direct OEM — order screenshot sent with the key',price:0,originalPrice:0,tag:'Microsoft Official',type:'Microsoft Direct OEM',features:['Order screenshot included in the delivery email','OEM: stays with the first motherboard','Match Home/Pro to the installed edition'],icon:<WindowsIcon colorClass="text-[#00a4ef]" />},
+  {id:'windows-11-pro',category:'windows',title:'Windows 11 Pro OEM Key',subtitle:'OEM key — email delivery',price:0,originalPrice:0,tag:'Special Price',type:'OEM',features:['One PC, bound to its motherboard','Key sent to your order email','Installer is a free Microsoft download'],icon:<WindowsIcon />},
+  {id:'windows-10-pro',category:'windows',title:'Windows 10 Pro OEM Key',subtitle:'OEM key — email delivery',price:0,originalPrice:0,tag:'Special Price',type:'OEM',features:['One PC, bound to its motherboard','Key sent to your order email','Installer is a free Microsoft download'],icon:<WindowsIcon colorClass="text-[#7fba00]" />},
+  {id:'windows-11-home',category:'windows',title:'Windows 11 Home OEM Key',subtitle:'OEM key — email delivery',price:0,originalPrice:0,tag:'Special Price',type:'OEM',features:['Home edition for one PC','Bound to the first motherboard','No BitLocker or Remote Desktop host'],icon:<WindowsIcon colorClass="text-[#00a4ef]" />},
+  {id:'windows-10-home',category:'windows',title:'Windows 10 Home OEM Key',subtitle:'OEM key — email delivery',price:0,originalPrice:0,tag:'Special Price',type:'OEM',features:['Home edition for one PC','Bound to the first motherboard','Check Windows 10 support dates before buying'],icon:<WindowsIcon colorClass="text-[#00a4ef]" />},
+  {id:'office-2019-pro-plus',category:'office',title:'Office 2019 Professional Plus',subtitle:'Perpetual licence — 1 Windows PC',price:0,originalPrice:0,tag:'Special Price',type:'Perpetual License',features:['Word, Excel, PowerPoint, Outlook, Access, Publisher','One Windows PC per key','Paid once; no Microsoft 365 subscription'],icon:<OfficeIcon />},
+  {id:'office-2021-pro-plus',category:'office',title:'Office 2021 Professional Plus',subtitle:'Perpetual licence — 1 Windows PC',price:0,originalPrice:0,tag:'Special Price',type:'Perpetual License',features:['Word, Excel, PowerPoint, Outlook, Access, Publisher','One Windows PC per key','2021 key does not activate Office 2019'],icon:<OfficeIcon />},
+  {id:'win-11-iot-2024-entry',category:'server',title:'Win 11 IoT Ent LTSC 2024 Entry',subtitle:'IoT Enterprise LTSC — sticker delivery',price:0,originalPrice:0,tag:'IoT',type:'Enterprise IoT',features:['LTSC 2024 baseline for fixed-purpose devices','Entry tier — check hardware class first','Physical sticker shipped to you'],icon:<DatabaseIcon />},
+  {id:'win-10-iot-2021-entry',category:'server',title:'Win 10 IoT Ent 2021 LTSC Entry',subtitle:'IoT Enterprise LTSC — sticker delivery',price:0,originalPrice:0,tag:'IoT',type:'Enterprise IoT',features:['LTSC 2021 baseline for fixed-purpose devices','Entry tier — check hardware class first','Physical sticker shipped to you'],icon:<DatabaseIcon />},
+  {id:'win-10-iot-2019-entry',category:'server',title:'Win 10 IoT Ent 2019 LTSC Entry',subtitle:'IoT Enterprise LTSC — sticker delivery',price:0,originalPrice:0,tag:'IoT',type:'Enterprise IoT',features:['LTSC 2019 baseline for fixed-purpose devices','Entry tier — check hardware class first','Physical sticker shipped to you'],icon:<DatabaseIcon />},
 ];
 const inSiteCatalog = (id: string) => !SITE.productSlugs || SITE.productSlugs.includes(id);
-const specialOfferSkus = PREMIUM_SKUS.filter(s => SPECIAL_OFFER_IDS.includes(s.id) && inSiteCatalog(s.id));
 
 const TRUST_ITEMS = [
-  { img: "/assets/images/trust-paypal.jpg?v=3", title: "PayPal Verified", desc: "Official verified seller account", alt: "PayPal" },
-  { icon: "delivery", bg: "#c2410c", title: "Instant Delivery", desc: "Global instant delivery within 10 minutes" },
-  { icon: "genuine", bg: "#00aa13", title: "100% Genuine", desc: "Direct Microsoft channel licenses" },
-  { icon: "refund", bg: "#2563eb", title: "14-Day Refund", desc: "No activation failure risk guarantee" },
-  { icon: "ssl", bg: "#1E3A5F", title: "SSL Encrypted", desc: "256-bit TLS encrypted checkout" }
+  { img: "/assets/images/trust-paypal.jpg?v=3", title: "PayPal or Stripe checkout", desc: "Card details go to the payment provider, not to us", alt: "PayPal" },
+  { icon: "delivery", bg: "#c2410c", title: "Key by email", desc: "Sent to the address on your order; keep that email" },
+  { icon: "genuine", bg: "#00aa13", title: "Licence type stated", desc: "OEM, perpetual or IoT — on the product page, before checkout" },
+  { icon: "refund", bg: "#2563eb", title: "Invoice on request", desc: "Business orders get an invoice and a delivery record" },
+  { icon: "ssl", bg: "#1E3A5F", title: "TLS checkout", desc: "Encrypted connection from cart to payment" }
 ];
 
 // Safari (all versions, incl. iOS 27) never shipped requestIdleCallback — an
@@ -250,7 +247,8 @@ const [activeTab, setActiveTab] = useState('all');
     return { ...sku, price: live.price, originalPrice: live.regularPrice };
   };
 
-const filteredSkus = PREMIUM_SKUS.filter(sku =>
+const filteredSkus = PREMIUM_SKUS.filter((sku, idx, arr) =>
+    arr.findIndex(s => s.id === sku.id) === idx &&
     inSiteCatalog(sku.id) && (activeTab === 'all' || sku.category === activeTab)
   );
 // Audit P1-11 (2026-10-14): tab counts were hardcoded (13/8/2/3) and drifted
@@ -268,7 +266,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
             <div className="flex items-center gap-3 text-sm">
               <span className="font-semibold whitespace-nowrap">{heroPersona==="retail" ? t("home.offer.title") : t("home.enterprise.hero_title")}</span>
               <span className="hidden sm:inline text-white/80">{heroPersona==="retail" ? t("home.offer.desc") : t("home.enterprise.hero_desc")}</span>
-              <button onClick={() => heroPersona==="retail" ? scrollToSection("special-offer") : window.location.href="/b2b#enterprise-b2b"} className="bg-white text-[#1E3A5F] text-xs font-bold px-4 py-1.5 rounded-full hover:bg-blue-50 transition flex-shrink-0">{heroPersona==="retail" ? t("home.offer.cta") : t("home.enterprise.hero_cta")}</button>
+              <button onClick={() => heroPersona==="retail" ? scrollToSection("store") : window.location.href="/b2b#enterprise-b2b"} className="bg-white text-[#1E3A5F] text-xs font-bold px-4 py-1.5 rounded-full hover:bg-blue-50 transition flex-shrink-0">{heroPersona==="retail" ? t("home.offer.cta") : t("home.enterprise.hero_cta")}</button>
               <a href="/products" className="hidden lg:inline-flex items-center gap-1 bg-white text-[#1E3A5F] text-xs font-bold px-3.5 py-1.5 rounded-full hover:bg-blue-50 transition flex-shrink-0 whitespace-nowrap">New Year offers →</a>
             </div>
             <button onClick={() => setShowOffer(false)} className="text-white/50 hover:text-white transition ml-2 flex-shrink-0" aria-label={t("home.offer.dismiss")}>
@@ -308,7 +306,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-12">
-            <button onClick={() => scrollToSection(heroPersona==="retail" ? "special-offer" : "business")} className="w-full sm:w-auto inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold bg-[#1E3A5F] text-white hover:bg-[#152A47] transition shadow-lg shadow-[#1E3A5F]/10 text-center">
+            <button onClick={() => scrollToSection(heroPersona==="retail" ? "store" : "business")} className="w-full sm:w-auto inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold bg-[#1E3A5F] text-white hover:bg-[#152A47] transition shadow-lg shadow-[#1E3A5F]/10 text-center">
               {heroPersona==="retail" ? t("hero.cta") : t("home.enterprise.compliance_btn")}
             </button>
             <button onClick={() => window.location.href="/b2b#enterprise-b2b"} className="w-full sm:w-auto inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold bg-white/10 text-white border border-white/20 hover:bg-white/20 transition text-center">
@@ -318,17 +316,17 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
 
           {heroPersona==="retail" && (
             <p className="text-white/75 text-xs mb-8 -mt-4 mx-auto w-fit text-center">
-              Genuine Windows &amp; Office keys{apiProducts && apiProducts.length ? <> from <span className="text-white font-bold">${Math.min(...apiProducts.filter((p: any) => p.price > 0).map((p: any) => p.price))}</span></> : null} — instant email delivery, 14-day refund guarantee
+              Prices sit on each card below — the licence type named there decides whether it fits your machine
             </p>
           )}
 
           {/* Stats Grid */}
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-0 md:divide-x divide-white/20 bg-white/10 border border-white/20 rounded-lg shadow-sm overflow-hidden max-w-3xl mx-auto">
             {(heroPersona==="retail" ? [
-              { num: "14-Day", label: "Refund Guarantee" },
+              { num: "OEM", label: "One Motherboard" },
               { num: "Email", label: "Key Delivery" },
-              { num: "VAT", label: "Invoices Available" },
-              { num: "24h", label: "Support Response" }
+              { num: "Invoice", label: "On Request" },
+              { num: "GMT+8", label: "Shenzhen Support" }
             ] : [
               { num: t("home.enterprise.vat_label"), label: t("home.enterprise.dedicated_invoice") },
               { num: t("home.enterprise.enterprise_label"), label: "Volume Pricing" },
@@ -344,11 +342,9 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
         </div>
       </section>
 
-      <BFHomeModule />
-
-      <QuickAnswer>
+      <QuickAnswer title="What we sell, and what we don't">
         <p>
-          <strong>KeyStarter is a third-party reseller of genuine Microsoft software licenses for individuals and businesses.</strong> Every Windows, Office, IoT and Server key is sourced through vetted supply channels, delivered by email within 10 minutes, and backed by a 14-day refund policy if activation fails. Businesses get volume pricing from 5 keys, official invoices, PO purchasing and documentation for your licensing records — individuals get instant checkout. Browse the catalog below or request a <a href="/b2b" className="text-[#1E3A5F] hover:underline">volume quote</a>.
+          <strong>Three licence families live here: OEM Windows for one PC, perpetual Office 2019/2021 for one Windows machine, and IoT Enterprise plus Server/SQL for devices with a single job.</strong> Transferable Retail Windows and Microsoft 365 subscriptions are not listed. Planning a motherboard swap? Then OEM is the wrong purchase, however attractive the card price looks. Email delivery usually lands inside ten minutes of payment, and a key that refuses to activate through no fault of yours is replaced or refunded inside 14 days. Teams start at five keys with a <a href="/b2b" className="text-[#1E3A5F] hover:underline">volume quote</a>.
         </p>
       </QuickAnswer>
 
@@ -388,23 +384,21 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
             <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold bg-[#1E3A5F] text-white">Microsoft AppSource Listed</span>
             <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#e8e8ed] text-[#515154]">OEM / Volume channels</span>
             <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#e8e8ed] text-[#515154]">Enterprise volume quotes</span>
-            <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#e8e8ed] text-[#515154]">SAM audit support</span>
+            <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#e8e8ed] text-[#515154]">Delivery records for your files</span>
           </div>
         </div>
         <div className="relative">
           <div className="flex animate-scroll gap-6 px-4" style={{width:"max-content"}}>
             {[...CLIENTS, ...CLIENTS].map((c, i) => (
               <div key={i} className="flex-shrink-0 w-[220px] sm:w-[260px] bg-[#fafafa] rounded-2xl p-6 border border-[#e8e8ed] text-center shadow-sm hover:border-[#1E3A5F]/30 transition-colors">
-                <img src={`/assets/images/about/clients/${c.file}`} alt={`${c.name} logo`} className="h-10 max-w-[10rem] object-contain mx-auto mb-3" loading="lazy" />
-                <div className="text-sm font-bold text-[#1d1d1f] mb-1">{c.name}</div>
-                <div className="text-[11px] text-[#6e6e73]">{c.industry}</div>
+                <img src={`/assets/images/about/clients/${c.file}`} alt={`${c.name} logo`} className="h-10 max-w-[10rem] object-contain mx-auto" loading="lazy" />
               </div>
             ))}
           </div>
         </div>
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8 pt-10">
           <div className="text-center mb-6">
-            <h3 className="text-lg font-bold tracking-tight text-[#1d1d1f]">One software ecosystem, every license you need</h3>
+            <h3 className="text-lg font-bold tracking-tight text-[#1d1d1f]">Software lines behind our integration projects</h3>
           </div>
           <SoftwarePortfolio compact />
         </div>
@@ -415,11 +409,12 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
     static grid of 6 reviews — removes the scroll animation and 12 duplicated
     cards entirely. Full 24-review dataset stays in src/data/testimonials.ts
     for a future dedicated reviews page. */}
-      <section id="testimonials" className={`py-12 bg-white border-b border-[#f5f5f7] ${heroPersona!=="retail"?"persona-hidden":""}`}>
+      {heroPersona === "retail" && (
+<section id="testimonials" className={`py-12 bg-white border-b border-[#f5f5f7] ${heroPersona!=="retail"?"persona-hidden":""}`}>
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="text-center mb-8">
-            <span className="text-xs font-semibold text-[#1E3A5F] tracking-wider uppercase">Why Our Customers Trust Us</span>
-            <h2 className="text-2xl font-bold tracking-tight text-[#1d1d1f] mt-2">Real reviews from verified buyers</h2>
+            <span className="text-xs font-semibold text-[#1E3A5F] tracking-wider uppercase">Reviews</span>
+            <h2 className="text-2xl font-bold tracking-tight text-[#1d1d1f] mt-2">What buyers wrote after ordering</h2>
           </div>
         </div>
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
@@ -440,72 +435,12 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
           </div>
         </div>
       </section>
+)}
+
 
      
-{/* Special Offer Section */}
-     {specialOfferSkus.length > 0 && (
-      <section id="special-offer" className={`py-16 bg-gradient-to-b from-[#1d1d1f] to-[#161617] border-t border-white/10 ${heroPersona!=="retail"?"persona-hidden":""}`}>
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
-          <div className="max-w-2xl mx-auto mb-8 text-center">
-            <span className="inline-block text-[10px] font-bold bg-[#c2410c] text-white px-3 py-1 rounded-full uppercase tracking-wider mb-3">Limited Time</span>
-            <h2 className="text-2xl font-bold tracking-tight text-white">{t("home.offer.section_title")}</h2>
-            <p className="text-sm text-white/70 mt-1">{t("home.offer.section_desc")}</p>
-            <div className="mt-6 inline-flex flex-col items-center gap-2.5 rounded-2xl bg-white border-2 border-[#ff6b35]/40 px-8 py-6 shadow-[0_12px_32px_rgba(255,107,53,0.18)]">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#c2410c]">Limited Time Offer ends in</span>
-              <CountdownTimer large />
-            </div>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {specialOfferSkus.map((sku, i) => (
-              <div key={sku.id}
-                className="bg-white v5-card rounded-2xl border-2 border-[#ff6b35]/20 p-6 flex flex-col justify-between cursor-pointer hover:border-[#ff6b35]/50 hover:shadow-lg transition-all relative overflow-hidden">
-                <Link to={`/product/${sku.id}`} aria-label={sku.title} className="absolute inset-0 z-10" />
-                {getLiveData(sku).originalPrice > getLiveData(sku).price && getLiveData(sku).price > 0 && <div className="absolute top-0 right-0 bg-[#c2410c] text-white text-[9px] font-bold px-2 py-0.5 rounded-bl-lg">-{Math.round((1 - getLiveData(sku).price/getLiveData(sku).originalPrice)*100)}%</div>}
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-[11px] font-bold tracking-wide uppercase px-2.5 py-1 bg-orange-50 text-orange-600 rounded border border-orange-200">{sku.tag}</span>
-                    <span className="text-xs text-[#6e6e73]">{sku.type}</span>
-                  </div>
-                  <ProductImage slug={sku.id} name={sku.title} eager={i < 2} />
-                  <h3 className="text-lg font-bold text-[#1d1d1f] mb-1">{sku.title}</h3>
-                  <p className="text-xs text-[#6e6e73] mb-4">{sku.subtitle}</p>
-                  <ul className="space-y-2 mb-6 text-xs text-[#1d1d1f]/80 border-t border-[#f5f5f7] pt-4">
-                    {sku.features.map((feat: any, idx: number) => (
-                      <li key={idx} className="flex items-start space-x-2"><span className="text-green-500 mt-0.5">{String.fromCharCode(0x2713)}</span><span>{feat}</span></li>
-                    ))}
-                 </ul>
-               </div>
-              <div className="border-t border-[#f5f5f7] pt-4 mt-auto">
-                    <p className="text-xs text-orange-600 font-semibold mb-2">Limit 10 per customer</p>
-                 <div className="flex items-baseline justify-between mb-4">
-                   <div>
-                      <span className="text-2xl font-extrabold text-[#ff6b35]">{getLiveData(sku).price > 0 ? String.fromCharCode(0x0024) + getLiveData(sku).price : "See price"}</span>
-                      {" "}
-                      {getLiveData(sku).originalPrice > getLiveData(sku).price && getLiveData(sku).price > 0 && <span className="text-xs text-[#6e6e73] line-through ml-1.5">{String.fromCharCode(0x0024)}{getLiveData(sku).originalPrice}</span>}
-                      {" "}
-                     <span className="text-[10px] font-semibold text-orange-600 ml-2">Special Offer</span>
-                   </div>
-                 </div>
-                  <CountdownTimer className="mb-4" />
-                  <div className="flex gap-2 relative z-20">
-                    <button onClick={(e) => { e.stopPropagation(); addToCart(sku.id, sku.title, getLiveData(sku).price) }}
-                      className="flex-1 border-2 border-[#c2410c] text-[#c2410c] hover:bg-orange-50 text-xs font-semibold py-2.5 rounded-xl transition">
-                      {t('product.add_to_cart', 'Add to Cart')}
-                    </button>
-                    <button onClick={(e) => { e.stopPropagation(); buyNow(sku.id, sku.title, getLiveData(sku).price) }}
-                      className="flex-1 bg-[#c2410c] hover:bg-[#b03a09] text-white text-xs font-semibold py-2.5 rounded-xl transition">
-                      {t('product.buy_now', 'Buy Now')}
-                    </button>
-                  </div>
-               </div>
-             </div>
-           ))}
-         </div>
-        </div>
-      </section>
-      )}
-
-      <section id="store" className={`py-20 bg-[#f5f5f7] ${heroPersona!=="retail"?"persona-hidden":""}`}>
+      {heroPersona === "retail" && (
+<section id="store" className={`py-20 bg-[#f5f5f7] ${heroPersona!=="retail"?"persona-hidden":""}`}>
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto mb-12 text-center">
             <h2 className="text-3xl font-bold tracking-tight text-[#1d1d1f] mb-4">{t("store.section_title")}</h2>
@@ -552,39 +487,17 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                 <Link to={`/product/${sku.id}`} aria-label={sku.title} className="absolute inset-0 z-10" />
                 {SPECIAL_OFFER_IDS.includes(sku.id) && getLiveData(sku).originalPrice > getLiveData(sku).price && getLiveData(sku).price > 0 && <div className="absolute top-0 right-0 bg-[#c2410c] text-white text-[9px] font-bold px-2 py-0.5 rounded-bl-lg">-{Math.round((1 - getLiveData(sku).price/getLiveData(sku).originalPrice)*100)}%</div>}
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className={`text-[11px] font-bold tracking-wide uppercase px-2.5 py-1 rounded border ${SPECIAL_OFFER_IDS.includes(sku.id)?"bg-orange-50 text-orange-600 border-orange-200":"bg-green-50 text-green-700 border-green-200"}`}>
-                      {String(t('home.sku.'+sku.id.replace(/-/g,'')+'.tag', sku.tag))}
-                    </span>
-                    <span className="text-xs text-[#6e6e73]">{String(t('home.sku.'+sku.id.replace(/-/g,'')+'.type', sku.type))}</span>
-                  </div>
-                  
                   <ProductImage slug={sku.id} name={sku.title} eager={i < 2} />
-                  <h3 className="text-lg font-bold text-[#1d1d1f] mb-1">{sku.title}</h3>
-                  <p className="text-xs text-[#6e6e73] mb-4">{String(t('home.sku.'+sku.id.replace(/-/g,'')+'.subtitle', sku.subtitle))}</p>
-
-                  <ul className="space-y-2 mb-6 text-xs text-[#1d1d1f]/80 border-t border-[#f5f5f7] pt-4">
-                    {sku.features.map((feat: any, idx: number) => (
-                      <li key={idx} className="flex items-start">
-                        <span className="mr-2 text-green-500 font-bold">✓</span>
-                        <span>{String(t('home.sku.'+sku.id.replace(/-/g,'')+'.f'+(idx+1), feat))}</span>
-                      </li>
-                    ))}
-                 </ul>
+                  <h3 className="text-lg font-bold text-[#1d1d1f] mt-2 mb-4">{sku.title}</h3>
                </div>
 
                <div>
-                  {SPECIAL_OFFER_IDS.includes(sku.id) && <p className="text-[10px] text-orange-600 font-semibold mb-2">Limit 10 per customer</p>}
                  <div className="flex items-baseline justify-between mb-4">
                     <div>
                       <span className="text-2xl font-extrabold text-[#1d1d1f]">{getLiveData(sku).price > 0 ? "$" + getLiveData(sku).price : "See price"}</span>
                       {getLiveData(sku).originalPrice > getLiveData(sku).price && getLiveData(sku).price > 0 && <span className="text-xs text-[#6e6e73] line-through ml-1.5">${getLiveData(sku).originalPrice}</span>}
                     </div>
-                    {sku.auditInfo && (
-                      <span className="text-[11px] text-[#1E3A5F] font-medium">✓ {String(t('home.sku.'+sku.id.replace(/-/g,'')+'.audit', sku.auditInfo))}</span>
-                    )}
                   </div>
-                  {SPECIAL_OFFER_IDS.includes(sku.id) && <CountdownTimer className="mb-4" />}
                   
                   <div className="flex gap-2 relative z-20">
                     <button 
@@ -606,10 +519,13 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
           </div>
         </div>
       </section>
+)}
+
 
       {}
       {/* B2B Section */}
-      <section id="business" className={`relative py-24 bg-[#161617] text-white overflow-hidden ${heroPersona!=="enterprise"?"persona-hidden":""}`}>
+      {heroPersona === "enterprise" && (
+<section id="business" className={`relative py-24 bg-[#161617] text-white overflow-hidden ${heroPersona!=="enterprise"?"persona-hidden":""}`}>
         <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-blue-500/5 rounded-full blur-[140px] pointer-events-none"></div>
         <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-[#1E3A5F]/5 rounded-full blur-[120px] pointer-events-none"></div>
 
@@ -622,10 +538,10 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                 {t("home.enterprise.compliance_section_title")}
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mt-6 mb-6 leading-tight">
-                Enterprise Compliance & {t("home.compare.audit")}
+                Paperwork your licence file can actually use
               </h2>
               <p className="text-sm text-[#6e6e73] leading-relaxed mb-8">
-                Microsoft SAM Audits reward clean procurement records. We supply genuine keys with tiered volume pricing, and every order comes with invoices and delivery records for your licensing files.
+                When a licence review lands, the questions are simple: what did you buy, for how many machines, and where is the invoice? Business orders here come with an invoice and a delivery record listing the keys supplied, so those answers are already in your file.
               </p>
               <p className="text-sm leading-relaxed mb-8">
                 <a href="/resellers" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold bg-[#1E3A5F] text-white hover:bg-[#152A47] transition no-underline">Resell with us — apply for trade pricing →</a>
@@ -685,7 +601,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-medium text-[#1d1d1f] mb-1">{t("home.b2b.contact_name")}</label>
-                    <input type="text" name="contact" required placeholder="Mr. Zhang" className="w-full px-3 py-2 text-sm bg-[#f5f5f7] border border-[#d2d2d7] rounded-lg focus:outline-none focus:border-[#1E3A5F] transition" />
+                    <input type="text" name="contact" required placeholder="Your name" className="w-full px-3 py-2 text-sm bg-[#f5f5f7] border border-[#d2d2d7] rounded-lg focus:outline-none focus:border-[#1E3A5F] transition" />
                   </div>
                   <div>
                     <label className="block text-xs font-medium text-[#1d1d1f] mb-1">{t("home.b2b.phone")}</label>
@@ -702,13 +618,15 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                     Get Quote by WhatsApp
                   </button>
                 </div>
-                <p className="text-[10px] text-center text-[#6e6e73] mt-3">Your privacy is protected by GDPR and Chinese data protection laws. Never shared with third parties.</p>
+                <p className="text-[10px] text-center text-[#6e6e73] mt-3">We use these details only to prepare your quote. See the Privacy Policy for how order data is handled.</p>
               </form>
             </div>
 
           </div>
         </div>
       </section>
+)}
+
 
       {}
       {/* Compare Section */}
@@ -717,7 +635,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
           <div className="max-w-2xl mx-auto mb-16 text-center">
             <p className="text-xs font-semibold text-[#1E3A5F] tracking-wider uppercase mb-2">{t("home.compare.title")}</p>
             <h2  className="text-3xl font-bold tracking-tight text-[#1d1d1f]">{t("home.compare.subtitle")}</h2>
-            <p className="text-sm text-[#6e6e73] mt-3">Compare editions to find the most cost-effective option.</p>
+            <p className="text-sm text-[#6e6e73] mt-3">The binding rule matters more than the edition name. Read this row first, then pick a card below.</p>
           </div>
 
           <div className="overflow-x-auto rounded-2xl border border-[#e8e8ed] shadow-sm">
@@ -745,15 +663,15 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                 </tr>
                 <tr>
                   <td className="p-6 font-semibold text-[#1d1d1f] text-sm">{t("home.compare.reinstall")}</td>
-                  <td className="p-6"><span className="text-green-700 font-semibold">✓ Full Support</span> (Unlimited)</td>
-                  <td className="p-6"><span className="text-green-700 font-semibold">✓ Full Support</span> (Unbind anytime)</td>
-                  <td className="p-6"><span className="text-green-700 font-semibold">✓ Full Support</span> (Silent auto-reactivation)</td>
+                  <td className="p-6">Reinstall on the same motherboard as often as you need.</td>
+                  <td className="p-6">Reinstall on the same PC; a second PC needs a second key.</td>
+                  <td className="p-6">Reimage the device within its LTSC baseline; tier follows the hardware class.</td>
                 </tr>
                 <tr>
-                  <td className="p-6 font-semibold text-[#1d1d1f] text-sm">SAM Audit Support</td>
-                  <td className="p-6">✓ Personal asset compliance</td>
-                  <td className="p-6"><span className="text-green-700 font-semibold">✓ Full compliance pass</span></td>
-                  <td className="p-6"><span className="text-green-700 font-semibold">✓ Premium compliance guarantee</span></td>
+                  <td className="p-6 font-semibold text-[#1d1d1f] text-sm">Paperwork supplied</td>
+                  <td className="p-6">Order email; invoice if you ask.</td>
+                  <td className="p-6">Order email plus an invoice for the file.</td>
+                  <td className="p-6">Invoice plus a delivery record listing keys supplied.</td>
                 </tr>
               </tbody>
             </table>
@@ -794,7 +712,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
 
           {/* Interactive Collapsible FAQ */}
           <div className="max-w-3xl mx-auto bg-white rounded-2xl border border-[#e8e8ed] p-8">
-            <h3 className="text-lg font-bold mb-6 text-center text-[#1d1d1f]">Your Top Concerns About Genuine Software, Answered</h3>
+            <h3 className="text-lg font-bold mb-6 text-center text-[#1d1d1f]">Questions buyers ask before ordering</h3>
             
             <div className="space-y-4 divide-y divide-[#f5f5f7]">
               
@@ -824,7 +742,8 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
      {}
      {/* Deliver & Account Portal Section */}
       {/* Latest from Blog */}
-      <section id="blog-preview" className={`py-20 bg-[#f5f5f7] ${heroPersona!=="retail"?"persona-hidden":""}`}>
+      {heroPersona === "retail" && (
+<section id="blog-preview" className={`py-20 bg-[#f5f5f7] ${heroPersona!=="retail"?"persona-hidden":""}`}>
         <div className="max-w-4xl px-4 mx-auto">
           <div className="text-center mb-12">
             <span className="text-xs font-semibold text-[#1E3A5F] tracking-wider uppercase mb-2">{t("blog.section_label")}</span>
@@ -838,7 +757,6 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
               <a key={post.id} href={`/blog/${post.slug || post.id}`} className="block bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden group">
                 <div className="p-5">
                   <h3 className="text-base font-semibold text-[#1d1d1f] group-hover:text-[#1E3A5F] transition-colors mb-2 line-clamp-2">{stripTags(post.title.rendered)}</h3>
-                  <div className="text-xs text-[#6e6e73] leading-relaxed line-clamp-3 mb-3">{stripTags(post.excerpt.rendered)}</div>
                   <span className="text-xs text-[#1E3A5F] font-medium">{t("home.blog.read_more")}</span>
                 </div>
               </a>
@@ -852,8 +770,11 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
           </div>
         </div>
       </section>
+)}
+
       {}
-      <section id="portal" className={`py-20 bg-white border-t border-[#e8e8ed] ${heroPersona!=="retail"?"persona-hidden":""}`}>
+      {heroPersona === "retail" && (
+<section id="portal" className={`py-20 bg-white border-t border-[#e8e8ed] ${heroPersona!=="retail"?"persona-hidden":""}`}>
         <div className="max-w-4xl px-4 mx-auto">
           <div className="text-center mb-12">
             <span className="text-xs font-semibold text-[#1E3A5F] tracking-wider uppercase mb-2">{t("portal.label")}</span>
@@ -863,19 +784,21 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
 
           <div className="bg-[#f5f5f7] rounded-3xl p-6 sm:p-10 border border-[#e8e8ed] shadow-sm">
             <div className="text-center py-10">
-              <h3 className="text-sm font-bold text-[#1d1d1f] mb-2">{t("portal.title")}</h3>
-              <p className="text-xs text-[#6e6e73] mb-4">{t("portal.desc")}</p>
+              <h3 className="text-sm font-bold text-[#1d1d1f] mb-2">Already ordered?</h3>
+              <p className="text-xs text-[#6e6e73] mb-4">Use the email address from checkout. If the key email went to spam, the order record here still shows what was supplied.</p>
               <button onClick={() => window.location.href="/account"} className="inline-block bg-[#1E3A5F] text-white text-xs font-semibold px-5 py-2.5 rounded-xl border-none cursor-pointer hover:bg-[#152A47] transition">{t("account.signin")}</button>
             </div>
           </div>
         </div>
       </section>
+)}
+
 
       <section id="trusted-secure" className="py-14 bg-white border-t border-[#e8e8ed]">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#6e6e73]">Trusted &amp; Secure</span>
-            <h2 className="text-2xl font-bold tracking-tight text-[#1d1d1f] mt-2">Payments and licenses you can rely on</h2>
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#6e6e73]">Payment and records</span>
+            <h2 className="text-2xl font-bold tracking-tight text-[#1d1d1f] mt-2">How payment, delivery and invoices work</h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-5">
             {TRUST_ITEMS.map((item, i) => (

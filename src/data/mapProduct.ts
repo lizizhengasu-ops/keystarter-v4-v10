@@ -26,7 +26,7 @@ export interface SPAProduct {
    lang: "Multi-language",
    activation: "Digital License",
    type: "Retail",
-   support: "Lifetime",
+   support: "See lifecycle",
  };
  
  // Map Store API product to SPA format

@@ -46,23 +46,23 @@ export const FAQ_BY_SERIES: Record<string, FAQItem[]> = {
 
 // Site-wide FAQ (also rendered by /faq and emitted as FAQPage JSON-LD)
 export const SITE_FAQS: FAQItem[] = [
-  {q:"How do I activate my license?", a:"Your license key is emailed immediately after purchase. Follow the activation guide included in the email, or see the activation guides on our blog and support center."},
-  {q:"Is this a genuine Microsoft product?", a:"Yes. KeyStarter is a Microsoft software supply chain partner. All licenses are genuine, verified and activated before delivery."},
-  {q:"How long does delivery take?", a:"Delivery is instant. License keys are sent via email within minutes of payment confirmation, and in most cases within 10 minutes."},
-  {q:"Can I get a refund?", a:"Keys that fail to activate through no fault of the buyer are replaced free of charge or refunded within 14 days of purchase."},
-  {q:"Do you offer volume pricing?", a:"Yes. Volume discounts start at 5 keys and orders above 10 keys qualify for tiered pricing. Our B2B team delivers custom quotes within 24 hours."},
-  {q:"Which countries do you support?", a:"We support customers worldwide with a multi-language site and multiple payment methods."},
-  {q:"What payment methods do you accept?", a:"We accept PayPal, Stripe, and bank wire transfers for qualifying orders."}
+  {q:"How do I activate my license?", a:"Install the edition that matches your key first — a Pro key will not activate a Home install. Then enter the key in Settings > System > Activation on Windows, or sign in at setup.office.com for Office. The delivery email links the guide for your product."},
+  {q:"What licence types do you actually sell?", a:"OEM Windows keys (including Microsoft Direct OEM listings delivered with an order screenshot), perpetual Office 2019/2021 keys for one PC each, and IoT Enterprise and Server/SQL licences for fixed-purpose devices. Retail transferable Windows keys and Microsoft 365 subscriptions are not listed in this catalog. The Licensing page explains the differences."},
+  {q:"How long does delivery take?", a:"Keys are emailed after payment, usually within 10 minutes. IoT and Server sticker products ship physically, so those take longer and the timing is confirmed by email. Check spam before writing to us — key emails land there more often than anyone likes."},
+  {q:"What if the key does not activate?", a:"Send the error code and a screenshot. Most failures are an edition mismatch with a known fix; if the key itself is invalid, duplicate or already used and we cannot replace it, the purchase is refunded within the 14-day window in the Refund Policy."},
+  {q:"Do you offer volume pricing?", a:"Quotes start at 5 keys and are priced per order by product mix and quantity — there is no published table. Send seat count and editions through the B2B form and the written quote comes back within 24 hours."},
+  {q:"Where is support based?", a:"Shenzhen, China (GMT+8). Email replies land within 24 hours; WhatsApp is open for business quotes. Licence keys are delivered by email, so your country matters less than your Windows edition and language."},
+  {q:"What payment methods do you accept?", a:"PayPal and Stripe at checkout. Larger business orders can pay by wire transfer against a written quote, and PO-based purchasing is supported."}
 ];
 
 // B2B / enterprise FAQ (also rendered by /b2b and emitted as FAQPage JSON-LD)
 export const B2B_FAQS: FAQItem[] = [
-  {q:"What is the minimum order for volume pricing?", a:"Volume discounts start at 5 keys of the same product and improve with quantity. Mixed-product orders above 10 keys also qualify — request a quote and you will get tiered pricing within one business day."},
-  {q:"Do you provide invoices and purchase orders?", a:"Yes. Every order includes an official invoice, and we support PO-based purchasing for companies that require procurement workflows. Wire transfer is available for orders above 20 keys."},
-  {q:"Which license types fit business deployment?", a:"For fixed-function and embedded devices, IoT licensing models (OEM vs volume) explain the compliance path; for team desktops, see our bulk Windows licenses for business and the OEM vs retail comparison to pick the right SKU per seat."},
-  {q:"How does key delivery work for large orders?", a:"Keys are delivered by email in a formatted list within minutes of payment, and CSV export is available on request for automated provisioning tools."},
-  {q:"Can these licenses be used for client and customer deployments?", a:"Yes, for the scenarios each license type supports: MSPs and IT teams use OEM and retail keys to provision machines they administer — new builds, refurbs and fixed-function devices — where an OEM key binds to the first machine it activates on. For estates where licenses must move between machines frequently, retail or volume paths fit better. Describe your fleet in the quote form and we recommend the right option per seat."},
-  {q:"What compliance documentation comes with a B2B order?", a:"Every business order includes an official invoice and a key delivery record, plus documentation for your licensing records, and our team can help with documentation questions about your order."}
+  {q:"What is the minimum order for volume pricing?", a:"Quotes start at 5 keys. Pricing is per order — product mix matters as much as quantity, so a mixed order is quoted on its actual contents rather than a generic tier table. Written quote within 24 hours."},
+  {q:"Do you provide invoices and purchase orders?", a:"Every business order includes an invoice, PO-based purchasing is supported, and wire transfer is available for orders above 20 keys."},
+  {q:"Which license types fit business deployment?", a:"Match the licence to how the machine lives. Fixed-function devices take IoT Enterprise LTSC. Team desktops that keep their motherboards take OEM. Seats that must move between machines need Retail or a Volume agreement, which this catalog does not list — the quote will say so rather than sell you the wrong type."},
+  {q:"How does key delivery work for large orders?", a:"By email as a formatted list after payment, with CSV export on request for provisioning tools. Sticker products (IoT/Server) ship physically and are confirmed separately."},
+  {q:"Can these licenses be used for client and customer deployments?", a:"Within each licence type\u2019s rules. OEM keys suit new builds, refurbs and fixed-function devices you administer, and each binds to the first machine it activates on. If your estate reshuffles machines often, OEM is the wrong tool — describe the fleet in the quote form and we will map seats to types before pricing."},
+  {q:"What paperwork comes with a B2B order?", a:"An invoice and a delivery record listing the keys supplied. Keep both with your licence file; if a reviewer asks what a seat is running, those two documents answer it. They do not convert OEM keys into a Volume agreement."}
 ];
 
 // Reseller programme FAQ (2026-12-29). No public discount/commission figures:
@@ -71,7 +71,7 @@ export const RESELLER_FAQS: FAQItem[] = [
   {q:"How do I get reseller (trade) pricing?", a:"Apply with your company details, country, website or sales channel and expected monthly volume. Applications are reviewed individually, and approved resellers receive a wholesale price list for the product lines and volumes they applied for. We reply within one business day."},
   {q:"Is there a minimum order or monthly volume?", a:"There is no published minimum to apply. Volume pricing starts from 5 keys, and your expected monthly volume is part of how trade pricing is quoted — tell us your realistic volume and we price against it."},
   {q:"How fast are keys delivered to resellers?", a:"Keys are delivered by email, typically within 10 minutes for standard orders after payment is confirmed. Bulk orders can be supplied as a formatted key list with CSV export for automated provisioning."},
-  {q:"Do reseller orders include an invoice?", a:"Yes. Every order includes an official invoice and a key delivery record for your licensing and accounting files. PO-based purchasing is supported, and wire transfer is available for larger orders."},
+  {q:"Do reseller orders include an invoice?", a:"Yes — an invoice and a delivery record with every order, for your accounting and licence files. PO purchasing is supported; larger orders can pay by wire."},
   {q:"What happens if a key fails to activate for my customer?", a:"Our standard policy applies: keys that fail to activate through no fault of the buyer are replaced free of charge or refunded within 14 days. Activation guides and our support team are available for escalation."},
   {q:"Can I set my own resale prices?", a:"Yes — approved resellers buy at trade pricing and sell at prices they set for their market. Licences must be resold in line with Microsoft's licence terms for each product, and you must present yourself accurately as an independent reseller, not as Microsoft or a Microsoft authorized distributor."}
 ];

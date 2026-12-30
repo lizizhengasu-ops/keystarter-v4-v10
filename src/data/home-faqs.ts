@@ -4,15 +4,15 @@ import type { FAQItem } from "./faq";
 
 export const HOME_FAQS: FAQItem[] = [
   {
-    q: "Why are your prices much lower than Microsoft official store? Are these genuine?",
-    a: "Absolutely genuine. We source Volume Licensing and CSP channel keys through Microsoft regional bulk agreements. Microsoft offers steep volume discounts, and we pass those savings to developers. All keys support Microsoft account binding and official ISO downloads — never unauthorized keys.",
+    q: "Why do these keys cost less than the Microsoft Store?",
+    a: "Licence type, mostly. The catalog sells OEM Windows keys and perpetual Office keys, not transferable Retail boxes or Microsoft 365 subscriptions. An OEM key is cheaper because it stays with one motherboard. If that limit fits your machine, you are not paying for transfer rights you will never use.",
   },
   {
-    q: "After purchasing, can I still use the key after reinstalling or changing devices?",
-    a: "Yes! Our Retail-grade keys support cloud binding to your Microsoft account. When reinstalling, simply click \"I recently changed the hardware on this device\" for seamless reactivation.",
+    q: "Can I move the key to a new PC later?",
+    a: "Not with the Windows keys listed here. OEM activates on one PC and binds to its motherboard; reinstalling on that same board is fine, a board swap is not. Office keys cover one Windows PC each. If moving machines is part of your plan, buy a Retail licence elsewhere — we would rather say that now than after checkout.",
   },
   {
-    q: "My company faces a compliance audit. Can these keys pass official SAM Audit?",
-    a: "Yes! We provide enterprise procurement with Microsoft compliance statements and official receipts (invoices supported). Our compliance team offers one-on-one legal support throughout any audit.",
+    q: "What paperwork do business orders get?",
+    a: "An invoice and a delivery record listing the keys supplied, with PO-based purchasing and wire transfer for larger orders. That covers the usual licence-file questions: what was bought, how many, and when. It does not turn an OEM key into a Volume agreement, and the quote will say which licence type each seat is getting.",
   },
 ];

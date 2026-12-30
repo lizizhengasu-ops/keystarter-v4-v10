@@ -7,18 +7,38 @@ import { api } from "../site-config";
 import { products } from "../data/products";
 import { useCart } from "../data/CartContext";
 import { PRODUCT_DETAILS } from "../data/product-details";
-import { PRODUCT_SEO_SECTIONS, SEO_H1_OVERRIDES, PRODUCT_FIT_NOTES } from "../data/product-seo-sections";
 import { PRODUCT_IMAGES } from "../data/product-images";
-import { GENERIC_FAQS, FAQ_BY_SERIES } from "../data/faq";
-import { COMPARISON_GROUPS, COMPARISON_MAP, FAQ_SERIES_MAP } from "../data/product-comparison";
-import { ProductComparison } from "../components/ProductComparison";
+import { FAQ_BY_SERIES } from "../data/faq";
+import { FAQ_SERIES_MAP } from "../data/product-comparison";
 import { ProductFAQ } from "../components/ProductFAQ";
 import { ProductReviews } from "../components/ProductReviews";
-import { QuickAnswer } from "../components/QuickAnswer";
 import { pushEvent } from "../tracking";
 import ReviewForm from "../components/ReviewForm";
 import { getWooId } from "../data/woo-ids";
-import { CONTENT_UPDATED_LABEL } from "../data/content-meta";
+import { DEAI_COPY_WINDOWS } from "../data/deai-copy-windows";
+import type { DeaiCopy } from "../data/deai-copy-windows";
+import { DEAI_COPY_OFFICE } from "../data/deai-copy-office";
+import { DEAI_COPY_IOT } from "../data/deai-copy-iot";
+import { DEAI_COPY_SERVER } from "../data/deai-copy-server";
+import { BUYBOX_COPY } from "../data/deai-copy-buybox";
+import { DEAI_NOTES } from "../data/deai-copy-notes";
+
+// Per-SKU copy written for the de-AI batch (2026-12-30). Slugs without an
+// entry fall back to the existing description/series FAQ below.
+const DEAI_COPY: Record<string, DeaiCopy> = {
+  ...DEAI_COPY_WINDOWS,
+  ...DEAI_COPY_OFFICE,
+  ...DEAI_COPY_IOT,
+  ...DEAI_COPY_SERVER,
+};
+
+// Section headings rotate by slug (de-AI batch 3): one fixed heading set on
+// all 30 listings made every boundary phrase identical across pages.
+function headingFor(slug: string, options: string[]): string {
+  let h = 0;
+  for (let i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) >>> 0;
+  return options[h % options.length];
+}
 
 const SECOND_IMAGE_SLUGS = new Set([
   "win-11-iot-2024-entry",
@@ -29,47 +49,6 @@ const SECOND_IMAGE_SLUGS = new Set([
   "win-11-iot-2024-high-end",
   "win-11-iot-2024-value",
 ]);
-
-// License-type transparency (AEO trust requirement): what the buyer gets and
-// what the license cannot do, stated per product type instead of vague wording.
-function licenseTypeFor(type: string): { label: string; summary: string; can: string[]; cannot: string[] } {
-  if (type === "Microsoft Direct OEM" || type === "OEM") {
-    return {
-      label: "OEM (Original Equipment Manufacturer) License",
-      summary: "An OEM license is sold per device, activates for the lifetime of that device, and receives official Windows/Office updates. It is sourced through OEM partner channels.",
-      can: ["Activate 1 PC for its lifetime", "Receive official security and feature updates", "Reinstall on the same device as often as needed"],
-      cannot: ["Be moved to a different PC after activation", "Be resold or transferred after activation"],
-    };
-  }
-  if (type === "Perpetual License") {
-    return {
-      label: "Perpetual (One-Time Purchase) License",
-      summary: "A perpetual license is a one-time purchase with no subscription or recurring fees. It activates one device for life and includes security updates.",
-      can: ["Activate 1 PC with no subscription", "Use classic Office apps offline", "Receive security updates for the product lifecycle"],
-      cannot: ["Be installed on more than 1 device", "Be used on macOS (Windows PC only)"],
-    };
-  }
-  if (type === "Enterprise IoT") {
-    return {
-      label: "Volume-Channel IoT Enterprise License",
-      summary: "Windows IoT Enterprise licenses are distributed through volume channels for commercial embedded devices. LTSC editions carry a 10-year servicing lifecycle.",
-      can: ["Activate 1 commercial/embedded device", "Run LTSC with 10 years of support (LTSC editions)", "Deploy in commercial products (kiosks, ATMs, medical devices)"],
-      cannot: ["Be used as a general desktop OS for office staff", "Be moved freely between devices (device-bound activation)"],
-    };
-  }
-  return {
-    label: "Volume-Channel Enterprise License",
-    summary: "Server and SQL runtime licenses are delivered through volume channels for business server workloads, licensed per 16-core minimum (2 processors) or as runtime editions bundled with an application.",
-    can: ["License up to 16 cores (2 physical processors)", "Run in virtualized environments", "Include compliance documentation for audits"],
-    cannot: ["Cover additional cores without supplementary licenses", "Be used on end-user desktops"],
-  };
-}
-
-const ACTIVATION_STEPS = [
-  "Activate fails or shows an error code? First confirm you installed from the official Microsoft ISO/installer linked in your delivery email — unofficial media is the most common cause.",
-  "Still failing? Contact support with your order number and the exact error message. Our team responds within 24 hours (priority channel for enterprise orders).",
-  "If the key cannot be activated through no fault of yours, we replace it free of charge — or refund you within 14 days of purchase.",
-];
 
 // Related-guide internal links by product family (P1 #8). All targets verified
 // live-200 on 2026-09-15. Plain <a> on purpose: /guide/* and /compare/* are
@@ -117,6 +96,27 @@ const GUIDE_FAMILY: { match: (slug: string) => boolean; guides: { href: string; 
   },
 ];
 
+
+// Three guides per listing, picked for that SKU (de-AI batch 2): the old
+// six-card wall with descriptions rendered identically across each family.
+const GUIDE_PICKS: Record<string, number[]> = {
+  "windows-11-pro-official": [0, 1, 4], "windows-11-pro": [0, 2, 5],
+  "windows-11-home-official": [3, 1, 5], "windows-11-home": [2, 3, 1],
+  "windows-10-pro-official": [5, 4, 2], "windows-10-pro": [4, 5, 0],
+  "windows-10-home-official": [5, 3, 4], "windows-10-home": [3, 4, 5],
+  "office-2019-pro-plus": [0, 3, 5], "office-2021-pro-plus": [1, 2, 4],
+  "office-2021-3pc": [2, 0, 1],
+  "win-11-iot-2024-entry": [0, 3, 2], "win-11-iot-2024-value": [2, 0, 1],
+  "win-11-iot-2024-high-end": [1, 2, 0], "win-11-iot-ml-entry": [2, 3, 0],
+  "win-11-iot-ml-value": [0, 2, 3], "win-11-iot-ml-high-end": [1, 0, 2],
+  "win-10-iot-2021-entry": [3, 0, 2], "win-10-iot-2021-value": [2, 1, 3],
+  "win-10-iot-2021-high-end": [0, 1, 2], "win-10-iot-2019-entry": [3, 2, 1],
+  "win-10-iot-2019-value": [1, 3, 0], "win-10-iot-2019-high-end": [2, 0, 1],
+  "win-svr-iot-2025": [0, 1, 3], "win-svr-iot-2022": [1, 0, 2],
+  "win-svr-iot-2019": [0, 2, 1], "sql-svr-2019-runtime": [2, 1, 0],
+  "sql-svr-2022-runtime": [1, 3, 0],
+};
+
 export default function ProductPage() {
   const {slug} = useParams();
 
@@ -137,41 +137,58 @@ const [reviews, setReviews] = useState([]);
     specs: localProduct.specs,
     color: localProduct.c,
   } : null);
-  const compGroup = COMPARISON_MAP[slug || ""] ? COMPARISON_GROUPS[COMPARISON_MAP[slug || ""]] : null;
   const sKey = FAQ_SERIES_MAP[slug || ""] || "";
-  const allFaqs = [...(sKey ? (FAQ_BY_SERIES[sKey] || []) : []), ...GENERIC_FAQS];
-  const relatedGuides = slug ? (GUIDE_FAMILY.find(f => f.match(slug))?.guides ?? []) : [];
-  const seoSections = slug ? PRODUCT_SEO_SECTIONS[slug] : undefined;
-  const h1Override = slug ? SEO_H1_OVERRIDES[slug] : undefined;
+  const deai = slug ? DEAI_COPY[slug] : undefined;
+  const allFaqs = deai ? deai.faq : (sKey ? (FAQ_BY_SERIES[sKey] || []) : []);
+  const familyGuides = slug ? (GUIDE_FAMILY.find(f => f.match(slug))?.guides ?? []) : [];
+  const relatedGuides = slug && GUIDE_PICKS[slug] ? GUIDE_PICKS[slug].map(i => familyGuides[i]).filter(Boolean) : familyGuides.slice(0, 3);
   // Pre-computed sub-columns (avoids Rolldown brace-nesting issue)
-  const leftCol = details ? (
-    <div>
-      {details.features && (
-      <div>
-        <h2 className="text-base font-bold mb-3">Features</h2>
-        <div className="grid grid-cols-1 gap-2">
-          {details.features.map(function(f:string,i:number){return(
-            <div key={i} className="flex items-start gap-3 p-3 rounded-xl bg-white border border-[#e8e8ed] shadow-sm">
-              <div className="w-8 h-8 rounded-lg bg-[#1E3A5F]/10 flex items-center justify-center flex-shrink-0">
-                <svg className="w-4 h-4 text-[#1E3A5F]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7"/>
-                </svg>
-              </div>
-              <span className="text-xs leading-relaxed text-[#1d1d1f]">{f}</span>
-            </div>
-          );})}
-        </div>
+  const deaiList = (v: string | string[]) => Array.isArray(v) ? v : [v];
+  const leftCol = deai ? (
+    <div className="md:col-span-2">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <section aria-labelledby="fit-heading">
+          <h2 id="fit-heading" className="text-base font-bold mb-3">{headingFor(slug || "", ["Who this is for", "Good fit if", "Buy it if", "Suited to"])}</h2>
+          <ul className="space-y-2">
+            {deai.fit.map(function(f:string,i:number){return(
+              <li key={i} className="flex items-start gap-2 text-sm leading-relaxed text-[#1d1d1f]"><span className="text-green-600 mt-0.5">{"\u2713"}</span>{f}</li>
+            );})}
+          </ul>
+        </section>
+        <section aria-labelledby="skip-heading">
+          <h2 id="skip-heading" className="text-base font-bold mb-3">{headingFor(slug || "", ["Skip it if", "Who should skip it", "Not for", "Walk away if"])}</h2>
+          <ul className="space-y-2">
+            {deai.skip.map(function(f:string,i:number){return(
+              <li key={i} className="flex items-start gap-2 text-sm leading-relaxed text-[#1d1d1f]"><span className="text-[#c2410c] mt-0.5">\u2715</span>{f}</li>
+            );})}
+          </ul>
+        </section>
       </div>
-      )}
+      <section aria-labelledby="diff-heading" className="mt-8">
+        <h2 id="diff-heading" className="text-base font-bold mb-2">{headingFor(slug || "", ["How it differs", "Versus the alternatives", "Where it sits", "The difference"])}</h2>
+        {deaiList(deai.diff).map(function(d:string,i:number){return(
+          <p key={i} className="text-sm leading-relaxed text-[#555] mb-2">{d}</p>
+        );})}
+      </section>
+      <section aria-labelledby="activation-notes-heading" className="mt-8">
+        <h2 id="activation-notes-heading" className="text-base font-bold mb-2">{headingFor(slug || "", ["Activation notes", "Before you activate", "Getting it activated", "Activation, in order"])}</h2>
+        {deaiList(deai.activation).map(function(d:string,i:number){return(
+          <p key={i} className="text-sm leading-relaxed text-[#555] mb-2">{d}</p>
+        );})}
+      </section>
     </div>
   ) : null;
 
-  const reqCol = details?.requirements ? (
+  // Requirements table only (de-AI batch 2): the old specs block duplicated
+  // version/platform/type already stated in the title, eyebrow and purchase
+  // box, and generic display/internet rows are dropped.
+  const reqRows = (details?.requirements || []).filter(function(r:any){return !["Display","Monitor","Internet","Browser","MS Account"].includes(r.l)});
+  const reqCol = reqRows.length > 0 ? (
     <div className="md:col-span-2 mt-8 pt-8 border-t border-[#e8e8ed]">
-      <h2 className="text-base font-bold mb-3">System Requirements</h2>
+      <h2 className="text-base font-bold mb-3">{headingFor(slug || "", ["System Requirements", "Hardware floor", "What the machine needs", "Requirements"])}</h2>
       <div className="bg-[#f5f5f7] rounded-xl p-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
-          {details.requirements.map(function(r:any,i:number){return(
+          {reqRows.map(function(r:any,i:number){return(
             <div key={i} className="flex justify-between py-1.5 border-b border-[#e8e8ed] last:border-0 text-xs">
               <span className="text-[#6e6e73] font-medium">{r.l}</span>
               <span className="text-right">{r.v}</span>
@@ -182,29 +199,21 @@ const [reviews, setReviews] = useState([]);
     </div>
   ) : null;
 
-  const rightCol = (
-    <div>
-      <div className="border-t-0 pt-0">
-        <h2 className="text-base font-bold mb-4">{t("product.details")}</h2>
-      {(displayProduct?.specs ? Object.entries(displayProduct.specs) : []).map((f:any,i:number) => (
-          <div key={i} className="flex justify-between py-2 border-b border-[#f5f5f7] text-xs">
-            <span className="text-[#6e6e73]">{Array.isArray(f) ? f[0] : f[0]}</span>
-            <span className="font-medium">{Array.isArray(f) ? f[1] : f[1]}</span>
-          </div>
-        ))}
-      </div>
-      <div className="mt-6 border-t border-[#e8e8ed] pt-6">
-        <h2 className="text-base font-bold mb-4">How It Works</h2>
-        <div className="grid grid-cols-3 gap-4">
-          <div className="text-center"><div className="w-10 h-10 mx-auto rounded-full bg-[#1E3A5F]/10 flex items-center justify-center mb-2"><span className="text-sm font-bold text-[#1E3A5F]">1</span></div><div className="text-xs font-semibold mb-1">Purchase & Pay</div><div className="text-xs text-[#6e6e73]">Complete secure checkout via PayPal or Stripe</div></div>
-          <div className="text-center"><div className="w-10 h-10 mx-auto rounded-full bg-[#1E3A5F]/10 flex items-center justify-center mb-2"><span className="text-sm font-bold text-[#1E3A5F]">2</span></div><div className="text-xs font-semibold mb-1">Receive Instantly</div><div className="text-xs text-[#6e6e73]">License key delivered to your email within minutes</div></div>
-          <div className="text-center"><div className="w-10 h-10 mx-auto rounded-full bg-[#1E3A5F]/10 flex items-center justify-center mb-2"><span className="text-sm font-bold text-[#1E3A5F]">3</span></div><div className="text-xs font-semibold mb-1">Activate & Enjoy</div><div className="text-xs text-[#6e6e73]">Follow email instructions to activate your license</div></div>
-        </div>
-      </div>
+  const notes = slug ? DEAI_NOTES[slug] : undefined;
+  const notesCol = notes ? (
+    <div className="md:col-span-2 mt-8 pt-8 border-t border-[#e8e8ed]">
+      <h2 className="text-base font-bold mb-2">{headingFor(slug || "", ["Worth knowing", "Fine print, plainly", "Records and lifecycle", "Before checkout"])}</h2>
+      {notes.map(function(n:string,i:number){return(
+        <p key={i} className="text-sm leading-relaxed text-[#555] mb-2">{n}</p>
+      );})}
     </div>
-  );
+  ) : null;
 
-  const descBlock = (
+  const descBlock = deai ? (
+    <div className="mb-6">
+      <p className="text-sm leading-relaxed text-[#1d1d1f]">{deai.lead}</p>
+    </div>
+  ) : (
     <div className="mb-6">
       <p className="text-sm text-[#6e6e73]">{details ? details.desc : displayProduct?.description?.substring(0,150)}</p>
       {details && details.tags && details.tags.length > 0 && (
@@ -310,8 +319,6 @@ const [reviews, setReviews] = useState([]);
         <ol className="flex flex-wrap items-center gap-2">
           <li><Link to="/" className="hover:text-[#1E3A5F] transition">Home</Link></li>
           <li aria-hidden="true">/</li>
-          <li><Link to="/products" className="hover:text-[#1E3A5F] transition">Products</Link></li>
-          <li aria-hidden="true">/</li>
           <li aria-current="page" className="text-[#1d1d1f]">{displayProduct?.name || slug}</li>
         </ol>
       </nav>
@@ -330,8 +337,8 @@ const [reviews, setReviews] = useState([]);
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
         <div>{imageBlock}</div>
         <div>
-          <div className="text-xs text-[#1E3A5F] font-semibold uppercase tracking-wider mb-2">{t("product.genuine_digital")}</div>
-          <h1 className="text-3xl font-bold mb-2">{h1Override || displayProduct!.name}</h1>
+          {displayProduct!.specs?.type && <div className="text-xs text-[#1E3A5F] font-semibold uppercase tracking-wider mb-2">{displayProduct!.specs.type}</div>}
+          <h1 className="text-3xl font-bold mb-2">{displayProduct!.name}</h1>
           <div className="flex items-center gap-2 mb-4">
             {(() => {
               const reg = displayProduct!.regularPrice;
@@ -350,10 +357,7 @@ const [reviews, setReviews] = useState([]);
           </div>
           {descBlock}
           <div className="text-xs leading-relaxed text-[#1d1d1f] bg-white border border-[#e8e8ed] rounded-xl px-4 py-3 mb-3">
-            <p><strong>Total:</strong> the price above is for this item; any applicable taxes are calculated and shown at checkout before you pay. VAT invoices are available.</p>
-            <p><strong>License:</strong> {displayProduct!.specs?.type || "Microsoft"} license — see the License Type section below for what it covers and its limits.</p>
-            <p><strong>Delivery:</strong> by email, typically within 10 minutes after payment is confirmed.</p>
-            <p><strong>Refund:</strong> if the key fails to activate through no fault of yours, we replace it free or refund you — see the <a href="/refund" className="text-[#1E3A5F] font-semibold hover:underline">14-day refund policy</a>.</p>
+            <p>{(slug && BUYBOX_COPY[slug]?.buy) || "Taxes are calculated and shown at checkout before you pay. Delivery details are confirmed by email after payment."}</p>
           </div>
 
 
@@ -365,109 +369,32 @@ const [reviews, setReviews] = useState([]);
             className="v5-btn w-full min-h-[44px] inline-flex items-center justify-center bg-[#c2410c] hover:bg-[#b03a09] text-white font-semibold py-3.5 rounded-xl transition mb-2">
             {t("product.buy_now", "Buy Now")}
           </button>
-          <div className="grid grid-cols-3 gap-2 mt-2 px-1"><div className="text-center py-2 rounded-lg bg-[#1E3A5F]/5 border border-[#1E3A5F]/20"><svg className="w-4 h-4 mx-auto text-[#1E3A5F] mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg><div className="text-xs font-semibold text-green-700">Secure Checkout</div><div className="text-xs text-[#1E3A5F]">SSL Encrypted</div></div><div className="text-center py-2 rounded-lg bg-[#1E3A5F]/5 border border-[#1E3A5F]/20"><svg className="w-4 h-4 mx-auto text-[#1E3A5F] mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><div className="text-xs font-semibold text-[#1E3A5F]">Instant Delivery</div><div className="text-xs text-[#1E3A5F]">Typically within 10 minutes</div></div><div className="text-center py-2 rounded-lg bg-[#1E3A5F]/5 border border-[#1E3A5F]/20"><svg className="w-4 h-4 mx-auto text-[#1E3A5F] mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><div className="text-xs font-semibold text-[#1E3A5F]">Genuine License</div><div className="text-xs text-[#1E3A5F]">100% Authentic</div></div></div>
-          <div className="grid grid-cols-2 gap-2 mt-3 px-1">
-            <div className="text-center py-2 rounded-lg bg-[#1E3A5F]/5 border border-[#1E3A5F]/20">
-              <svg className="w-4 h-4 mx-auto text-[#1E3A5F] mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-              <div className="text-xs font-semibold text-[#1E3A5F]">14-Day Refund</div>
-              <div className="text-xs text-[#1E3A5F]">No activation risk</div>
-            </div>
-            <div className="text-center py-2 rounded-lg bg-[#1E3A5F]/5 border border-[#1E3A5F]/20">
-              <svg className="w-4 h-4 mx-auto text-[#1E3A5F] mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m9 12 2 2 4-4"/></svg>
-              <div className="text-xs font-semibold text-[#1E3A5F]">Activation Success</div>
-              <div className="text-xs text-[#1E3A5F]">Verified keys</div>
-            </div>
-            <a href="#product-faq" className="col-span-2 min-h-[44px] flex items-center justify-center text-xs font-semibold text-[#1E3A5F] border border-[#1E3A5F]/30 rounded-lg hover:bg-[#E8EEF5] transition">FAQ &amp; Help</a>
-            <p className="col-span-2 text-center text-xs text-[#6e6e73] pt-1">Trade &amp; reseller pricing available — <a href="/resellers" className="text-[#1E3A5F] font-semibold hover:underline">apply as a reseller</a></p>
-          </div>
         </div>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mt-8 pt-8 border-t border-[#e8e8ed]">
             {leftCol}
-          {rightCol}
           {reqCol}
-          {seoSections && seoSections.length > 0 && (
-            <div className="md:col-span-2 mt-8">
-              <div className="grid grid-cols-1 gap-7">
-                {seoSections.map(function(s, i) { return (
-                  <section key={i}>
-                    <h2 className="text-lg font-bold mb-2 text-[#1d1d1f]">{s.h}</h2>
-                    <p className="text-sm leading-relaxed text-[#555]" dangerouslySetInnerHTML={{ __html: s.body }} />
-                  </section>
-                ); })}
-              </div>
-            </div>
-          )}
-          {displayProduct?.specs?.type && (() => {
-            const lt = licenseTypeFor(displayProduct.specs.type);
-            return (
-              <div className="md:col-span-2 mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <section aria-labelledby="license-type-heading" className="bg-white rounded-2xl border border-[#e8e8ed] p-6">
-                  <h2 id="license-type-heading" className="text-base font-bold mb-1">License Type</h2>
-                  <div className="text-xs text-[#1E3A5F] font-semibold mb-2">{lt.label}</div>
-                  <p className="text-xs leading-relaxed text-[#6e6e73] mb-4">{lt.summary}</p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <div className="text-xs font-bold text-green-700 mb-1.5">What you can do</div>
-                      <ul className="space-y-1.5">
-                        {lt.can.map((c, i) => (
-                          <li key={i} className="flex items-start gap-2 text-xs text-[#1d1d1f]"><span className="text-green-500 mt-0.5">✓</span>{c}</li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold text-[#c2410c] mb-1.5">Limitations</div>
-                      <ul className="space-y-1.5">
-                        {lt.cannot.map((c, i) => (
-                          <li key={i} className="flex items-start gap-2 text-xs text-[#1d1d1f]"><span className="text-[#c2410c] mt-0.5">✕</span>{c}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </section>
-                <section aria-labelledby="activation-guarantee-heading" className="bg-white rounded-2xl border border-[#e8e8ed] p-6">
-                  <h2 id="activation-guarantee-heading" className="text-base font-bold mb-1">If Activation Fails</h2>
-                  <div className="text-xs text-[#1E3A5F] font-semibold mb-2">Free replacement · 14-day refund · 24h support response</div>
-                  <div className="text-xs text-[#86868b] mb-2">Content last updated: {CONTENT_UPDATED_LABEL}</div>
-                  <ol className="space-y-2.5">
-                    {ACTIVATION_STEPS.map((s, i) => (
-                      <li key={i} className="flex items-start gap-3 text-xs leading-relaxed text-[#1d1d1f]">
-                        <span className="w-5 h-5 rounded-full bg-[#1E3A5F]/10 text-[#1E3A5F] text-[10px] font-bold flex items-center justify-center flex-shrink-0 mt-0.5">{i + 1}</span>
-                        {s}
-                      </li>
-                    ))}
-                  </ol>
-                </section>
-              </div>
-            );
-          })()}
+          {notesCol}
         </div>
       </div>
       }
       
-      {displayProduct && (
-        <QuickAnswer>
-          <p>
-            <strong>{displayProduct.name} is a genuine {displayProduct.specs?.type || "Microsoft"} license delivered by email, typically within 10 minutes of purchase.</strong> {slug ? PRODUCT_FIT_NOTES[slug] : ""} The key activates {displayProduct.specs?.activation === "Digital License" ? "via digital license" : displayProduct.specs?.activation} on {displayProduct.specs?.platform || "your device"}, includes lifetime support, and is covered by our activation guarantee: if the key fails to activate through no fault of yours, we replace it free of charge or refund you within 14 days. Buying for a team? <a href="/b2b" className="text-[#1E3A5F] hover:underline">Request a volume quote</a> — 5+ keys qualify for tiered pricing with VAT invoices.
-          </p>
-        </QuickAnswer>
-      )}
 
-      {displayProduct && (
+      {displayProduct && slug && BUYBOX_COPY[slug]?.volume && (
         <section aria-labelledby="volume-quote-heading" className="max-w-7xl mx-auto px-6 py-10">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl bg-[#1E3A5F] text-white px-6 py-6">
             <div>
-              <h2 id="volume-quote-heading" className="text-base font-bold mb-1">Need 5 or more licenses?</h2>
-              <p className="text-xs text-white/80">Volume pricing from 5 keys · VAT invoices · PO purchasing · CSV bulk delivery · custom quote in 24h</p>
+              <h2 id="volume-quote-heading" className="text-base font-bold mb-1">{headingFor(slug || "", ["Need 5 or more licenses?", "Ordering for a fleet?", "Five-plus pricing", "Bulk order?"])}</h2>
+              <p className="text-xs text-white/80">{BUYBOX_COPY[slug!].volume}</p>
             </div>
-            <a href="/b2b#enterprise-b2b" className="flex-shrink-0 bg-white text-[#152A47] px-6 py-3 rounded-xl text-xs font-bold no-underline hover:bg-gray-100 transition">Get a Volume Quote</a>
+            <a href="/b2b#enterprise-b2b" className="flex-shrink-0 bg-white text-[#152A47] px-6 py-3 rounded-xl text-xs font-bold no-underline hover:bg-gray-100 transition">{headingFor(slug || "", ["Get a Volume Quote", "Ask for a quote", "Volume pricing", "Request pricing"])}</a>
           </div>
         </section>
       )}
 
       {displayProduct && relatedGuides.length > 0 && (
         <section aria-labelledby="related-guides-heading" className="bg-[#f5f5f7] max-w-7xl mx-auto px-6 pb-12 pt-2">
-          <h2 id="related-guides-heading" className="text-base font-bold mb-3">Related Guides</h2>
+          <h2 id="related-guides-heading" className="text-base font-bold mb-3">{headingFor(slug || "", ["Related Guides", "Read next", "Guides for this licence", "Before you install"])}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             {relatedGuides.map(function(g){return(
               <a key={g.href} href={g.href} className="group flex items-start gap-3 p-4 rounded-xl bg-white border border-[#e8e8ed] shadow-sm hover:border-[#1E3A5F]/40 transition">
@@ -476,22 +403,18 @@ const [reviews, setReviews] = useState([]);
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                   </svg>
                 </div>
-                <div>
-                  <div className="text-xs font-semibold text-[#1d1d1f] group-hover:text-[#1E3A5F] transition">{g.title}</div>
-                  <div className="text-xs text-[#6e6e73] mt-0.5">{g.desc}</div>
-                </div>
+                <div className="text-xs font-semibold text-[#1d1d1f] group-hover:text-[#1E3A5F] transition">{g.title}</div>
               </a>
             );})}
           </div>
         </section>
       )}
 
-      {displayProduct && compGroup && <ProductComparison group={compGroup} />}
-      {displayProduct && allFaqs.length > 0 && <ProductFAQ faqs={allFaqs} />}
-      {reviews.length > 0 && <ProductReviews reviews={reviews} t={t} />}
+      {displayProduct && allFaqs.length > 0 && <ProductFAQ faqs={allFaqs} heading={headingFor(slug || "", ["FAQ", "Questions, answered", "Common questions", "Asked before ordering"])} />}
+      {reviews.length > 0 && <ProductReviews reviews={reviews} t={t} heading={headingFor(slug || "", ["Customer Reviews", "Buyer reviews", "What buyers said", "Reviews from buyers"])} />}
       {displayProduct && (
         <section className="max-w-3xl mx-auto px-6 py-12 w-full">
-          <h2 className="text-xl font-bold mb-4">Write a Review</h2>
+          <h2 className="text-xl font-bold mb-4">{headingFor(slug || "", ["Bought this? Review it", "Leave a review", "Your turn to review", "Review your purchase"])}</h2>
           <ReviewForm productId={getWooId(slug || "") || 0} />
         </section>
       )}

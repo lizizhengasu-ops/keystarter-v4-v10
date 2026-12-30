@@ -19,10 +19,10 @@ export default function RefundPage() {
         <div className="max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur rounded-full px-3 py-1 text-xs font-medium mb-4">
             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-            Last updated: August 3, 2026
+            Last updated: December 30, 2026
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-4">Refund Policy</h1>
-          <p className="text-lg font-light max-w-2xl mx-auto text-white/85">Refund policy for digital license purchases.</p>
+          <p className="text-lg font-light max-w-2xl mx-auto text-white/85">One window, site-wide: 14 days from purchase, replacement first where a key is at fault.</p>
         </div>
       </div>
       <div className="max-w-6xl mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-10">
@@ -44,56 +44,56 @@ export default function RefundPage() {
                 <span className="mt-0.5 w-7 h-7 rounded-lg bg-[#1E3A5F]/10 text-[#1E3A5F] text-xs font-bold flex items-center justify-center flex-shrink-0">1</span>
                 <h2 className="text-lg font-bold text-[#1d1d1f] pt-0.5">Digital Product Policy</h2>
               </div>
-              <p className="mb-3 last:mb-0 pl-10">Most products sold by KeyStarter are digital license keys or subscription redemptions delivered by email. By purchasing a digital product, you consent to immediate delivery and acknowledge that, once the key or redemption is delivered and activation has started, the statutory right of withdrawal for digital content is lost. Once a digital product has been delivered and successfully verified, the purchase is generally considered final.</p>
+              <p className="mb-3 last:mb-0 pl-10">KeyStarter is operated by Shenzhen LogiCtech Technology Co., Ltd. Most products are licence keys delivered by email, so delivery starts as soon as payment clears. A key that has activated successfully has been consumed and cannot be returned to stock — that is the line this policy is built around. Nothing here removes statutory rights that apply in your country.</p>
             </section>
             <section id="s2" className="scroll-mt-24 border-b border-[#f5f5f7] last:border-0 pb-6 mb-6">
               <div className="flex items-start gap-3 mb-3">
                 <span className="mt-0.5 w-7 h-7 rounded-lg bg-[#1E3A5F]/10 text-[#1E3A5F] text-xs font-bold flex items-center justify-center flex-shrink-0">2</span>
                 <h2 className="text-lg font-bold text-[#1d1d1f] pt-0.5">Refund Eligibility</h2>
               </div>
-              <p className="mb-3 last:mb-0 pl-10">You may request a refund within 14 days of purchase in the following cases: (a) the product key has not been displayed or delivered to you, or (b) the product key is invalid, duplicate, or already used and we cannot replace it with a valid key.</p>
+              <p className="mb-3 last:mb-0 pl-10">Within 14 days of purchase you may request a refund when (a) the key was not delivered to you, or (b) the key is invalid, duplicate or already used and we cannot replace it with a working key. Replacement comes first for faulty keys, because most buyers want the working licence rather than the money back.</p>
             </section>
             <section id="s3" className="scroll-mt-24 border-b border-[#f5f5f7] last:border-0 pb-6 mb-6">
               <div className="flex items-start gap-3 mb-3">
                 <span className="mt-0.5 w-7 h-7 rounded-lg bg-[#1E3A5F]/10 text-[#1E3A5F] text-xs font-bold flex items-center justify-center flex-shrink-0">3</span>
                 <h2 className="text-lg font-bold text-[#1d1d1f] pt-0.5">How to Request a Refund</h2>
               </div>
-              <p className="mb-3 last:mb-0 pl-10">To request a refund, contact us at {SITE.supportEmail} within 14 days of your purchase. Include your order number, the product name, and a clear description of the issue. For invalid or used keys, include a screenshot of the activation error where possible.</p>
+              <p className="mb-3 last:mb-0 pl-10">Email {SITE.supportEmail} within 14 days of purchase with the order number, product name and the activation error code or a screenshot. The error code matters: an edition mismatch has a fix, and sending the code gets you to a working key or a refund faster than a general complaint.</p>
             </section>
             <section id="s4" className="scroll-mt-24 border-b border-[#f5f5f7] last:border-0 pb-6 mb-6">
               <div className="flex items-start gap-3 mb-3">
                 <span className="mt-0.5 w-7 h-7 rounded-lg bg-[#1E3A5F]/10 text-[#1E3A5F] text-xs font-bold flex items-center justify-center flex-shrink-0">4</span>
                 <h2 className="text-lg font-bold text-[#1d1d1f] pt-0.5">Refund Review</h2>
               </div>
-              <p className="mb-3 last:mb-0 pl-10">Our support team will review your request and may request additional information to verify the issue. If the request is approved, a refund will be issued to the original payment method.</p>
+              <p className="mb-3 last:mb-0 pl-10">We check the order record and the key's status, and may ask one round of follow-up questions. Approved refunds go back to the original payment method.</p>
             </section>
             <section id="s5" className="scroll-mt-24 border-b border-[#f5f5f7] last:border-0 pb-6 mb-6">
               <div className="flex items-start gap-3 mb-3">
                 <span className="mt-0.5 w-7 h-7 rounded-lg bg-[#1E3A5F]/10 text-[#1E3A5F] text-xs font-bold flex items-center justify-center flex-shrink-0">5</span>
                 <h2 className="text-lg font-bold text-[#1d1d1f] pt-0.5">Processing Time</h2>
               </div>
-              <p className="mb-3 last:mb-0 pl-10">Approved refunds are typically processed within 5 to 10 business days, depending on your payment provider. The refund will appear on your statement according to your payment provider policy.</p>
+              <p className="mb-3 last:mb-0 pl-10">Once approved, refunds are processed within 5 to 10 business days; when the money appears depends on your payment provider. Wire-transfer orders are refunded by wire to the paying account.</p>
             </section>
             <section id="s6" className="scroll-mt-24 border-b border-[#f5f5f7] last:border-0 pb-6 mb-6">
               <div className="flex items-start gap-3 mb-3">
                 <span className="mt-0.5 w-7 h-7 rounded-lg bg-[#1E3A5F]/10 text-[#1E3A5F] text-xs font-bold flex items-center justify-center flex-shrink-0">6</span>
                 <h2 className="text-lg font-bold text-[#1d1d1f] pt-0.5">Physical (Sticker) Products</h2>
               </div>
-              <p className="mb-3 last:mb-0 pl-10">For physical license sticker products, a refund may be considered if the item has not been shipped or if it arrives damaged or incorrect. Once a physical item has been shipped, it may be subject to return shipping requirements.</p>
+              <p className="mb-3 last:mb-0 pl-10">Sticker products (IoT/Server) can be refunded before shipment, or if the sticker arrives damaged or for the wrong product. After shipment, contact us before returning anything so the return is tracked against your order.</p>
             </section>
             <section id="s7" className="scroll-mt-24 border-b border-[#f5f5f7] last:border-0 pb-6 mb-6">
               <div className="flex items-start gap-3 mb-3">
                 <span className="mt-0.5 w-7 h-7 rounded-lg bg-[#1E3A5F]/10 text-[#1E3A5F] text-xs font-bold flex items-center justify-center flex-shrink-0">7</span>
                 <h2 className="text-lg font-bold text-[#1d1d1f] pt-0.5">Non-Refundable Cases</h2>
               </div>
-              <p className="mb-3 last:mb-0 pl-10">Refunds are not provided for keys that have been successfully activated, for purchases where the customer changed their mind after delivery, or for issues caused by the customer system not meeting the product requirements.</p>
+              <p className="mb-3 last:mb-0 pl-10">Outside the policy: keys that activated successfully, change-of-mind after delivery, the wrong edition bought against the product page's stated requirements, and OEM keys whose motherboard was replaced after activation. If you are unsure before buying, ask — that question is free, the wrong key is not.</p>
             </section>
             <section id="s8" className="scroll-mt-24 border-b border-[#f5f5f7] last:border-0 pb-6 mb-6">
               <div className="flex items-start gap-3 mb-3">
                 <span className="mt-0.5 w-7 h-7 rounded-lg bg-[#1E3A5F]/10 text-[#1E3A5F] text-xs font-bold flex items-center justify-center flex-shrink-0">8</span>
                 <h2 className="text-lg font-bold text-[#1d1d1f] pt-0.5">Contact</h2>
               </div>
-              <p className="mb-3 last:mb-0 pl-10">For refund inquiries, contact us at {SITE.supportEmail}.</p>
+              <p className="mb-3 last:mb-0 pl-10">Refund requests and questions: {SITE.supportEmail}, with your order number. Replies within 24 hours, Shenzhen time (GMT+8).</p>
             </section>
           </div>
           <div className="mt-8 rounded-2xl bg-[#E8EEF5] border border-[#e8e8ed] p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
@@ -102,7 +102,7 @@ export default function RefundPage() {
             </div>
             <div className="flex-1">
               <div className="text-sm font-semibold text-[#1d1d1f]">Questions? Contact us</div>
-              <div className="text-xs text-[#6e6e73] mt-0.5">Our team typically responds within 24 hours.</div>
+              <div className="text-xs text-[#6e6e73] mt-0.5">Refund questions answered within 24 hours.</div>
             </div>
             <a href={"mailto:" + SITE.supportEmail} className="text-xs font-semibold text-[#1E3A5F] hover:underline whitespace-nowrap">{SITE.supportEmail}</a>
           </div>

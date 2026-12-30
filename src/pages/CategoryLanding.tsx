@@ -5,10 +5,8 @@ import { fetchProducts } from "../api/woocommerce";
 import type { SPAProduct } from "../api/woocommerce";
 import { useCart } from "../data/CartContext";
 import ProductImage from "../components/ProductImage";
-import CountdownTimer from "../components/CountdownTimer";
 import { SPECIAL_OFFER_IDS } from "../data/constants";
 import { SITE, filterBySiteCatalog } from "../site-config";
-import { QuickAnswer } from "../components/QuickAnswer";
 
 // Category landing pages for /product-category/:slug (SEO landing routes).
 // Copy blocks target the commercial keyword clusters; grid reuses the Store card.
@@ -22,68 +20,66 @@ interface CatMeta {
 
 const CATEGORIES: Record<string, CatMeta> = {
   windows: {
-    qa: "Genuine Windows 10 and 11 license keys sourced via OEM, retail and volume channels. Every Home and Pro key is delivered by email within 10 minutes, activates for the lifetime of one PC, and is covered by a 14-day replacement-or-refund guarantee if activation fails.",
+    qa: "Every Windows key in this category is OEM: one PC, bound to its motherboard.",
     h1: "Windows License Keys — Windows 10 & 11",
-    lead: "Genuine Windows 10 & 11 keys — instant email delivery, verified activation, 14-day refund guarantee.",
-    copyHtml: `<p>Genuine <strong>Windows 10 and Windows 11 license keys</strong> for Home and Pro editions, sourced through official Microsoft channels and verified for online or phone activation. Every key is delivered to your email within 2–10 minutes of payment and includes lifetime activation on 1 PC.</p>
-<p><strong>Which edition do you need?</strong></p>
+    lead: "OEM Home and Pro keys for a PC you plan to keep. Read the binding rule before the price.",
+    copyHtml: `<p><strong>First question: will this motherboard stay?</strong> Every key below is OEM, so it activates one PC and binds to that board. Reinstall on the same board whenever you like. Swap the board and you need a new key. If a move to another machine is already in your plans, stop here — you want a transferable Retail licence, which this catalog does not list.</p>
+<p><strong>Home or Pro?</strong> Home covers everyday use, gaming and study. Pro adds BitLocker encryption, Remote Desktop host, Hyper-V and domain join. Buy Pro for those features, not for speed; on the same hardware the two editions run alike.</p>
 <ul>
-<li><strong>Windows 11 Home</strong> — everyday use, gaming and study. The most affordable way to activate a modern PC.</li>
-<li><strong>Windows 11 Pro</strong> — adds BitLocker encryption, Remote Desktop, Hyper-V and domain join for business and power users.</li>
-<li><strong>"Official" retail versions</strong> — transferable retail-channel keys with packaging-style documentation, ideal if you may move the license to another PC later.</li>
+<li><strong>Windows 11</strong> — for hardware that meets Windows 11 requirements. Check TPM and CPU support before ordering; a key does not waive them.</li>
+<li><strong>Windows 10</strong> — for machines that cannot run Windows 11. Check Microsoft's support dates for the edition before committing a machine you rely on.</li>
+<li><strong>"Official" listings</strong> — Microsoft Direct OEM, delivered with an order screenshot. Still OEM, still motherboard-bound; the screenshot is paperwork, not transfer rights.</li>
 </ul>
-<p>Not sure how to activate after purchase? Follow our <a href="/guide/activate-windows-11">Windows 11 activation guide</a>, or read <a href="/blog">the blog</a> for the latest Windows news and licensing explainers. Every order is covered by our <a href="/refund">14-day refund guarantee</a>.</p>`,
+<p>Edition mismatch is the failure we see most: a Pro key typed into a Home install reads as an invalid key. Confirm the installed edition in Settings first, then follow the <a href="/guide/activate-windows-11">Windows 11 activation guide</a>. A Windows key from us that refuses to activate on the right edition, through no fault of yours, gets replaced or refunded within 14 days.</p>
+<p><strong>Windows 11 or Windows 10 is a hardware question before it is a preference.</strong> Windows 11 wants TPM 2.0, Secure Boot capability and a supported processor; a key does not waive any of that, and setup will say so plainly. Windows 10 support ended on 14 October 2025, with consumer ESU stretching security updates to 12 October 2027 for enrolled machines. Buying Windows 10 today therefore means naming the reason — a legacy driver, an instrument, a validated application — and the date the machine retires or migrates.</p>
+<p><strong>Direct-order listings versus plain OEM.</strong> Both activate the same edition on the same board-bound terms. The direct-order tier arrives with a screenshot of the Microsoft order, which belongs in an asset file; the plain listing arrives as a key by email. Choose on paperwork, not on features, because the Windows that ends up on the PC does not differ.</p>
+<p>Before checkout, read the installed edition in Settings, System, About. Pro keys upgrade a Home install in place and keep files; Home keys do not downgrade a Pro install; neither activates Enterprise or Education. Reinstalls on the same motherboard are fine whenever the machine needs a clean start. Five identical PCs are served by the 5-PC pack below, each key binding to its own board and recorded against its own hostname.</p>`,
   },
   office: {
-    qa: "Genuine Office 2019 and 2021 Professional Plus keys: one-time purchases, not subscriptions. Each perpetual license activates Word, Excel, PowerPoint, Outlook and more on one Windows PC for life, is delivered by email within 10 minutes, and carries the same 14-day activation guarantee as every KeyStarter license.",
+    qa: "Perpetual Office 2019/2021 Professional Plus, for one Windows PC each, paid once and then owned outright. No subscription. No cloud services.",
     h1: "Office License Key — 2019 & 2021 Professional Plus",
-    lead: "Buy a perpetual Office license key (2019/2021 Professional Plus) — one-time purchase, no Microsoft 365 subscription.",
-    copyHtml: `<p>Genuine <strong>Microsoft Office 2019 and Office 2021 Professional Plus</strong> keys — one-time purchase, perpetual license, no Microsoft 365 subscription required. Includes Word, Excel, PowerPoint, Outlook, Access and Publisher, delivered by email within 2–10 minutes and activated through official Microsoft channels.</p>
-<p><strong>2019 or 2021?</strong></p>
+    lead: "Paid once, installed on one Windows PC. Pick the version you will actually install.",
+    copyHtml: `<p><strong>2019 or 2021 is an installation decision, not an upgrade path,</strong> and the two keys are not interchangeable in either direction. A 2019 key activates Office 2019. A 2021 key activates Office 2021. Decide which version the machine will run, then buy that key.</p>
 <ul>
-<li><strong>Office 2019 Professional Plus</strong> — proven and stable, fully compatible with Windows 10. Best value if your PC runs an older system.</li>
-<li><strong>Office 2021 Professional Plus</strong> — the newest perpetual edition, built for Windows 11, with updated in-app performance and dark-mode support. Recommended for new PCs.</li>
+<li><strong>Office 2021 Professional Plus</strong> is the later perpetual release, at home on Windows 11 and the natural pick for a PC you will keep for years. Choose it for longevity.</li>
+<li><strong>Office 2019 Professional Plus</strong> — for machines staying on older Windows builds or matching an existing office standard. Check Microsoft's support dates before standardising on it.</li>
+<li><strong>3-PC pack</strong> — three separate keys for three machines, not one key used three times.</li>
 </ul>
-<p>Both editions activate online and keep working offline forever — this is a perpetual license, not a subscription.</p>
-<p><strong>How to choose your Office license key:</strong></p>
-<ul>
-<li><strong>Match the edition you install</strong> — a 2019 key activates Office 2019 and a 2021 key activates Office 2021; keys are not interchangeable between versions.</li>
-<li><strong>Perpetual vs subscription</strong> — these keys are paid once and keep working offline; Microsoft 365 is a separate subscription with cloud services.</li>
-<li><strong>One PC per key</strong> — each license covers one Windows PC, so count the machines you need before ordering.</li>
-</ul>
-<p>After purchase, follow <a href="/guide/activate-office-2019">our guide to activate Office</a> (2019, 2021 and 2024). Questions before buying? See <a href="/support">support</a> or our <a href="/blog/office-guides-comparison-hub">Office guides comparison hub</a>.</p>`,
+<p>Both editions include Word, Excel, PowerPoint, Outlook, Access and Publisher on Windows. Neither includes Microsoft 365 cloud storage, Teams entitlements or feature updates by subscription; if your team lives in shared cloud documents, a subscription fits better than anything on this page. Mac is not covered. These are Windows PC licences, and they will not redeem on a Mac.</p>
+<p>Uninstall trial or subscription Office first. Redeem at Microsoft's setup page afterwards, or the wrong product keeps opening. The <a href="/guide/activate-office-2019">Office activation guide</a> walks through redemption. An Office key that will not redeem, through no fault of yours, is replaced or refunded inside the same 14-day window.</p>
+<p><strong>Support dates, plainly.</strong> Office 2019 support ended 14 October 2025 and Office 2021 runs to 13 October 2026; after those dates the applications keep working and security patches stop. That trade suits fixed document workflows. It suits machines kept away from hostile attachments. A mailbox-facing daily driver is another matter, and no perpetual key changes the calendar.</p>
+<p>Redemption binds each key to a Microsoft account, so decide whose account before anyone clicks: one office account simplifies reinstalls across seats, per-person accounts follow staff who leave. Keep the account country consistent with the purchase. A region clash can block redemption outright.</p>`,
   },
   "server-sql": {
-    qa: "Windows Server IoT and SQL Server Runtime keys for business workloads. 16-core Standard editions cover two physical processors, runtime editions serve embedded applications, and every order includes documentation for your licensing records — with volume pricing and official invoices from 5 keys.",
+    qa: "Windows Server IoT and SQL Server Runtime for fixed-purpose systems. Count cores and CALs before ordering.",
     h1: "Server SQL License Key — Windows Server & SQL Server",
-    lead: "Server SQL license key options: Windows Server IoT & SQL Server Runtime keys with volume pricing and compliance documentation.",
-    copyHtml: `<p>Genuine <strong>Windows Server IoT (Standard, 16-core)</strong> and <strong>SQL Server Runtime</strong> keys for 2019 and 2022 — the licensing editions designed for embedded, kiosk, industrial and dedicated-purpose deployments. Keys ship by email in minutes and activate through official Microsoft channels.</p>
-<p><strong>Built for fleet and compliance work:</strong></p>
+    lead: "Server IoT and SQL Runtime licences, sticker delivery. The counting rules decide the order.",
+    copyHtml: `<p><strong>Count first, buy second.</strong> Server licensing punishes guessing: the server licence, the physical cores and client access are separate questions, and a key for the wrong count is an expensive sticker.</p>
 <ul>
-<li><strong>Win Svr IoT Std 2019 / 2022, 16-core</strong> — IoT editions permit long-term, locked-down deployments that skip desktop-experience churn.</li>
-<li><strong>SQL Svr Std RUNTIME 2019 / 2022</strong> — SQL Server runtime licensing for ISVs and embedded solutions sold as part of a complete system.</li>
+<li><strong>Windows Server IoT Standard (16-core listings)</strong> — for dedicated server appliances and fixed-purpose systems. Confirm the core count of the actual hardware; larger machines need licensing beyond a single 16-core listing.</li>
+<li><strong>SQL Server Runtime</strong> — for SQL Server embedded inside an application or appliance, not a general-purpose database server for arbitrary workloads. If developers will connect freely and build on it, Runtime is the wrong licence.</li>
+<li><strong>CALs</strong> — user or device client access licences are separate unless the product page states otherwise. Count people for user CALs, shared machines for device CALs.</li>
 </ul>
-<p><strong>CAL or Core licensing?</strong> Server licensing usually combines the server license itself with client access: count users or devices for CAL-based models, or license the physical cores for core-based models. Our guides walk through both: <a href="/blog/sql-server-2022-core-vs-server-cal-licensing">SQL Server core vs server+CAL licensing</a>, <a href="/blog/user-cal-vs-device-cal">User CAL vs Device CAL</a> and <a href="/blog/rds-cal-licensing-per-user-vs-per-device">RDS CAL per user vs per device</a>.</p>
-<p>Volume pricing and <strong>compliance documentation</strong> are available for business procurement — contact us through <a href="/b2b">B2B volume licensing</a> for quotes and invoices.</p>`,
+<p>Version choice follows the application: match the Server/SQL release your software is certified on, not simply the newest year. These products ship as physical stickers, so allow shipping time in the deployment plan and keep the sticker with the hardware record.</p>
+<p>Work through <a href="/blog/sql-server-2022-core-vs-server-cal-licensing">core vs server+CAL licensing</a> and <a href="/blog/user-cal-vs-device-cal">user CAL vs device CAL</a> before ordering, or send the hardware and user count through <a href="/b2b">B2B quotes</a> and we will check the fit. A server sticker that fails activation, through no fault of yours, is replaced or refunded within 14 days of delivery.</p>
+<p><strong>Release choice follows certification, not novelty.</strong> Server IoT 2025 carries security updates to November 2034, the 2022 release matches the industrial software validated against it, and the 2019 release ends extended support in January 2029. SQL Runtime follows the same logic per engine year, and its licence is tied to the application it was supplied with — a general-purpose database server needs full SQL licensing instead.</p>
+<p>Stickers ship physically, so build postage into the deployment plan and photograph each label against its asset number on arrival. The core count, the CAL count and the support end date belong in the same asset record.</p>`,
   },
   "iot-enterprise": {
-    qa: "Windows 10/11 IoT Enterprise LTSC keys built for commercial embedded devices. Entry, Value and High End tiers activate kiosks, POS terminals, medical and industrial hardware, carry a 10-year LTSC servicing lifecycle, and ship with compliance documentation — volume pricing available from 5 keys.",
+    qa: "IoT Enterprise LTSC tiers for devices with one job. Tier follows hardware class; release follows certification.",
     h1: "IoT Enterprise License Key — Windows LTSC 2019 / 2021 / 2024",
-    lead: "Buy an IoT Enterprise license key: LTSC long-term servicing for kiosks, industrial controllers and embedded fleets.",
-    copyHtml: `<p>Genuine <strong>Windows 10/11 IoT Enterprise LTSC</strong> keys in Entry, Value and High End tiers — the long-term servicing editions built for kiosks, POS terminals, industrial controllers, medical and signage devices that must not change underneath you.</p>
-<p><strong>Why LTSC for devices:</strong></p>
+    lead: "LTSC baselines for kiosks, terminals and controllers that must not change underneath the application.",
+    copyHtml: `<p><strong>Two choices, in this order: release, then tier.</strong> The LTSC release (2019, 2021 or 2024) must match the baseline your hardware and application are certified on. Only then does the tier matter, and the tier follows the hardware class of the device — not the importance of the project.</p>
 <ul>
-<li><strong>10-year support lifecycle</strong> — security updates only, no feature updates, no mid-life UI changes.</li>
-<li><strong>Three tiers</strong> — Entry for cost-sensitive fleets, Value for standard industrial PCs, High End for GPU/mission-critical hardware.</li>
-<li><strong>Fixed feature set</strong> — LTSC 2019 (Win10), 2021 (Win10), 2024 (Win11): pick the baseline your hardware is certified for and freeze it.</li>
-</ul>
-<p><strong>Entry, Value or High-End tier?</strong></p>
-<ul>
-<li><strong>Entry</strong> — cost-sensitive, single-purpose devices such as basic signage and simple kiosks.</li>
+<li><strong>Entry</strong> — basic signage, simple kiosks and cost-sensitive single-purpose devices.</li>
 <li><strong>Value</strong> — standard industrial PCs and POS terminals running everyday workloads.</li>
-<li><strong>High-End</strong> — performance hardware, GPU workloads and mission-critical machines.</li>
+<li><strong>High End</strong> — performance hardware and GPU or mission-critical machines.</li>
+<li><strong>MultiLang variants</strong> — where one image must serve several display languages across regions.</li>
 </ul>
-<p>Pick the tier that matches the device hardware class, then pick the LTSC release (2019, 2021 or 2024) your hardware is certified for. Deploying more than a handful of devices? Ask for <a href="/b2b">volume pricing and compliance documentation</a> — invoices and documentation support included.</p>`,
+<p>LTSC freezes the feature set and takes security servicing. That stability is the reason to buy it, and also the reason it makes a poor desktop: no feature updates, and application compatibility follows the frozen baseline. Licences are device-bound and ship as physical stickers; plan shipping into the build schedule and keep each sticker with its device record.</p>
+<p>Deploying a fleet? Send device model, quantity and target release through <a href="/b2b">B2B quotes</a> and we will check tier fit before pricing. An IoT sticker that will not activate on its device, through no fault of yours, is swapped or refunded within 14 days.</p>
+<p><strong>The calendar differs by baseline.</strong> LTSC 2019 support ends 9 January 2029, LTSC 2021 runs to 13 January 2032 and LTSC 2024 to 10 October 2034 — so a new estate starting today should be priced against 2021 or 2024 unless certification pins it to 2019. MultiLanguage variants serve one image across several display languages; single-language deployments gain nothing from them.</p>
+<p>Tier follows the exact processor model, and suffixes matter. Send the full CPU string for a fleet order and we check the band before payment, because a mid-production component change can move a device across tiers without anyone touching the enclosure.</p>`,
   },
 };
 
@@ -136,16 +132,7 @@ export default function CategoryLandingPage() {
         <p className="text-lg font-light max-w-2xl mx-auto">{meta.lead}</p>
       </div>
 
-      <QuickAnswer>
-        <p><strong>{meta.qa.split(".")[0]}.</strong> {meta.qa.slice(meta.qa.indexOf(".") + 1).trim()}</p>
-      </QuickAnswer>
-
-      <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 px-6 pt-6 text-xs font-medium text-[#1d1d1f]/80">
-        <span>Genuine OEM / Retail / Volume keys</span>
-        <span>Instant email delivery</span>
-        <span>14-day refund on unused keys</span>
-        <span>Activation support included</span>
-      </div>
+      <p className="max-w-3xl mx-auto px-6 pt-8 text-sm leading-relaxed text-[#1d1d1f]"><strong>{meta.qa}</strong></p>
 
       <div className="max-w-4xl mx-auto px-6 pt-10">
         <div
@@ -157,9 +144,16 @@ export default function CategoryLandingPage() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 py-14">
+        {!loading && !error && catProducts.length === 0 ? (
+          <div className="text-center py-10">
+            <p className="text-[#6e6e73] mb-6">Nothing in this category is on sale right now. The full catalog shows what is.</p>
+            <Link to="/products" className="inline-block bg-[#1E3A5F] text-white text-sm font-semibold px-6 py-3 rounded-xl">All Products</Link>
+          </div>
+        ) : (
         <h2 className="text-xl font-bold mb-6 text-center">
-          {meta.h1.split("—")[0].trim()} ({catProducts.length})
+          {meta.h1.split("—")[0].trim()}{!loading && !error ? " (" + catProducts.length + " on sale)" : ""}
         </h2>
+        )}
         {loading && (
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {[1,2,3,4].map(i => (
@@ -184,14 +178,7 @@ export default function CategoryLandingPage() {
                   {isSpecial && off > 0 && <div className="absolute top-0 right-0 bg-[#c2410c] text-white text-xs font-bold px-2 py-0.5 rounded-bl-lg">-{off}%</div>}
                   <Link to={"/product/"+x.slug} className="block">
                     <ProductImage slug={x.slug} name={x.name} eager={i < 2} />
-                    {isSpecial && <span className="inline-block text-xs font-bold uppercase tracking-wide text-[#c2410c] bg-orange-50 border border-orange-200 px-2 py-0.5 rounded mt-2 mb-2">Special Price</span>}
-                    <h3 className="text-sm font-bold text-[#1d1d1f] mb-1">{x.name}</h3>
-                    <p className="text-xs text-[#6e6e73] mb-4">{x.category || 'Microsoft License'}</p>
-                    <ul className="space-y-1.5 mb-4 text-xs text-[#1d1d1f]/80 border-t border-[#f5f5f7] pt-3">
-                      {(x.specs ? Object.entries(x.specs).slice(0, 4) : []).map(([_k,v],fi) => (
-                        <li key={fi} className="flex items-start space-x-1.5"><span className="text-green-500 font-bold">✓</span><span>{v}</span></li>
-                      ))}
-                    </ul>
+                    <h3 className="text-sm font-bold text-[#1d1d1f] mb-4">{x.name}</h3>
                   </Link>
                   <div>
                     <div className="flex items-baseline justify-between mb-2">
@@ -202,7 +189,6 @@ export default function CategoryLandingPage() {
                         {off > 0 && <span className="text-xs text-[#6e6e73] line-through">{new Intl.NumberFormat("en", { style: "currency", currency: "USD" }).format(orig)}</span>}
                       </div>
                     </div>
-                    {isSpecial && <CountdownTimer className="mb-3" />}
                     <div className="flex gap-2">
                       <button onClick={(e) => { e.stopPropagation(); addToCart(x.slug, x.name, x.price); }}
                         className={"flex-1 border-2 text-xs font-semibold py-2 rounded-xl transition " + (isSpecial ? "border-[#c2410c] text-[#c2410c] hover:bg-orange-50" : "border-[#1E3A5F] text-[#1E3A5F] hover:bg-[#E8EEF5]")}>{t("product.add_to_cart")}</button>

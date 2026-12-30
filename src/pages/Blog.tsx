@@ -13,8 +13,28 @@ type Post = {
   slug: string;
   date: string;
   cover?: string;
+  categories?: string[];
   _embedded?: { "wp:featuredmedia"?: Array<{ source_url?: string }> };
 };
+
+const PAGE_SIZE = 12;
+
+// Keyword groups used only when the posts API returns no category names
+// (static fallback list, or categories endpoint unavailable). Labels say
+// "topic" in the UI so readers are not told these are editorial sections.
+const TOPIC_GROUPS: Array<{ label: string; re: RegExp }> = [
+  { label: "Activation & errors", re: /activat|error|0x[0-9a-f]{4}|slmgr|watermark|blocked|not activated/i },
+  { label: "Office", re: /office|outlook|excel|word|powerpoint/i },
+  { label: "Server, SQL & IoT", re: /server|sql|iot|ltsc|cal|rds/i },
+  { label: "Licensing & buying", re: /licen[cs]|oem|retail|volume|key|buy|esu|upgrade|downgrade/i },
+  { label: "Windows guides", re: /windows|install|iso|download|update/i },
+];
+
+function topicOf(p: Post): string {
+  const hay = p.slug + " " + stripTags(p.title.rendered);
+  for (const g of TOPIC_GROUPS) if (g.re.test(hay)) return g.label;
+  return "More guides";
+}
 
 const DAILY_RE = /windows-microsoft-ai-news/i;
 
@@ -35,6 +55,8 @@ export default function BlogPage() {
   const { t } = useTranslation();
   const [posts, setPosts] = useState<Post[]>(STATIC_POSTS);
   const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("All");
+  const [page, setPage] = useState(1);
   const [email, setEmail] = useState("");
   const [newsStatus, setNewsStatus] = useState("");
 
@@ -49,7 +71,7 @@ export default function BlogPage() {
         // Inside try: on a browser without AbortSignal.timeout this throws
         // and is caught below, leaving the static list in place.
         const signal = AbortSignal.timeout(5000);
-        const FIELDS = "id,slug,title,excerpt,date,featured_media";
+        const FIELDS = "id,slug,title,excerpt,date,featured_media,categories";
         const base = api(
           "/wp-json/wp/v2/posts?per_page=100&status=publish&orderby=date&order=desc&_fields=" +
             FIELDS
@@ -87,6 +109,23 @@ export default function BlogPage() {
             }
           }
         }
+        // Category names from wp-json; ids alone are useless in the UI.
+        // Any failure leaves categories empty and the keyword-group
+        // fallback below takes over.
+        const catNames = new Map<number, string>();
+        try {
+          const cres = await fetch(
+            api("/wp-json/wp/v2/categories?per_page=100&_fields=id,name,count"),
+            { signal }
+          );
+          if (cres.ok) {
+            for (const c of await cres.json()) {
+              if (c && c.id && c.name && c.count > 0) catNames.set(c.id, stripTags(String(c.name)));
+            }
+          }
+        } catch {
+          // Keyword fallback handles it.
+        }
         const fresh: Post[] = all.map((p) => ({
           id: p.id,
           title: { rendered: p.title?.rendered || p.slug },
@@ -94,6 +133,9 @@ export default function BlogPage() {
           slug: p.slug,
           date: p.date,
           cover: covers.get(p.featured_media) || staticCover.get(p.slug),
+          categories: Array.isArray(p.categories)
+            ? p.categories.map((id: number) => catNames.get(id)).filter(Boolean)
+            : [],
         }));
         if (fresh.length) setPosts(fresh);
       } catch {
@@ -119,16 +161,40 @@ export default function BlogPage() {
       .catch(() => setNewsStatus("Error. Please try again."));
   };
 
+  // Real wp-json categories when the API supplied names; otherwise
+  // title/slug keyword groups, labelled as topics in the UI.
+  const hasRealCategories = useMemo(
+    () => posts.some((p) => p.categories && p.categories.length > 0),
+    [posts]
+  );
+  const categoryOf = (p: Post): string[] =>
+    hasRealCategories ? (p.categories && p.categories.length ? p.categories : ["Uncategorised"]) : [topicOf(p)];
+  const categoryOptions = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const p of posts) {
+      if (!p.slug) continue;
+      for (const c of categoryOf(p)) counts.set(c, (counts.get(c) || 0) + 1);
+    }
+    return [...counts.entries()].sort((a, b) => b[1] - a[1]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [posts, hasRealCategories]);
+
   const filtered = useMemo(() => {
     // Posts without a slug (e.g. untranslated polylang copies) would render
     // /blog/null links that crawlers keep hitting; drop them at the source.
-    const list = posts.filter((p) => !!p.slug);
+    let list = posts.filter((p) => !!p.slug);
+    if (category !== "All") list = list.filter((p) => categoryOf(p).includes(category));
     const q = query.trim().toLowerCase();
     if (!q) return list;
     return list.filter((p) =>
       (p.title.rendered + " " + stripTags(p.excerpt.rendered)).toLowerCase().includes(q)
     );
-  }, [posts, query]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [posts, query, category, hasRealCategories]);
+
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(page, pageCount);
+  const pagePosts = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
 
   return (
     <div className="bg-[#f5f5f7] text-[#1d1d1f] antialiased px-6 py-12">
@@ -155,40 +221,50 @@ export default function BlogPage() {
           </div>
         </div>
 
+        <div className="bg-white rounded-2xl border border-[#e8e8ed] shadow-sm p-5 mb-8 text-sm leading-7 text-[#3a3a3c]">
+          <p className="mb-3">Start from the symptom, not the product name. An activation error code, an edition mismatch, a key that redeemed into the wrong account — each has a known sequence of checks, and the guides below are ordered the way support actually works through them: read the code, confirm the edition, then touch the key.</p>
+          <p>Licence comparisons sit alongside the fixes because half of all activation trouble is a purchasing decision surfacing late: OEM against Retail, Home against Pro, LTSC against a desktop build. Search by the code on your screen, or filter by topic when the question is which licence to buy rather than why one failed.</p>
+        </div>
+
         {/* Search */}
         <input
           type="search"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => { setQuery(e.target.value); setPage(1); }}
           placeholder={t("blog.search", "Search by title or keyword...")}
           className="w-full rounded-2xl border border-[#e8e8ed] bg-white px-5 py-3 text-sm shadow-sm placeholder:text-[#a0a0a8] focus:border-[#1E3A5F] focus:outline-none focus:ring-2 focus:ring-[#B9C9E2] mb-8"
         />
 
-        <div className="bg-white rounded-2xl border border-[#e8e8ed] shadow-sm p-5 mb-8">
-          <h2 className="text-base font-bold mb-1">{t("footer.stay_updated", "Stay Updated")}</h2>
-          <p className="text-xs text-[#6e6e73] mb-4">{t("footer.newsletter", "Get Windows and Microsoft AI news in your inbox.")}</p>
-          <form onSubmit={subscribe} className="flex flex-col sm:flex-row gap-3">
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              aria-label="Email"
-              placeholder={t("footer.email_placeholder", "Your email address")}
-              className="flex-1 px-4 py-3 rounded-xl border border-[#e8e8ed] text-sm min-h-[44px] focus:outline-none focus:border-[#1E3A5F]"
-            />
-            <button type="submit" className="bg-[#1E3A5F] hover:bg-[#152A47] text-white font-semibold px-6 py-3 rounded-xl text-sm min-h-[44px] transition cursor-pointer">
-              {t("footer.subscribe", "Subscribe")}
-            </button>
-          </form>
-          {newsStatus && <p className="text-xs text-green-600 mt-3">{newsStatus}</p>}
+        <div className="flex flex-wrap items-center gap-2 mb-3" role="group" aria-label={hasRealCategories ? "Filter by category" : "Filter by topic"}>
+          <span className="text-xs font-semibold text-[#6e6e73] mr-1">{hasRealCategories ? "Category:" : "Topic:"}</span>
+          {["All", ...categoryOptions.map(([name]) => name)].map((name) => {
+            const count = name === "All" ? posts.filter((p) => !!p.slug).length : (categoryOptions.find(([n]) => n === name)?.[1] || 0);
+            const active = category === name;
+            return (
+              <button
+                key={name}
+                type="button"
+                aria-pressed={active}
+                onClick={() => { setCategory(name); setPage(1); }}
+                className={"px-3.5 py-1.5 rounded-full text-xs font-semibold border transition min-h-[36px] " + (active ? "bg-[#1E3A5F] text-white border-[#1E3A5F]" : "bg-white text-[#515154] border-[#e8e8ed] hover:border-[#1E3A5F]/50")}
+              >
+                {name} ({count})
+              </button>
+            );
+          })}
         </div>
+        <p className="text-xs text-[#6e6e73] mb-8" aria-live="polite">
+          {filtered.length} {filtered.length === 1 ? "article" : "articles"}
+          {category !== "All" ? " in " + category : ""}
+          {query.trim() ? ' matching "' + query.trim() + '"' : ""}
+          {pageCount > 1 ? " — page " + safePage + " of " + pageCount : ""}
+        </p>
 
         {filtered.length === 0 ? (
           <div className="text-center py-20 text-[#6e6e73]">{t("blog.empty")}</div>
         ) : (
           <div className="grid sm:grid-cols-2 gap-6">
-            {filtered.map((p, i) => {
+            {pagePosts.map((p, i) => {
               const cover = coverOf(p);
               const isDaily = DAILY_RE.test(p.slug);
               const title = stripTags(p.title.rendered);
@@ -223,7 +299,7 @@ export default function BlogPage() {
                             : "bg-[#f1edfb] text-[#1E3A5F]")
                         }
                       >
-                        {isDaily ? "Windows AI News" : "Windows Guide"}
+                        {isDaily ? "Windows AI News" : categoryOf(p)[0]}
                       </span>
                       <span className="text-xs text-[#6e6e73]">
                         {new Date(p.date).toLocaleDateString()}
@@ -233,16 +309,49 @@ export default function BlogPage() {
                       {title}
                     </h2>
                     <p className="text-sm text-[#6e6e73] mb-4 line-clamp-2">
-                      {stripTags(p.excerpt.rendered).substring(0, 140)}
+                      {stripTags(p.excerpt.rendered).substring(0, 80)}
                     </p>
-                    <span className="text-sm text-[#1E3A5F] font-semibold group-hover:underline">
-                      {t("blog.read_more")} &rarr;
-                    </span>
                   </div>
                 </Link>
               );
             })}
           </div>
+        )}
+
+        {pageCount > 1 && (
+          <nav className="flex flex-wrap items-center justify-center gap-2 mt-10" aria-label="Blog pages">
+            <button
+              type="button"
+              disabled={safePage <= 1}
+              onClick={() => setPage(safePage - 1)}
+              className="px-4 py-2 rounded-xl text-sm font-semibold border border-[#e8e8ed] bg-white disabled:opacity-40 min-h-[44px]"
+            >
+              Previous
+            </button>
+            {Array.from({ length: pageCount }, (_, i) => i + 1)
+              .filter((n) => n === 1 || n === pageCount || Math.abs(n - safePage) <= 2)
+              .map((n, idx, arr) => (
+                <span key={n} className="flex items-center gap-2">
+                  {idx > 0 && arr[idx - 1] !== n - 1 && <span className="text-[#a0a0a8]">…</span>}
+                  <button
+                    type="button"
+                    aria-current={n === safePage ? "page" : undefined}
+                    onClick={() => setPage(n)}
+                    className={"w-11 h-11 rounded-xl text-sm font-semibold border " + (n === safePage ? "bg-[#1E3A5F] text-white border-[#1E3A5F]" : "bg-white border-[#e8e8ed] hover:border-[#1E3A5F]/50")}
+                  >
+                    {n}
+                  </button>
+                </span>
+              ))}
+            <button
+              type="button"
+              disabled={safePage >= pageCount}
+              onClick={() => setPage(safePage + 1)}
+              className="px-4 py-2 rounded-xl text-sm font-semibold border border-[#e8e8ed] bg-white disabled:opacity-40 min-h-[44px]"
+            >
+              Next
+            </button>
+          </nav>
         )}
       </div>
     </div>

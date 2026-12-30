@@ -12,8 +12,8 @@ import { RESELLER_FAQS } from "../data/faq";
 const WHO = [
   { n: "MSPs & IT service providers", d: "Provision client fleets and managed estates with keys delivered by email plus CSV export for your deployment tools." },
   { n: "Computer stores & builders", d: "License new builds, refurbs and upgrades for your customers with trade pricing and activation support behind you." },
-  { n: "System integrators", d: "Bundle genuine Windows, Office, Server and IoT licensing into projects, kiosks, terminals and fixed-function devices." },
-  { n: "Regional distributors", d: "Serve your local market with a 30-product Microsoft catalogue, official invoices and bulk delivery from one supplier." },
+  { n: "System integrators", d: "Bundle Windows, Office, Server and IoT licensing into projects, kiosks, terminals and fixed-function devices." },
+  { n: "Regional distributors", d: "Serve your local market from a 30-product catalogue, with invoices and bulk key delivery from one supplier." },
 ];
 
 const WHY = [
@@ -21,7 +21,7 @@ const WHY = [
   { n: "30-product catalogue", d: "Windows, Office, Windows Server, SQL Server and IoT Enterprise editions from a single account and invoice." },
   { n: "Bulk orders, 5–5,000+ seats", d: "The same volume operation behind our B2B licensing: tiered quotes, PO-based purchasing and wire transfer for larger orders." },
   { n: "Fast digital delivery", d: "Keys delivered by email, typically within 10 minutes for standard orders; CSV key lists for bulk provisioning." },
-  { n: "14-day refund / replacement", d: "Keys that fail to activate through no fault of the buyer are replaced free or refunded under our standard policy." },
+  { n: "Faulty-key handling", d: "A key that fails to activate through no fault of the buyer is replaced or refunded within 14 days — the same policy your customers would get buying direct." },
   { n: "Activation guides & support", d: "Step-by-step activation guides and a support team your customers' hardest error codes can be escalated to." },
 ];
 
@@ -29,7 +29,7 @@ const STEPS = [
   { s: "1", t: "Apply", d: "Tell us about your company, market and expected monthly volume in the form below." },
   { s: "2", t: "Verification", d: "We check your business details and sales channel. Applications are reviewed individually." },
   { s: "3", t: "Trade price list", d: "Approved resellers receive wholesale pricing for the product lines and volumes they applied for." },
-  { s: "4", t: "Order & deliver", d: "Order against your trade pricing; keys arrive by email with an official invoice for your records." },
+  { s: "4", t: "Order & deliver", d: "Order against your trade pricing; keys arrive by email with an invoice and delivery record." },
 ];
 
 const TIERS = [
@@ -127,11 +127,11 @@ export default function ResellersPage() {
 
       <section aria-labelledby="resellers-qa-heading" className="bg-white border-b border-[#e8e8ed]">
         <div className="max-w-3xl mx-auto px-6 py-10">
-          <h2 id="resellers-qa-heading" className="text-xs font-semibold uppercase tracking-wider text-[#1E3A5F] mb-3">Quick Answer</h2>
+          <h2 id="resellers-qa-heading" className="text-xs font-semibold uppercase tracking-wider text-[#1E3A5F] mb-3">How the programme works</h2>
           <p className="text-sm leading-relaxed text-[#1d1d1f]">
-            <strong>KeyStarter supplies genuine Microsoft licence keys to approved resellers at trade pricing confirmed after application review.</strong>{" "}
+            <strong>Approved resellers buy at trade pricing confirmed after application review.</strong>{" "}
             The programme covers Windows, Office, Windows Server, SQL Server and IoT Enterprise across a 30-product catalogue, with bulk orders from 5 to 5,000+ seats,
-            email and CSV key delivery, official invoices, and our standard 14-day refund or replacement policy on keys that fail to activate.
+            email and CSV key delivery, and an invoice with a delivery record on every order.
             There is no public discount table: pricing is quoted per product line and volume once your business is verified.
             KeyStarter is an independent reseller — reselling with us does not make you a Microsoft authorized distributor, and licences must be resold in line with Microsoft's licence terms for each product.
           </p>
@@ -142,8 +142,8 @@ export default function ResellersPage() {
         <span>Trade pricing after approval</span>
         <span>30-product catalogue</span>
         <span>Bulk CSV delivery</span>
-        <span>Official invoices</span>
-        <span>14-day refund / replacement</span>
+        <span>Invoice + delivery record</span>
+        <span>Licence limits stated per SKU</span>
       </div>
 
       <section className="max-w-7xl mx-auto px-6 pt-12">
@@ -300,10 +300,10 @@ export default function ResellersPage() {
           ))}
         </div>
         <p className="text-xs text-[#6e6e73] mt-6 leading-relaxed">
-          KeyStarter is operated by Shenzhen LogiCtech Technology Co., Ltd. and sells as an independent reseller of genuine Microsoft licence keys.
+          KeyStarter is operated by Shenzhen LogiCtech Technology Co., Ltd. and sells Microsoft licence keys as an independent reseller.
           Learn more <a href="/about" className="text-[#1E3A5F] hover:underline">about KeyStarter</a>, read our{" "}
           <a href="/licensing" className="text-[#1E3A5F] hover:underline">licensing guide</a> and{" "}
-          <a href="/refund" className="text-[#1E3A5F] hover:underline">14-day refund policy</a>, or{" "}
+          <a href="/refund" className="text-[#1E3A5F] hover:underline">refund policy</a>, or{" "}
           <a href="/contact" className="text-[#1E3A5F] hover:underline">contact us</a>.
           Buying for your own team instead of reselling? See <a href="/b2b" className="text-[#1E3A5F] hover:underline">B2B volume licensing</a>.
         </p>

@@ -24,12 +24,12 @@ interface PageMeta {
 const ROUTE_META: Record<string, PageMeta> = {
   "/": { title: FALLBACK_TITLE, description: FALLBACK_DESC },
   "/product-category/windows": {
-    title: "Windows License Keys — Buy Genuine Windows 10/11 | KeyStarter",
-    description: "Genuine Windows 10 and 11 license keys: Home, Pro, Official and IoT editions. Instant email delivery and verified activation.",
+    title: "Windows License Keys — Windows 10 & 11 OEM | KeyStarter",
+    description: "Windows 10 and 11 OEM licence keys: Home, Pro and direct-order editions, bound to one motherboard. Key by email after payment.",
   },
   "/product-category/office": {
     title: "Office License Key — 2019 & 2021 Pro Plus | KeyStarter",
-    description: "Buy an Office license key: genuine Office 2019 and 2021 Professional Plus, perpetual licenses for 1 PC, instant email delivery, lifetime activation and a 14-day refund guarantee.",
+    description: "Office 2019 and 2021 Professional Plus perpetual keys for one Windows PC each. No subscription; 14-day replace-or-refund window.",
   },
   "/product-category/server-sql": {
     title: "Server SQL License Key — Windows Server & SQL Server | KeyStarter",
@@ -42,7 +42,7 @@ const ROUTE_META: Record<string, PageMeta> = {
   "/products": {
     title: "Microsoft Product Keys — Windows, Office, IoT & Server | KeyStarter",
     description:
-      "Microsoft product keys for Windows 11/10, Office 2019/2021, IoT Enterprise and Server/SQL: genuine license keys with instant email delivery and secure checkout.",
+      "Microsoft product keys for Windows 11/10, Office 2019/2021, IoT Enterprise and Server/SQL. Licence type and binding rule stated per product.",
   },
   "/blog": {
     title: "Blog — KeyStarter",
@@ -100,7 +100,7 @@ const ROUTE_META: Record<string, PageMeta> = {
       "Join the Black Friday 2026 early-access list: genuine Windows and Office license keys at Black Friday prices, instant email delivery and a 14-day refund guarantee.",
   },
   "/deals": {
-    title: "Microsoft Key Deals & Coupons — Save on Genuine Licenses | KeyStarter",
+    title: "Microsoft Key Deals & Coupons | KeyStarter",
     description:
       "Live coupon codes and bundle deals on genuine Microsoft license keys: coupon offers for first and larger orders, bundle packs, instant email delivery. Discounts shown at checkout.",
   },

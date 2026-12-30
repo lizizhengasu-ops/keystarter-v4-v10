@@ -4,14 +4,13 @@ import SoftwarePortfolio from "../components/SoftwarePortfolio";
 import { pushEvent } from "../tracking";
 import { SITE, api } from "../site-config";
 import { B2B_FAQS } from "../data/faq";
-import { CONTENT_UPDATED_LABEL } from "../data/content-meta";
 
 
 const solutions = [
-  {n:"Volume Pricing", d:"Tiered discounts for teams from 5 seats, quoted per order across Windows, Office, Server and IoT."},
-  {n:"Dedicated Support", d:"Priority technical support with dedicated account management."},
-  {n:"Bulk Discounts", d:"Volume-based pricing with increasing discounts for larger orders."},
-  {n:"Custom Deployment", d:"Enterprise-wide deployment planning and assistance."},
+  {n:"Quoted per order", d:"From 5 keys, priced by product mix and quantity. No published table, because SKU costs move."},
+  {n:"One thread per order", d:"Quote, invoice, delivery record and activation help stay on the same email thread."},
+  {n:"Invoice and records", d:"Every business order includes an invoice and a delivery record listing the keys supplied."},
+  {n:"Licence-type check", d:"We map seats to OEM, perpetual or IoT before pricing — and say when Retail or Volume fits better."},
 ];
 
 const INDUSTRIES = [
@@ -121,19 +120,16 @@ export default function B2bPage() {
       </div>
       <section aria-labelledby="b2b-qa-heading" className="bg-white border-b border-[#e8e8ed]">
         <div className="max-w-3xl mx-auto px-6 py-10">
-          <h2 id="b2b-qa-heading" className="text-xs font-semibold uppercase tracking-wider text-[#1E3A5F] mb-3">Quick Answer</h2>
+          <h2 id="b2b-qa-heading" className="text-xs font-semibold uppercase tracking-wider text-[#1E3A5F] mb-3">How business ordering works</h2>
           <p className="text-sm leading-relaxed text-[#1d1d1f]">
-            <strong>KeyStarter supplies Microsoft licenses to businesses from 5 to 5,000+ seats.</strong> Orders include tiered volume pricing from 5 keys, an official invoice for every purchase, PO-based procurement, wire transfer for orders above 20 keys, CSV key delivery for automated provisioning, and documentation for your licensing records. Custom quotes are returned within 24 hours, and keys that fail activation are covered — contact us with your order details and we'll make it right, by replacement or refund.
-          </p>
-          <div className="text-xs text-[#86868b] mt-3">Content last updated: {CONTENT_UPDATED_LABEL}</div>
+            <strong>Send the seat count and product mix; the written quote comes back within 24 hours.</strong> Quotes start at 5 keys and run to fleet orders, priced per order rather than from a published table. Every order includes an invoice and a delivery record, PO purchasing is supported, larger orders can pay by wire, and keys arrive by email with CSV export on request. One limit worth knowing before you ask: a bulk order here is individual OEM, perpetual or IoT licences, not a Microsoft Volume agreement — if your estate needs agreement rights, the quote will say so. Any key in a business order that fails activation, through no fault of yours, is replaced or refunded within 14 days.</p>
         </div>
       </section>
       <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 px-6 pt-6 text-xs font-medium text-[#1d1d1f]/80">
-        <span>Genuine Microsoft licensing channels</span>
-        <span>Volume pricing with custom quotes</span>
-        <span>14-day refund policy</span>
-        <span>Dedicated activation support</span>
-        <span>Compliance &amp; audit documentation</span>
+        <span>Quotes from 5 keys</span>
+        <span>Invoice + delivery record</span>
+        <span>PO and wire supported</span>
+        <span>CSV key lists on request</span>
       </div>
 
       {/* Who is this for */}
@@ -147,11 +143,11 @@ export default function B2bPage() {
             </div>
             <div>
               <p className="font-bold text-[#1d1d1f] mb-1">Small &amp; mid-size offices</p>
-              Replace full-price retail boxes across 5-50 seats with tiered volume pricing, official invoices and PO-based purchasing.
+              Licence 5-50 desktops that keep their motherboards, with one invoice and a delivery record instead of a drawer of retail boxes.
             </div>
             <div>
               <p className="font-bold text-[#1d1d1f] mb-1">Embedded &amp; IoT builders</p>
-              License fixed-function devices — kiosks, terminals, industrial panels — with OEM paths that bind to the deployed image.
+              Licence fixed-function devices — kiosks, terminals, industrial panels — on IoT Enterprise LTSC tiers matched to the hardware class.
             </div>
           </div>
         </div>
@@ -160,7 +156,7 @@ export default function B2bPage() {
       {/* License-type comparison (question H2) */}
       <section className="max-w-7xl mx-auto px-6 pt-12">
         <h2 className="text-2xl font-bold mb-2">Which License Types Fit Business Deployment?</h2>
-        <p className="text-xs text-[#6e6e73] mb-6">The three Microsoft license families behave differently once machines change hands. Match the column to how your fleet is managed — or request a quote and we map each seat to the right SKU.</p>
+        <p className="text-xs text-[#6e6e73] mb-6">The three licence families behave differently once machines change hands. Only the OEM column is sold in this catalog; Retail and Volume are shown so the comparison is honest — if your fleet needs those rights, we will say so in the quote.</p>
         <div className="overflow-x-auto bg-white rounded-2xl border border-[#e8e8ed]">
           <table className="w-full text-xs min-w-[640px]">
             <thead>
@@ -201,7 +197,7 @@ export default function B2bPage() {
       {/* Volume pricing (question H2) */}
       <section className="max-w-7xl mx-auto px-6 pt-12">
         <h2 className="text-2xl font-bold mb-2">How Does Volume Pricing Work?</h2>
-        <p className="text-xs text-[#6e6e73] mb-6">Discounts are tiered by order size and quoted per request — we don't publish a generic price list because Microsoft SKU pricing moves. Send your seat count and product mix, and you get a written tiered quote within 24 hours.</p>
+        <p className="text-xs text-[#6e6e73] mb-6">Pricing is quoted per order because SKU costs move and product mix matters as much as quantity. Send seat count and editions, and the written quote — itemised by licence type — comes back within 24 hours.</p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {["5-20 Units", "21-50 Units", "51-200 Units", "200+ Units"].map((b) => (
             <div key={b} className="bg-white rounded-2xl border border-[#e8e8ed] p-5 text-center">
@@ -219,9 +215,9 @@ export default function B2bPage() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           {[
             { s: "1", t: "Request a quote", d: "Form below or WhatsApp — company, seat count, product mix." },
-            { s: "2", t: "Written quote in 24h", d: "Tiered pricing per your volume band, valid and itemized." },
+            { s: "2", t: "Written quote in 24h", d: "Itemised by product and licence type, with validity stated." },
             { s: "3", t: "Pay your way", d: "Card checkout; wire transfer for orders above 20 keys; PO-based procurement supported." },
-            { s: "4", t: "Keys in minutes", d: "Email delivery with formatted key list, CSV export on request, official invoice included." },
+            { s: "4", t: "Keys by email", d: "Formatted key list after payment, CSV export on request, invoice and delivery record included." },
           ].map((step) => (
             <div key={step.s} className="bg-white rounded-2xl border border-[#e8e8ed] p-5">
               <span className="inline-flex w-7 h-7 rounded-full bg-[#1E3A5F] text-white text-xs font-bold items-center justify-center mb-3">{step.s}</span>
@@ -243,12 +239,12 @@ export default function B2bPage() {
         </div>
         <div className="mb-16">
           <h2 className="text-2xl font-bold mb-2">Windows, Office, Server &amp; IoT Licensing — and the Ecosystems We Support</h2>
-          <p className="text-xs text-[#6e6e73] mb-8">We license Microsoft Windows, Office, Server and IoT keys. The brands below are the environments, databases and cloud platforms our solutions are compatible with and can be deployed on (we are not an authorized reseller of the non-Microsoft brands shown). All B2B orders include compliance documentation and audit support.</p>
-          <SoftwarePortfolio />
+          <p className="text-xs text-[#6e6e73] mb-8">We sell Microsoft Windows, Office, Server and IoT keys. The brands below are environments and platforms our integration work touches; listing them does not make us their reseller. </p>
+          <SoftwarePortfolio iconOnly />
         </div>
         <div className="mb-16">
           <h2 className="text-2xl font-bold mb-2">Industries We Serve</h2>
-          <p className="text-xs text-[#6e6e73] mb-8">Software and hardware integration designed for industrial, medical, energy, transportation and logistics environments.</p>
+          <p className="text-xs text-[#6e6e73] mb-8">Where the devices we licence actually run: factories, clinics, vehicles, warehouses and terminals.</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {INDUSTRIES.map((s) => (
               <div key={s.img} className="bg-white rounded-2xl border border-[#e8e8ed] overflow-hidden">

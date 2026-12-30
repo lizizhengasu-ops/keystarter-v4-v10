@@ -11,10 +11,10 @@ const COUPONS: Array<{ code: string; value: string; terms: string }> = [
 ];
 
 const DEAL_ITEMS: Array<{ to: string; name: string; blurb: string }> = [
-  { to: "/product/bundle-win11-office-2021", name: "Windows 11 Pro + Office 2021 Bundle", blurb: "Two genuine keys, one order - the complete setup for one PC" },
+  { to: "/product/bundle-win11-office-2021", name: "Windows 11 Pro + Office 2021 Bundle", blurb: "Two keys, one order — OEM Windows plus perpetual Office for one PC" },
   { to: "/product/windows-11-pro-5pc", name: "Windows 11 Pro 5-PC Pack", blurb: "Five activation keys in one order for small teams" },
   { to: "/product/office-2021-3pc", name: "Office 2021 Pro Plus 3-PC Pack", blurb: "Three perpetual Office keys, no subscription" },
-  { to: "/product/windows-11-pro", name: "Windows 11 Pro OEM Key", blurb: "Instant email delivery, lifetime activation" },
+  { to: "/product/windows-11-pro", name: "Windows 11 Pro OEM Key", blurb: "OEM key for one PC, bound to its motherboard" },
   { to: "/product/office-2021-pro-plus", name: "Office 2021 Pro Plus", blurb: "Classic Office suite, one-time purchase" },
 ];
 
@@ -28,14 +28,10 @@ export default function Deals(): React.ReactElement {
         <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
           Microsoft key deals,
           <br />
-          <span className="text-[#c2410c]">verified coupons.</span>
+          <span className="text-[#c2410c]">codes that work at checkout.</span>
         </h1>
         <p className="text-[#6e6e73] max-w-2xl mx-auto">
-          Two live coupon codes, bundle packs and the best-value genuine Microsoft
-          keys - all delivered by email within 10 minutes with a 14-day refund
-          guarantee. Use code <strong>WELCOME10</strong> on your first
-          order or <strong>KEYFIVE</strong> on larger orders - the discount
-          is shown at checkout.
+          Two coupon codes and the multi-PC packs are the honest way to pay less here: the code applies at checkout, the pack price is in the catalog, and neither changes the licence type you receive. A coupon does not turn an OEM key into a Retail key.
         </p>
       </header>
 
@@ -63,11 +59,11 @@ export default function Deals(): React.ReactElement {
           ))}
           <Link to="/licensing" className="bg-white rounded-xl border border-[#e8e8ed] px-5 py-4 hover:shadow-md transition-shadow">
             <p className="font-semibold">Licensing guide</p>
-            <p className="text-xs text-[#6e6e73]">OEM vs retail vs volume, explained in plain language</p>
+            <p className="text-xs text-[#6e6e73]">OEM vs Retail vs Volume — and which ones we sell</p>
           </Link>
           <Link to="/products" className="bg-white rounded-xl border border-[#e8e8ed] px-5 py-4 hover:shadow-md transition-shadow">
             <p className="font-semibold">Browse the full catalog</p>
-            <p className="text-xs text-[#6e6e73]">All genuine Windows, Office, IoT and Server keys</p>
+            <p className="text-xs text-[#6e6e73]">Windows, Office, IoT and Server keys, licence type on each card</p>
           </Link>
         </div>
 
@@ -83,12 +79,9 @@ export default function Deals(): React.ReactElement {
             </p>
           </details>
           <details className="bg-white rounded-xl border border-[#e8e8ed] p-5 mb-4">
-            <summary className="font-semibold cursor-pointer">Are deal keys the same genuine licenses?</summary>
+            <summary className="font-semibold cursor-pointer">Does a coupon change the licence?</summary>
             <p className="text-sm text-[#6e6e73] mt-3">
-              Yes. Every key on this page is the same genuine Microsoft license
-              with instant email delivery (usually within 10 minutes), lifetime
-              activation and the 14-day refund guarantee. Coupon codes simply
-              lower the price - they never change the product.
+              No. The key, its licence type and its binding rule are identical with or without a code; only the checkout total changes. If a key fails to activate through no fault of yours, it is replaced or refunded within 14 days, coupon or not.
             </p>
           </details>
         </div>

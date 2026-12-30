@@ -37,7 +37,7 @@ i18n.on("languageChanged", (lng) => {
     // the visitor switched language on an inner page.
     const path = window.location.pathname.replace(/\/+$/, "") || "/";
     if (path === "/") {
-      document.title = i18n.t("seo.title", "KeyStarter - Buy Genuine Windows & Office Keys Online");
+      document.title = i18n.t("seo.title", "KeyStarter — Windows and Office licence keys");
     }
   }
 });

@@ -25,7 +25,7 @@ function useCountdown(): { days: number; hours: number; mins: number } {
 }
 
 const DEALS: Array<{ to: string; name: string; blurb: string }> = [
-  { to: "/product/windows-11-pro", name: "Windows 11 Pro", blurb: "OEM key, instant email delivery" },
+  { to: "/product/windows-11-pro", name: "Windows 11 Pro", blurb: "OEM key for one PC, bound to its motherboard" },
   { to: "/product/windows-11-home", name: "Windows 11 Home", blurb: "OEM key for one device" },
   { to: "/product/office-2021-pro-plus", name: "Office 2021 Pro Plus", blurb: "One-time purchase, no subscription" },
   { to: "/product/win-svr-iot-2022", name: "Windows Server IoT 2022", blurb: "Fixed-purpose systems" },
@@ -41,14 +41,12 @@ export default function BlackFriday(): React.ReactElement {
           Black Friday 2026 — Early Access
         </p>
         <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
-          Genuine Microsoft keys,
+          Microsoft licence keys,
           <br />
           <span className="text-[#B9C9E2]">Black Friday prices.</span>
         </h1>
         <p className="text-[#9ca3af] max-w-2xl mx-auto mb-6">
-          Join the early-access list and get our Black Friday Windows &amp; Office key deals
-          before anyone else. One email when the deals go live — no spam.
-        </p>
+          Join the early-access list and the deal links arrive by email when they go live. One email, no follow-up campaign.</p>
         <FunnelForm source="bf_vip" />
       </header>
 
@@ -68,9 +66,7 @@ export default function BlackFriday(): React.ReactElement {
 
         <h2 className="text-2xl font-bold mb-2 text-center">What to expect on Black Friday</h2>
         <p className="text-[#9ca3af] mb-6 text-center">
-          Early-access list members get first pick of our limited stock of Windows and Office keys.
-          Everyone else sees whatever is left. Deals apply to the catalog below:
-        </p>
+          Early-access members get the links first. Prices are set in the catalog when the sale opens and shown at checkout; licence types do not change for the season. The sale covers products like these:</p>
         <div className="grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto" data-testid="bf-deals">
           {DEALS.map((d) => (
             <Link
@@ -92,12 +88,12 @@ export default function BlackFriday(): React.ReactElement {
             <p className="text-sm text-[#9ca3af]">Black Friday, November 27, 2026. Early-access list members receive the links first, by email.</p>
           </div>
           <div className="bg-[#111827] rounded-xl p-4 border border-[#1f2937]">
-            <h3 className="font-semibold mb-1">Are the keys genuine?</h3>
-            <p className="text-sm text-[#9ca3af]">Yes — every key is a genuine Microsoft license, verified and activated before delivery, with a 14-day refund guarantee.</p>
+            <h3 className="font-semibold mb-1">Does the sale change the licence type?</h3>
+            <p className="text-sm text-[#9ca3af]">No. A Windows key sold here is OEM in November exactly as in June — one PC, bound to its motherboard. If a key fails to activate through no fault of yours, it is replaced or refunded within 14 days.</p>
           </div>
           <div className="bg-[#111827] rounded-xl p-4 border border-[#1f2937]">
             <h3 className="font-semibold mb-1">How fast is delivery?</h3>
-            <p className="text-sm text-[#9ca3af]">Instant: your key arrives by email within minutes of checkout, around the clock.</p>
+            <p className="text-sm text-[#9ca3af]">By email after payment, usually within 10 minutes. Sticker products ship physically and are confirmed separately.</p>
           </div>
         </div>
       </section>

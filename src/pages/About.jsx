@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import { CLIENTS } from "../data/clients";
 import SoftwarePortfolio from "../components/SoftwarePortfolio";
 import { QuickAnswer } from "../components/QuickAnswer";
-import { CONTENT_UPDATED_LABEL } from "../data/content-meta";
 
 const ADVANTAGES = [
   {
@@ -73,11 +72,10 @@ export default function AboutPage() {
         </div>
             </section>
 
-      <QuickAnswer title="Our Commitments">
+      <QuickAnswer title="How an order runs">
         <p>
-          <strong>KeyStarter commits to four service standards on every order: keys delivered by email within 10 minutes of payment, activation support responses within 24 hours, free replacement for any key that fails to activate, and a refund within 14 days when a replacement cannot resolve the issue.</strong> Business customers additionally receive official invoices, PO-based purchasing and documentation for their licensing records. These commitments apply to every Windows, Office, IoT and Server license sold on this site, and they are the same standards our <a href="/support">support center</a> and <a href="/refund">refund policy</a> are written against.
+          <strong>Pay, and the key is emailed to the address on your order — usually within 10 minutes.</strong> Sticker products for IoT and Server ship physically instead, and we confirm timing by email. Support answers within 24 hours from Shenzhen (GMT+8), and business orders include an invoice and a delivery record. Dead on arrival? A key that refuses to activate through no fault of yours gets swapped, or the money comes back, within 14 days under the <a href="/refund">refund policy</a>.
         </p>
-        <p className="text-xs text-[#86868b] mt-3">Content last updated: {CONTENT_UPDATED_LABEL}</p>
       </QuickAnswer>
 
       <section className="px-6 py-16">
@@ -107,7 +105,7 @@ export default function AboutPage() {
           <p className="text-xs font-semibold text-[#1E3A5F] uppercase mb-3">{t("about.eco_label")}</p>
           <h2 className="text-2xl font-bold mb-3">{t("about.eco_title")}</h2>
           <p className="text-sm text-[#86868b] max-w-2xl mb-8">{t("about.eco_desc")}</p>
-          <SoftwarePortfolio />
+          <SoftwarePortfolio iconOnly />
         </div>
       </section>
 
@@ -136,13 +134,6 @@ export default function AboutPage() {
           <h2 className="text-2xl font-bold mb-6">{t("about.cert_title")}</h2>
           <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e8e8ed]">
             <p className="text-xs text-[#86868b] mt-4 text-center max-w-xl mx-auto">{t("about.cert_desc")}</p>
-            <div className="flex flex-wrap justify-center gap-2 mt-5">
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#1E3A5F]/10 text-[#1E3A5F]">Microsoft AppSource Listed</span>
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#1E3A5F]/10 text-[#1E3A5F]">Kylin</span>
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#1E3A5F]/10 text-[#1E3A5F]">UOS</span>
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#1E3A5F]/10 text-[#1E3A5F]">Acronis</span>
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#1E3A5F]/10 text-[#1E3A5F]">Trellix</span>
-            </div>
           </div>
           <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e8e8ed] mt-6">
             <h3 className="text-sm font-bold mb-3">{t("about.appsource_title")}</h3>
@@ -198,15 +189,15 @@ export default function AboutPage() {
         <div className="max-w-4xl mx-auto grid grid-cols-3 gap-6">
           <div className="bg-white rounded-2xl p-6 border border-[#e8e8ed] text-center">
             <div className="text-3xl font-extrabold text-[#1E3A5F] mb-1">30</div>
-            <div className="text-xs text-[#86868b]">Products in Catalog</div>
+            <div className="text-xs text-[#86868b]">Catalog listings</div>
           </div>
           <div className="bg-white rounded-2xl p-6 border border-[#e8e8ed] text-center">
             <div className="text-3xl font-extrabold text-[#1E3A5F] mb-1">5-5,000+</div>
-            <div className="text-xs text-[#86868b]">Seats per Business Order</div>
+            <div className="text-xs text-[#86868b]">Seats per order</div>
           </div>
           <div className="bg-white rounded-2xl p-6 border border-[#e8e8ed] text-center">
-            <div className="text-3xl font-extrabold text-[#1E3A5F] mb-1">14-Day</div>
-            <div className="text-xs text-[#86868b]">Refund Guarantee</div>
+            <div className="text-3xl font-extrabold text-[#1E3A5F] mb-1">GMT+8</div>
+            <div className="text-xs text-[#86868b]">Support base</div>
           </div>
         </div>
         <div className="max-w-4xl mx-auto mt-10 text-center">

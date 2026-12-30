@@ -7,10 +7,10 @@ import { QuickAnswer } from "../components/QuickAnswer";
 const topics = [
   {n:"Activation", d:"How to activate your Windows, Office, or Server license.", href:"/guide/activate-windows-error-codes", icon:(<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />)},
   {n:"Installation", d:"Step-by-step installation guides for all Microsoft products.", href:"/blog/how-to-install-windows-11-pro", icon:(<><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16.5 9.4L7.55 4.24" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /><polyline points="3.27 6.96 12 12.01 20.73 6.96" /><line x1="12" y1="22.08" x2="12" y2="12" /></>)},
-  {n:"Licensing", d:"Understanding digital licenses, retail vs OEM, and transfer policies.", href:"/guide/digital-license-vs-product-key", icon:(<><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><polyline points="10 9 9 9 8 9" /></>)},
+  {n:"Licensing", d:"OEM, Retail and Volume — and which types this catalog sells.", href:"/licensing", icon:(<><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><polyline points="10 9 9 9 8 9" /></>)},
   {n:"Account", d:"Managing your orders, keys, and account settings.", href:"/account", icon:(<><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></>)},
   {n:"Payments", d:"Payment methods, invoices, and billing questions.", href:"/faq", icon:(<><rect x="1" y="4" width="22" height="16" rx="2" ry="2" /><line x1="1" y1="10" x2="23" y2="10" /></>)},
-  {n:"Refunds", d:"Our 14-day refund policy and refund process.", href:"/refund", icon:(<><polyline points="23 4 23 10 17 10" /><polyline points="1 20 1 14 7 14" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" /></>)},
+  {n:"Refunds", d:"The 14-day window, replacement first, and what to send us.", href:"/refund", icon:(<><polyline points="23 4 23 10 17 10" /><polyline points="1 20 1 14 7 14" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" /></>)},
 ];
 
 export default function SupportPage() {
@@ -82,11 +82,11 @@ export default function SupportPage() {
         <h1 className="text-3xl font-bold mb-2">{t("support.title")}</h1>
         <p className="text-[#6e6e73] mb-10">{t("support.desc")}</p>
 
-        <QuickAnswer>
-          <p>
-            <strong>KeyStarter support resolves activation, delivery, licensing and refund issues with a 24-hour response commitment.</strong> Activation problems are usually fixed in minutes: install from the official Microsoft installer linked in your delivery email, re-enter the key carefully, and run the built-in Activation Troubleshooter — our guides cover every common error code. If a key cannot be activated through no fault of yours, it is replaced free of charge, or refunded within 14 days. Orders ship by email within 10 minutes of payment, so first check your inbox and spam folder before contacting us. Business customers with volume orders get a priority channel — include your order number when writing to {SITE.supportEmail} or use the contact form below.
-          </p>
-        </QuickAnswer>
+        <QuickAnswer title="Before you write to us">
+        <p>
+          <strong>Most activation failures are an edition mismatch, and the error code on your screen names the fix.</strong> Check that the installed edition matches the key (Home vs Pro, Office 2019 vs 2021), re-enter the key by typing it, then run the Activation Troubleshooter. Key not arrived? Check spam for the order email before anything else. Still stuck, or the key itself looks invalid? Send the order number, error code and a screenshot below — replies land within 24 hours from Shenzhen (GMT+8), and a key that fails through no fault of yours is replaced or refunded within 14 days.
+        </p>
+      </QuickAnswer>
         <h2 className="text-xl font-bold mb-4">{t("support.topics")}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
           {topics.map((tp,i) => (
@@ -96,6 +96,11 @@ export default function SupportPage() {
               <p className="text-xs text-[#6e6e73]">{tp.d}</p>
             </a>
           ))}
+        </div>
+        <div className="bg-white rounded-2xl p-6 border border-[#e8e8ed] mb-12 text-sm leading-7 text-[#3a3a3c]">
+          <h2 className="text-xl font-bold mb-3">Reading the error code</h2>
+          <p className="mb-3">Codes beginning 0xC004 usually point at the licence or the activation channel: wrong edition, a key already bound to another board, or a machine that cannot reach Microsoft's activation servers. Type the key again by hand first — pasted text carries stray spaces — then confirm the installed edition matches the key, then run the Activation Troubleshooter and note what it reports.</p>
+          <p>Office failures split differently. A perpetual key that will not redeem is often an account-region clash or a trial installation still claiming the file associations; a key that redeemed but will not activate usually means the wrong Office version is installed. Send the order number, the exact code and a screenshot of the error. That trio separates a five-minute fix from a replacement, and guessing without it wastes your afternoon and ours.</p>
         </div>
         <div className="bg-white rounded-2xl p-6 border border-[#e8e8ed] text-center">
           <h2 className="text-xl font-bold mb-2">{t("support.more")}</h2>

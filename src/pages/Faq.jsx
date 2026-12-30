@@ -9,9 +9,9 @@ export default function FaqPage() {
       <div className="max-w-3xl mx-auto">
         <h1 className="text-3xl font-bold mb-2">{t("faq.title")}</h1>
         <p className="text-[#86868b] mb-10">{t("faq.desc")}</p>
-        <QuickAnswer>
+        <QuickAnswer title="The short version">
           <p>
-            <strong>KeyStarter answers delivery, licensing, refund and activation questions on this page.</strong> In short: keys arrive by email within minutes of payment, every license is genuine and sourced through vetted supply channels, each key activates one device, volume discounts start at 5 keys, and keys that fail to activate are replaced free of charge or refunded within 14 days. The full answers are below.
+            <strong>Keys are emailed after payment, usually within 10 minutes, and each activates one device.</strong> Windows keys here are OEM, so they bind to the first motherboard; Office keys are perpetual for one PC; IoT and Server licences ship as stickers for fixed-purpose devices. Volume quotes start at 5 keys. The detailed answers — including what happens when a key will not activate — are below.
           </p>
         </QuickAnswer>
         <div className="mt-8 space-y-3">

@@ -28,7 +28,6 @@ const AccountPage = lazy(() => import("./pages/Account"));
 const AboutPage = lazy(() => import("./pages/About"));
 const ChangelogPage = lazy(() => import("./pages/Changelog"));
 const CartPage = lazy(() => import("./pages/Cart"));
-import CookieConsent from "./components/CookieConsent";
 const PrivacyPage = lazy(() => import("./pages/Privacy"));
 const TermsPage = lazy(() => import("./pages/Terms"));
 const RefundPage = lazy(() => import("./pages/Refund"));
@@ -78,7 +77,6 @@ function Layout({ children }: { children: any }) {
   const { t } = useTranslation();
   const { cart, flushCart } = useCart();
 
-  useEffect(()=>{const bt=document.getElementById("back-top");if(bt)bt.classList.toggle("visible",window.scrollY>300);})
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -140,7 +138,7 @@ function Layout({ children }: { children: any }) {
               <>
                 <Link to="/products" className="hover:text-[#1E3A5F] transition-colors">{t("nav.products", "Products")}</Link>
                 <a href="/#store" className="hover:text-[#1E3A5F] transition-colors">{t("nav.store")}</a>
-                <a href="/#business" aria-label="Enterprise B2B licensing section" className="hover:text-[#1E3A5F] transition-colors">{t("nav.enterprise")}</a>
+                <Link to="/b2b" className="hover:text-[#1E3A5F] transition-colors">{t("nav.enterprise")}</Link>
                 <Link to="/resellers" className="hover:text-[#1E3A5F] transition-colors">{t("nav.resellers", "Resellers")}</Link>
                 <a href="/#compare" className="hover:text-[#1E3A5F] transition-colors">{t("nav.compare")}</a>
                 <a href="/#support" className="hover:text-[#1E3A5F] transition-colors">{t("nav.support")}</a>
@@ -192,109 +190,32 @@ function Layout({ children }: { children: any }) {
           <TerminalFooter />
         </Suspense>
       ) : (
-      <footer className="bg-[#0b0b0d] text-white py-16 border-t border-white/10">
-      <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-12 border-b border-white/10 mb-8">
-          <div>
-            <h2 className="text-[13px] font-bold uppercase tracking-wider text-white mb-4">{t("nav.products")}</h2>
-            <div className="space-y-2">
-              <Link to="/products" className="block text-sm font-semibold text-orange-400 underline underline-offset-4 decoration-orange-400/40 hover:text-orange-300 hover:decoration-orange-300 transition">{t("footer.newyear", "New Year offers")}</Link>
-              <Link to="/products" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Products</Link>
-              <a href="/#store" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("nav.store")}</a>
-              <Link to="/b2b" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("nav.enterprise")}</Link>
-              <Link to="/resellers" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("nav.resellers", "Resellers")}</Link>
-            </div>
-          </div>
-          <div>
-            <h2 className="text-[13px] font-bold uppercase tracking-wider text-white mb-4">{t("footer.support")}</h2>
-            <div className="space-y-2">
-              <Link to="/support" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.help_center")}</Link>
-              <Link to="/faq" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.faq")}</Link>
-              <a href="/#compare" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("nav.compare")}</a>
-              <a href="/#portal" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.fulfillment")}</a>
-            </div>
-          </div>
-          <div>
-            <h2 className="text-[13px] font-bold uppercase tracking-wider text-white mb-4">{t("nav.company")}</h2>
-            <div className="space-y-2">
-              <Link to="/blog" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("nav.blog")}</Link>
-              <Link to="/links" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Quick Links</Link>
-              <Link to="/about" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.about")}</Link>
-              <Link to="/resellers" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Reseller Programme</Link>
-              <Link to="/contact" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.contact")}</Link>
-            </div>
-          </div>
-          <div>
-            <h2 className="text-[13px] font-bold uppercase tracking-wider text-white mb-4">{t("nav.legal")}</h2>
-            <div className="space-y-2">
-              <Link to="/privacy" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.privacy")}</Link>
-              <Link to="/terms" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.terms")}</Link>
-              <Link to="/refund" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.refund")}</Link>
-              <Link to="/cookies" className="block text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.cookies", "Cookies")}</Link>
-            </div>
-          </div>
-        </div>
-        {/* Crawl-path leverage: sitewide footer links to core guides, categories
-            and support pages (GSC coverage stuck-page rescue batch). */}
-        <div className="border-b border-white/10 mb-8 pb-8">
-          <h2 className="text-[13px] font-bold uppercase tracking-wider text-white mb-3">Popular</h2>
-          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            <Link to="/product-category/windows" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Windows Keys</Link>
-            <Link to="/product-category/office" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Office Keys</Link>
-            <Link to="/product-category/server-sql" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Server &amp; SQL Keys</Link>
-            <Link to="/product-category/iot-enterprise" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">IoT Enterprise</Link>
-            <Link to="/product/office-2019-pro-plus" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Office 2019 Pro Plus</Link>
-            <Link to="/support" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Support Center</Link>
-            <Link to="/blog/enterprise-bulk-windows-office-buying-process" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Bulk Buying Process</Link>
-            <Link to="/blog/how-to-activate-office-2021-phone" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Activate Office by Phone</Link>
-            <Link to="/blog/how-to-download-windows-10-iso-official" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Windows 10 ISO Download</Link>
-            <Link to="/blog/is-office-2021-still-worth-buying" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Is Office 2021 Still Worth It?</Link>
-            <Link to="/blog/safe-microsoft-key-buying-risks-guide" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Safe Buying Guide</Link>
-            <Link to="/blog/windows-11-pro-key-buying-guide-2026" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Windows 11 Pro Buying Guide</Link>
-            <Link to="/blog/windows-key-blocked-0xc004c060-fix" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Fix Error 0xC004C060</Link>
-            <Link to="/blog/windows-office-key-language-region" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Multilingual &amp; Region Keys</Link>
-            <Link to="/blog/sql-server-iot-licensing-guide" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">SQL Server 2022 Licensing</Link>
-            <Link to="/blog/windows-server-2025-vs-2022" className="text-white/90 underline underline-offset-4 decoration-white/25 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">Windows Server 2025 Licensing</Link>
-          </div>
-        </div>
-        <div className="border-b border-white/10 mb-8 pb-8 text-center">
-          <h2 className="text-[13px] font-bold uppercase tracking-wider text-white mb-3">{t("footer.stay_updated")}</h2>
-          <p className="text-sm text-white mb-4">{t("footer.newsletter")}</p>
-          <div className="flex max-w-sm mx-auto gap-2">
-            <input id="newsletter-email" name="email" aria-label="Email" type="email" placeholder={t("footer.email_placeholder")} className="flex-1 min-h-[44px] px-3 py-2 rounded-lg text-sm bg-white/10 border border-white/15 text-white placeholder-white/80 focus:outline-none focus:border-[#1E3A5F]" />
+      <footer className="bg-[#0b0b0d] text-white py-10 border-t border-white/10">
+      <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8 flex flex-col gap-6">
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2">
+          <Link to="/products" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("nav.products", "Products")}</Link>
+          <Link to="/blog" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("nav.blog", "Blog")}</Link>
+          <Link to="/b2b" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("nav.enterprise", "B2B")}</Link>
+          <Link to="/about" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.about", "About")}</Link>
+          <Link to="/contact" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.contact", "Contact")}</Link>
+          <Link to="/refund" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.refund", "Refund")}</Link>
+          <Link to="/terms" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.terms", "Terms")}</Link>
+          <Link to="/privacy" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.privacy", "Privacy")}</Link>
+        </nav>
+        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-center gap-3">
+            <input id="newsletter-email" name="email" aria-label="Email" type="email" placeholder={t("footer.email_placeholder")} className="min-h-[44px] px-3 py-2 rounded-lg text-sm bg-white/10 border border-white/15 text-white placeholder-white/80 focus:outline-none focus:border-[#1E3A5F]" />
             <button onClick={function(){ const el=document.getElementById("newsletter-email") as HTMLInputElement | null; if(el&&el.value){ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())){ alert("Please enter a valid email address."); el.focus(); return; } pushEvent("lead",{form_name:"footer_newsletter",email_present:true}); fetch(api("/api/consumer/newsletter"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:el.value.trim()})}).then(function(r){return r.json()}).then(function(d){ el.value=""; alert(d.message||"Subscribed!"); }).catch(function(){ alert("Error. Please try again."); }); } }} className="min-h-[44px] bg-[#1E3A5F] text-white px-4 py-2 rounded-lg text-xs font-semibold hover:bg-[#152A47] transition border-none cursor-pointer">{t("footer.subscribe")}</button>
-          </div>
-        </div>
-        <div className="flex flex-col items-center justify-between gap-6 pb-8 mb-8 border-b border-white/10 md:flex-row text-center md:text-left">
-          <div>
-            <span className="text-lg font-bold text-white">{t("footer.brand_title")}</span>
-            <p className="text-sm text-white mt-1">{t("footer.brand_desc")}</p>
-          </div>
-          <div className="flex items-center space-x-3 my-3 md:my-0">
             <a href="https://www.facebook.com/profile.php?id=61595087136328" target="_blank" rel="noopener noreferrer" className="text-white/90 hover:text-white transition-colors" aria-label="Facebook">
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
             </a>
           </div>
-          <div className="flex items-center space-x-4 text-white text-sm">
-            <span>{t("footer.secure")}</span>
-            <span>{t("footer.payments")}</span>
-          </div>
         </div>
-        <div className="flex flex-col justify-between text-sm text-white gap-4 md:flex-row">
-          <p>{t("footer.rights_ext")}</p>
-          <div className="flex space-x-4">
-            <Link to="/disclaimer" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.disclaimer")}</Link>
-            <Link to="/privacy" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.privacy")}</Link>
-            <Link to="/licensing" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.licensing")}</Link>
-          </div>
-        </div>
+        <p className="text-sm text-white">{t("footer.rights_ext")}</p>
       </div>
     </footer>
       )}
 
-      <div className="back-top" id="back-top" onClick={()=>window.scrollTo({top:0,behavior:"smooth"})} role="button" aria-label="Back to top" tabIndex={0} onKeyDown={(e)=>e.key==="Enter"&&window.scrollTo({top:0,behavior:"smooth"})}>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.5"><polyline points="18 15 12 9 6 15"/></svg>
-      </div>
       <WhatsAppButton />
     </div>
   );
@@ -336,7 +257,6 @@ export default function App() {
             <Route path="/licensing" element={<LicensingPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
-      <CookieConsent />
         </Layout>
     </BrowserRouter>
     </CartProvider>
