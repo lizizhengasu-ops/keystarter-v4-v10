@@ -20,16 +20,13 @@ export default function NavDrawer({ open, onClose, isHomepage }: NavDrawerProps)
   if (!open) return null;
 
   const links: { label: string; to: string; bf?: boolean }[] = [
+    { label: t("nav.products", "Products"), to: "/products" },
+    { label: t("nav.for_business", "For Business"), to: "/b2b" },
+    { label: t("nav.tools", "Tools"), to: "/tools" },
+    { label: t("nav.guides", "Guides"), to: "/blog" },
+    { label: t("nav.support", "Support"), to: "/support" },
     { label: t("nav.newyear", "New Year offers"), to: "/products", bf: true },
     { label: t("nav.account", "My Account"), to: "/account" },
-    { label: t("nav.store"), to: "/#store" },
-    { label: isHomepage ? t("nav.enterprise", "Enterprise / B2B") : t("nav.enterprise_short", "Enterprise"), to: isHomepage ? "/#business" : "/b2b" },
-    { label: t("nav.resellers", "Resellers"), to: "/resellers" },
-    { label: t("nav.compare"), to: "/#compare" },
-    { label: isHomepage ? t("nav.support", "Tech Support") : t("nav.support_short", "Support"), to: isHomepage ? "/#support" : "/support" },
-    ...(isHomepage ? [{ label: t("nav.portal"), to: "/#portal" }] : []),
-    { label: t("nav.tools", "Tools"), to: "/tools" },
-    { label: t("nav.blog"), to: "/blog" },
   ];
 
   return (
@@ -45,9 +42,9 @@ export default function NavDrawer({ open, onClose, isHomepage }: NavDrawerProps)
           {links.map((link) => (
             <a key={link.to} href={link.to} onClick={() => { window.location.href = link.to; onClose(); }}
                className={(link.bf
-                 ? "bg-orange-50 text-[#c2410c] font-semibold hover:bg-orange-100 "
+                 ? "bg-[#E8EEF5] text-[#1E3A5F] font-semibold "
                  : "text-[#1d1d1f] hover:bg-[#f5f5f7] ") +
-               "block px-4 py-2.5 text-sm font-medium rounded-lg transition-colors"}>
+               "flex items-center min-h-[48px] px-4 text-[17px] font-medium rounded-lg transition-colors"}>
               {link.label}
             </a>
           ))}

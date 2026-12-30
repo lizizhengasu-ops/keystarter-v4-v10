@@ -23,6 +23,7 @@ import { DEAI_COPY_SERVER } from "../data/deai-copy-server";
 import { BUYBOX_COPY } from "../data/deai-copy-buybox";
 import { DEAI_NOTES } from "../data/deai-copy-notes";
 import { IncludesWont } from "../components/IncludesWont";
+import Portal from "../Portal";
 
 // Per-SKU copy written for the de-AI batch (2026-12-30). Slugs without an
 // entry fall back to the existing description/series FAQ below.
@@ -160,7 +161,7 @@ const [reviews, setReviews] = useState([]);
           <h2 id="skip-heading" className="text-base font-bold mb-3">{headingFor(slug || "", ["Skip it if", "Who should skip it", "Not for", "Walk away if"])}</h2>
           <ul className="space-y-2">
             {deai.skip.map(function(f:string,i:number){return(
-              <li key={i} className="flex items-start gap-2 text-sm leading-relaxed text-[#1d1d1f]"><span className="text-[#c2410c] mt-0.5">\u2715</span>{f}</li>
+              <li key={i} className="flex items-start gap-2 text-sm leading-relaxed text-[#1d1d1f]"><span className="text-[#c2410c] mt-0.5">{"\u2715"}</span>{f}</li>
             );})}
           </ul>
         </section>
@@ -315,8 +316,8 @@ const [reviews, setReviews] = useState([]);
   }, [product]);
 
   return (
-    <div className="bg-[#f5f5f7] text-[#1d1d1f] antialiased">
-      <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-6 py-4 text-xs text-[#6e6e73]">
+    <div className="bg-white text-[#1d1d1f] antialiased">
+      <nav aria-label="Breadcrumb" className="ks-container py-4 text-sm text-[#6e6e73]">
         <ol className="flex flex-wrap items-center gap-2">
           <li><Link to="/" className="hover:text-[#1E3A5F] transition">Home</Link></li>
           <li aria-hidden="true">/</li>
@@ -325,7 +326,7 @@ const [reviews, setReviews] = useState([]);
       </nav>
       
       {!displayProduct && (
-        <div className="max-w-7xl mx-auto px-6 pb-16 min-h-[80vh]">
+        <div className="ks-container pb-16 min-h-[80vh]">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
             <div className="shimmer w-full aspect-[4/3] rounded-2xl" />
             <div><div className="shimmer h-6 w-1/3 mb-4 rounded" /><div className="shimmer h-10 w-2/3 mb-6 rounded" /><div className="shimmer h-4 w-full mb-2 rounded" /><div className="shimmer h-4 w-3/4 mb-6 rounded" /><div className="shimmer h-12 w-full rounded-xl" /></div>
@@ -334,12 +335,12 @@ const [reviews, setReviews] = useState([]);
       )}
 
       {displayProduct && 
-      <div className="max-w-7xl mx-auto px-6 pb-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+      <div className="ks-container pb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-10 items-start">
         <div>{imageBlock}</div>
-        <div>
+        <div className="lg:sticky lg:top-24 border border-[#e8e8ed] rounded-2xl p-6 shadow-lg bg-white">
           {displayProduct!.specs?.type && <div className="text-xs text-[#1E3A5F] font-semibold uppercase tracking-wider mb-2">{displayProduct!.specs.type}</div>}
-          <h1 className="text-3xl font-bold mb-2">{displayProduct!.name}</h1>
+          <h1 className="text-3xl md:text-[34px] font-bold leading-tight mb-3">{displayProduct!.name}</h1>
           <div className="flex items-center gap-2 mb-4">
             {(() => {
               const reg = displayProduct!.regularPrice;
@@ -347,7 +348,7 @@ const [reviews, setReviews] = useState([]);
               const off = hasReg && reg ? Math.round((1 - displayProduct!.price / reg) * 100) : 0;
               return (
                 <>
-                  <span className="text-2xl font-extrabold text-[#1E3A5F]">
+                  <span className="ks-price text-[28px]">
                     {displayProduct!.price > 0 ? new Intl.NumberFormat("en",{style:"currency",currency:"USD"}).format(displayProduct!.price) : "See checkout price"}
                   </span>
                   {hasReg && reg ? <span className="text-xs text-[#6e6e73] line-through">{new Intl.NumberFormat("en",{style:"currency",currency:"USD"}).format(reg)}</span> : null}
@@ -357,17 +358,17 @@ const [reviews, setReviews] = useState([]);
             })()}
           </div>
           {descBlock}
-          <div className="text-xs leading-relaxed text-[#1d1d1f] bg-white border border-[#e8e8ed] rounded-xl px-4 py-3 mb-3">
+          <div className="text-sm leading-relaxed text-[#515154] bg-[#f5f5f7] rounded-xl px-4 py-3 mb-4">
             <p>{(slug && BUYBOX_COPY[slug]?.buy) || "Taxes are calculated and shown at checkout before you pay. Delivery details are confirmed by email after payment."}</p>
           </div>
 
 
           <button onClick={() => addToCart(displayProduct!.slug, displayProduct!.name, displayProduct!.price)}
-            className="v5-btn w-full min-h-[44px] inline-flex items-center justify-center bg-[#1E3A5F] hover:bg-[#152A47] text-white font-semibold py-3.5 rounded-xl transition mb-2">
+            className="ks-btn-primary w-full min-h-[52px] mb-2">
             {t("product.add_to_cart")}
           </button>
           <button onClick={() => buyNow(displayProduct!.slug, displayProduct!.name, displayProduct!.price)}
-            className="v5-btn w-full min-h-[44px] inline-flex items-center justify-center bg-[#c2410c] hover:bg-[#b03a09] text-white font-semibold py-3.5 rounded-xl transition mb-2">
+            className="ks-btn-secondary w-full min-h-[52px] mb-2">
             {t("product.buy_now", "Buy Now")}
           </button>
         </div>
@@ -383,8 +384,8 @@ const [reviews, setReviews] = useState([]);
       
 
       {displayProduct && slug && BUYBOX_COPY[slug]?.volume && (
-        <section aria-labelledby="volume-quote-heading" className="max-w-7xl mx-auto px-6 py-10">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl bg-[#1E3A5F] text-white px-6 py-6">
+        <section aria-labelledby="volume-quote-heading" className="ks-container py-10">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl bg-[#0b0b0d] text-white px-6 py-6">
             <div>
               <h2 id="volume-quote-heading" className="text-base font-bold mb-1">{headingFor(slug || "", ["Need 5 or more licenses?", "Ordering for a fleet?", "Five-plus pricing", "Bulk order?"])}</h2>
               <p className="text-xs text-white/80">{BUYBOX_COPY[slug!].volume}</p>
@@ -395,7 +396,7 @@ const [reviews, setReviews] = useState([]);
       )}
 
       {displayProduct && relatedGuides.length > 0 && (
-        <section aria-labelledby="related-guides-heading" className="bg-[#f5f5f7] max-w-7xl mx-auto px-6 pb-12 pt-2">
+        <section aria-labelledby="related-guides-heading" className="ks-container pb-12 pt-2">
           <h2 id="related-guides-heading" className="text-base font-bold mb-3">{headingFor(slug || "", ["Related Guides", "Read next", "Guides for this licence", "Before you install"])}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             {relatedGuides.map(function(g){return(
@@ -421,8 +422,16 @@ const [reviews, setReviews] = useState([]);
         </section>
       )}
 
+      {displayProduct && (
+        <Portal>
+        <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur border-t border-[#e8e8ed] px-4 py-3 flex items-center gap-3" style={{ paddingBottom: "calc(12px + env(safe-area-inset-bottom))" }}>
+          <span className="ks-price text-xl">{displayProduct.price > 0 ? new Intl.NumberFormat("en",{style:"currency",currency:"USD"}).format(displayProduct.price) : "See price"}</span>
+          <button onClick={() => addToCart(displayProduct.slug, displayProduct.name, displayProduct.price)} className="ks-btn-primary flex-1 min-h-[48px]">{t("product.add_to_cart")}</button>
+        </div>
+        </Portal>
+      )}
       {!displayProduct && (
-        <div className="max-w-7xl mx-auto px-6 pb-16 text-center py-20">
+        <div className="ks-container pb-16 text-center py-20">
           <div className="text-lg text-[#6e6e73]">{t("notfound.title")}</div>
           <Link to="/" className="text-sm text-[#1E3A5F] hover:underline mt-4 inline-block">{t("notfound.back")}</Link>
         </div>

@@ -197,34 +197,12 @@ export default function BlogPage() {
   const pagePosts = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
 
   return (
-    <div className="bg-[#f5f5f7] text-[#1d1d1f] antialiased px-6 py-12">
-      <div className="max-w-5xl mx-auto">
-        {/* Hero */}
-        <div className="relative overflow-hidden rounded-3xl bg-[#1E3A5F] text-white px-8 py-12 mb-8 shadow-xl">
-          <div className="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-white/10 blur-3xl" />
-          <div className="absolute right-24 bottom-0 w-40 h-40 rounded-full bg-white/10 blur-2xl" />
-          <div className="relative flex items-center gap-3 mb-4">
-            <img src="/keystarter-logo.svg" alt="KeyStarter logo" className="w-8 h-8" />
-            <span className="text-xs font-semibold tracking-[0.2em] text-white/80 uppercase">
-              KeyStarter Blog
-            </span>
-          </div>
-          <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight mb-4 leading-tight">
-            {t("blog.title")}
-          </h1>
-          <p className="text-white/85 max-w-2xl text-lg md:text-xl leading-relaxed mb-1">
-            {t("blog.desc")}
-          </p>
-          <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur px-4 py-2 text-sm font-semibold">
-            <span className="w-2 h-2 rounded-full bg-emerald-300" />
-            {posts.length} {t("blog.articles", "articles")}
-          </div>
-        </div>
-
-        <div className="bg-white rounded-2xl border border-[#e8e8ed] shadow-sm p-5 mb-8 text-sm leading-7 text-[#3a3a3c]">
-          <p className="mb-3">Start from the symptom, not the product name. An activation error code, an edition mismatch, a key that redeemed into the wrong account — each has a known sequence of checks, and the guides below are ordered the way support actually works through them: read the code, confirm the edition, then touch the key.</p>
-          <p>Licence comparisons sit alongside the fixes because half of all activation trouble is a purchasing decision surfacing late: OEM against Retail, Home against Pro, LTSC against a desktop build. Search by the code on your screen, or filter by topic when the question is which licence to buy rather than why one failed.</p>
-        </div>
+    <div className="bg-white text-[#1d1d1f] antialiased">
+      <div className="ks-container py-12">
+        <p className="ks-eyebrow mb-3">Guides &amp; News</p>
+        <h1 className="text-4xl md:text-[40px] font-bold leading-tight mb-3">{t("blog.title")}</h1>
+        <p className="text-lg leading-relaxed text-[#515154] max-w-2xl mb-3">{t("blog.desc")}</p>
+        <p className="text-sm text-[#6e6e73] max-w-3xl mb-8">Start from the symptom, not the product name. An activation error code, an edition mismatch, a key that redeemed into the wrong account — each has a known sequence of checks, and the guides below are ordered the way support actually works through them: read the code, confirm the edition, then touch the key. {posts.length} {t("blog.articles", "articles")}.</p>
 
         {/* Search */}
         <input
@@ -232,7 +210,7 @@ export default function BlogPage() {
           value={query}
           onChange={(e) => { setQuery(e.target.value); setPage(1); }}
           placeholder={t("blog.search", "Search by title or keyword...")}
-          className="w-full rounded-2xl border border-[#e8e8ed] bg-white px-5 py-3 text-sm shadow-sm placeholder:text-[#a0a0a8] focus:border-[#1E3A5F] focus:outline-none focus:ring-2 focus:ring-[#B9C9E2] mb-8"
+          className="w-full max-w-xl rounded-full border border-[#e8e8ed] bg-white px-5 min-h-[48px] text-base placeholder:text-[#a0a0a8] focus:border-[#1E3A5F] focus:outline-none focus:ring-2 focus:ring-[#B9C9E2] mb-6"
         />
 
         <div className="flex flex-wrap items-center gap-2 mb-3" role="group" aria-label={hasRealCategories ? "Filter by category" : "Filter by topic"}>
@@ -263,7 +241,7 @@ export default function BlogPage() {
         {filtered.length === 0 ? (
           <div className="text-center py-20 text-[#6e6e73]">{t("blog.empty")}</div>
         ) : (
-          <div className="grid sm:grid-cols-2 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {pagePosts.map((p, i) => {
               const cover = coverOf(p);
               const isDaily = DAILY_RE.test(p.slug);
@@ -272,7 +250,7 @@ export default function BlogPage() {
                 <Link
                   key={p.id}
                   to={"/blog/" + p.slug}
-                  className="group bg-white rounded-2xl overflow-hidden border border-[#e8e8ed] shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-[#B9C9E2] transition-all duration-200"
+                  className="ks-card group overflow-hidden"
                 >
                   <div className="aspect-video overflow-hidden bg-[#f0f0f2]">
                     {cover ? (
@@ -296,7 +274,7 @@ export default function BlogPage() {
                           "text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full " +
                           (isDaily
                             ? "bg-[#1E3A5F] text-white"
-                            : "bg-[#f1edfb] text-[#1E3A5F]")
+                            : "bg-[#E8EEF5] text-[#1E3A5F]")
                         }
                       >
                         {isDaily ? "Windows AI News" : categoryOf(p)[0]}

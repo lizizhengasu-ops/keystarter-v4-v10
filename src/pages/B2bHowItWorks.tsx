@@ -15,24 +15,22 @@ const STEPS = [
 
 export default function B2bHowItWorksPage() {
   return (
-    <main className="max-w-4xl mx-auto px-6 py-14">
+    <main className="ks-container py-14">
       <p className="text-xs text-[#6e6e73] mb-2"><Link className="underline" to="/b2b">For business</Link> / How it works</p>
-      <h1 className="text-3xl md:text-4xl font-bold mb-4">How B2B ordering works</h1>
-      <p className="text-sm text-[#6e6e73] leading-relaxed mb-8 max-w-2xl">
+      <h1 className="text-4xl md:text-[40px] font-bold leading-tight mb-4">How B2B ordering works</h1>
+      <p className="text-base text-[#515154] leading-relaxed mb-10 max-w-2xl">
         Five steps, written down so you know what happens after you press send. The short version: an inquiry is not an order, the quote is written and itemised, and nothing is charged until you confirm.
       </p>
-      <div className="grid gap-4">
+      <ol className="relative max-w-3xl border-l-2 border-[#e8e8ed] ml-4 space-y-10 pb-2">
         {STEPS.map((s) => (
-          <section key={s.n} className="bg-white rounded-2xl border border-[#e8e8ed] p-6 flex gap-4">
-            <span className="inline-flex w-8 h-8 shrink-0 rounded-full bg-[#1E3A5F] text-white text-sm font-bold items-center justify-center">{s.n}</span>
-            <div>
-              <h2 className="font-bold mb-1">{s.t}</h2>
-              <p className="text-sm text-[#6e6e73] leading-relaxed">{s.d}</p>
-            </div>
-          </section>
+          <li key={s.n} className="relative pl-10">
+            <span className="absolute -left-[19px] top-0 inline-flex w-9 h-9 rounded-full bg-[#1E3A5F] text-white text-sm font-bold items-center justify-center ring-4 ring-white">{s.n}</span>
+            <h2 className="text-lg font-bold mb-1.5">{s.t}</h2>
+            <p className="text-[15px] text-[#515154] leading-relaxed">{s.d}</p>
+          </li>
         ))}
-      </div>
-      <section className="mt-10 bg-[#f5f5f7] rounded-2xl p-6">
+      </ol>
+      <section className="mt-12 max-w-3xl bg-[#f5f5f7] rounded-2xl p-6">
         <h2 className="text-lg font-bold mb-2">What this process does not do</h2>
         <ul className="text-sm leading-relaxed list-disc pl-5 space-y-1">
           <li>It does not turn individual keys into a Microsoft Volume agreement, however many you buy.</li>
@@ -41,7 +39,7 @@ export default function B2bHowItWorksPage() {
         </ul>
       </section>
       <p className="text-sm mt-8 flex flex-wrap gap-4">
-        <Link className="text-[#1E3A5F] underline" to="/b2b#quote-form">Send an inquiry</Link>
+        <Link className="ks-btn-primary min-h-[48px]" to="/b2b#quote-form">Send an inquiry</Link>
         <Link className="text-[#1E3A5F] underline" to="/tools/license-chooser">Not sure which licence type?</Link>
         <Link className="text-[#1E3A5F] underline" to="/resellers">Reselling instead?</Link>
       </p>

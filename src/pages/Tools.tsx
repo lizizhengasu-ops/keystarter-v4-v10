@@ -6,10 +6,10 @@ import { Link } from "react-router-dom";
    (slugs below); ESU dates from Microsoft Learn; licence rules match the
    product lines as sold here. No price figures anywhere (site rule). */
 
-const wrap = "max-w-4xl mx-auto px-6 py-14";
+const wrap = "ks-container py-14";
 const card = "bg-white rounded-2xl border border-[#e8e8ed] p-6";
-const h1 = "text-3xl md:text-4xl font-bold mb-4";
-const sub = "text-sm text-[#6e6e73] leading-relaxed mb-8 max-w-2xl";
+const h1 = "text-4xl md:text-[40px] font-bold leading-tight mb-4";
+const sub = "text-base text-[#515154] leading-relaxed mb-10 max-w-2xl";
 const btn = "px-4 py-2 rounded-xl text-sm font-semibold border cursor-pointer transition";
 const optBtn = (on: boolean) =>
   btn + (on ? " bg-[#1E3A5F] text-white border-[#1E3A5F]" : " bg-white text-[#1d1d1f] border-[#e8e8ed] hover:border-[#1E3A5F]");
@@ -24,11 +24,15 @@ export function ToolsHubPage() {
     <main className={wrap}>
       <h1 className={h1}>Tools</h1>
       <p className={sub}>Small tools that answer one question each. They run in your browser, they ask for no email address, and two of the three can tell you not to buy anything — that is deliberate. Dates and rules are checked against Microsoft's own pages; the rule dates live on the <Link className="text-[#1E3A5F] underline" to="/microsoft-licensing-rules">licensing rules tracker</Link>.</p>
-      <div className="grid gap-4">
+      <div className="grid md:grid-cols-3 gap-6">
         {tools.map((x) => (
-          <Link key={x.to} to={x.to} className={card + " block hover:border-[#1E3A5F] transition"}>
-            <p className="font-bold mb-1">{x.t}</p>
-            <p className="text-sm text-[#6e6e73] leading-relaxed">{x.d}</p>
+          <Link key={x.to} to={x.to} className="ks-card group block p-6">
+            <span className="inline-flex w-11 h-11 rounded-xl bg-[#E8EEF5] text-[#1E3A5F] items-center justify-center mb-4" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>
+            </span>
+            <p className="text-[17px] font-semibold text-[#1d1d1f] mb-2">{x.t}</p>
+            <p className="text-sm text-[#6e6e73] leading-relaxed mb-5">{x.d}</p>
+            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E3A5F]">Open tool <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span></span>
           </Link>
         ))}
       </div>

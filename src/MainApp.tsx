@@ -117,7 +117,7 @@ function Layout({ children }: { children: any }) {
   }, []);
 
   return (
-    <div className={"min-h-[1400px] flex flex-col antialiased" + (KS_TERMINAL ? "" : " bg-[#f5f5f7] text-[#1d1d1f]")} style={KS_TERMINAL ? undefined : { fontFamily: "'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" }}>
+    <div className={"min-h-[1400px] flex flex-col antialiased" + (KS_TERMINAL ? "" : " bg-white text-[#1d1d1f]")} style={KS_TERMINAL ? undefined : undefined}>
       <span data-build={typeof __BUILD_TIME__ !== 'undefined' ? __BUILD_TIME__ : ''} style={{display:'none'}} />
       <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
       <WooCartFlyout open={cartOpen} onClose={() => setCartOpen(false)} />
@@ -129,49 +129,60 @@ function Layout({ children }: { children: any }) {
           <TerminalHeader onSearch={() => setSearchOpen(true)} onCart={() => { flushCart(); setCartOpen(true); }} cartCount={cart.items_count} />
         </Suspense>
       ) : (
-      <nav className="nav-fade fixed top-0 z-50 w-full h-12 bg-white/75 border-b border-[#e8e8ed] backdrop-blur-[20px]">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8 h-full flex items-center justify-between">
-                    <button onClick={()=>setNavOpen(true)} className="md:hidden min-w-11 min-h-11 flex items-center justify-center text-[#1d1d1f]/70 hover:text-[#1d1d1f] transition-colors mr-1" aria-label="Menu">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <nav className="fixed top-0 z-50 w-full h-16 bg-white/95 border-b border-[#e8e8ed] backdrop-blur-[12px]">
+        <div className="ks-container h-full flex items-center justify-between gap-4">
+                    <button onClick={()=>setNavOpen(true)} className="md:hidden min-w-11 min-h-11 flex items-center justify-center text-[#1d1d1f]/70 hover:text-[#1d1d1f] transition-colors" aria-label="Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
-<Link to="/" className="flex items-center space-x-2 v5-card-light rounded-lg px-2 -ml-2" aria-label={SITE.siteName + " Home"}>
+<Link to="/" className="flex items-center space-x-2 rounded-lg px-2 -ml-2" aria-label={SITE.siteName + " Home"}>
             <KeyStarterLogo />
-            <span className="max-[420px]:hidden text-sm font-semibold tracking-tight text-[#1d1d1f]">{t("brand.name")}</span>
-            <span className="hidden sm:inline bg-blue-50 text-[#1E3A5F] text-xs font-semibold px-1.5 py-0.5 rounded border border-blue-200">{t("brand.partner")}</span>
+            <span className="max-[420px]:hidden text-[17px] font-semibold tracking-tight text-[#1d1d1f]">{t("brand.name")}</span>
+            <span className="hidden sm:inline bg-[#E8EEF5] text-[#1E3A5F] text-xs font-semibold px-2 py-0.5 rounded-full">{t("brand.partner")}</span>
           </Link>
-          <div className="hidden md:flex items-center space-x-6 text-xs font-medium text-[#1d1d1f]/80">
-            {location.pathname === "/" ? (
-              <>
-                <Link to="/products" className="hover:text-[#1E3A5F] transition-colors">{t("nav.products", "Products")}</Link>
-                <a href="/#store" className="hover:text-[#1E3A5F] transition-colors">{t("nav.store")}</a>
-                <Link to="/b2b" className="hover:text-[#1E3A5F] transition-colors">{t("nav.enterprise")}</Link>
-                <Link to="/resellers" className="hover:text-[#1E3A5F] transition-colors">{t("nav.resellers", "Resellers")}</Link>
-                <a href="/#compare" className="hover:text-[#1E3A5F] transition-colors">{t("nav.compare")}</a>
-                <a href="/#support" className="hover:text-[#1E3A5F] transition-colors">{t("nav.support")}</a>
-                <a href="/#portal" className="hover:text-[#1E3A5F] transition-colors">{t("nav.portal")}</a>
-                <Link to="/blog" className="hover:text-[#1E3A5F] transition-colors">{t("nav.blog")}</Link>
-</>
-            ) : (
-              <>
-                <Link to="/products" className="hover:text-[#1E3A5F] transition-colors">{t("nav.products", "Products")}</Link>
-                <Link to="/b2b" className="hover:text-[#1E3A5F] transition-colors">{t("nav.enterprise")}</Link>
-                <Link to="/resellers" className="hover:text-[#1E3A5F] transition-colors">{t("nav.resellers", "Resellers")}</Link>
-               <Link to="/support" className="hover:text-[#1E3A5F] transition-colors">{t("nav.support")}</Link>
-                <Link to="/tools" className="hover:text-[#1E3A5F] transition-colors">{t("nav.tools", "Tools")}</Link>
-                <Link to="/blog" className="hover:text-[#1E3A5F] transition-colors">Blog</Link>
-</>
-            )}
+          <div className="hidden md:flex items-center gap-7 text-[15px] font-medium text-[#1d1d1f]/80">
+            <div className="nav-item py-5">
+              <Link to="/products" className="hover:text-[#1E3A5F] transition-colors">{t("nav.products", "Products")} <span aria-hidden="true" className="text-xs">▾</span></Link>
+              <div className="nav-dropdown">
+                <Link to="/product-category/windows" className="dropdown-link">Windows keys<small>Windows 11 / 10, Home and Pro</small></Link>
+                <Link to="/product-category/office" className="dropdown-link">Office keys<small>Office 2021 / 2019, paid once per PC</small></Link>
+                <Link to="/product-category/iot-enterprise" className="dropdown-link">IoT Enterprise<small>LTSC for fixed-purpose devices</small></Link>
+                <Link to="/product-category/server-sql" className="dropdown-link">Server &amp; SQL<small>Server IoT and SQL Runtime</small></Link>
+                <Link to="/products" className="dropdown-link">All products<small>Every licence we list, by task</small></Link>
+                <a href="/compare/windows-11-pro-vs-home" className="dropdown-link">Compare editions<small>Pro vs Home, OEM vs Retail</small></a>
+              </div>
+            </div>
+            <div className="nav-item py-5">
+              <Link to="/b2b" className="hover:text-[#1E3A5F] transition-colors">{t("nav.for_business", "For Business")} <span aria-hidden="true" className="text-xs">▾</span></Link>
+              <div className="nav-dropdown">
+                <Link to="/b2b" className="dropdown-link">B2B volume quotes<small>From 5 keys, written quote</small></Link>
+                <Link to="/resellers" className="dropdown-link">Resellers<small>For shops and integrators</small></Link>
+                <Link to="/b2b/how-it-works" className="dropdown-link">How ordering works<small>Five steps, no commitment</small></Link>
+                <Link to="/licensing" className="dropdown-link">Licensing<small>Types, binding and transfer rules</small></Link>
+              </div>
+            </div>
+            <Link to="/tools" className="hover:text-[#1E3A5F] transition-colors">{t("nav.tools", "Tools")}</Link>
+            <Link to="/blog" className="hover:text-[#1E3A5F] transition-colors">{t("nav.guides", "Guides")}</Link>
+            <div className="nav-item py-5">
+              <Link to="/support" className="hover:text-[#1E3A5F] transition-colors">{t("nav.support", "Support")} <span aria-hidden="true" className="text-xs">▾</span></Link>
+              <div className="nav-dropdown">
+                <Link to="/support" className="dropdown-link">Support<small>Activation help and order questions</small></Link>
+                <Link to="/faq" className="dropdown-link">FAQ<small>Delivery, refunds, binding rules</small></Link>
+                <Link to="/contact" className="dropdown-link">Contact<small>Email and WhatsApp</small></Link>
+                <Link to="/blog/windows-activation-guides" className="dropdown-link">Activation guides<small>By error code and problem</small></Link>
+                <Link to="/downloads" className="dropdown-link">Downloads<small>Installers and media</small></Link>
+              </div>
+            </div>
           </div>
-          <div className="flex items-center space-x-1 sm:space-x-4">
+          <div className="flex items-center space-x-1 sm:space-x-3">
             <button onClick={()=>setSearchOpen(true)} className="min-w-11 min-h-11 flex items-center justify-center text-[#1d1d1f]/70 hover:text-[#1d1d1f] transition-colors" aria-label="Search">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             </button>
           <LanguageSwitcher />
               <a href="/my-account/" className="min-w-11 min-h-11 flex items-center justify-center text-[#1d1d1f]/70 hover:text-[#1d1d1f] transition-colors" aria-label={t("nav.account")}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
               </a>
             <button onClick={() => { flushCart(); setCartOpen(true); }} className="relative min-w-11 min-h-11 flex items-center justify-center text-[#1d1d1f]/70 hover:text-[#1d1d1f] transition-colors" aria-label="Cart">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M6 2L3 6v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="16" y1="10" x2="16" y2="14"/><line x1="8" y1="10" x2="8" y2="14"/></svg>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M6 2L3 6v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="16" y1="10" x2="16" y2="14"/><line x1="8" y1="10" x2="8" y2="14"/></svg>
                 {cart.items_count > 0 && (
                   <span className="absolute -top-1.5 -right-1.5 bg-[#1E3A5F] text-white text-xs font-bold w-4 h-4 rounded-full flex items-center justify-center">
                     {cart.items_count > 99 ? '99+' : cart.items_count}
@@ -186,7 +197,7 @@ function Layout({ children }: { children: any }) {
       <AnimInit />
 
       {/* V5.2: Page enter animation */}
-      <main className={"page-enter flex-1 min-h-[1100px]" + (KS_TERMINAL ? "" : " pt-12")}>
+      <main className={"page-enter flex-1 min-h-[1100px]" + (KS_TERMINAL ? "" : " pt-16")}>
         <Suspense fallback={<div className="min-h-[60vh]"></div>}>
           {children}
         </Suspense>
@@ -197,30 +208,62 @@ function Layout({ children }: { children: any }) {
           <TerminalFooter />
         </Suspense>
       ) : (
-      <footer className="bg-[#0b0b0d] text-white py-10 border-t border-white/10">
-      <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8 flex flex-col gap-6">
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2">
-          <Link to="/products" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("nav.products", "Products")}</Link>
-          <Link to="/blog" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("nav.blog", "Blog")}</Link>
-          <Link to="/b2b" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("nav.enterprise", "B2B")}</Link>
-          <Link to="/about" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.about", "About")}</Link>
-          <Link to="/contact" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.contact", "Contact")}</Link>
-          <Link to="/refund" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.refund", "Refund")}</Link>
-          <Link to="/terms" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.terms", "Terms")}</Link>
-          <Link to="/privacy" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.privacy", "Privacy")}</Link>
-          <Link to="/tools" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("nav.tools", "Tools")}</Link>
-          <Link to="/microsoft-licensing-rules" className="text-sm font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-[#B9C9E2] hover:text-[#B9C9E2] transition">{t("footer.licensing_rules", "Microsoft licensing rules")}</Link>
-        </nav>
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <footer className="bg-[#0b0b0d] text-white pt-14 pb-8">
+      <div className="ks-container">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+          <div>
+            <h3 className="text-sm font-semibold text-white mb-3">Products</h3>
+            <ul className="space-y-2">
+            <li><Link to="/product-category/windows" className="text-sm text-[#B9C9E2] hover:text-white transition">Windows keys</Link></li>
+            <li><Link to="/product-category/office" className="text-sm text-[#B9C9E2] hover:text-white transition">Office keys</Link></li>
+            <li><Link to="/product-category/iot-enterprise" className="text-sm text-[#B9C9E2] hover:text-white transition">IoT & Server</Link></li>
+            <li><a href="/compare/windows-11-pro-vs-home" className="text-sm text-[#B9C9E2] hover:text-white transition">Compare editions</a></li>
+            <li><Link to="/products" className="text-sm text-[#B9C9E2] hover:text-white transition">All products</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-sm font-semibold text-white mb-3">For Business</h3>
+            <ul className="space-y-2">
+            <li><Link to="/b2b" className="text-sm text-[#B9C9E2] hover:text-white transition">B2B volume quotes</Link></li>
+            <li><Link to="/resellers" className="text-sm text-[#B9C9E2] hover:text-white transition">Resellers</Link></li>
+            <li><Link to="/b2b/how-it-works" className="text-sm text-[#B9C9E2] hover:text-white transition">How ordering works</Link></li>
+            <li><Link to="/licensing" className="text-sm text-[#B9C9E2] hover:text-white transition">Licensing</Link></li>
+            <li><Link to="/microsoft-licensing-rules" className="text-sm text-[#B9C9E2] hover:text-white transition">Microsoft licensing rules</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-sm font-semibold text-white mb-3">Help & Guides</h3>
+            <ul className="space-y-2">
+            <li><Link to="/support" className="text-sm text-[#B9C9E2] hover:text-white transition">Support</Link></li>
+            <li><Link to="/faq" className="text-sm text-[#B9C9E2] hover:text-white transition">FAQ</Link></li>
+            <li><Link to="/blog/windows-activation-guides" className="text-sm text-[#B9C9E2] hover:text-white transition">Activation guides</Link></li>
+            <li><Link to="/tools" className="text-sm text-[#B9C9E2] hover:text-white transition">Tools</Link></li>
+            <li><Link to="/blog" className="text-sm text-[#B9C9E2] hover:text-white transition">Guides & News</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-sm font-semibold text-white mb-3">Company & Legal</h3>
+            <ul className="space-y-2">
+            <li><Link to="/about" className="text-sm text-[#B9C9E2] hover:text-white transition">About</Link></li>
+            <li><Link to="/contact" className="text-sm text-[#B9C9E2] hover:text-white transition">Contact</Link></li>
+            <li><Link to="/refund" className="text-sm text-[#B9C9E2] hover:text-white transition">Refund</Link></li>
+            <li><Link to="/terms" className="text-sm text-[#B9C9E2] hover:text-white transition">Terms</Link></li>
+            <li><Link to="/privacy" className="text-sm text-[#B9C9E2] hover:text-white transition">Privacy</Link></li>
+            <li><Link to="/cookies" className="text-sm text-[#B9C9E2] hover:text-white transition">Cookies</Link></li>
+            <li><Link to="/disclaimer" className="text-sm text-[#B9C9E2] hover:text-white transition">Disclaimer</Link></li>
+            </ul>
+          </div>
+        </div>
+        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between pt-8">
           <div className="flex items-center gap-3">
             <input id="newsletter-email" name="email" aria-label="Email" type="email" placeholder={t("footer.email_placeholder")} className="min-h-[44px] px-3 py-2 rounded-lg text-sm bg-white/10 border border-white/15 text-white placeholder-white/80 focus:outline-none focus:border-[#1E3A5F]" />
-            <button onClick={function(){ const el=document.getElementById("newsletter-email") as HTMLInputElement | null; if(el&&el.value){ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())){ alert("Please enter a valid email address."); el.focus(); return; } pushEvent("lead",{form_name:"footer_newsletter",email_present:true}); fetch(api("/api/consumer/newsletter"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:el.value.trim()})}).then(function(r){return r.json()}).then(function(d){ el.value=""; alert(d.message||"Subscribed!"); }).catch(function(){ alert("Error. Please try again."); }); } }} className="min-h-[44px] bg-[#1E3A5F] text-white px-4 py-2 rounded-lg text-xs font-semibold hover:bg-[#152A47] transition border-none cursor-pointer">{t("footer.subscribe")}</button>
+            <button onClick={function(){ const el=document.getElementById("newsletter-email") as HTMLInputElement | null; if(el&&el.value){ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())){ alert("Please enter a valid email address."); el.focus(); return; } pushEvent("lead",{form_name:"footer_newsletter",email_present:true}); fetch(api("/api/consumer/newsletter"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:el.value.trim()})}).then(function(r){return r.json()}).then(function(d){ el.value=""; alert(d.message||"Subscribed!"); }).catch(function(){ alert("Error. Please try again."); }); } }} className="min-h-[44px] bg-[#1E3A5F] text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-[#152A47] transition border-none cursor-pointer">{t("footer.subscribe")}</button>
             <a href="https://www.facebook.com/profile.php?id=61595087136328" target="_blank" rel="noopener noreferrer" className="text-white/90 hover:text-white transition-colors" aria-label="Facebook">
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
             </a>
           </div>
         </div>
-        <p className="text-sm text-white">{t("footer.rights_ext")}</p>
+        <p className="text-sm text-white/80 pt-4">{t("footer.rights_ext")}</p>
       </div>
     </footer>
       )}

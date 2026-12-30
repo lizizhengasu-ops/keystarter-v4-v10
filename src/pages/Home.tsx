@@ -260,68 +260,43 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
 
   return (
     <div className="overflow-x-hidden bg-[#f5f5f7] text-[#1d1d1f] antialiased font-sans">
-      {showOffer && (
-        <div className="relative bg-[#1E3A5F] text-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
-            <div className="flex items-center gap-3 text-sm">
-              <span className="font-semibold whitespace-nowrap">{heroPersona==="retail" ? t("home.offer.title") : t("home.enterprise.hero_title")}</span>
-              <span className="hidden sm:inline text-white/80">{heroPersona==="retail" ? t("home.offer.desc") : t("home.enterprise.hero_desc")}</span>
-              <button onClick={() => heroPersona==="retail" ? scrollToSection("store") : window.location.href="/b2b#enterprise-b2b"} className="bg-white text-[#1E3A5F] text-xs font-bold px-4 py-1.5 rounded-full hover:bg-blue-50 transition flex-shrink-0">{heroPersona==="retail" ? t("home.offer.cta") : t("home.enterprise.hero_cta")}</button>
-              <a href="/products" className="hidden lg:inline-flex items-center gap-1 bg-white text-[#1E3A5F] text-xs font-bold px-3.5 py-1.5 rounded-full hover:bg-blue-50 transition flex-shrink-0 whitespace-nowrap">New Year offers →</a>
-            </div>
-            <button onClick={() => setShowOffer(false)} className="text-white/50 hover:text-white transition ml-2 flex-shrink-0" aria-label={t("home.offer.dismiss")}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </button>
-          </div>
-        </div>
-      )}
       
             {/* Navigation Bar */}
 
       {}
-      {/* Hero Section - Platinum Digital Style */}
-      <section id="hero" className="relative min-h-[440px] md:min-h-[560px] flex items-center justify-center overflow-hidden bg-[#161617] pt-20 md:pt-32 pb-12 md:pb-20">
-        <div className="absolute inset-0 overflow-hidden">
-          <img className="hidden md:block absolute inset-0 w-full h-full object-cover opacity-70 brightness-[0.98] hero-hd-zoom" src="/videos/enterprise-bg-hd.webp" alt="" fetchPriority="high" loading={typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches ? "eager" : "lazy"} />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#161617]/65 via-[#161617]/50 to-[#161617]/75" />
-          <div className="absolute inset-0 shadow-[inset_0_0_140px_rgba(0,0,0,0.45)] pointer-events-none" />
-        </div>
-
-        <div className="relative z-10 max-w-4xl px-4 mx-auto text-center">
-          {/* Persona Tabs */}
-          <div className="inline-flex bg-white/10 border border-white/20 p-1 rounded-full mb-8">
-            <button onClick={() => setHeroPersona("retail")} className={"px-5 py-2 text-xs font-bold rounded-full transition " + (heroPersona==="retail" ? "bg-[#1E3A5F] text-white" : "text-white/70 hover:text-white")}><svg className="w-3.5 h-3.5 inline-block -mt-0.5 mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>{t("home.persona.retail")}</button>
-            <button onClick={() => setHeroPersona("enterprise")} className={"px-5 py-2 text-xs font-bold rounded-full transition " + (heroPersona==="enterprise" ? "bg-[#1E3A5F] text-white" : "text-white/70 hover:text-white")}><svg className="w-3.5 h-3.5 inline-block -mt-0.5 mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>{t("home.persona.enterprise")}</button>
+      {/* Hero — light canvas, single alignment axis (uxui-redesign) */}
+      <section id="hero" className="bg-[#f5f5f7] border-b border-[#e8e8ed]">
+        <div className="ks-container pt-14 pb-12 md:pt-20 md:pb-16">
+          <div className="inline-flex bg-white border border-[#e8e8ed] p-1 rounded-full mb-8" role="tablist" aria-label="Buyer type">
+            <button onClick={() => setHeroPersona("retail")} className={"px-5 py-2 text-sm font-semibold rounded-full transition " + (heroPersona==="retail" ? "bg-[#1E3A5F] text-white" : "text-[#6e6e73] hover:text-[#1d1d1f]")}><svg className="w-4 h-4 inline-block -mt-0.5 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>{t("home.persona.retail")}</button>
+            <button onClick={() => setHeroPersona("enterprise")} className={"px-5 py-2 text-sm font-semibold rounded-full transition " + (heroPersona==="enterprise" ? "bg-[#1E3A5F] text-white" : "text-[#6e6e73] hover:text-[#1d1d1f]")}><svg className="w-4 h-4 inline-block -mt-0.5 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>{t("home.persona.enterprise")}</button>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wide mb-4 bg-white text-[#1E3A5F] border border-[#d1d5db]">
-            {heroPersona==="retail" ? t("home.retail.portal_title") : t("home.enterprise.heading")}
-          </span>
-
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-4 leading-tight text-white">
+          <p className="ks-eyebrow mb-4">{heroPersona==="retail" ? t("home.retail.portal_title") : t("home.enterprise.heading")}</p>
+          <h1 className="text-4xl md:text-[52px] font-bold leading-[1.08] max-w-3xl mb-5">
             {heroPersona==="retail" ? t("home.hero.headline") : t("home.enterprise.sub_heading")}
           </h1>
-          <p className="text-sm text-white/75 max-w-xl mx-auto mb-8 leading-relaxed">
+          <p className="text-lg leading-relaxed text-[#515154] max-w-2xl mb-8">
             {heroPersona==="retail" ? t("hero.desc") : t("home.enterprise.sub_desc")}
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-12">
-            <button onClick={() => scrollToSection(heroPersona==="retail" ? "store" : "business")} className="w-full sm:w-auto inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold bg-[#1E3A5F] text-white hover:bg-[#152A47] transition shadow-lg shadow-[#1E3A5F]/10 text-center">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-6">
+            <button onClick={() => scrollToSection(heroPersona==="retail" ? "store" : "business")} className="ks-btn-primary w-full sm:w-auto">
               {heroPersona==="retail" ? t("hero.cta") : t("home.enterprise.compliance_btn")}
             </button>
-            <button onClick={() => window.location.href="/b2b#enterprise-b2b"} className="w-full sm:w-auto inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold bg-white/10 text-white border border-white/20 hover:bg-white/20 transition text-center">
+            <button onClick={() => window.location.href="/b2b#enterprise-b2b"} className="ks-btn-secondary w-full sm:w-auto">
               {heroPersona==="retail" ? t("hero.enterprise") : t("home.enterprise.verify_btn")} {String.fromCharCode(0x203A)}
             </button>
+            <a href="/products" className="text-[15px] font-semibold text-[#1E3A5F] hover:underline underline-offset-4 px-2 py-2">New Year offers →</a>
           </div>
 
           {heroPersona==="retail" && (
-            <p className="text-white/75 text-xs mb-8 -mt-4 mx-auto w-fit text-center">
+            <p className="text-sm text-[#6e6e73] mb-10">
               Prices sit on each card below — the licence type named there decides whether it fits your machine
             </p>
           )}
 
-          {/* Stats Grid */}
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-0 md:divide-x divide-white/20 bg-white/10 border border-white/20 rounded-lg shadow-sm overflow-hidden max-w-3xl mx-auto">
+          <dl className="grid grid-cols-2 md:grid-cols-4 border-t border-[#e8e8ed]">
             {(heroPersona==="retail" ? [
               { num: "OEM", label: "One Motherboard" },
               { num: "Email", label: "Key Delivery" },
@@ -333,12 +308,13 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
               { num: t("home.enterprise.po_terms"), label: t("home.enterprise.corporate_transfer") },
               { num: t("home.enterprise.support_247"), label: t("home.enterprise.sla_manager") }
             ]).map((s, i) => (
-              <div key={i} className="px-4 py-5 text-center">
-                <div className="text-xl md:text-2xl font-extrabold text-[#c2410c] tabular-nums">{s.num}</div>
-                <div className="text-xs md:text-[11px] font-semibold uppercase text-white/70 mt-1.5 tracking-wide">{s.label}</div>
+              <div key={i} className="py-5 pr-6">
+                <dt className="sr-only">{s.label}</dt>
+                <dd className="text-xl font-bold text-[#1d1d1f]">{s.num}</dd>
+                <dd className="text-xs font-semibold uppercase tracking-wide text-[#6e6e73] mt-1">{s.label}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
@@ -387,12 +363,10 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
             <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#e8e8ed] text-[#515154]">Delivery records for your files</span>
           </div>
         </div>
-        <div className="relative">
-          <div className="flex animate-scroll gap-6 px-4" style={{width:"max-content"}}>
-            {[...CLIENTS, ...CLIENTS].map((c, i) => (
-              <div key={i} className="flex-shrink-0 w-[220px] sm:w-[260px] bg-[#fafafa] rounded-2xl p-6 border border-[#e8e8ed] text-center shadow-sm hover:border-[#1E3A5F]/30 transition-colors">
-                <img src={`/assets/images/about/clients/${c.file}`} alt={`${c.name} logo`} className="h-10 max-w-[10rem] object-contain mx-auto" loading="lazy" />
-              </div>
+        <div className="ks-container">
+          <div className="grid grid-cols-4 lg:grid-cols-8 gap-x-8 gap-y-6 items-center">
+            {CLIENTS.map((c, i) => (
+              <img key={i} src={`/assets/images/about/clients/${c.file}`} alt={`${c.name} logo`} className="h-7 max-w-[140px] w-full object-contain mx-auto grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition" loading="lazy" />
             ))}
           </div>
         </div>
