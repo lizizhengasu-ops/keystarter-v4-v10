@@ -36,6 +36,12 @@ const LicensingPage = lazy(() => import("./pages/Licensing"));
 const CookiesPage = lazy(() => import("./pages/Cookies"));
 const LinksPage = lazy(() => import("./pages/Links"));
 const DownloadsPage = lazy(() => import("./pages/Downloads"));
+const ToolsHubPage = lazy(() => import("./pages/Tools").then(m => ({ default: m.ToolsHubPage })));
+const ErrorCodeLookupPage = lazy(() => import("./pages/Tools").then(m => ({ default: m.ErrorCodeLookupPage })));
+const LicenseChooserPage = lazy(() => import("./pages/Tools").then(m => ({ default: m.LicenseChooserPage })));
+const EsuCheckerPage = lazy(() => import("./pages/Tools").then(m => ({ default: m.EsuCheckerPage })));
+const RulesPage = lazy(() => import("./pages/Rules"));
+const B2bHowItWorksPage = lazy(() => import("./pages/B2bHowItWorks"));
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useTranslation } from "react-i18next";
 import { pushEvent } from "./tracking";
@@ -255,6 +261,12 @@ export default function App() {
             <Route path="/cookies" element={<CookiesPage />} />
             <Route path="/disclaimer" element={<DisclaimerPage />} />
             <Route path="/licensing" element={<LicensingPage />} />
+            <Route path="/tools" element={<ToolsHubPage />} />
+            <Route path="/tools/error-code-lookup" element={<ErrorCodeLookupPage />} />
+            <Route path="/tools/license-chooser" element={<LicenseChooserPage />} />
+            <Route path="/tools/esu-checker" element={<EsuCheckerPage />} />
+            <Route path="/microsoft-licensing-rules" element={<RulesPage />} />
+            <Route path="/b2b/how-it-works" element={<B2bHowItWorksPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Layout>

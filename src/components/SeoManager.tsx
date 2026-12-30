@@ -69,6 +69,12 @@ const ROUTE_META: Record<string, PageMeta> = {
     description:
       "Shop best sellers, read the blog, subscribe for updates and request a B2B quote at KeyStarter.",
   },
+  "/tools": { title: "Microsoft Licensing Tools — Error Codes, Licence Chooser, ESU Check | KeyStarter", description: "Free in-browser tools: activation error code lookup, OEM vs Retail vs Volume licence chooser, and a Windows 10 ESU eligibility check. No email required." },
+  "/tools/error-code-lookup": { title: "Windows Activation Error Code Lookup (0xC004F074 & More) | KeyStarter", description: "Type an activation error code such as 0xC004F074, 0xC004C003 or 0xC004F034 and get what it means, the next step, and what will not fix it." },
+  "/tools/license-chooser": { title: "OEM vs Retail vs Volume — Which Licence Type Fits? | KeyStarter", description: "Three questions on PC count, motherboard changes and licence transfer, answered straight: OEM, Retail, or a volume route — including when the answer is not ours to sell." },
+  "/tools/esu-checker": { title: "Windows 10 ESU Eligibility Check | KeyStarter", description: "Windows 10 support ended 14 October 2025. Check whether consumer ESU (to 12 October 2027), commercial ESU, a Windows 11 upgrade or a new PC is your route." },
+  "/microsoft-licensing-rules": { title: "Microsoft Licensing & Support Rules Tracker — ESU, 26H1/26H2, Secure Boot | KeyStarter", description: "Tracked dates with status and official Microsoft sources: Windows 10 ESU, Windows 11 26H1 and 26H2, Secure Boot certificate expiry, Office and Windows Server end of support." },
+  "/b2b/how-it-works": { title: "How B2B Ordering Works — Inquiry to Delivery in Five Steps | KeyStarter", description: "Inquiry, written quote usually within one business day, confirmation, email delivery, 14-day replace-or-refund. An inquiry starts a conversation; it does not place an order." },
   "/b2b": {
     title: "Volume Licensing for Business | KeyStarter",
     description:

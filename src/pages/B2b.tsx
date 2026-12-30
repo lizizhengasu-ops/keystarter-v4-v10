@@ -258,6 +258,7 @@ export default function B2bPage() {
         </div>
         <div id="quote-form" className="text-center py-12 pb-32 md:pb-12 border-t border-[#e8e8ed]">
           <h2 className="text-2xl font-bold mb-4">{t("b2b.ready")}</h2>
+          <p className="text-xs text-[#6e6e73] mb-6">An inquiry starts a conversation — it does not place an order. <a href="/b2b/how-it-works" className="text-[#1E3A5F] underline">How it works, step by step</a>.</p>
   {formStatus === "sent" ? (
     <div className="text-center">
     <p className="text-green-600 font-semibold text-sm">Thank you! Our team will contact you within 24 hours.</p>
@@ -276,13 +277,13 @@ export default function B2bPage() {
       <label className="text-xs font-medium text-[#6e6e73] block mb-1">{t("b2b.estimated_licenses")}</label>
       <select name="units" aria-label="Estimated licenses" value={form.units} onChange={e=>setForm({...form,units:e.target.value})}
         className="w-full p-3 border border-[#e8e8ed] rounded-xl text-sm bg-white">
-        <option>5-20 Units</option><option>21-50 Units</option><option>51-200 Units</option><option>200+ Units</option>
+        <option>5-20 Units</option><option>21-50 Units</option><option>51-200 Units</option><option>200+ Units</option><option>Not sure yet</option>
       </select>
       
       <label className="text-xs font-medium text-[#6e6e73] block mb-1">{t("b2b.primary_needs")}</label>
       <select name="product" aria-label="Primary product needs" value={form.product} onChange={e=>setForm({...form,product:e.target.value})}
         className="w-full p-3 border border-[#e8e8ed] rounded-xl text-sm bg-white">
-        <option>{t("b2b.product_windows11")}</option><option>{t("b2b.product_windows10")}</option><option>{t("b2b.product_office")}</option><option>{t("b2b.product_server")}</option><option>{t("b2b.product_other")}</option>
+        <option>{t("b2b.product_windows11")}</option><option>{t("b2b.product_windows10")}</option><option>{t("b2b.product_office")}</option><option>{t("b2b.product_server")}</option><option>{t("b2b.product_other")}</option><option>Not sure yet — advise me</option>
       </select>
       
       <input type="text" name="contact" aria-label="Contact Name" placeholder="Contact Name" value={form.contact} onChange={e=>setForm({...form,contact:e.target.value})} required
