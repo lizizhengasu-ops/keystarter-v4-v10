@@ -265,6 +265,15 @@ function buildSitemap(baseXml, articles, products) {
     "windows-microsoft-ai-news-2026-09-16",
     "windows-microsoft-ai-news-2026-09-17",
     "windows-microsoft-ai-news-2026-09-23-2",
+    // 2026-12-30 (Tony pending closure C): 5 tips posts, unrelated to
+    // licence sales, zero impressions last 90d (GSC 2026-09-30..12-28).
+    // Full three-step prune (worker v2.72 PRUNE_NOINDEX + WP
+    // rank_math_robots + this list). windows-11-tips already excluded above.
+    "powerpoint-tips-tricks-2026-09-15",
+    "excel-tips-tricks-2026-09-15",
+    "windows-11-keyboard-shortcuts-2026-09-16",
+    "microsoft-word-tips-2026-09-16",
+    "outlook-tips-2026-09-16",
   ]);
   const articleBlocks = articles
     .filter((a) => !EXCLUDED_SLUGS.has(a.slug))
