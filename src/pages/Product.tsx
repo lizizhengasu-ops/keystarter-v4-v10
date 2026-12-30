@@ -159,7 +159,7 @@ const [reviews, setReviews] = useState([]);
           <h2 id="skip-heading" className="text-base font-bold mb-3">{headingFor(slug || "", ["Skip it if", "Who should skip it", "Not for", "Walk away if"])}</h2>
           <ul className="space-y-2">
             {deai.skip.map(function(f:string,i:number){return(
-              <li key={i} className="flex items-start gap-2 text-sm leading-relaxed text-[#1d1d1f]"><span className="text-[#c2410c] mt-0.5">\u2715</span>{f}</li>
+              <li key={i} className="flex items-start gap-2 text-sm leading-relaxed text-[#1d1d1f]"><span className="text-[#c2410c] mt-0.5">{"\u2715"}</span>{f}</li>
             );})}
           </ul>
         </section>
