@@ -6,8 +6,11 @@ import SearchOverlay from "./SearchOverlay";
 import WooCartFlyout from "./components/WooCartFlyout";
 import SeoManager from "./components/SeoManager";
 import { CartProvider, useCart } from "./data/CartContext";
-import HomePage from "./pages/Home";
-import CategoryLandingPage from "./pages/CategoryLanding";
+// Home/CategoryLanding lazy (2026-12-31 JS split): eager imports pulled
+// Home + blog-articles (~88KB) into the index chunk for every route.
+// inline-css.mjs preloads these chunks on "/" and "/product-category/".
+const HomePage = lazy(() => import("./pages/Home"));
+const CategoryLandingPage = lazy(() => import("./pages/CategoryLanding"));
 const StorePage = lazy(() => import("./pages/Store"));
 const ProductPage = lazy(() => import("./pages/Product"));
 const SupportPage = lazy(() => import("./pages/Support"));

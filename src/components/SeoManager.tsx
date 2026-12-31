@@ -2,7 +2,9 @@ import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { products } from "../data/products";
 import { DEFAULT_OG_IMAGE, PRODUCT_OG_IMAGES } from "../data/product-og-images";
-import { BLOG_ARTICLES } from "../data/blog-articles";
+// Type-only: BLOG_ARTICLES (~88KB) is dynamically imported on /blog/<slug>
+// routes only (2026-12-31 JS split) so it stays out of the index chunk.
+import type { BlogArticle } from "../data/blog-articles";
 import { EDGE_PRODUCT_META, EDGE_BLOG_INDEX, EDGE_PRODUCTS_INDEX } from "../data/seo-edge";
 import { SITE as SITE_CONFIG } from "../site-config";
 import { SITE_FAQS, B2B_FAQS, RESELLER_FAQS, GENERIC_FAQS, FAQ_BY_SERIES } from "../data/faq";
@@ -327,7 +329,12 @@ export default function SeoManager() {
       path.startsWith("/blog/") && path.length > "/blog/".length
         ? path.slice("/blog/".length)
         : null;
-    const article = blogSlug ? BLOG_ARTICLES[blogSlug] : undefined;
+    // article is undefined on the synchronous pass (fallback meta); on
+    // /blog/<slug> the real entry arrives via dynamic import below and
+    // re-applies meta + JSON-LD. JSON-LD is only built on the final pass:
+    // setJsonLd absorbs worker BlogPosting/FAQPage blocks, and running it
+    // twice would drop the absorbed FAQPage on the second pass.
+    const applyMeta = (article: BlogArticle | undefined, withJsonLd: boolean) => {
     const meta = product
       ? (EDGE_PRODUCT_META[product.slug] ?? {
           title: `${product.n} — ${SITE_NAME}`,
@@ -517,7 +524,29 @@ export default function SeoManager() {
     } else {
       jsonLd = ORG_JSONLD;
     }
-    setJsonLd(jsonLd);
+    if (withJsonLd) setJsonLd(jsonLd);
+    };
+
+    if (!blogSlug) {
+      applyMeta(undefined, true);
+      return;
+    }
+    // Fallback meta first (slug-derived title; edge-owned first paint is
+    // untouched either way), then the article chunk updates meta/JSON-LD.
+    // Import failure keeps the fallback and still builds JSON-LD, matching
+    // the old unknown-slug behaviour.
+    applyMeta(undefined, false);
+    let cancelled = false;
+    import("../data/blog-articles")
+      .then((m) => {
+        if (!cancelled) applyMeta(m.BLOG_ARTICLES[blogSlug], true);
+      })
+      .catch(() => {
+        if (!cancelled) applyMeta(undefined, true);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [pathname]);
 
   return null;

@@ -1,5 +1,5 @@
 import {useParams, Link} from "react-router-dom";
-import {useState, useEffect} from "react";
+import {useState, useEffect, lazy, Suspense} from "react";
 import {useTranslation} from "react-i18next";
 import {fetchProduct} from "../api/woocommerce";
 import type {SPAProduct} from "../api/woocommerce";
@@ -11,28 +11,72 @@ import { PRODUCT_IMAGES } from "../data/product-images";
 import { FAQ_BY_SERIES } from "../data/faq";
 import { FAQ_SERIES_MAP } from "../data/product-comparison";
 import { ProductFAQ } from "../components/ProductFAQ";
-import { ProductReviews } from "../components/ProductReviews";
 import { pushEvent } from "../tracking";
-import ReviewForm from "../components/ReviewForm";
 import { getWooId } from "../data/woo-ids";
-import { DEAI_COPY_WINDOWS } from "../data/deai-copy-windows";
 import type { DeaiCopy } from "../data/deai-copy-windows";
-import { DEAI_COPY_OFFICE } from "../data/deai-copy-office";
-import { DEAI_COPY_IOT } from "../data/deai-copy-iot";
-import { DEAI_COPY_SERVER } from "../data/deai-copy-server";
 import { BUYBOX_COPY } from "../data/deai-copy-buybox";
-import { DEAI_NOTES } from "../data/deai-copy-notes";
 import { IncludesWont } from "../components/IncludesWont";
 import Portal from "../Portal";
 
-// Per-SKU copy written for the de-AI batch (2026-12-30). Slugs without an
-// entry fall back to the existing description/series FAQ below.
-const DEAI_COPY: Record<string, DeaiCopy> = {
-  ...DEAI_COPY_WINDOWS,
-  ...DEAI_COPY_OFFICE,
-  ...DEAI_COPY_IOT,
-  ...DEAI_COPY_SERVER,
+// Per-SKU copy written for the de-AI batch (2026-12-30), split by family
+// and dynamically imported (2026-12-31 JS split): a product page only
+// downloads its own family's copy instead of all 30 SKUs. Until the chunk
+// lands the page renders the existing fallback description/series FAQ,
+// then swaps. inline-css.mjs preloads the family + notes chunks by slug
+// so the swap normally happens before first paint settles (CLS guard).
+// Slugs without an entry keep the fallback permanently.
+type DeaiFamily = "windows" | "office" | "iot" | "server";
+
+function deaiFamilyOf(slug: string): DeaiFamily | null {
+  if (/^windows-1[01]-(pro|home)(-official)?$/.test(slug)) return "windows";
+  if (/^office-/.test(slug) || slug === "bundle-win11-office-2021" || slug === "windows-11-pro-5pc") return "office";
+  if (/^win-1[01]-iot-/.test(slug)) return "iot";
+  if (/^(win-svr-iot|sql-svr)-/.test(slug)) return "server";
+  return null;
+}
+
+const DEAI_LOADERS: Record<DeaiFamily, () => Promise<Record<string, DeaiCopy>>> = {
+  windows: () => import("../data/deai-copy-windows").then((m) => m.DEAI_COPY_WINDOWS),
+  office: () => import("../data/deai-copy-office").then((m) => m.DEAI_COPY_OFFICE),
+  iot: () => import("../data/deai-copy-iot").then((m) => m.DEAI_COPY_IOT),
+  server: () => import("../data/deai-copy-server").then((m) => m.DEAI_COPY_SERVER),
 };
+
+const deaiCache = new Map<DeaiFamily, Promise<Record<string, DeaiCopy>>>();
+function loadDeaiCopy(family: DeaiFamily): Promise<Record<string, DeaiCopy>> {
+  let p = deaiCache.get(family);
+  if (!p) {
+    p = DEAI_LOADERS[family]();
+    deaiCache.set(family, p);
+  }
+  return p;
+}
+
+let notesPromise: Promise<Record<string, string[]>> | null = null;
+function loadDeaiNotes(): Promise<Record<string, string[]>> {
+  if (!notesPromise) {
+    notesPromise = import("../data/deai-copy-notes").then((m) => m.DEAI_NOTES);
+  }
+  return notesPromise;
+}
+
+// Warm the family/notes chunks as soon as this chunk executes on a direct
+// product landing, in parallel with first render (preload links injected
+// by inline-css.mjs usually have them in cache already).
+if (typeof window !== "undefined") {
+  const m = window.location.pathname.match(/^\/product\/([a-z0-9-]+)/);
+  const fam = m ? deaiFamilyOf(m[1]) : null;
+  if (fam) {
+    void loadDeaiCopy(fam).catch(() => undefined);
+    void loadDeaiNotes().catch(() => undefined);
+  }
+}
+
+// Below-the-fold review UI: lazy so it stays out of the Product chunk.
+const ProductReviews = lazy(() =>
+  import("../components/ProductReviews").then((m) => ({ default: m.ProductReviews }))
+);
+const ReviewForm = lazy(() => import("../components/ReviewForm"));
 
 // Section headings rotate by slug (de-AI batch 3): one fixed heading set on
 // all 30 listings made every boundary phrase identical across pages.
@@ -140,7 +184,23 @@ const [reviews, setReviews] = useState([]);
     color: localProduct.c,
   } : null);
   const sKey = FAQ_SERIES_MAP[slug || ""] || "";
-  const deai = slug ? DEAI_COPY[slug] : undefined;
+  const [deai, setDeai] = useState<DeaiCopy | undefined>(undefined);
+  const [notes, setNotes] = useState<string[] | undefined>(undefined);
+  useEffect(() => {
+    setDeai(undefined);
+    setNotes(undefined);
+    if (!slug) return;
+    const family = deaiFamilyOf(slug);
+    if (!family) return;
+    let cancelled = false;
+    loadDeaiCopy(family)
+      .then((copy) => { if (!cancelled) setDeai(copy[slug]); })
+      .catch(() => undefined); // keep fallback copy on chunk failure
+    loadDeaiNotes()
+      .then((all) => { if (!cancelled) setNotes(all[slug]); })
+      .catch(() => undefined);
+    return () => { cancelled = true; };
+  }, [slug]);
   const allFaqs = deai ? deai.faq : (sKey ? (FAQ_BY_SERIES[sKey] || []) : []);
   const familyGuides = slug ? (GUIDE_FAMILY.find(f => f.match(slug))?.guides ?? []) : [];
   const relatedGuides = slug && GUIDE_PICKS[slug] ? GUIDE_PICKS[slug].map(i => familyGuides[i]).filter(Boolean) : familyGuides.slice(0, 3);
@@ -203,7 +263,6 @@ const [reviews, setReviews] = useState([]);
     </div>
   ) : null;
 
-  const notes = slug ? DEAI_NOTES[slug] : undefined;
   const notesCol = notes ? (
     <div className="md:col-span-2 mt-8 pt-8 border-t border-[#e8e8ed]">
       <p className="ks-eyebrow mb-2">Fine print</p><h2 className="text-[22px] font-bold text-[#0A1628] mb-3">{headingFor(slug || "", ["Worth knowing", "Fine print, plainly", "Records and lifecycle", "Before checkout"])}</h2>
@@ -215,12 +274,14 @@ const [reviews, setReviews] = useState([]);
     </div>
   ) : null;
 
+  // min-h reserves roughly the lead paragraph's height so the
+  // fallback -> deai swap does not shift the checklist/buttons (CLS).
   const descBlock = deai ? (
-    <div className="mb-6">
+    <div className="mb-6 min-h-[76px]">
       <p className="text-[15.5px] leading-[1.65] text-[#2B3A4F]">{deai.lead}</p>
     </div>
   ) : (
-    <div className="mb-6">
+    <div className="mb-6 min-h-[76px]">
       <p className="text-sm text-[#6e6e73]">{details ? details.desc : displayProduct?.description?.substring(0,150)}</p>
       {details && details.tags && details.tags.length > 0 && (
         <div className="flex flex-wrap gap-1.5 mt-3">
@@ -442,7 +503,11 @@ const [reviews, setReviews] = useState([]);
       )}
 
       {displayProduct && allFaqs.length > 0 && <ProductFAQ faqs={allFaqs} heading={headingFor(slug || "", ["FAQ", "Questions, answered", "Common questions", "Asked before ordering"])} />}
-      {reviews.length > 0 && <ProductReviews reviews={reviews} t={t} heading={headingFor(slug || "", ["Customer Reviews", "Buyer reviews", "What buyers said", "Reviews from buyers"])} />}
+      {reviews.length > 0 && (
+        <Suspense fallback={null}>
+          <ProductReviews reviews={reviews} t={t} heading={headingFor(slug || "", ["Customer Reviews", "Buyer reviews", "What buyers said", "Reviews from buyers"])} />
+        </Suspense>
+      )}
       {displayProduct && (() => {
         const fam = /office/.test(slug || "") ? /office/ : /iot|svr|sql/.test(slug || "") ? /iot|svr|sql/ : /windows-1[01]/;
         const rel = products.filter((p: any) => p.slug !== slug && fam.test(p.slug)).slice(0, 3);
@@ -466,7 +531,9 @@ const [reviews, setReviews] = useState([]);
       {displayProduct && (
         <section className="ks-container py-12 w-full"><div className="ks-form-panel max-w-3xl" data-reveal>
           <p className="ks-eyebrow mb-2">Your turn</p><h2 className="text-[22px] font-bold text-[#0A1628] mb-5">{headingFor(slug || "", ["Bought this? Review it", "Leave a review", "Your turn to review", "Review your purchase"])}</h2>
-          <ReviewForm productId={getWooId(slug || "") || 0} /></div>
+          <Suspense fallback={<div aria-hidden="true" className="min-h-[280px]" />}>
+            <ReviewForm productId={getWooId(slug || "") || 0} />
+          </Suspense></div>
         </section>
       )}
       {displayProduct && (
