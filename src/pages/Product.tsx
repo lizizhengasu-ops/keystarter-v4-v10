@@ -336,9 +336,9 @@ const [reviews, setReviews] = useState([]);
 
       {displayProduct && 
       <div className="ks-container pb-28 lg:pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-10 items-start">
-        <div>{imageBlock}<p className="text-[15px] font-semibold text-[#0A1628] mt-4">What you receive: the licence key by email.</p><p className="text-[13px] leading-relaxed text-[#46586E] mt-1 max-w-[56ch]">The installer is a free Microsoft download. The binding rule below decides whether this licence fits your machine.</p></div>
-        <div className="ks-card lg:sticky lg:top-24 p-6 sm:p-7 bg-white">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-6 lg:gap-8 items-stretch">
+        <div className="ks-card ks-card-static ks-product-stage-card flex h-full flex-col p-4 sm:p-5 bg-white">{imageBlock}<div className="mt-4 lg:mt-0 pt-4"><p className="text-[15px] font-semibold text-[#0A1628]">What you receive: the licence key by email.</p><p className="text-[13px] leading-relaxed text-[#46586E] mt-1 max-w-[56ch]">The installer is a free Microsoft download. The binding rule below decides whether this licence fits your machine.</p></div></div>
+        <div className="ks-card ks-card-static flex h-full flex-col p-6 sm:p-7 bg-white">
           {displayProduct!.specs?.type && <div className="text-xs text-[#1E3A5F] font-semibold uppercase tracking-wider mb-3">{displayProduct!.specs.type}</div>}
           <h1 className="text-[32px] md:text-4xl font-bold leading-[1.12] mb-3">{displayProduct!.name}</h1>
           <div className="flex items-center gap-2 mb-4">
@@ -369,19 +369,21 @@ const [reviews, setReviews] = useState([]);
             <li className="flex gap-2"><span aria-hidden="true" className="font-bold text-[#107C41]">✓</span>14-day replacement or refund if the key fails through no fault of yours</li>
             <li className="flex gap-2"><span aria-hidden="true" className="font-bold text-[#107C41]">✓</span>{(((slug && BUYBOX_COPY[slug]?.buy) || "Taxes are calculated and shown at checkout before you pay.").split(". ")[0] + ".")}</li>
           </ul>
-
-
+          {slug && BUYBOX_COPY[slug]?.buy && BUYBOX_COPY[slug].buy.split(". ").length > 1 && (
+            <div className="mb-5 rounded-xl border border-[#D5E0EC] bg-[#F6F9FC] px-4 py-3">
+              <p className="text-[13px] leading-relaxed text-[#46586E]">{BUYBOX_COPY[slug].buy.split(". ").slice(1).join(". ")}</p>
+            </div>
+          )}
+          <div className="mt-auto">
           <button onClick={() => addToCart(displayProduct!.slug, displayProduct!.name, displayProduct!.price)}
             className="ks-btn-primary w-full min-h-[52px] mb-2">
             {t("product.add_to_cart")}
           </button>
           <button onClick={() => buyNow(displayProduct!.slug, displayProduct!.name, displayProduct!.price)}
-            className="group w-full min-h-[48px] mb-1 px-1 text-left text-[15px] font-semibold text-[#0B5AA3] underline underline-offset-4 hover:text-[#0C4A82]">
+            className="group w-full min-h-[48px] px-1 text-left text-[15px] font-semibold text-[#0B5AA3] underline underline-offset-4 hover:text-[#0C4A82]">
             {t("product.buy_now", "Buy Now")} <span className="ks-arrow" aria-hidden="true">→</span>
           </button>
-          {slug && BUYBOX_COPY[slug]?.buy && BUYBOX_COPY[slug].buy.split(". ").length > 1 && (
-            <p className="text-[13px] leading-relaxed text-[#46586E] mt-2">{BUYBOX_COPY[slug].buy.split(". ").slice(1).join(". ")}</p>
-          )}
+          </div>
         </div>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mt-8 pt-8 border-t border-[#e8e8ed]">

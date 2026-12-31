@@ -1,16 +1,18 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { SITE } from "../site-config";
 import Portal from "../Portal";
 
 const WHATSAPP_NUMBER = SITE.whatsappNumber;
 const WHATSAPP_TEXT = SITE.whatsappText;
 
-/* R2: desktop only (hidden below lg, hard-hidden in index.css too) — at
-   360-390px a fixed button inevitably covers body text; mobile entry stays
-   in footer/contact/support. 52px white-ring, fades out when the footer
-   (which carries contact links) is on screen. */
+/* Desktop + mobile float (Tony 2026-12-31: mobile float must stay).
+   Mobile position/size in index.css lifts it above the product sticky buy
+   bar. Fades out when the footer (contact links) is on screen. */
 export default function WhatsAppButton() {
   const [atFooter, setAtFooter] = useState(false);
+  const { pathname } = useLocation();
+  const lifted = pathname.startsWith("/product/");
   useEffect(() => {
     const footer = document.querySelector("footer");
     if (!footer || typeof IntersectionObserver === "undefined") return;
@@ -31,7 +33,7 @@ export default function WhatsAppButton() {
       title="Chat on WhatsApp"
       aria-hidden={atFooter || undefined}
       tabIndex={atFooter ? -1 : undefined}
-      className="ks-whatsapp fixed z-[9998] hidden lg:flex h-12 w-12 items-center justify-center rounded-full bg-[#1FA855] text-white ring-2 ring-white transition hover:scale-105"
+      className={"ks-whatsapp fixed" + (lifted ? " ks-whatsapp-lifted" : "") + " z-[9998] flex h-12 w-12 items-center justify-center rounded-full bg-[#1FA855] text-white ring-2 ring-white transition hover:scale-105"}
       style={atFooter ? { opacity: 0, pointerEvents: "none" } : undefined}
     >
       <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">

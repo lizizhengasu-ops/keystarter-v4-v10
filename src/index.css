@@ -366,13 +366,12 @@ main h2, main h3 { text-wrap:balance; }
   box-shadow:0 1px 12px -6px rgba(10,22,40,.14); }
 .nav-link { color:#33475E; font-weight:500; }
 
-/* WhatsApp float: desktop only. Mobile entry stays in footer/contact/support;
-   a fixed button at 360-390px inevitably covers body text. Hard media-query
-   hide (not just the Tailwind `hidden lg:flex` utilities) so no utility
-   cascade or stale chunk can resurrect it below lg. */
+/* WhatsApp float: desktop + mobile (Tony 2026-12-31: mobile float stays).
+   Mobile sits above the product sticky buy bar so it never covers the CTA. */
 .ks-whatsapp { box-shadow:0 10px 28px -10px rgba(10,22,40,.35);
   transition:opacity var(--ks-dur-base) var(--ks-ease-std), transform var(--ks-dur-fast) var(--ks-ease-out); }
-@media (max-width:1023.98px){ .ks-whatsapp{ display:none !important; } }
+@media (max-width:1023.98px){ .ks-whatsapp{ right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); width:48px; height:48px; background:#178A46 !important; box-shadow:0 0 0 2px #fff, 0 8px 24px rgba(10,22,40,.20); } }
+@media (max-width:1023.98px){ .ks-whatsapp-lifted{ bottom:calc(88px + env(safe-area-inset-bottom)); } }
 @media (min-width:1024px){ .ks-whatsapp{ right:24px; bottom:24px; width:52px; height:52px; } }
 
 /* Blog cover fallback: designed tint block, AA text (was #B9C6D6) */
@@ -501,7 +500,7 @@ textarea.ks-field { min-height:0; padding:12px 14px; }
 .nav-link { color:#2B3A4F; font-weight:500; }
 .ks-header { box-shadow:0 1px 0 rgba(10,22,40,.04), 0 10px 28px -18px rgba(10,22,40,.28); }
 
-/* WhatsApp desktop: smaller, deeper green, white ring (mobile stays hidden) */
+/* WhatsApp desktop: smaller, deeper green, white ring (mobile restored above) */
 @media (min-width:1024px){ .ks-whatsapp{ width:48px; height:48px; background:#178A46 !important;
   box-shadow:0 0 0 2px #fff, 0 8px 24px rgba(10,22,40,.20); } }
 
@@ -539,3 +538,7 @@ textarea.ks-field { min-height:0; padding:12px 14px; }
 .ks-chip { white-space:nowrap; }
 
 @media (max-width:639px){ .ks-h1-hero{ font-size:31px; } }
+
+/* Product first-screen pair: equal-height cards must stay flush (Tony 2026-12-31) */
+.ks-card-static:hover { transform:none; }
+@media (min-width:1024px){ .ks-product-stage-card > :first-child { margin-top:auto; margin-bottom:auto; width:100%; } }
