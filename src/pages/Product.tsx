@@ -360,7 +360,7 @@ const [reviews, setReviews] = useState([]);
           {reviews.length > 0 && (
             <p className="flex items-center gap-2 mb-4 text-sm text-[#41546B]">
               <span aria-hidden="true" className="text-[#E8A33D] tracking-[2px]">★★★★★</span>
-              <span><strong className="text-[#0A1628]">{reviews.length}</strong> buyer reviews below</span>
+              <span><strong className="text-[#0A1628]">{reviews.length >= 100 ? "100+" : reviews.length}</strong> buyer reviews below</span>
             </p>
           )}
           {descBlock}

@@ -293,7 +293,7 @@ export default function BlogPage() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => { setCategory(name); setPage(1); }}
-                className={"px-3.5 py-1.5 rounded-full text-xs font-semibold border transition min-h-[36px] " + (active ? "bg-[#1E3A5F] text-white border-[#1E3A5F]" : "bg-white text-[#515154] border-[#e8e8ed] hover:border-[#1E3A5F]/50")}
+                className={"flex-none whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition min-h-[36px] " + (active ? "bg-[#1E3A5F] text-white border-[#1E3A5F]" : "bg-white text-[#515154] border-[#e8e8ed] hover:border-[#1E3A5F]/50")}
               >
                 {name} <span className="font-medium opacity-70">({count})</span>
               </button>
@@ -349,9 +349,9 @@ export default function BlogPage() {
                         {isDaily ? "Windows AI News" : categoryOf(p)[0]}
                       </span>
                       )}
-                      <span className="text-xs text-[#6e6e73]">
+                      {cover && <span className="text-[13px] text-[#46586E]">
                         {new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
-                      </span>
+                      </span>}
                     </div>
                     <h2 className="text-[19px] font-bold leading-[1.35] mb-2 text-[#0A1628] group-hover:text-[#0B5AA3] transition-colors line-clamp-2">
                       {title}

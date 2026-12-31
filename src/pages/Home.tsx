@@ -299,8 +299,8 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
             {PREMIUM_SKUS.filter(sku => ["windows-11-pro","office-2021-pro-plus"].includes(sku.id)).map((sku) => (
               <Link key={sku.id} to={"/product/" + sku.id} className="ks-card group flex flex-col h-full p-4 sm:p-5 bg-white">
                 <ProductImage slug={sku.id} name={sku.title} eager />
-                <p className="text-base sm:text-lg font-bold text-[#0A1628] leading-snug mt-3 mb-1 min-h-[44px] sm:min-h-[50px]">{sku.title}</p>
-                <p className="text-sm text-[#41546B] leading-relaxed mb-3"><span className="ks-chip mr-2">{sku.type}</span></p>
+                <p className="text-base sm:text-lg font-bold text-[#0A1628] leading-snug mt-3 mb-1 sm:min-h-[50px]">{sku.title}</p>
+                <p className="text-sm text-[#41546B] leading-relaxed mb-3"><span className="ks-chip mr-2">{sku.type.replace(" License","")}</span></p>
                 <p className="mt-auto flex items-baseline justify-between gap-2">
                   <span className="ks-price text-[22px]">{getLiveData(sku).price > 0 ? "$" + getLiveData(sku).price : "See price"}</span>
                   <span className="text-sm font-semibold text-[#0B5AA3]">View <span className="ks-arrow" aria-hidden="true">→</span></span>
@@ -382,7 +382,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                 {SPECIAL_OFFER_IDS.includes(sku.id) && getLiveData(sku).originalPrice > getLiveData(sku).price && getLiveData(sku).price > 0 && <div className="absolute top-0 right-0 bg-[#9A6700] text-white text-xs font-bold px-2 py-0.5 rounded-bl-lg">-{Math.round((1 - getLiveData(sku).price/getLiveData(sku).originalPrice)*100)}%</div>}
                 <div>
                   <ProductImage slug={sku.id} name={sku.title} eager={i < 2} />
-                  <p className="mt-3"><span className="ks-chip">{sku.type}</span></p><h3 className="text-lg font-bold text-[#0A1628] mt-2 mb-4">{sku.title}</h3>
+                  <p className="mt-3"><span className="ks-chip">{sku.type.replace(" License","")}</span></p><h3 className="text-lg font-bold text-[#0A1628] mt-2 mb-4">{sku.title}</h3>
                </div>
 
                <div>

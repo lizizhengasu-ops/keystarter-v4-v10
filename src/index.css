@@ -447,7 +447,7 @@ input, select, textarea { font-size:16px; }
 .v5-card:hover, .v5-card-light:hover { box-shadow:var(--card-top-light), var(--ks-shadow-hover); }
 
 /* Type tension: tracking curve + bigger hero ceiling (mobile floor lower) */
-.ks-h1-hero { font-size:clamp(32px,5vw,72px); line-height:1.02; letter-spacing:-0.03em; }
+.ks-h1-hero { font-size:clamp(32px,4.4vw,64px); line-height:1.02; letter-spacing:-0.03em; }
 .ks-h1 { font-size:clamp(32px,4.2vw,54px); letter-spacing:-0.022em; }
 .ks-h2 { font-size:clamp(27px,3.1vw,40px); letter-spacing:-0.018em; }
 .ks-h2-sub { color:var(--ks-ink-500); }
@@ -534,3 +534,6 @@ textarea.ks-field { min-height:0; padding:12px 14px; }
 
 /* Reveal stagger: IO sets --ks-i per element (animations.tsx) */
 .ks-reveal-init { transition-delay:calc(var(--ks-i,0) * 70ms); }
+
+.article-body h2, .article-body h2 * { font-weight:700; }
+.ks-chip { white-space:nowrap; }

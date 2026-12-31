@@ -83,10 +83,10 @@ export default function StorePage() {
   };
 
   const bindingOf = (slug: string): [string, string] => {
+    if (/bundle/.test(slug)) return ["Bundle", "OEM Windows + perpetual Office · key by email"];
     if (/office/.test(slug)) return ["Perpetual", /3pc|5pc|pack/.test(slug) ? "Perpetual · multi-PC pack · key by email" : "Perpetual · 1 PC · key by email"];
     if (/iot/.test(slug)) return ["IoT LTSC", "Device-bound · tier by processor · sticker"];
     if (/svr|sql/.test(slug)) return ["Server / SQL", "Core & CAL rules on the product page"];
-    if (/bundle|pack/.test(slug)) return ["Bundle", "OEM Windows + perpetual Office · key by email"];
     return ["OEM", "OEM · binds to motherboard · key by email"];
   };
   const card = (x: SPAProduct, i: number) => {
