@@ -78,7 +78,7 @@ export default function B2bPage() {
             from_name: form.contact,
             reply_to: form.phone,
             subject: "Thank you for your Compliance Quote - " + SITE.siteName,
-            message: "<p>Hi " + form.contact + ",</p><p>Thank you for your compliance quote request. Our experts will review your needs within 30 minutes.</p><p>For urgent inquiries, please email " + SITE.supportEmail + ".</p><p>Best regards,<br>" + SITE.siteName + " Compliance Team</p>"
+            message: "<p>Hi " + form.contact + ",</p><p>Thank you for your compliance quote request. Our experts will review your needs and reply within 24 hours.</p><p>For urgent inquiries, please email " + SITE.supportEmail + ".</p><p>Best regards,<br>" + SITE.siteName + " Compliance Team</p>"
           })
         }).catch(() => {});
       }

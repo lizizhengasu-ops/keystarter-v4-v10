@@ -166,11 +166,7 @@ section, footer {
 :focus-visible { outline: 2px solid var(--ks-primary); outline-offset: 2px; }
 
 /* Self-hosted Inter (latin) — Segoe stack leads on Windows, Inter elsewhere. */
-@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: optional; src: url('/fonts/inter-latin-400.woff2') format('woff2'); }
-@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: optional; src: url('/fonts/inter-latin-500.woff2') format('woff2'); }
-@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: optional; src: url('/fonts/inter-latin-600.woff2') format('woff2'); }
-@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: optional; src: url('/fonts/inter-latin-700.woff2') format('woff2'); }
-@font-face { font-family: 'Inter'; font-style: normal; font-weight: 800; font-display: optional; src: url('/fonts/inter-latin-800.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: optional; src: url('/fonts/inter-latin-800.woff2') format('woff2'); } /* variable font: single file all weights (2026-12-31 speed fix, was 5 identical copies) */
 
 /* Article body typography (720px measure, 16/1.6) */
 .article-body { font-size:16px; line-height:1.65; color:var(--ks-ink-700); }

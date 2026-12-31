@@ -10,7 +10,21 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
   const { t } = useTranslation();
   const [q, setQ] = useState("");
   const inputRef = useRef<HTMLInputElement | null>(null);
-  const results = q.length >= 1 ? products.filter(p => p.n.toLowerCase().includes(q.toLowerCase()) || p.d.toLowerCase().includes(q.toLowerCase())) : [];
+  const SYN: Record<string, string> = { licence: "license", licences: "license", win11: "windows 11", win10: "windows 10", win: "windows", office365: "microsoft 365", o365: "microsoft 365", m365: "microsoft 365", svr: "server", rds: "remote desktop" };
+  const normQ = q.toLowerCase().trim().split(/\s+/).map(w => SYN[w] || w).join(" ");
+  const dist = (a: string, b: string) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1)); return d[a.length][b.length]; };
+  const PAGES = [
+    { n: "Activation error code lookup", d: "0xC004F074 error code tool", to: "/tools/error-code-lookup" },
+    { n: "Which licence type fits?", d: "oem retail volume chooser tool license", to: "/tools/license-chooser" },
+    { n: "Windows 10 ESU eligibility check", d: "esu extended security updates tool", to: "/tools/esu-checker" },
+    { n: "Licensing rules tracker", d: "microsoft licensing rules dates", to: "/microsoft-licensing-rules" },
+    { n: "Activation guides", d: "windows activation error guides blog", to: "/blog/windows-activation-guides" },
+    { n: "For business / B2B", d: "bulk volume quote business", to: "/b2b" },
+  ];
+  const match = (text: string) => { const t = text.toLowerCase(); if (t.includes(normQ)) return true; const words = t.split(/[^a-z0-9]+/); return normQ.split(/\s+/).every(w => w.length < 4 ? t.includes(w) : words.some(x => x.startsWith(w) || dist(w, x) <= (w.length > 6 ? 2 : 1))); };
+  const results = q.length >= 1 ? products.filter(p => match(p.n + " " + p.d)) : [];
+  const pageResults = q.length >= 2 ? PAGES.filter(p => match(p.n + " " + p.d)) : [];
+  const suggestion = q.length >= 4 && results.length === 0 ? products.map(p => ({ p, d: Math.min(...p.n.toLowerCase().split(/[^a-z0-9]+/).map((w: string) => dist(normQ.split(" ")[0], w))) })).sort((a, b) => a.d - b.d)[0] : undefined;
 
   useEffect(() => {
     if (open && inputRef.current) {
@@ -75,9 +89,11 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
             background: "#fff", borderRadius: 20, marginTop: 10, overflow: "hidden", border: "1px solid #D5E0EC",
             boxShadow: "0 24px 48px -20px rgba(10,22,40,0.4)"
           }}>
-            {results.length === 0 ? (
+            {results.length === 0 && pageResults.length === 0 ? (
               <div style={{padding:"24px 18px",textAlign:"center",color:"#41546B",fontSize:15}}>
                 {t("search.no_results")} "{q}"
+                {suggestion && suggestion.d <= 2 && <div style={{marginTop:8}}>Did you mean <Link to={"/product/"+suggestion.p.slug} onClick={onClose} style={{color:"#0B5AA3",fontWeight:700}}>{suggestion.p.n}</Link>?</div>}
+                <div style={{marginTop:8}}><Link to="/products" onClick={onClose} style={{color:"#0B5AA3"}}>Browse all products</Link>{" · "}<Link to="/tools" onClick={onClose} style={{color:"#0B5AA3"}}>Free tools</Link></div>
               </div>
             ) : (
               <>
@@ -103,6 +119,14 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
                     </div>
                   </Link>
                 ))}
+                {pageResults.length > 0 && <>
+                  <div style={{padding:"12px 18px 4px",fontSize:12.5,fontWeight:700,color:"#41546B",textTransform:"uppercase",letterSpacing:".05em"}}>Guides &amp; tools</div>
+                  {pageResults.map((p,i) => (
+                    <Link key={"pg"+i} to={p.to} onClick={onClose} style={{display:"block",padding:"10px 18px",textDecoration:"none",color:"inherit"}}>
+                      <p style={{fontSize:15.5,fontWeight:700,color:"#0A1628"}}>{p.n}</p>
+                    </Link>
+                  ))}
+                </>}
               </>
             )}
           </div>

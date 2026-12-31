@@ -84,6 +84,11 @@ export async function fetchProducts(lang = "en", useV3 = false): Promise<SPAProd
   const QA_SLUGS = new Set(["testms", "testms2"]);
 
    try {
+    const earlyList = (window as any).__ksListPromise;
+    if (earlyList && !useV3 && lang === "en") {
+      const data = await earlyList;
+      if (Array.isArray(data)) return (data as { slug?: string }[]).filter((p) => !QA_SLUGS.has(p.slug ?? "")).map(mapStoreProduct).filter(Boolean) as SPAProduct[];
+    }
     const res = await fetch(`${api(apiPath)}${langSuffix}`, {
       signal: AbortSignal.timeout(8000)
     });

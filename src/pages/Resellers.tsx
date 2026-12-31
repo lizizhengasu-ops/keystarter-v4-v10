@@ -215,11 +215,11 @@ export default function ResellersPage() {
       <div className="max-w-7xl mx-auto px-6">
         <div id="apply-form" className="text-center py-12 pb-16 border-t border-[#e8e8ed] mt-12">
           <h2 className="text-2xl font-bold mb-2">Apply for Trade Pricing</h2>
-          <p className="text-xs text-[#6e6e73] mb-8">Applications are reviewed individually; we reply within one business day. Prefer email? Write to{" "}
+          <p className="text-xs text-[#6e6e73] mb-8">Applications are reviewed individually; we reply within 24 hours. Prefer email? Write to{" "}
             <a href={"mailto:" + SITE.supportEmail} className="text-[#1E3A5F] hover:underline">{SITE.supportEmail}</a>.</p>
           {formStatus === "sent" ? (
             <div className="text-center">
-              <p className="text-green-600 font-semibold text-sm">Thank you! Your reseller application has been received — we will reply within one business day.</p>
+              <p className="text-green-600 font-semibold text-sm">Thank you! Your reseller application has been received — we will reply within 24 hours.</p>
               <button onClick={() => { setForm(empty); setFormStatus(""); setErrors({}); }}
                 className="mt-3 bg-[#1E3A5F] text-white px-5 py-2 rounded-xl text-xs font-semibold border-none cursor-pointer hover:bg-[#152A47] transition">Send another application</button>
             </div>
