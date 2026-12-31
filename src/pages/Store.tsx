@@ -121,7 +121,7 @@ export default function StorePage() {
             <span>Key emailed after payment</span>
             <span>Retail and Microsoft 365 not listed</span>
           </div>
-          <div className="flex flex-nowrap items-center gap-2 sm:gap-3 pt-3 sm:pt-5 text-[13px] sm:text-sm text-[#515154]"><span className="whitespace-nowrap">Current offer ends in</span><CountdownTimer /></div>
+          <div className="flex flex-nowrap items-center gap-2 sm:gap-3 pt-3 sm:pt-5 text-[13px] sm:text-sm text-[#515154]"><span className="whitespace-nowrap"><span className="sm:hidden">Offer ends in</span><span className="hidden sm:inline">Current offer ends in</span></span><CountdownTimer /></div>
         </div>
       </div>
 
