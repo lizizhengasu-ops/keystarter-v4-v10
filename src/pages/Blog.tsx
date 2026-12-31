@@ -84,6 +84,10 @@ const COVER_LABELS: Array<[RegExp, string]> = [
   [/licen[cs]/i, "Licensing"],
 ];
 function coverLabel(p: Post): string {
+  if (DAILY_RE.test(p.slug)) {
+    const d = new Date(p.date);
+    if (!isNaN(d.getTime())) return "Windows & AI news · " + d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  }
   const hay = p.slug + " " + stripTags(p.title.rendered);
   for (const [re, label] of COVER_LABELS) if (re.test(hay)) return label;
   return topicOf(p);
