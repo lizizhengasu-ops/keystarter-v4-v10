@@ -142,12 +142,11 @@ export function initTracking() {
   for (const ev of INTERACTION_EVENTS) {
     window.addEventListener(ev, kick, { passive: true, once: true });
   }
-  const ric = (window as any).requestIdleCallback;
-  if (typeof ric === "function") {
-    window.addEventListener("load", () => ric(load, { timeout: 5000 }));
-  } else {
-    window.addEventListener("load", () => setTimeout(load, 5000));
-  }
+  // 2026-12-31 LCP: idle fired right after load (~200ms on snapshot pages),
+  // putting the 202KB gtag.js in the LCP dependency graph. Interaction still
+  // loads immediately; otherwise wait 3.5s past load. Events queue in
+  // dataLayer and flush on load.
+  window.addEventListener("load", () => setTimeout(load, 3500));
 }
 
 export function updateConsent(accepted: boolean) {

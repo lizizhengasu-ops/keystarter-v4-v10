@@ -32,22 +32,15 @@ const routeChunks = [
   [0, "/blog", asset("Blog-")],
   [0, "/b2b", asset("B2b-")],
 ].filter(([, , f]) => f);
-// Product pages: preload the slug's deai-copy family chunk + notes chunk
-// next to the Product chunk so the copy swap lands before paint settles.
-// Family rules mirror deaiFamilyOf() in src/pages/Product.tsx.
-const deaiChunks = {
-  windows: asset("deai-copy-windows-"),
-  office: asset("deai-copy-office-"),
-  iot: asset("deai-copy-iot-"),
-  server: asset("deai-copy-server-"),
-  notes: asset("deai-copy-notes-"),
-};
+// 2026-12-31 LCP: deai-copy/notes chunks are NOT preloaded anymore. The
+// lead paragraph (LCP element) renders snapshot-consistently on first frame
+// (main.tsx capture), so deai only feeds below-fold copy and loads from
+// Product module eval without competing for critical bandwidth.
 if (routeChunks.length) {
   const map = JSON.stringify(routeChunks);
-  const deai = JSON.stringify(deaiChunks);
-  const script = `<script>!function(){var p=location.pathname,c=${map},d=${deai};function pre(h){if(!h)return;var l=document.createElement("link");l.rel="modulepreload";l.href=h;document.head.appendChild(l);}for(var i=0;i<c.length;i++){if(c[i][0]?p===c[i][1]:p.indexOf(c[i][1])===0){pre(c[i][2]);if(c[i][1]!=="/")break;}}var m=p.match(/^\\/product\\/([a-z0-9-]+)/);if(m){var s=m[1],f=null;if(/^windows-1[01]-(pro|home)(-official)?$/.test(s))f="windows";else if(/^office-/.test(s)||s==="bundle-win11-office-2021"||s==="windows-11-pro-5pc")f="office";else if(/^win-1[01]-iot-/.test(s))f="iot";else if(/^(win-svr-iot|sql-svr)-/.test(s))f="server";if(f){pre(d[f]);pre(d.notes);}}}();</script>`;
+  const script = `<script>!function(){var p=location.pathname,c=${map};function pre(h){if(!h)return;var l=document.createElement("link");l.rel="modulepreload";l.href=h;document.head.appendChild(l);}for(var i=0;i<c.length;i++){if(c[i][0]?p===c[i][1]:p.indexOf(c[i][1])===0){pre(c[i][2]);if(c[i][1]!=="/")break;}}}();</script>`;
   html = html.replace("</head>", script + "</head>");
-  console.log(`CHUNK_PRELOAD ${routeChunks.length} DEAI_PRELOAD ${Object.values(deaiChunks).filter(Boolean).length}`);
+  console.log(`CHUNK_PRELOAD ${routeChunks.length}`);
 }
 
 fs.writeFileSync(htmlPath, html);

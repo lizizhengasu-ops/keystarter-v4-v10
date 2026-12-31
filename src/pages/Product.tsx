@@ -274,11 +274,22 @@ const [reviews, setReviews] = useState([]);
     </div>
   ) : null;
 
+  // Snapshot-consistent first frame (2026-12-31 LCP): main.tsx captured the
+  // prerendered lead + review count before React replaced the snapshot DOM.
+  // Rendering the identical lead block first means the deai chunk swap is
+  // same-node/same-text (no LCP repaint); without a snapshot (SPA nav) the
+  // fallback copy below still shows until deai resolves.
+  const snapProduct = (typeof window !== "undefined"
+    ? (window as unknown as Record<string, { slug?: string; lead?: string; reviews?: string } | undefined>).__ksSnapshotProduct
+    : undefined);
+  const snapshotLead = snapProduct && snapProduct.slug === slug ? snapProduct.lead : undefined;
+  const snapshotReviews = snapProduct && snapProduct.slug === slug ? snapProduct.reviews : undefined;
+  const leadText = deai ? deai.lead : snapshotLead;
   // min-h reserves roughly the lead paragraph's height so the
   // fallback -> deai swap does not shift the checklist/buttons (CLS).
-  const descBlock = deai ? (
+  const descBlock = leadText ? (
     <div className="mb-6 min-h-[76px]">
-      <p className="text-[15.5px] leading-[1.65] text-[#2B3A4F]">{deai.lead}</p>
+      <p className="text-[15.5px] leading-[1.65] text-[#2B3A4F]">{leadText}</p>
     </div>
   ) : (
     <div className="mb-6 min-h-[76px]">
@@ -339,11 +350,10 @@ const [reviews, setReviews] = useState([]);
       var id = (m as Record<string, number | undefined>)[slug] || product?.slug;
       if (id) fetch(api("/wp-json/keystarter/v1/reviews/"+id+"?lang="+i18n.language+"&per_page=100")).then(function(r){return r.text()}).then(function(t){var d=JSON.parse(t.replace(/^\\uFEFF/,""));if(!cancelled&&d&&d.reviews)setReviews(d.reviews)}).catch(function(){});
     };
-    if (typeof requestIdleCallback !== "undefined") {
-      requestIdleCallback(loadReviews, { timeout: 4000 });
-    } else {
-      setTimeout(loadReviews, 2000);
-    }
+    // 2026-12-31 LCP: idle fired ~immediately and the reviews fetch competed
+    // with the LCP paint (and pushed the lead down when the count line
+    // appeared). The count line is snapshot-prefilled; fetch after 3s.
+    setTimeout(loadReviews, 3000);
     return () => { cancelled = true; };
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [slug, i18n.language]);
@@ -422,10 +432,10 @@ const [reviews, setReviews] = useState([]);
               );
             })()}
           </div>
-          {reviews.length > 0 && (
+          {(reviews.length > 0 || snapshotReviews) && (
             <p className="flex items-center gap-2 mb-4 text-sm text-[#41546B]">
               <span aria-hidden="true" className="text-[#E8A33D] tracking-[2px]">★★★★★</span>
-              <span><strong className="text-[#0A1628]">{reviews.length >= 100 ? "100+" : reviews.length}</strong> buyer reviews below</span>
+              <span><strong className="text-[#0A1628]">{reviews.length > 0 ? (reviews.length >= 100 ? "100+" : reviews.length) : snapshotReviews}</strong> buyer reviews below</span>
             </p>
           )}
           {descBlock}
