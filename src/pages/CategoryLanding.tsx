@@ -7,6 +7,7 @@ import { useCart } from "../data/CartContext";
 import ProductImage from "../components/ProductImage";
 import { SPECIAL_OFFER_IDS } from "../data/constants";
 import { SITE, filterBySiteCatalog } from "../site-config";
+import CtaBand from "../components/CtaBand";
 
 // Category landing pages for /product-category/:slug (SEO landing routes).
 // Copy blocks target the commercial keyword clusters; grid reuses the Store card.
@@ -124,26 +125,27 @@ export default function CategoryLandingPage() {
 
   return (
     <div className="bg-white text-[#1d1d1f] antialiased">
-      <div className="ks-dark-glow text-white" style={{borderRadius:0}}><div className="ks-container py-12 md:py-16">
+      <div className="ks-dark-glow text-white" style={{borderRadius:0}}><div className="ks-container py-12 md:py-16 lg:grid lg:grid-cols-[1fr_360px] lg:gap-14 lg:items-center">
+        <div>
         <nav className="text-sm text-white/80 mb-5" aria-label="Breadcrumb">
           <Link to="/" className="hover:text-white">Home</Link><span className="mx-2">/</span><span className="text-white/90">{meta.h1.split("—")[0].trim()}</span>
         </nav>
         <h1 className="ks-h1 font-bold mb-4 max-w-3xl" style={{color:"#FFFFFF"}}>{meta.h1}</h1>
         <p className="text-lg leading-relaxed text-[#D7E3F0] max-w-2xl">{meta.lead}</p>
+        </div>
+        <aside className="hidden lg:block bg-white text-[#0A1628] rounded-[20px] p-6" aria-label="Before you choose">
+          <p className="ks-eyebrow mb-4">Before you choose</p>
+          <ul className="space-y-3.5 text-[15px] leading-relaxed text-[#33475E]">
+            <li><strong className="text-[#0A1628]">Edition first.</strong> Read the installed edition in Settings — a mismatched key reads as invalid.</li>
+            <li><strong className="text-[#0A1628]">Binding second.</strong> The rule on each card decides whether it fits the machine.</li>
+            <li><strong className="text-[#0A1628]">Price last.</strong> Live prices sit on the cards below; the guide under the grid explains the rest.</li>
+          </ul>
+        </aside>
       </div></div>
 
       <div className="ks-container pt-10"><p className="max-w-3xl border-l-4 border-[#0F6CBD] pl-5 sm:pl-7 text-[17px] leading-[1.7] text-[#2B3A4F]" data-reveal><strong className="text-[#0A1628]">{meta.qa}</strong></p></div>
 
-      <div className="ks-container pt-10"><div className="max-w-4xl">
-        <div
-          className="ks-card bg-[#F6F9FC] p-6 sm:p-8 text-[15.5px] leading-[1.75] text-[#33475E]
-            [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_li]:mb-2
-            [&_a]:text-[#1E3A5F] [&_a]:underline [&_a]:underline-offset-2"
-          dangerouslySetInnerHTML={{ __html: meta.copyHtml }}
-        />
-      </div></div>
-
-      <div className="ks-container py-14">
+      <div className="ks-container pt-10 pb-14">
         {!loading && !error && catProducts.length === 0 ? (
           <div className="ks-empty">
             <h2>Nothing here right now</h2>
@@ -151,7 +153,7 @@ export default function CategoryLandingPage() {
             <Link to="/products" className="ks-btn-primary no-underline">All Products</Link>
           </div>
         ) : (
-        <><p className="ks-eyebrow mb-2">On sale now</p><h2 className="text-[22px] font-bold text-[#0A1628] mb-6">
+        <><p className="ks-eyebrow mb-2">On sale now</p><h2 className="ks-h2 font-bold mb-6">
           {meta.h1.split("—")[0].trim()}{!loading && !error ? " (" + catProducts.length + " on sale)" : ""}
         </h2></>
         )}
@@ -175,8 +177,8 @@ export default function CategoryLandingPage() {
               const orig = isSpecial ? (SITE.priceAnchors?.[x.slug] || x.regularPrice || 0) : 0;
               const off = x.price > 0 && orig > x.price ? Math.round((1 - x.price / orig) * 100) : 0;
               return (
-                <div key={i} className={"ks-card group bg-white p-5 flex flex-col justify-between relative overflow-hidden " + (isSpecial ? "border-[#9A6700]/40" : "border-[#e8e8ed]")}>
-                  {isSpecial && off > 0 && <div className="absolute top-0 right-0 bg-[#9A6700] text-white text-xs font-bold px-2 py-0.5 rounded-bl-lg">-{off}%</div>}
+                <div key={i} className="ks-card group bg-white p-5 flex flex-col justify-between relative overflow-hidden">
+                  {isSpecial && off > 0 && <div className="absolute top-0 right-0 bg-[#E8EEF5] text-[#0B5AA3] text-xs font-bold px-2 py-0.5 rounded-bl-lg">-{off}%</div>}
                   <Link to={"/product/"+x.slug} className="block">
                     <ProductImage slug={x.slug} name={x.name} eager={i < 2} />
                     <h3 className="text-[17px] font-bold leading-snug text-[#0A1628] mt-3 mb-4 group-hover:text-[#0B5AA3] transition-colors">{x.name}</h3>
@@ -184,7 +186,7 @@ export default function CategoryLandingPage() {
                   <div>
                     <div className="flex items-baseline justify-between mb-2">
                       <div className="flex items-baseline gap-1.5">
-                        <span className={"text-xl font-extrabold " + (isSpecial ? "text-[#9A6700]" : "text-[#1d1d1f]")}>
+                        <span className="ks-price text-xl">
                           {x.price > 0 ? new Intl.NumberFormat("en", { style: "currency", currency: "USD" }).format(x.price) : "See price"}
                         </span>
                         {off > 0 && <span className="text-xs text-[#6e6e73] line-through">{new Intl.NumberFormat("en", { style: "currency", currency: "USD" }).format(orig)}</span>}
@@ -192,9 +194,9 @@ export default function CategoryLandingPage() {
                     </div>
                     <div className="flex gap-2">
                       <button onClick={(e) => { e.stopPropagation(); addToCart(x.slug, x.name, x.price); }}
-                        className={"flex-1 min-h-[48px] border text-sm font-semibold rounded-full transition " + (isSpecial ? "border-[#9A6700] text-[#9A6700] hover:bg-orange-50" : "border-[#1E3A5F] text-[#1E3A5F] hover:bg-[#E8EEF5]")}>{t("product.add_to_cart")}</button>
+                        className="flex-1 min-h-[48px] border border-[#0F6CBD] text-sm font-semibold rounded-full transition text-[#0B5AA3] hover:bg-[#E8EEF5]">{t("product.add_to_cart")}</button>
                       <button onClick={(e) => { e.stopPropagation(); buyNow(x.slug, x.name, x.price); }}
-                        className={"flex-1 min-h-[48px] text-white text-sm font-semibold rounded-full transition " + (isSpecial ? "bg-[#9A6700] hover:bg-[#b03a09]" : "bg-[#1E3A5F] hover:bg-[#152A47]")}>{t('product.buy_now', 'Buy Now')}</button>
+                        className="flex-1 min-h-[48px] text-white text-sm font-semibold rounded-full transition bg-[#0F6CBD] hover:bg-[#0B5AA3]">{t('product.buy_now', 'Buy Now')}</button>
                     </div>
                   </div>
                 </div>
@@ -203,6 +205,50 @@ export default function CategoryLandingPage() {
           </div>
         )}
       </div>
+
+      <section aria-labelledby="cat-guide-heading" className="ks-band-surface">
+        <div className="ks-container py-14 md:py-16 grid lg:grid-cols-[1fr_340px] gap-10 items-start">
+          <div>
+            <p className="ks-eyebrow mb-2">Buyer guide</p>
+            <h2 id="cat-guide-heading" className="ks-section-title mb-6">Choosing inside this category</h2>
+            <div className="ks-guide-copy text-[15.5px] leading-[1.75] text-[#33475E] max-w-[72ch]"
+              dangerouslySetInnerHTML={{ __html: meta.copyHtml }} />
+          </div>
+          <aside className="ks-card bg-white p-6 lg:sticky lg:top-24" aria-label="Choosing help">
+            <p className="ks-eyebrow mb-3">Not sure?</p>
+            <p className="font-bold text-[17px] text-[#0A1628] mb-2">Three questions sort the licence type</p>
+            <p className="text-[15px] leading-relaxed text-[#41546B] mb-5">How many PCs, whether the motherboard stays, and whether the licence ever has to move — including when the honest answer is a licence we do not sell.</p>
+            <Link to="/tools/license-chooser" className="ks-btn-primary no-underline w-full">Answer three questions</Link>
+            <Link to="/support" className="ks-action-link inline-block mt-4 text-sm">Ask support instead <span className="ks-arrow" aria-hidden="true">→</span></Link>
+          </aside>
+        </div>
+      </section>
+
+      <section aria-labelledby="cat-faq-heading" className="ks-container py-14">
+        <p className="ks-eyebrow mb-2">Before you order</p>
+        <h2 id="cat-faq-heading" className="ks-section-title mb-6">Questions this category raises</h2>
+        <div className="faq-accordion max-w-3xl">
+          {[["What if the key will not activate?","Check the installed edition first — most failures are an edition mismatch with a known fix. A key that refuses to activate on the right edition, through no fault of yours, is replaced or refunded within 14 days."],
+            ["How is the key delivered?","Windows and Office keys arrive by email after payment, usually within 10 minutes. IoT and Server licences ship as physical stickers, with timing confirmed by email."],
+            ["Buying for several machines?","Volume quotes start at 5 keys, priced per order with an invoice and delivery record. Send the seat count and product mix through the B2B page."]].map(([q,a],i) => (
+            <details key={q} className="faq-item" open={i === 0}>
+              <summary className="faq-question"><h3 className="m-0">{q}</h3></summary>
+              <div className="faq-answer">{a}</div>
+            </details>
+          ))}
+        </div>
+        <p className="ks-eyebrow mt-12 mb-3">Other categories</p>
+        <div className="flex flex-wrap gap-2.5">
+          {[["Windows keys","/product-category/windows"],["Office keys","/product-category/office"],["IoT Enterprise","/product-category/iot-enterprise"],["Server & SQL","/product-category/server-sql"],["All products","/products"]].filter(([,to]) => to !== "/product-category/" + slug).map(([label,to]) => (
+            <Link key={to} to={to} className="inline-flex min-h-[44px] items-center px-5 rounded-full border border-[#D5E0EC] bg-white text-[14.5px] font-semibold text-[#0A1628] no-underline hover:border-[#0F6CBD] hover:text-[#0B5AA3] transition">{label}</Link>
+          ))}
+        </div>
+      </section>
+
+      <CtaBand eyebrow="Still deciding" title="Match the licence to the machine, then order"
+        lede="Edition, binding rule and support dates are stated on every product page before the price. Buying for a team instead? Volume quotes start at five keys with a written quote within 24 hours."
+        primary={{ label: "See all products", to: "/products" }}
+        secondary={{ label: "Get a volume quote", to: "/b2b" }} />
     </div>
   );
 }

@@ -262,7 +262,7 @@ export default function BlogPage() {
 
   return (
     <div className="bg-white text-[#1d1d1f] antialiased">
-      <div className="ks-glow border-b border-[#D5E0EC]"><div className="ks-container pt-8 pb-2 sm:pt-12">
+      <div className="ks-glow border-b border-[#D5E0EC]"><div className="ks-container pt-8 pb-2 sm:pt-12 lg:grid lg:grid-cols-[1fr_340px] lg:gap-14 lg:items-start"><div className="min-w-0">
         <p className="ks-eyebrow ks-eyebrow-ink mb-3">Guides &amp; News</p>
         <h1 className="ks-h1 font-bold mb-3">{t("blog.title")}</h1>
         <p className="text-[17px] sm:text-lg leading-relaxed text-[#41546B] max-w-2xl mb-2">{t("blog.desc")}</p>
@@ -300,12 +300,21 @@ export default function BlogPage() {
             );
           })}
         </div>
-        <p className="text-sm text-[#41546B] pb-6" aria-live="polite">
+        <p className="text-sm text-[#41546B] pb-6 lg:pb-10" aria-live="polite">
           {filtered.length} {filtered.length === 1 ? "article" : "articles"}
           {category !== "All" ? " in " + category : ""}
           {query.trim() ? ' matching "' + query.trim() + '"' : ""}
           {pageCount > 1 ? " — page " + safePage + " of " + pageCount : ""}
         </p>
+      </div>
+      <aside className="hidden lg:block ks-card bg-white p-6 mb-10" aria-label="Start here">
+        <p className="ks-eyebrow mb-3">Start here</p>
+        <ul className="space-y-3.5 text-[15px] leading-relaxed text-[#33475E]">
+          <li><Link to="/blog/windows-activation-guides" className="font-semibold text-[#0B5AA3] underline underline-offset-2">Activation guides hub</Link> — by error code and problem type.</li>
+          <li><Link to="/tools/error-code-lookup" className="font-semibold text-[#0B5AA3] underline underline-offset-2">Error code lookup</Link> — the code on your screen, explained.</li>
+          <li><Link to="/tools/license-chooser" className="font-semibold text-[#0B5AA3] underline underline-offset-2">Which licence type fits?</Link> — three questions, straight answer.</li>
+        </ul>
+      </aside>
       </div></div>
       <div className="ks-container py-8 sm:py-10">
 
@@ -334,7 +343,7 @@ export default function BlogPage() {
                         alt={title}
                         loading={i === 0 ? "eager" : "lazy"}
                         fetchPriority={i === 0 ? "high" : "auto"}
-                        className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
+                        className={"w-full h-full transition-transform duration-300 group-hover:scale-[1.03] " + (i === 0 && safePage === 1 ? "ks-cover-contain" : "object-cover object-top")}
                       />
                     ) : (
                       <div className="ks-cover-fallback w-full h-full flex flex-col items-start justify-between p-5" style={{ background: coverTint(p.slug) }} aria-hidden="true">
@@ -375,7 +384,7 @@ export default function BlogPage() {
               type="button"
               disabled={safePage <= 1}
               onClick={() => setPage(safePage - 1)}
-              className="px-4 py-2 rounded-xl text-sm font-semibold border border-[#e8e8ed] bg-white disabled:opacity-40 min-h-[44px]"
+              className="px-5 py-2 rounded-full text-[15px] font-semibold border border-[#D5E0EC] bg-white disabled:opacity-40 min-h-[48px]"
             >
               Previous
             </button>
@@ -388,7 +397,7 @@ export default function BlogPage() {
                     type="button"
                     aria-current={n === safePage ? "page" : undefined}
                     onClick={() => setPage(n)}
-                    className={"w-11 h-11 rounded-xl text-sm font-semibold border " + (n === safePage ? "bg-[#1E3A5F] text-white border-[#1E3A5F]" : "bg-white border-[#e8e8ed] hover:border-[#1E3A5F]/50")}
+                    className={"w-12 h-12 rounded-full text-[15px] font-semibold border " + (n === safePage ? "bg-[#1E3A5F] text-white border-[#1E3A5F]" : "bg-white border-[#e8e8ed] hover:border-[#1E3A5F]/50")}
                   >
                     {n}
                   </button>
@@ -398,12 +407,30 @@ export default function BlogPage() {
               type="button"
               disabled={safePage >= pageCount}
               onClick={() => setPage(safePage + 1)}
-              className="px-4 py-2 rounded-xl text-sm font-semibold border border-[#e8e8ed] bg-white disabled:opacity-40 min-h-[44px]"
+              className="px-5 py-2 rounded-full text-[15px] font-semibold border border-[#D5E0EC] bg-white disabled:opacity-40 min-h-[48px]"
             >
               Next
             </button>
           </nav>
         )}
+
+        <section aria-labelledby="blog-tail-heading" className="mt-16 ks-band-dark px-6 py-10 sm:px-10">
+          <p className="ks-eyebrow mb-3" style={{color:"#9CC3E5"}}>Keep the dates straight</p>
+          <h2 id="blog-tail-heading" className="text-[26px] sm:text-[32px] font-bold leading-[1.15] mb-3 max-w-2xl">Licence dates and guide updates, occasionally</h2>
+          <p className="text-[15.5px] leading-relaxed text-[#D7E3F0] mb-7 max-w-[62ch]">Support-end dates move, activation steps change with Windows builds, and new guides land here first. One email when something material changes — no weekly noise.</p>
+          <form onSubmit={subscribe} className="flex flex-col sm:flex-row gap-3 max-w-xl">
+            <label className="sr-only" htmlFor="blog-newsletter-email">Email address</label>
+            <input id="blog-newsletter-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@company.com"
+              className="flex-1 min-w-0 min-h-[52px] rounded-full border border-white/30 bg-white/10 px-5 text-base text-white placeholder:text-white/70 focus:outline-none focus:border-[#9CC3E5]" />
+            <button type="submit" className="min-h-[52px] px-7 rounded-full bg-white text-[#0A1628] font-semibold text-[15.5px] hover:bg-[#EAF2FA] transition">Subscribe</button>
+          </form>
+          {newsStatus && <p className="text-sm text-[#B9CBE0] mt-3" role="status">{newsStatus}</p>}
+          <div className="flex flex-wrap gap-2.5 mt-9 pt-7 border-t border-white/15">
+            {[["Activation guides","/blog/windows-activation-guides"],["Error code lookup","/tools/error-code-lookup"],["Licence chooser","/tools/license-chooser"],["All products","/products"]].map(([label,to]) => (
+              <Link key={to} to={to} className="inline-flex min-h-[44px] items-center px-5 rounded-full border border-white/35 text-[14.5px] font-semibold text-white no-underline hover:bg-white/10 transition">{label}</Link>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );

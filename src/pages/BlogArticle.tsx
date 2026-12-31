@@ -12,15 +12,18 @@ import { SourcesChecked } from "../components/SourcesChecked";
    up; on production both are the same origin and behaviour is unchanged. */
 async function fetchArticle(slug: string): Promise<any | null> {
   const path = "/wp-json/wp/v2/posts?slug=" + encodeURIComponent(slug);
+  // R5: a slug that does not exist (or a stalled wp-json) must land on
+  // the not-found state, never an endless skeleton. 9s per attempt.
+  const timed = () => { try { return AbortSignal.timeout(9000); } catch { return undefined; } };
   try {
-    const r = await fetch(api(path));
+    const r = await fetch(api(path), { signal: timed() });
     const d = await r.json();
     if (Array.isArray(d) && d.length > 0) return d[0];
   } catch { /* fall through to canonical retry */ }
   try {
     const origin = SITE.canonicalOrigin.replace(/\/$/, "");
     if (typeof window !== "undefined" && window.location.origin !== origin) {
-      const r = await fetch(origin + path);
+      const r = await fetch(origin + path, { signal: timed() });
       const d = await r.json();
       if (Array.isArray(d) && d.length > 0) return d[0];
     }
@@ -118,6 +121,21 @@ export default function BlogArticlePage() {
         )}
         <div className="article-body" dangerouslySetInnerHTML={{__html: sanitizeHtml(article.content.rendered)}} />
         {slug ? <SourcesChecked slug={slug} /> : null}
+        <section aria-labelledby="related-guides-heading" className="mt-14">
+          <p className="ks-eyebrow mb-2">Keep reading</p>
+          <h2 id="related-guides-heading" className="text-[24px] font-bold text-[#0A1628] mb-5">Related guides</h2>
+          <div className="grid sm:grid-cols-3 gap-4">
+            {[["Activation guides hub","Every error code and problem type, organised the way support works through them.","/blog/windows-activation-guides"],
+              ["Error code lookup","Type the code on your screen and get the meaning plus the next step.","/tools/error-code-lookup"],
+              ["Which licence type fits?","Three questions — including when the answer is a licence we do not sell.","/tools/license-chooser"]].map(([h,d,to]) => (
+              <Link key={to} to={to} className="ks-card ks-related-card group p-5 no-underline" data-reveal>
+                <p className="font-bold text-[16px] text-[#0A1628] mb-1.5 group-hover:text-[#0B5AA3] transition-colors">{h}</p>
+                <p className="text-[14.5px] leading-relaxed text-[#41546B] mb-3">{d}</p>
+                <span className="text-sm font-semibold text-[#0B5AA3]">Open <span className="ks-arrow" aria-hidden="true">→</span></span>
+              </Link>
+            ))}
+          </div>
+        </section>
         <aside className="ks-band-dark mt-14 p-6 sm:p-8" data-reveal>
           <p className="ks-eyebrow mb-2" style={{color:"#9CC3E5"}}>Next step</p>
           <h2 className="text-2xl font-bold mb-3">Still stuck, or buying next?</h2>

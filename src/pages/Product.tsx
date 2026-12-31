@@ -166,18 +166,20 @@ const [reviews, setReviews] = useState([]);
           </ul>
         </section>
       </div>
-      <section aria-labelledby="diff-heading" className="mt-10">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+      <section aria-labelledby="diff-heading" className="ks-card bg-white p-5 sm:p-6">
         <p className="ks-eyebrow mb-2">In context</p><h2 id="diff-heading" className="text-[22px] font-bold text-[#0A1628] mb-3">{headingFor(slug || "", ["How it differs", "Versus the alternatives", "Where it sits", "The difference"])}</h2>
         {deaiList(deai.diff).map(function(d:string,i:number){return(
-          <p key={i} className="text-[15.5px] leading-[1.7] text-[#33475E] mb-3 max-w-[72ch]">{d}</p>
+          <p key={i} className="text-[15.5px] leading-[1.7] text-[#33475E] mb-3">{d}</p>
         );})}
       </section>
-      <section aria-labelledby="activation-notes-heading" className="mt-10">
+      <section aria-labelledby="activation-notes-heading" className="ks-card bg-[#F6F9FC] p-5 sm:p-6">
         <p className="ks-eyebrow mb-2">After payment</p><h2 id="activation-notes-heading" className="text-[22px] font-bold text-[#0A1628] mb-3">{headingFor(slug || "", ["Activation notes", "Before you activate", "Getting it activated", "Activation, in order"])}</h2>
         {deaiList(deai.activation).map(function(d:string,i:number){return(
-          <p key={i} className="text-[15.5px] leading-[1.7] text-[#33475E] mb-3 max-w-[72ch]">{d}</p>
+          <p key={i} className="text-[15.5px] leading-[1.7] text-[#33475E] mb-3">{d}</p>
         );})}
       </section>
+      </div>
     </div>
   ) : null;
 
@@ -187,7 +189,7 @@ const [reviews, setReviews] = useState([]);
   const reqRows = (details?.requirements || []).filter(function(r:any){return !["Display","Monitor","Internet","Browser","MS Account"].includes(r.l)});
   const reqCol = reqRows.length > 0 ? (
     <div className="md:col-span-2 mt-8 pt-8 border-t border-[#e8e8ed]">
-      <p className="ks-eyebrow mb-2">Hardware floor</p><h2 className="text-[22px] font-bold text-[#0A1628] mb-4">{headingFor(slug || "", ["System Requirements", "Hardware floor", "What the machine needs", "Requirements"])}</h2>
+      <p className="ks-eyebrow mb-2">Hardware floor</p><h2 id="requirements-heading" className="text-[22px] font-bold text-[#0A1628] mb-4">{headingFor(slug || "", ["System Requirements", "Hardware floor", "What the machine needs", "Requirements"])}</h2>
       <div className="bg-[#F6F9FC] border border-[#D5E0EC] rounded-2xl p-5 sm:p-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
           {reqRows.map(function(r:any,i:number){return(
@@ -205,9 +207,11 @@ const [reviews, setReviews] = useState([]);
   const notesCol = notes ? (
     <div className="md:col-span-2 mt-8 pt-8 border-t border-[#e8e8ed]">
       <p className="ks-eyebrow mb-2">Fine print</p><h2 className="text-[22px] font-bold text-[#0A1628] mb-3">{headingFor(slug || "", ["Worth knowing", "Fine print, plainly", "Records and lifecycle", "Before checkout"])}</h2>
+      <div className="grid md:grid-cols-2 gap-x-10">
       {notes.map(function(n:string,i:number){return(
-        <p key={i} className="text-[15.5px] leading-[1.7] text-[#33475E] mb-3 max-w-[72ch]">{n}</p>
+        <p key={i} className="text-[15.5px] leading-[1.7] text-[#33475E] mb-3 border-l-[3px] border-[#D5E0EC] pl-4">{n}</p>
       );})}
+      </div>
     </div>
   ) : null;
 
@@ -386,6 +390,17 @@ const [reviews, setReviews] = useState([]);
           </div>
         </div>
       </div>
+      <nav aria-label="On this page" className="ks-anchor-strip ks-fade-x ks-no-scrollbar mt-8">
+        {[["Fit & limits","#fit-heading"],["Requirements","#requirements-heading"],["Guides","#related-guides-heading"],["Questions","#product-faq"],["Reviews","#product-reviews"]].map(([label,href]) => (
+          <a key={href} href={href}>{label}</a>
+        ))}
+      </nav>
+      <div className="ks-buybar hidden lg:flex items-center gap-5 px-6 py-3.5 mb-2">
+        <p className="font-bold text-[#0A1628] truncate">{displayProduct!.name}</p>
+        <span className="ks-price text-xl whitespace-nowrap">{displayProduct!.price > 0 ? new Intl.NumberFormat("en",{style:"currency",currency:"USD"}).format(displayProduct!.price) : "See checkout price"}</span>
+        <span className="text-sm text-[#41546B] whitespace-nowrap">Key by email · 14-day cover</span>
+        <button onClick={() => addToCart(displayProduct!.slug, displayProduct!.name, displayProduct!.price)} className="ks-btn-primary ml-auto min-h-[48px]">{t("product.add_to_cart")}</button>
+      </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mt-8 pt-8 border-t border-[#e8e8ed]">
             {leftCol}
           {slug ? <IncludesWont slug={slug} /> : null}
@@ -428,10 +443,45 @@ const [reviews, setReviews] = useState([]);
 
       {displayProduct && allFaqs.length > 0 && <ProductFAQ faqs={allFaqs} heading={headingFor(slug || "", ["FAQ", "Questions, answered", "Common questions", "Asked before ordering"])} />}
       {reviews.length > 0 && <ProductReviews reviews={reviews} t={t} heading={headingFor(slug || "", ["Customer Reviews", "Buyer reviews", "What buyers said", "Reviews from buyers"])} />}
+      {displayProduct && (() => {
+        const fam = /office/.test(slug || "") ? /office/ : /iot|svr|sql/.test(slug || "") ? /iot|svr|sql/ : /windows-1[01]/;
+        const rel = products.filter((p: any) => p.slug !== slug && fam.test(p.slug)).slice(0, 3);
+        if (!rel.length) return null;
+        return (
+        <section aria-labelledby="related-products-heading" className="ks-container pb-4 pt-2">
+          <p className="ks-eyebrow mb-2">Same family</p>
+          <h2 id="related-products-heading" className="text-[24px] font-bold text-[#0A1628] mb-5">Related products</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {rel.map((p: any) => (
+              <Link key={p.slug} to={"/product/" + p.slug} className="ks-card group block p-5 no-underline" data-reveal>
+                <p className="font-bold text-[16.5px] leading-snug text-[#0A1628] mb-1.5 group-hover:text-[#0B5AA3] transition-colors">{p.n}</p>
+                <p className="text-[14.5px] leading-relaxed text-[#41546B] mb-3">{p.d}</p>
+                <span className="text-sm font-semibold text-[#0B5AA3]">View product &amp; live price <span className="ks-arrow" aria-hidden="true">→</span></span>
+              </Link>
+            ))}
+          </div>
+        </section>
+        );
+      })()}
       {displayProduct && (
         <section className="ks-container py-12 w-full"><div className="ks-form-panel max-w-3xl" data-reveal>
           <p className="ks-eyebrow mb-2">Your turn</p><h2 className="text-[22px] font-bold text-[#0A1628] mb-5">{headingFor(slug || "", ["Bought this? Review it", "Leave a review", "Your turn to review", "Review your purchase"])}</h2>
           <ReviewForm productId={getWooId(slug || "") || 0} /></div>
+        </section>
+      )}
+      {displayProduct && (
+        <section aria-label="Buy this licence" className="ks-container pb-16">
+          <div className="ks-band-dark px-6 py-9 sm:px-10 sm:py-11 flex flex-col md:flex-row md:items-center gap-6" data-reveal>
+            <div className="min-w-0">
+              <p className="ks-eyebrow mb-2" style={{color:"#9CC3E5"}}>Decided?</p>
+              <h2 className="text-[24px] sm:text-[28px] font-bold leading-tight mb-2">{displayProduct.name}</h2>
+              <p className="text-[15px] leading-relaxed text-[#D7E3F0] max-w-[56ch]">Key by email after payment, invoice on request, and a key that fails through no fault of yours is replaced or refunded within 14 days.</p>
+            </div>
+            <div className="md:ml-auto flex flex-wrap items-center gap-3 flex-none">
+              <span className="ks-price text-2xl" style={{color:"#FFFFFF"}}>{displayProduct.price > 0 ? new Intl.NumberFormat("en",{style:"currency",currency:"USD"}).format(displayProduct.price) : "See checkout price"}</span>
+              <button onClick={() => addToCart(displayProduct.slug, displayProduct.name, displayProduct.price)} className="inline-flex min-h-[52px] items-center bg-white text-[#0A1628] px-7 rounded-full font-semibold text-[15.5px] hover:bg-[#EAF2FA] transition">{t("product.add_to_cart")}</button>
+            </div>
+          </div>
         </section>
       )}
 

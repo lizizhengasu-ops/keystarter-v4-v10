@@ -6,6 +6,7 @@ import type { SPAProduct } from "../api/woocommerce";
 import { useCart } from "../data/CartContext";
 import ProductImage from "../components/ProductImage";
 import CountdownTimer from "../components/CountdownTimer";
+import CtaBand from "../components/CtaBand";
 import { SPECIAL_OFFER_IDS } from "../data/constants";
 import { SITE, filterBySiteCatalog } from "../site-config";
 
@@ -185,8 +186,19 @@ export default function StorePage() {
               <section aria-labelledby="retail-heading" className="mb-16">
                 <p className="ks-eyebrow mb-2"><span className="ks-chapter-num">01</span> Windows &amp; Office</p><h2 id="retail-heading" className="ks-h2 font-bold mb-2" data-reveal>For one PC</h2>
                 <p className="text-[15px] text-[#41546B] mb-4 sm:mb-8 max-w-2xl">Windows and Office for a machine you own and keep. OEM stays with its motherboard; perpetual Office redeems to one PC.</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                   {retail.map((x, i) => card(x, i))}
+                  {retail.length % 3 === 1 && (
+                    <div className="ks-band-dark p-6 sm:p-8 flex flex-col justify-center sm:col-span-2" data-reveal>
+                      <p className="ks-eyebrow mb-3" style={{color:"#9CC3E5"}}>Not sure which fits?</p>
+                      <p className="text-xl sm:text-2xl font-bold leading-snug mb-3">Answer three questions before the cart.</p>
+                      <p className="text-[15px] leading-relaxed text-[#D7E3F0] mb-6 max-w-[52ch]">How many PCs, whether the motherboard stays, and whether the licence ever has to move — including when the honest answer is a licence we do not sell.</p>
+                      <div className="flex flex-wrap gap-3">
+                        <Link to="/tools/license-chooser" className="inline-flex min-h-[48px] items-center gap-2 bg-white text-[#0A1628] px-6 rounded-full font-semibold text-[15px] no-underline hover:bg-[#EAF2FA] transition">Which licence type fits? <span className="ks-arrow" aria-hidden="true">→</span></Link>
+                        <a href="/compare/windows-11-pro-vs-home" className="inline-flex min-h-[48px] items-center px-6 rounded-full font-semibold text-[15px] text-white border border-white/40 no-underline hover:bg-white/10 transition">Compare editions</a>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </section>
             )}
@@ -219,7 +231,8 @@ export default function StorePage() {
                     </tbody>
                   </table>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <p className="text-[14.5px] leading-relaxed text-[#41546B] mb-8 max-w-3xl">Read the matrix by processor tier, not by release year: Entry, Value and High End follow the exact CPU model, and the release follows what your application is certified on. Prices are live from the catalog — open a cell for the full listing.</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                   {devices.filter((p) => !/iot/.test(p.slug) || /svr|sql/.test(p.slug)).map((x, i) => card(x, i))}
                 </div>
               </section>
@@ -239,12 +252,22 @@ export default function StorePage() {
             </ul>
           </div>
           <div className="ks-card p-6 sm:p-8 text-[15px] leading-7 text-[#3a3a3c]">
-            <h3 className="text-xl font-bold text-[#0A1628] mb-3">Four checks before the cart</h3>
-            <p className="mb-4">Edition first. Open Settings on the target machine and read what is installed today, because a Pro key typed into a Home install, a 2021 Office key redeemed against 2019, or an LTSC sticker applied to a consumer image all fail in ways that look exactly like a bad key and are not.</p>
-            <p className="mb-4">Then the binding rule. OEM Windows stays with its motherboard through reinstalls and drive swaps, and dies with that board; IoT and server stickers belong to the device they were affixed to; perpetual Office redeems into a Microsoft account for one PC. If the machine is about to be rebuilt, sold or moved to another role, that sentence matters more than any card below.</p>
-            <p className="mb-4">Dates third. Windows 10 support ended in October 2025, Office 2019 with it, Office 2021 runs to October 2026, and the LTSC releases stretch from 2029 to 2034 depending on the baseline — each product page states its own horizon, and buying against a date you have not read is how a cheap key becomes an expensive migration.</p>
-            <p>Counting last. One key per PC unless the listing is an explicit pack, sixteen cores per server listing, CALs counted separately for everyone reaching a server, and processor tiers checked by exact CPU model for IoT. Send the device model and quantity through the B2B page when the count is not obvious; a two-minute check beats a wrong sticker.</p>
+            <h3 className="text-xl font-bold text-[#0A1628] mb-4">Four checks before the cart</h3>
+            <ol className="space-y-4">
+              {[["1 · Edition","Open Settings on the target machine and read what is installed today, because a Pro key typed into a Home install, a 2021 Office key redeemed against 2019, or an LTSC sticker applied to a consumer image all fail in ways that look exactly like a bad key and are not."],
+                ["2 · Binding rule","OEM Windows stays with its motherboard through reinstalls and drive swaps, and dies with that board; IoT and server stickers belong to the device they were affixed to; perpetual Office redeems into a Microsoft account for one PC. If the machine is about to be rebuilt, sold or moved to another role, that sentence matters more than any card."],
+                ["3 · Dates","Windows 10 support ended in October 2025, Office 2019 with it, Office 2021 runs to October 2026, and the LTSC releases stretch from 2029 to 2034 depending on the baseline — each product page states its own horizon."],
+                ["4 · Counting","One key per PC unless the listing is an explicit pack, sixteen cores per server listing, CALs counted separately, and processor tiers checked by exact CPU model for IoT. Send the device model and quantity through the B2B page when the count is not obvious."]].map(([h,d]) => (
+                <li key={h} className="border-l-[3px] border-[#0F6CBD] pl-4"><strong className="block text-[#0A1628] mb-0.5">{h}</strong>{d}</li>
+              ))}
+            </ol>
           </div>
+        </div>
+        <div className="mt-14">
+          <CtaBand bare eyebrow="Ready when the checks pass" title="Pick the card that matches the machine"
+            lede="Live prices sit on every card, the key arrives by email after payment, and a key that fails through no fault of yours is replaced or refunded within 14 days. Five or more? A written volume quote comes back within 24 hours."
+            primary={{ label: "Back to the catalog", to: "/products" }}
+            secondary={{ label: "Get a volume quote", to: "/b2b" }} />
         </div>
 
               </div>

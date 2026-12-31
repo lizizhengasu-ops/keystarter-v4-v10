@@ -714,3 +714,97 @@ select.ks-field { appearance: none; background-image: url("data:image/svg+xml,%3
    uplifted in TSX to 15px+. Stars are decorative (rating is in text). */
 .text-xs { font-size: 13px; }
 main .text-sm { line-height: 1.6; }
+
+/* ============================================================
+   R5 mid/tail layer (2026-12-31): Tony's verdict was that only
+   page tops were optimised. This layer + per-page tail work
+   fixes the hard defects first (translucent header, footer
+   overflow/height, gold category buttons handled in TSX),
+   then gives every page type a closing band, fills right-side
+   voids, and compresses mobile card density.
+   ============================================================ */
+
+/* Hard fix 1: sticky header is solid — no text bleeding through */
+.ks-header { background:#FFFFFF !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
+  border-bottom:1px solid var(--ks-border); box-shadow:0 6px 20px -14px rgba(10,22,40,.25); }
+.ks-filterbar { background:#FFFFFF; backdrop-filter:none; -webkit-backdrop-filter:none;
+  border-bottom:1px solid #E7EEF6; box-shadow:0 10px 18px -16px rgba(10,22,40,.30); }
+
+/* Closing bands */
+.ks-cta-light { background:linear-gradient(180deg,#F6F9FC,#EFF5FB); border:1px solid var(--ks-border);
+  border-radius:24px; box-shadow:var(--card-top-light), var(--ks-shadow-card); }
+.ks-cta-light h2 { color:var(--ks-ink-900); }
+
+/* Guarantee strip de-noised: one quiet row, not a second footer.
+   The promise itself is unchanged; the visual weight drops so the
+   page-relevant closing band above it carries the ending. */
+.ks-guarantee { background:#FBFCFE; border-top:1px solid #E7EEF6; }
+.ks-guarantee-icon { width:26px; height:26px; border-radius:8px; font-size:13px; margin-bottom:0;
+  box-shadow:none; background:var(--ks-success-soft); border-color:#CFE8D9; flex:none; }
+
+/* Footer slimming: less dead navy, newsletter grouped with the
+   brand row, columns aligned, no mobile overflow. */
+.ks-footer { padding-top:2.75rem; }
+.ks-footer ul li { line-height:1.45; }
+.ks-newsletter { max-width:100%; min-width:0; }
+.ks-newsletter input { min-width:0; }
+@media (max-width:767px){
+  .ks-footer { padding-top:2.25rem; }
+  .ks-newsletter button { padding:0 16px; }
+  .ks-newsletter input { padding:0 12px; font-size:14.5px; }
+}
+
+/* FAQ caret (NN/g: downward caret reads as expand-in-place) */
+.faq-question::after { content:""; width:26px; height:26px; border-radius:999px;
+  background:var(--ks-primary-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230B5AA3' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/14px no-repeat;
+  transition:transform 200ms var(--ks-ease-out), background-color 160ms; }
+.faq-item[open] .faq-question::after { content:""; transform:rotate(180deg); background-color:var(--ks-primary);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+.faq-question { min-height:56px; }
+.faq-question h3 { font-size:16.5px; }
+
+/* Desktop sticky buy bar (product): solid, sits under header,
+   never near the WhatsApp float (bottom-right). */
+.ks-buybar { position:sticky; top:64px; z-index:35; background:#FFFFFF;
+  border:1px solid var(--ks-border); border-radius:16px;
+  box-shadow:0 14px 30px -20px rgba(10,22,40,.35); }
+
+/* Anchor strip (product mid): solid chips, horizontal scroll hint */
+.ks-anchor-strip { display:flex; gap:8px; overflow-x:auto; padding:4px 2px 10px; }
+.ks-anchor-strip a { flex:none; display:inline-flex; align-items:center; min-height:42px; padding:0 16px;
+  border-radius:999px; border:1px solid var(--ks-border); background:#fff;
+  font-size:14px; font-weight:600; color:var(--ks-ink-800); text-decoration:none; }
+.ks-anchor-strip a:hover { border-color:var(--ks-primary); color:var(--ks-primary); background:var(--ks-primary-soft); }
+
+/* Mobile density: shorter cards, capped stage art, tighter gaps.
+   Desktop rhythm untouched. */
+@media (max-width:767px){
+  .ks-stage img { max-height:190px; }
+  main section { scroll-margin-top:76px; }
+  .ks-chapter { margin-bottom:1.6rem; }
+  .ks-lede { font-size:16px; }
+  .ks-fade-x { -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent); mask-image:linear-gradient(90deg,#000 88%,transparent); }
+  /* WhatsApp float: keep (Tony), but lift clear of sticky bars/footers */
+  .ks-whatsapp { bottom:calc(20px + env(safe-area-inset-bottom)); right:14px; }
+  .ks-whatsapp-lifted { bottom:calc(96px + env(safe-area-inset-bottom)); }
+}
+
+/* Article tail: related-guide cards + calmer disclosure zone */
+.article-body h2 { scroll-margin-top:96px; }
+.ks-related-card { display:block; height:100%; }
+
+/* Category guide copy: readable measure inside the split layout */
+.ks-guide-copy p { margin-bottom:1em; }
+.ks-guide-copy ul { list-style:disc; padding-left:1.4em; margin-bottom:1em; }
+.ks-guide-copy li { margin-bottom:.5em; }
+.ks-guide-copy a { color:#0B5AA3; text-decoration:underline; text-underline-offset:2px; }
+.ks-guide-copy strong { color:var(--ks-ink-900); }
+
+/* Blog featured cover: never crop poster text off the left edge */
+.ks-cover-contain { object-fit:contain !important; background:#EEF5FC; }
+
+/* Support long-form card: sub-heads + code chips structure */
+.ks-support-copy h3 { font-size:16.5px; font-weight:700; color:var(--ks-ink-900); margin:1.1em 0 .35em; }
+.ks-support-copy h3:first-of-type { margin-top:.2em; }
+.ks-support-copy code { font-family:var(--ks-font-mono); font-weight:700; font-size:.92em; color:#0B5AA3;
+  background:var(--ks-primary-soft); border:1px solid var(--ks-border); border-radius:6px; padding:.05em .35em; white-space:nowrap; }

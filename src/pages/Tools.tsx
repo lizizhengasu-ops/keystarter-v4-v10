@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import CtaBand from "../components/CtaBand";
 
 /* Tools hub + three pure-front-end tools (UHC-assets batch, 2026-12-30).
    Facts: error-code meanings match the site's existing error-code guides
@@ -23,7 +24,19 @@ export function ToolsHubPage() {
     <main className={wrap}>
       <p className="ks-eyebrow mb-3">Free tools · No email needed · Runs in your browser</p>
       <h1 className={h1}>Tools</h1>
+      <div className="lg:grid lg:grid-cols-[1fr_340px] lg:gap-14 lg:items-start">
       <p className={sub}>Small tools that answer one question each. They run in your browser, they ask for no email address, and two of the three can tell you not to buy anything — that is deliberate. Dates and rules are checked against Microsoft's own pages; the rule dates live on the <Link className="text-[#1E3A5F] underline" to="/microsoft-licensing-rules">licensing rules tracker</Link>.</p>
+      <aside className="hidden lg:block ks-card bg-[#F6F9FC] p-6 mb-8" aria-label="How to pick a tool">
+        <p className="ks-eyebrow mb-3">Which one first?</p>
+        <ul className="space-y-3 text-[15px] leading-relaxed text-[#33475E]">
+          <li><strong className="text-[#0A1628]">Code on screen?</strong> Start with the error-code lookup.</li>
+          <li><strong className="text-[#0A1628]">Buying next?</strong> The licence chooser rules types in or out.</li>
+          <li><strong className="text-[#0A1628]">Windows 10 machine?</strong> Check ESU eligibility before spending.</li>
+        </ul>
+      </aside>
+      </div>
+      <p className="ks-eyebrow mb-2"><span className="ks-chapter-num">01</span> Answer one question</p>
+      <h2 className="ks-section-title mb-6">The three tools</h2>
       <div className="grid md:grid-cols-3 gap-6">
         {tools.map((x) => (
           <Link key={x.to} to={x.to} className="ks-card group flex h-full flex-col p-6" data-reveal>
@@ -44,7 +57,9 @@ export function ToolsHubPage() {
           </Link>
         ))}
       </div>
-      <div className="grid md:grid-cols-3 gap-6 mt-6">
+      <p className="ks-eyebrow mt-14 mb-2"><span className="ks-chapter-num">02</span> The long versions</p>
+      <h2 className="ks-section-title mb-6">Guides, rules and a person</h2>
+      <div className="grid md:grid-cols-3 gap-6">
         {[
           { to: "/microsoft-licensing-rules", n: "04", cta: "See the rule dates", t: "Licensing rules tracker", d: "The rule dates behind these tools, checked against Microsoft's pages.", icon: (<><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></>) },
           { to: "/blog/windows-activation-guides", n: "05", cta: "Read the guides", t: "Activation guides hub", d: "The long versions, organised by error code and problem type.", icon: (<><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></>) },
@@ -59,11 +74,21 @@ export function ToolsHubPage() {
             </span>
             <p className="text-[17px] font-bold text-[#0A1628] mb-2">{x.t}</p>
             <p className="text-[15px] text-[#33475E] leading-relaxed mb-5">{x.d}</p>
+            <span className="ks-slice block mb-5" aria-hidden="true">
+              {x.n === "04" && (<span className="flex flex-wrap gap-1.5"><span className="ks-chip">Support dates</span><span className="ks-chip">Binding rules</span><span className="ks-chip">Checked vs Microsoft</span></span>)}
+              {x.n === "05" && (<span className="flex flex-wrap gap-1.5"><span className="ks-chip font-mono">0xC004F074</span><span className="ks-chip font-mono">0xC004C003</span><span className="ks-chip">By problem type</span></span>)}
+              {x.n === "06" && (<span className="block text-sm text-[#33475E]"><span className="flex justify-between py-0.5"><span>Order number</span><strong className="text-[#0A1628]">+</strong></span><span className="flex justify-between py-0.5"><span>Error code &amp; screenshot</span><strong className="text-[#0A1628]">24h reply</strong></span></span>)}
+            </span>
             <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5AA3]">{x.cta} <span aria-hidden="true" className="ks-arrow">→</span></span>
           </Link>
         ))}
       </div>
-      <p className="text-[15px] text-[#41546B] mt-6">Stuck on something the tools do not cover? The <Link className="text-[#1E3A5F] underline" to="/blog/windows-activation-guides">activation guides hub</Link> collects the long versions, and <Link className="text-[#1E3A5F] underline" to="/support">support</Link> answers the rest.</p>
+      <div className="mt-14">
+      <CtaBand bare eyebrow="Got your answer?" title="Now match the licence to the machine"
+        lede="If a tool pointed you at a licence type, the catalog groups listings the same way — binding rule first, live price on the card. If it told you not to buy, that answer stands too."
+        primary={{ label: "Browse products", to: "/products" }}
+        secondary={{ label: "Read the guides", to: "/blog" }} />
+      </div>
     </main>
   );
 }

@@ -130,7 +130,7 @@ function Layout({ children }: { children: any }) {
           <TerminalHeader onSearch={() => setSearchOpen(true)} onCart={() => { flushCart(); setCartOpen(true); }} cartCount={cart.items_count} />
         </Suspense>
       ) : (
-      <nav className="ks-header fixed top-0 z-50 w-full h-16 bg-white/85 border-b border-[#e8e8ed]">
+      <nav className="ks-header fixed top-0 z-50 w-full h-16 bg-white border-b border-[#D5E0EC]">
         <div className="ks-container h-full flex items-center justify-between gap-1 sm:gap-4">
                     <button onClick={()=>setNavOpen(true)} className="md:hidden min-w-10 min-h-11 sm:min-w-11 flex items-center justify-center text-[#33475E] hover:text-[#0B5AA3] transition-colors" aria-label="Menu">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -209,23 +209,38 @@ function Layout({ children }: { children: any }) {
           <TerminalFooter />
         </Suspense>
       ) : (<>
-      <section aria-label="Delivery and guarantee" className="ks-guarantee border-t border-[#EDE6DA]">
-        <div className="ks-container py-10 grid grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
+      <section aria-label="Delivery and guarantee" className="ks-guarantee">
+        <div className="ks-container py-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-4">
           {[["14-day replacement or refund","A key that fails through no fault of yours is swapped or refunded."],["Key by email","Sent to your order email after payment — keep that email."],["Invoice on request","Business orders get an invoice and a delivery record."],["Support in your timezone","Replies within 24 hours from Shenzhen (GMT+8)."]].map(([h,d]) => (
-            <div key={h} data-reveal><span aria-hidden="true" className="ks-guarantee-icon">✓</span><p className="font-bold text-[15px] text-[#0A1628] mb-1">{h}</p><p className="text-[#41546B] leading-relaxed">{d}</p></div>
+            <div key={h} className="flex items-start gap-2.5"><span aria-hidden="true" className="ks-guarantee-icon inline-flex items-center justify-center">✓</span><p className="text-[13.5px] leading-snug text-[#41546B]"><strong className="block text-[14.5px] text-[#0A1628]">{h}</strong>{d}</p></div>
           ))}
         </div>
       </section>
-      <footer className="ks-dark-glow ks-footer text-white pt-14 pb-8" style={{borderRadius:0}}>
+      <footer className="ks-dark-glow ks-footer text-white pt-11 pb-7" style={{borderRadius:0}}>
       <div className="ks-container">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 pb-10">
+        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 pb-7">
           <div>
             <p className="text-2xl font-extrabold tracking-tight">{t("brand.name")} <span className="text-sm font-bold text-[#9CC3E5] align-middle ml-1">{t("brand.partner")}</span></p>
             <p className="text-[15px] leading-relaxed text-[#B9CBE0] mt-2 max-w-[52ch]">Windows and Office keys, with the licence limits stated up front — binding rule first, price second, key by email after payment.</p>
           </div>
-          <p className="text-sm text-[#B9CBE0]">Support within 24 hours · Shenzhen (GMT+8)</p>
+          <div className="w-full max-w-[460px] lg:pt-1">
+            <p className="text-sm text-[#B9CBE0] mb-4">Support within 24 hours · Shenzhen (GMT+8)</p>
+          <div>
+            <label htmlFor="newsletter-email" className="block text-sm font-semibold text-white mb-2">Licence dates and guide updates, occasionally</label>
+            <div className="flex items-center gap-3 min-w-0">
+            <div className="ks-newsletter">
+            <input id="newsletter-email" name="email" type="email" autoComplete="email" placeholder={t("footer.email_placeholder")} />
+            <button onClick={function(){ const el=document.getElementById("newsletter-email") as HTMLInputElement | null; if(el&&el.value){ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())){ setNewsMsg("Please enter a valid email address."); el.focus(); return; } pushEvent("lead",{form_name:"footer_newsletter",email_present:true}); fetch(api("/api/consumer/newsletter"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:el.value.trim()})}).then(function(r){return r.json()}).then(function(d){ el.value=""; setNewsMsg(d.message||"Subscribed!"); }).catch(function(){ setNewsMsg("Error. Please try again."); }); } }}>{t("footer.subscribe")}</button>
+            </div>
+            <a href="https://www.facebook.com/profile.php?id=61595087136328" target="_blank" rel="noopener noreferrer" className="text-white/90 hover:text-white transition-colors flex-none" aria-label="Facebook">
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            </div>
+            {newsMsg && <p className="text-sm text-[#B9CBE0] mt-2" role="status">{newsMsg}</p>}
+          </div>
+          </div>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-7 pb-7 border-b border-white/10">
           <div>
             <h3 className="text-sm font-semibold text-white mb-3">Products</h3>
             <ul className="space-y-2">
@@ -269,22 +284,7 @@ function Layout({ children }: { children: any }) {
             </ul>
           </div>
         </div>
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between pt-8">
-          <div>
-            <label htmlFor="newsletter-email" className="block text-sm font-semibold text-white mb-2">Licence dates and guide updates, occasionally</label>
-            <div className="flex items-center gap-3">
-            <div className="ks-newsletter">
-            <input id="newsletter-email" name="email" type="email" autoComplete="email" placeholder={t("footer.email_placeholder")} />
-            <button onClick={function(){ const el=document.getElementById("newsletter-email") as HTMLInputElement | null; if(el&&el.value){ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())){ setNewsMsg("Please enter a valid email address."); el.focus(); return; } pushEvent("lead",{form_name:"footer_newsletter",email_present:true}); fetch(api("/api/consumer/newsletter"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:el.value.trim()})}).then(function(r){return r.json()}).then(function(d){ el.value=""; setNewsMsg(d.message||"Subscribed!"); }).catch(function(){ setNewsMsg("Error. Please try again."); }); } }}>{t("footer.subscribe")}</button>
-            </div>
-            <a href="https://www.facebook.com/profile.php?id=61595087136328" target="_blank" rel="noopener noreferrer" className="text-white/90 hover:text-white transition-colors flex-none" aria-label="Facebook">
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            </a>
-            </div>
-            {newsMsg && <p className="text-sm text-[#B9CBE0] mt-2" role="status">{newsMsg}</p>}
-          </div>
-        </div>
-        <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between border-t border-white/10 mt-8 pt-6"><p className="text-sm text-white/80">{t("footer.rights_ext")}</p><p className="text-sm text-[#B9CBE0]">OEM Windows · Perpetual Office · IoT &amp; Server</p></div>
+        <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between mt-6 pt-5"><p className="text-sm text-white/80">{t("footer.rights_ext")}</p><p className="text-sm text-[#B9CBE0]">OEM Windows · Perpetual Office · IoT &amp; Server</p></div>
       </div>
     </footer>
       </>)}

@@ -157,8 +157,9 @@ export default function B2bPage() {
 
       {/* Who is this for */}
       <section className="ks-container pt-14 md:pt-16">
+        <p className="ks-eyebrow mb-2"><span className="ks-chapter-num">01</span> Who it serves</p>
         <div className="ks-card bg-[#F6F9FC] p-6 sm:p-8" data-reveal>
-          <h2 className="text-[22px] font-bold text-[#0A1628] mb-5">Who KeyStarter B2B is for</h2>
+          <h2 className="ks-section-title mb-6">Who KeyStarter B2B is for</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-[15px] text-[#33475E] leading-relaxed">
             <div>
               <p className="font-bold text-[16px] text-[#0A1628] mb-1.5">IT teams &amp; MSPs</p>
@@ -178,6 +179,7 @@ export default function B2bPage() {
 
       {/* License-type comparison (question H2) */}
       <section className="ks-container pt-14 md:pt-16">
+        <p className="ks-eyebrow mb-2"><span className="ks-chapter-num">02</span> Licence types</p>
         <h2 className="ks-section-title mb-3">Which License Types Fit Business Deployment?</h2>
         <p className="ks-lede mb-8">The three licence families behave differently once machines change hands. Only the OEM column is sold in this catalog; Retail and Volume are shown so the comparison is honest — if your fleet needs those rights, we will say so in the quote.</p>
         <div className="ks-table-wrap" data-reveal>
@@ -218,7 +220,8 @@ export default function B2bPage() {
       </section>
 
       {/* Volume pricing (question H2) */}
-      <section className="ks-container pt-14 md:pt-16">
+      <section className="ks-band-surface mt-14 md:mt-16"><div className="ks-container py-14 md:py-16">
+        <p className="ks-eyebrow mb-2"><span className="ks-chapter-num">03</span> Volume pricing</p>
         <h2 className="ks-section-title mb-3">How Does Volume Pricing Work?</h2>
         <p className="ks-lede mb-8">Pricing is quoted per order because SKU costs move and product mix matters as much as quantity. Send seat count and editions, and the written quote — itemised by licence type — comes back within 24 hours.</p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -230,10 +233,11 @@ export default function B2bPage() {
             </div>
           ))}
         </div>
-      </section>
+      </div></section>
 
       {/* Invoicing / PO / delivery (question H2) */}
       <section className="ks-container pt-14 md:pt-16">
+        <p className="ks-eyebrow mb-2"><span className="ks-chapter-num">04</span> Paperwork &amp; delivery</p>
         <h2 className="ks-section-title mb-8">How Do Invoicing, Purchase Orders &amp; Delivery Work?</h2>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           {[
@@ -254,18 +258,19 @@ export default function B2bPage() {
         <h2 className="ks-section-title mb-8">{t("b2b.solutions")}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
           {solutions.map((s,i) => (
-            <div key={i} className="ks-card bg-white p-6" data-reveal>
-              <h3 className="font-bold text-[16px] text-[#0A1628] mb-2">{s.n}</h3>
+            <div key={i} className="ks-card bg-white p-6 border-l-[3px] border-l-[#0F6CBD]" data-reveal>
+              <h3 className="font-bold text-[17px] text-[#0A1628] mb-2">{s.n}</h3>
               <p className="text-[15px] leading-relaxed text-[#41546B]">{s.d}</p>
             </div>
           ))}
         </div>
-        <div className="mb-16">
+        <div className="mb-12 ks-card bg-[#F6F9FC] p-6 sm:p-8">
+          <p className="ks-eyebrow mb-2"><span className="ks-chapter-num">05</span> Evidence</p>
           <h2 className="ks-section-title mb-3">Windows, Office, Server &amp; IoT Licensing — and the Ecosystems We Support</h2>
           <p className="ks-lede mb-8">We sell Microsoft Windows, Office, Server and IoT keys. The brands below are environments and platforms our integration work touches; listing them does not make us their reseller. </p>
           <SoftwarePortfolio iconOnly />
         </div>
-        <div className="mb-16">
+        <div className="mb-12">
           <h2 className="ks-section-title mb-3">Industries We Serve</h2>
           <p className="ks-lede mb-8">Where the devices we licence actually run: factories, clinics, vehicles, warehouses and terminals.</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
@@ -334,22 +339,31 @@ export default function B2bPage() {
           )}
         </div>
       </div>
-      <section className="ks-container pb-16">
-        <p className="ks-eyebrow mb-2">Before you ask</p><h2 className="text-[22px] font-bold text-[#0A1628] mb-5">B2B &amp; Volume Pricing FAQ</h2>
-        <div className="space-y-2">
+      <section className="ks-container pb-14">
+        <p className="ks-eyebrow mb-2">Before you ask</p><h2 className="ks-section-title mb-6">B2B &amp; Volume Pricing FAQ</h2>
+        <div className="faq-accordion max-w-3xl">
           {B2B_FAQS.map((f, i) => (
-            <details key={i} className="bg-white rounded-xl border border-[#e8e8ed] p-4">
-              <summary className="text-sm font-semibold cursor-pointer">{f.q}</summary>
-              <p className="text-sm text-[#515154] mt-2 leading-relaxed">{f.a}</p>
+            <details key={i} className="faq-item" open={i === 0}>
+              <summary className="faq-question"><h3 className="m-0">{f.q}</h3></summary>
+              <div className="faq-answer">{f.a}</div>
               {i === 2 && (
-                <p className="text-xs mt-2 leading-relaxed">
+                <p className="text-sm px-5 pb-5 -mt-2 leading-relaxed">
                   <a href="/blog/windows-iot-licensing-models-oem-vs-volume" className="text-[#1E3A5F] hover:underline">IoT licensing models (OEM vs volume)</a> · <a href="/blog/bulk-windows-licenses-business" className="text-[#1E3A5F] hover:underline">bulk Windows licenses for business</a> · <a href="/compare/oem-vs-retail" className="text-[#1E3A5F] hover:underline">OEM vs retail comparison</a>
                 </p>
               )}
             </details>
           ))}
         </div>
-        <p className="text-sm text-[#515154] mt-6">
+        <div className="ks-band-dark mt-14 px-6 py-10 sm:px-10" data-reveal>
+          <p className="ks-eyebrow mb-3" style={{color:"#9CC3E5"}}>Ready when you are</p>
+          <h2 className="text-[26px] sm:text-[32px] font-bold leading-[1.15] mb-3 max-w-2xl">Send the seat count. The quote does the rest.</h2>
+          <p className="text-[15.5px] leading-relaxed text-[#D7E3F0] mb-7 max-w-[62ch]">Written quote within 24 hours, itemised by licence type, with invoice and delivery record on every order. An inquiry does not place an order.</p>
+          <div className="flex flex-wrap gap-3">
+            <a href="#quote-form" className="inline-flex min-h-[52px] items-center gap-2 bg-white text-[#0A1628] px-7 rounded-full font-semibold text-[15.5px] no-underline hover:bg-[#EAF2FA] transition">Request a volume quote <span className="ks-arrow" aria-hidden="true">→</span></a>
+            <a href="/products" className="inline-flex min-h-[52px] items-center px-7 rounded-full font-semibold text-[15.5px] text-white border border-white/40 no-underline hover:bg-white/10 transition">Browse products</a>
+          </div>
+        </div>
+        <p className="text-sm text-[#515154] mt-8">
           {/* 2026-10-26 (E20): /compare/<slug> variants of these two pages never
               existed (worker COMPARE_PAGES has no such entries, edge 404s); the
               live pages are the /blog/ counterparts. Links fixed to /blog/. */}

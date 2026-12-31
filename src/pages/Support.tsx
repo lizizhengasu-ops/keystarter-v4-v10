@@ -1,4 +1,5 @@
 import { useState } from "react";
+import CtaBand from "../components/CtaBand";
 import { useTranslation } from "react-i18next";
 import { SITE, api } from "../site-config";
 
@@ -125,11 +126,16 @@ export default function SupportPage() {
           ))}
         </div>
         <div className="grid lg:grid-cols-2 gap-6 items-start">
-        <div className="ks-card bg-white p-6 sm:p-7 text-[15px] leading-7 text-[#2B3A4F]">
-          <h2 className="text-[22px] font-bold text-[#0A1628] mb-3">Reading the error code</h2>
-          <p className="mb-3">Codes beginning 0xC004 usually point at the licence or the activation channel: wrong edition, a key already bound to another board, or a machine that cannot reach Microsoft's activation servers. Type the key again by hand first — pasted text carries stray spaces — then confirm the installed edition matches the key, then run the Activation Troubleshooter and note what it reports.</p>
-          <p>Office failures split differently. A perpetual key that will not redeem is often an account-region clash or a trial installation still claiming the file associations; a key that redeemed but will not activate usually means the wrong Office version is installed. Send the order number, the exact code and a screenshot of the error. That trio separates a five-minute fix from a replacement, and guessing without it wastes your afternoon and ours.</p>
-          <p className="mt-3">Have the code in front of you? Look it up first: the <a href="/tools/error-code-lookup" className="text-[#1E3A5F] underline">activation error code lookup</a> explains what each common code means and the next step, before you buy anything.</p>
+        <div className="ks-card ks-support-copy bg-white p-6 sm:p-7 text-[15px] leading-7 text-[#2B3A4F]">
+          <p className="ks-eyebrow mb-2">Self-help first</p>
+          <h2 className="text-[24px] font-bold text-[#0A1628] mb-2">Reading the error code</h2>
+          <h3>Windows codes: <code>0xC004…</code></h3>
+          <p>Codes beginning <code>0xC004</code> usually point at the licence or the activation channel: wrong edition, a key already bound to another board, or a machine that cannot reach Microsoft's activation servers. Type the key again by hand first — pasted text carries stray spaces — then confirm the installed edition matches the key, then run the Activation Troubleshooter and note what it reports.</p>
+          <h3>Office failures split differently</h3>
+          <p>A perpetual key that will not redeem is often an account-region clash or a trial installation still claiming the file associations; a key that redeemed but will not activate usually means the wrong Office version is installed.</p>
+          <h3>What to send us</h3>
+          <p>Send the order number, the exact code and a screenshot of the error. That trio separates a five-minute fix from a replacement, and guessing without it wastes your afternoon and ours.</p>
+          <p className="mt-4">Have the code in front of you? Look it up first: the <a href="/tools/error-code-lookup" className="text-[#0B5AA3] font-semibold underline underline-offset-2">activation error code lookup</a> explains what each common code means and the next step, before you buy anything.</p>
         </div>
         <div className="ks-card bg-white p-6 sm:p-7 text-left">
           <h2 className="text-[22px] font-bold text-[#0A1628] mb-2">{t("support.more")}</h2>
@@ -158,7 +164,7 @@ export default function SupportPage() {
       </div>
       <div>
         <label className="ks-label" htmlFor="sup-phone">Phone <span className="font-medium text-[#46586E]">(optional)</span></label>
-        <input id="sup-phone" type="tel" name="phone" autoComplete="tel" placeholder="+1 555 010 2030" value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})} className="ks-field" />
+        <input id="sup-phone" type="tel" name="phone" autoComplete="tel" placeholder="Country code + number" value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})} className="ks-field" />
       </div>
       <div>
         <label className="ks-label" htmlFor="sup-subject">Subject</label>
@@ -180,6 +186,26 @@ export default function SupportPage() {
           )}
         </div>
         </div>
-      </div></div></div>
+        <section aria-labelledby="support-selfhelp-heading" className="mt-14">
+          <p className="ks-eyebrow mb-2">While you wait</p>
+          <h2 id="support-selfhelp-heading" className="ks-section-title mb-6">Self-help that solves most cases</h2>
+          <div className="grid md:grid-cols-3 gap-4">
+            {[["Error code lookup","Type the code Windows showed you and get the meaning plus the next step.","/tools/error-code-lookup"],
+              ["Activation guides hub","The long versions, organised by error code and problem type.","/blog/windows-activation-guides"],
+              ["FAQ","Delivery, binding rules, refunds and payment — answered plainly.","/faq"]].map(([h,d,to]) => (
+              <a key={to} href={to} className="ks-card group block p-5 no-underline" data-reveal>
+                <p className="font-bold text-[16.5px] text-[#0A1628] mb-1.5 group-hover:text-[#0B5AA3] transition-colors">{h}</p>
+                <p className="text-[14.5px] leading-relaxed text-[#41546B] mb-3">{d}</p>
+                <span className="text-sm font-semibold text-[#0B5AA3]">Open <span className="ks-arrow" aria-hidden="true">→</span></span>
+              </a>
+            ))}
+          </div>
+        </section>
+      </div></div>
+      <CtaBand dark={false} eyebrow="Still unresolved?" title="A person reads every message"
+        lede="Replies land within 24 hours from Shenzhen (GMT+8), and a key that fails through no fault of yours is replaced or refunded within 14 days. Order problems go first."
+        primary={{ label: "Back to the form", to: "/support" }}
+        secondary={{ label: "Browse products", to: "/products" }} />
+    </div>
   );
 }

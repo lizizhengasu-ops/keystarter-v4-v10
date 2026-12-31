@@ -9,8 +9,8 @@ export function ProductReviews({ reviews, t, heading }: { reviews: Review[]; t: 
   const pgArr = Array.from({ length: Math.max(1, totalPages) }, (_, i) => i + 1);
   if (reviews.length === 0) return null;
   return (
-    <div className="ks-container pb-10 mt-12 pt-8 border-t border-[#D5E0EC]">
-      <p className="ks-eyebrow mb-2">Buyer evidence</p><h2 className="text-[22px] font-bold text-[#0A1628] mb-5">{heading || t("reviews") || "Customer Reviews"}</h2>
+    <div id="product-reviews" className="ks-container pb-10 mt-12 pt-8 border-t border-[#D5E0EC]">
+      <p className="ks-eyebrow mb-2">Buyer evidence</p><h2 className="text-[26px] font-bold text-[#0A1628] mb-5">{heading || t("reviews") || "Customer Reviews"}</h2>
       <div className="space-y-3">
         {visible.map((r, i) => (
           <div key={i} className="ks-card ks-quote bg-white p-5" data-reveal>
