@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="HF92IO2onR07LKK9wBwYz7wOz8a95QYnsLlSYzF0xcs" />
   <!-- gtag.js unified: both IDs load once via src/tracking.ts (deferred to load+idle) -->
+  <script>/* early price fetch parallel with bundle (2026-12-31) */(function(){var m=location.pathname.match(/^\/product\/([a-z0-9-]+)/);if(m){window.__ksPriceSlug=m[1];window.__ksPricePromise=fetch("/wp-json/wc/store/v1/products?slug="+m[1]+"&per_page=1").then(function(r){return r.ok?r.json():null}).catch(function(){return null});}else if(location.pathname==="/"||location.pathname==="/products"){window.__ksListPromise=fetch("/wp-json/wc/store/v1/products?per_page=100").then(function(r){return r.ok?r.json():null}).catch(function(){return null});}})();</script>
   <script defer src="/s33k.js?v=2" data-domain="keys-starter.com"></script>
   <script>
     if (location.pathname === "/" && window.matchMedia("(min-width: 768px)").matches) {
