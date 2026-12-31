@@ -262,7 +262,7 @@ export default function BlogPage() {
 
   return (
     <div className="bg-white text-[#1d1d1f] antialiased">
-      <div className="ks-container py-8 sm:py-12">
+      <div className="ks-glow border-b border-[#D5E0EC]"><div className="ks-container pt-8 pb-2 sm:pt-12">
         <p className="ks-eyebrow ks-eyebrow-ink mb-3">Guides &amp; News</p>
         <h1 className="ks-h1 font-bold mb-3">{t("blog.title")}</h1>
         <p className="text-[17px] sm:text-lg leading-relaxed text-[#41546B] max-w-2xl mb-2">{t("blog.desc")}</p>
@@ -283,7 +283,7 @@ export default function BlogPage() {
         </div>
 
         <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 mb-3 overflow-x-auto ks-fade-x ks-no-scrollbar pb-1" role="group" aria-label={hasRealCategories ? "Filter by category" : "Filter by topic"}>
-          <span className="text-xs font-semibold text-[#6e6e73] mr-1">{hasRealCategories ? "Category:" : "Topic:"}</span>
+          <span className="text-sm font-semibold text-[#41546B] mr-1">{hasRealCategories ? "Category:" : "Topic:"}</span>
           {["All", ...categoryOptions.map(([name]) => name)].map((name) => {
             const count = name === "All" ? posts.filter((p) => !!p.slug).length : (categoryOptions.find(([n]) => n === name)?.[1] || 0);
             const active = category === name;
@@ -293,24 +293,26 @@ export default function BlogPage() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => { setCategory(name); setPage(1); }}
-                className={"flex-none whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition min-h-[36px] " + (active ? "bg-[#1E3A5F] text-white border-[#1E3A5F]" : "bg-white text-[#515154] border-[#e8e8ed] hover:border-[#1E3A5F]/50")}
+                className={"flex-none whitespace-nowrap px-4 py-2 rounded-full text-[13.5px] font-semibold border transition min-h-[40px] " + (active ? "bg-[#1E3A5F] text-white border-[#1E3A5F]" : "bg-white text-[#515154] border-[#e8e8ed] hover:border-[#1E3A5F]/50")}
               >
                 {name} <span className="font-medium opacity-70">({count})</span>
               </button>
             );
           })}
         </div>
-        <p className="text-[13px] text-[#46586E] mb-6" aria-live="polite">
+        <p className="text-sm text-[#41546B] pb-6" aria-live="polite">
           {filtered.length} {filtered.length === 1 ? "article" : "articles"}
           {category !== "All" ? " in " + category : ""}
           {query.trim() ? ' matching "' + query.trim() + '"' : ""}
           {pageCount > 1 ? " — page " + safePage + " of " + pageCount : ""}
         </p>
+      </div></div>
+      <div className="ks-container py-8 sm:py-10">
 
         {filtered.length === 0 ? (
-          <div className="text-center py-16">
-            <p className="text-2xl font-bold text-[#0A1628] mb-2">No guides match</p>
-            <p className="text-[15px] text-[#41546B] mb-6">{t("blog.empty")}</p>
+          <div className="ks-empty">
+            <h2>No guides match</h2>
+            <p>{t("blog.empty")}</p>
             <button type="button" onClick={() => { setQuery(""); setCategory("All"); setPage(1); }} className="ks-btn-secondary min-h-[48px] text-sm">Clear search and filters</button>
           </div>
         ) : (
@@ -342,7 +344,7 @@ export default function BlogPage() {
                       </div>
                     )}
                   </div>
-                  <div className="p-5">
+                  <div className="p-5 flex flex-col flex-1">
                     <div className="flex items-center gap-2.5 mb-3">
                       {cover && (
                       <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#E3EEF9] text-[#0B5AA3]">
@@ -356,9 +358,10 @@ export default function BlogPage() {
                     <h2 className="text-[19px] font-bold leading-[1.35] mb-2 text-[#0A1628] group-hover:text-[#0B5AA3] transition-colors line-clamp-2">
                       {title}
                     </h2>
-                    <p className="text-[15px] leading-[1.6] text-[#41546B] mb-1 line-clamp-3">
+                    <p className="text-[15px] leading-[1.6] text-[#41546B] mb-4 line-clamp-3">
                       {stripTags(p.excerpt.rendered)}
                     </p>
+                    <span className="mt-auto text-sm font-semibold text-[#0B5AA3]">Read the guide <span className="ks-arrow" aria-hidden="true">→</span></span>
                   </div>
                 </Link>
               );

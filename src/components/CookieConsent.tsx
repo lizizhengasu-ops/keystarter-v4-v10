@@ -42,9 +42,9 @@ export default function CookieConsent() {
   if (!visible) return null;
 
   return (
-    <Portal><div id={BANNER_ID} className="fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-[#e8e8ed] shadow-[0_-4px_12px_rgba(0,0,0,0.06)] p-4">
+    <Portal><div id={BANNER_ID} className="ks-rise fixed bottom-3 left-3 right-3 sm:left-auto sm:right-5 sm:max-w-[520px] z-30 bg-white border border-[#D5E0EC] rounded-3xl shadow-[0_24px_48px_-20px_rgba(10,22,40,.35)] p-5">
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p className="text-xs text-[#515154] leading-relaxed text-center sm:text-left pr-16 sm:pr-0">
+        <p className="text-sm text-[#33475E] leading-relaxed">
           {t("cookie_banner.text", "This site uses cookies to improve your experience and for analytics.")}{" "}
           <a href="/privacy" className="text-[#1E3A5F] underline underline-offset-2 hover:text-[#152A47]">{t("cookie_banner.privacy", "Privacy Policy")}</a>
           {t("cookie_banner.and", " and ")}
@@ -52,11 +52,11 @@ export default function CookieConsent() {
         </p>
         <div className="flex gap-3 flex-shrink-0">
           <button onClick={reject}
-            className="min-h-[44px] px-4 py-2 text-xs font-semibold border border-[#e8e8ed] rounded-xl text-[#515154] hover:bg-[#f5f5f7] transition bg-transparent cursor-pointer">
+            className="min-h-[44px] px-5 py-2 text-sm font-semibold border border-[#B9C6D6] rounded-full text-[#33475E] hover:border-[#0F6CBD] hover:text-[#0B5AA3] transition bg-white cursor-pointer">
             {t("cookie_banner.reject", "Reject All")}
           </button>
           <button onClick={accept}
-            className="min-h-[44px] px-4 py-2 text-xs font-semibold bg-[#1E3A5F] text-white rounded-xl hover:bg-[#152A47] transition cursor-pointer">
+            className="min-h-[44px] px-5 py-2 text-sm font-semibold bg-[#0F6CBD] text-white rounded-full hover:bg-[#0B5AA3] transition cursor-pointer border-none">
             {t("cookie_banner.accept", "Accept All")}
           </button>
         </div>

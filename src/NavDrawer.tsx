@@ -33,10 +33,10 @@ export default function NavDrawer({ open, onClose, isHomepage }: NavDrawerProps)
     <Portal>
     <div className="fixed inset-0 z-[99999]">
       <div className="fixed inset-0 bg-black/30 transition-opacity" onClick={onClose} />
-      <div className="fixed left-0 top-0 h-full w-72 bg-white shadow-xl">
+      <div className="ks-rise fixed left-0 top-0 h-full w-[min(84vw,320px)] bg-white shadow-2xl">
         <div className="flex items-center justify-between px-5 py-4 border-b border-[#e8e8ed]">
-          <span className="text-sm font-semibold text-[#1d1d1f]">{t("nav.menu", "Menu")}</span>
-          <button onClick={onClose} className="text-[#6e6e73] hover:text-[#1d1d1f] transition-colors text-lg leading-none" aria-label={t("nav.close_menu", "Close menu")}>X</button>
+          <span className="text-base font-bold text-[#0A1628]">{t("nav.menu", "Menu")}</span>
+          <button onClick={onClose} className="w-11 h-11 inline-flex items-center justify-center rounded-full text-[#33475E] hover:bg-[#F6F9FC] hover:text-[#0A1628] transition-colors text-lg leading-none" aria-label={t("nav.close_menu", "Close menu")}>X</button>
         </div>
         <nav className="px-3 py-3 space-y-0.5">
           {links.map((link) => (

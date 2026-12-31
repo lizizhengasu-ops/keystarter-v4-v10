@@ -39,12 +39,12 @@ export default function LicensingPage() {
             </nav>
           </div>
         </aside>
-        <div className="bg-white rounded-2xl border border-[#e8e8ed] p-8 sm:p-12 shadow-sm">
-          <div className="text-sm text-[#1d1d1f]/80 leading-relaxed">
+        <div className="ks-card bg-white p-6 sm:p-10">
+          <div className="text-[15.5px] text-[#33475E] leading-[1.75]">
             <section id="s1" className="scroll-mt-24 border-b border-[#f5f5f7] last:border-0 pb-6 mb-6">
               <div className="flex items-start gap-3 mb-3">
                 <span className="mt-0.5 w-7 h-7 rounded-lg bg-[#1E3A5F]/10 text-[#1E3A5F] text-xs font-bold flex items-center justify-center flex-shrink-0">1</span>
-                <h2 className="text-lg font-bold text-[#1d1d1f] pt-0.5">What this catalog sells</h2>
+                <h2 className="text-xl font-bold text-[#0A1628] pt-0.5">What this catalog sells</h2>
               </div>
               <p className="mb-3 last:mb-0 pl-10">Start with the honest part. This catalog sells OEM Windows keys (including listings marked Microsoft Direct OEM), perpetual Office 2019/2021 keys for one PC each, and IoT Enterprise and Server/SQL licences for fixed-purpose devices. It does not list transferable Retail Windows keys. No Microsoft 365 subscriptions either. And no Volume Licensing agreements. Retail and Volume are explained below because buyers compare against them when choosing, not because either of them is in the cart here.</p>
               <p className="mb-3 last:mb-0 pl-10">Every product is also subject to the Microsoft licence terms for that edition. Where this page and Microsoft's terms differ, Microsoft's terms govern. They govern your use of the software, full stop.</p>
@@ -53,7 +53,7 @@ export default function LicensingPage() {
             <section id="s2" className="scroll-mt-24 border-b border-[#f5f5f7] last:border-0 pb-6 mb-6">
               <div className="flex items-start gap-3 mb-3">
                 <span className="mt-0.5 w-7 h-7 rounded-lg bg-[#1E3A5F]/10 text-[#1E3A5F] text-xs font-bold flex items-center justify-center flex-shrink-0">2</span>
-                <h2 className="text-lg font-bold text-[#1d1d1f] pt-0.5">OEM Licenses</h2>
+                <h2 className="text-xl font-bold text-[#0A1628] pt-0.5">OEM Licenses</h2>
               </div>
               <p className="mb-3 last:mb-0 pl-10">OEM is the licence our Windows Home and Pro keys carry. It activates one PC and binds to that machine's motherboard. Reinstall Windows on the same board as often as you like. Replace the board, though, and the licence does not follow you. That single limit is why OEM costs less than Retail, and it is the right trade for a PC you will keep as-is for years — and the wrong one for a build you upgrade often.</p>
               <p className="mb-3 last:mb-0 pl-10">Listings marked Microsoft Direct OEM are still OEM licences; the difference is delivery, because the key arrives with a screenshot of the Microsoft order attached. It does not make the key transferable, and it does not add Microsoft phone support.</p>
@@ -61,21 +61,21 @@ export default function LicensingPage() {
             <section id="s3" className="scroll-mt-24 border-b border-[#f5f5f7] last:border-0 pb-6 mb-6">
               <div className="flex items-start gap-3 mb-3">
                 <span className="mt-0.5 w-7 h-7 rounded-lg bg-[#1E3A5F]/10 text-[#1E3A5F] text-xs font-bold flex items-center justify-center flex-shrink-0">3</span>
-                <h2 className="text-lg font-bold text-[#1d1d1f] pt-0.5">Retail Licenses</h2>
+                <h2 className="text-xl font-bold text-[#0A1628] pt-0.5">Retail Licenses</h2>
               </div>
               <p className="mb-3 last:mb-0 pl-10">Retail (Full Packaged Product) is the transferable licence: one PC at a time, but you may move it to a replacement machine under Microsoft's terms, and it is the version sold through the Microsoft Store. We do not list Retail Windows keys in this catalog, at any price. If moving Windows between machines is part of your plan, buy Retail from a seller who lists it as Retail — an OEM key at a lower price is not a substitute, whatever the listing implies.</p>
             </section>
             <section id="s4" className="scroll-mt-24 border-b border-[#f5f5f7] last:border-0 pb-6 mb-6">
               <div className="flex items-start gap-3 mb-3">
                 <span className="mt-0.5 w-7 h-7 rounded-lg bg-[#1E3A5F]/10 text-[#1E3A5F] text-xs font-bold flex items-center justify-center flex-shrink-0">4</span>
-                <h2 className="text-lg font-bold text-[#1d1d1f] pt-0.5">Volume Licensing</h2>
+                <h2 className="text-xl font-bold text-[#0A1628] pt-0.5">Volume Licensing</h2>
               </div>
               <p className="mb-3 last:mb-0 pl-10">Volume Licensing is an agreement between an organisation and Microsoft: central administration, deployment rights and programme terms, usually with minimum quantities attached. A bulk order here is not that. When a business buys 50 keys from KeyStarter, it receives 50 individual licences of the type quoted (OEM, perpetual Office, IoT), an invoice and a delivery record. If your organisation needs agreement rights — reimaging rights, downgrade rights across a fleet, central activation — that is a Volume conversation with Microsoft or its resellers, and our quote will say so instead of dressing OEM keys up as one.</p>
             </section>
             <section id="s5" className="scroll-mt-24 border-b border-[#f5f5f7] last:border-0 pb-6 mb-6">
               <div className="flex items-start gap-3 mb-3">
                 <span className="mt-0.5 w-7 h-7 rounded-lg bg-[#1E3A5F]/10 text-[#1E3A5F] text-xs font-bold flex items-center justify-center flex-shrink-0">5</span>
-                <h2 className="text-lg font-bold text-[#1d1d1f] pt-0.5">IoT Enterprise Licenses</h2>
+                <h2 className="text-xl font-bold text-[#0A1628] pt-0.5">IoT Enterprise Licenses</h2>
               </div>
               <p className="mb-3 last:mb-0 pl-10">IoT Enterprise LTSC is for devices with one job: kiosks, POS terminals, signage, medical and industrial hardware. The LTSC baseline freezes features and takes security servicing, which is the point — the device should not change underneath the application. Licences are device-bound. They are tiered by hardware class: Entry, Value, High End. Our listings ship as physical stickers. It is not a cheaper desktop Windows. Use it as one and you invite licence trouble and driver trouble alike.</p>
               <p className="mb-3 last:mb-0 pl-10">Office 2019/2021 Professional Plus keys here are perpetual: paid once, one Windows PC per key, no subscription, no Microsoft 365 cloud services, and a 2019 key does not activate Office 2021, nor the reverse. Server IoT and SQL Server Runtime listings follow the same device logic; client access licences (CALs), where your deployment needs them, are separate unless the product page states otherwise.</p>
@@ -83,28 +83,28 @@ export default function LicensingPage() {
             <section id="s6" className="scroll-mt-24 border-b border-[#f5f5f7] last:border-0 pb-6 mb-6">
               <div className="flex items-start gap-3 mb-3">
                 <span className="mt-0.5 w-7 h-7 rounded-lg bg-[#1E3A5F]/10 text-[#1E3A5F] text-xs font-bold flex items-center justify-center flex-shrink-0">6</span>
-                <h2 className="text-lg font-bold text-[#1d1d1f] pt-0.5">Activation</h2>
+                <h2 className="text-xl font-bold text-[#0A1628] pt-0.5">Activation</h2>
               </div>
               <p className="mb-3 last:mb-0 pl-10">Match the edition first. Home keys activate Home installs. Pro keys activate Pro. Get it wrong and the error code looks exactly like a bad key. Windows activation needs an internet connection. Office perpetual keys redeem through Microsoft's setup page, with a Microsoft account. IoT sticker products follow the deployment instructions sent with the order.</p>
             </section>
             <section id="s7" className="scroll-mt-24 border-b border-[#f5f5f7] last:border-0 pb-6 mb-6">
               <div className="flex items-start gap-3 mb-3">
                 <span className="mt-0.5 w-7 h-7 rounded-lg bg-[#1E3A5F]/10 text-[#1E3A5F] text-xs font-bold flex items-center justify-center flex-shrink-0">7</span>
-                <h2 className="text-lg font-bold text-[#1d1d1f] pt-0.5">Usage Rights</h2>
+                <h2 className="text-xl font-bold text-[#0A1628] pt-0.5">Usage Rights</h2>
               </div>
               <p className="mb-3 last:mb-0 pl-10">One key, one device, within the edition and tier you bought — unless the listing is an explicit multi-PC pack or bundle. Reselling or redistributing keys outside Microsoft's terms for that licence type is not permitted; approved resellers here agree to present themselves as independent resellers, not as Microsoft.</p>
             </section>
             <section id="s8" className="scroll-mt-24 border-b border-[#f5f5f7] last:border-0 pb-6 mb-6">
               <div className="flex items-start gap-3 mb-3">
                 <span className="mt-0.5 w-7 h-7 rounded-lg bg-[#1E3A5F]/10 text-[#1E3A5F] text-xs font-bold flex items-center justify-center flex-shrink-0">8</span>
-                <h2 className="text-lg font-bold text-[#1d1d1f] pt-0.5">Records and Reviews</h2>
+                <h2 className="text-xl font-bold text-[#0A1628] pt-0.5">Records and Reviews</h2>
               </div>
               <p className="mb-3 last:mb-0 pl-10">Keep the invoice and delivery record with your licence file. Together they show what was supplied. In what quantity. And when. Those are the first three questions any licence review asks. They do not convert the licence type: an OEM seat stays OEM on paper, which is exactly why the type is stated before checkout rather than discovered during a review.</p>
             </section>
             <section id="s9" className="scroll-mt-24 border-b border-[#f5f5f7] last:border-0 pb-6 mb-6">
               <div className="flex items-start gap-3 mb-3">
                 <span className="mt-0.5 w-7 h-7 rounded-lg bg-[#1E3A5F]/10 text-[#1E3A5F] text-xs font-bold flex items-center justify-center flex-shrink-0">9</span>
-                <h2 className="text-lg font-bold text-[#1d1d1f] pt-0.5">Channel keys to avoid</h2>
+                <h2 className="text-xl font-bold text-[#0A1628] pt-0.5">Channel keys to avoid</h2>
               </div>
               <p className="mb-4 pl-10">Some cheap keys are labels or serials separated from the product they shipped with. They may activate today. Tomorrow they can still leave you with no defensible paperwork. The pictures below show what that looks like next to a properly supplied licence.</p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pl-10">
@@ -134,7 +134,7 @@ export default function LicensingPage() {
             <section id="s10" className="scroll-mt-24 border-b border-[#f5f5f7] last:border-0 pb-6 mb-6">
               <div className="flex items-start gap-3 mb-3">
                 <span className="mt-0.5 w-7 h-7 rounded-lg bg-[#1E3A5F]/10 text-[#1E3A5F] text-xs font-bold flex items-center justify-center flex-shrink-0">10</span>
-                <h2 className="text-lg font-bold text-[#1d1d1f] pt-0.5">Contact</h2>
+                <h2 className="text-xl font-bold text-[#0A1628] pt-0.5">Contact</h2>
               </div>
               <p className="mb-3 last:mb-0 pl-10">Not sure which type fits your machine? Describe the device and how long you will keep it, and we will answer before you pay: {SITE.supportEmail}. If a supplied key will not activate and the fault is not yours, we swap it or return the payment inside 14 days, as the Refund Policy sets out.</p>
             </section>

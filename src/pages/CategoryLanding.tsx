@@ -107,7 +107,7 @@ export default function CategoryLandingPage() {
 
   if (!meta) {
     return (
-      <div className="bg-[#f5f5f7] text-[#1d1d1f] antialiased">
+      <div className="bg-white text-[#1d1d1f] antialiased">
         <div className="max-w-3xl mx-auto px-6 py-24 text-center">
           <h1 className="text-3xl font-bold mb-3">Category not found</h1>
           <p className="text-[#6e6e73] mb-8">Browse the full catalog instead.</p>
@@ -123,36 +123,37 @@ export default function CategoryLandingPage() {
   );
 
   return (
-    <div className="bg-[#f5f5f7] text-[#1d1d1f] antialiased">
-      <div className="bg-[#1E3A5F] text-white px-6 sm:px-12 py-16 text-center">
-        <nav className="text-xs text-white/70 mb-4" aria-label="Breadcrumb">
+    <div className="bg-white text-[#1d1d1f] antialiased">
+      <div className="ks-dark-glow text-white" style={{borderRadius:0}}><div className="ks-container py-12 md:py-16">
+        <nav className="text-sm text-white/80 mb-5" aria-label="Breadcrumb">
           <Link to="/" className="hover:text-white">Home</Link><span className="mx-2">/</span><span className="text-white/90">{meta.h1.split("—")[0].trim()}</span>
         </nav>
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">{meta.h1}</h1>
-        <p className="text-lg font-light max-w-2xl mx-auto">{meta.lead}</p>
-      </div>
+        <h1 className="ks-h1 font-bold mb-4 max-w-3xl" style={{color:"#FFFFFF"}}>{meta.h1}</h1>
+        <p className="text-lg leading-relaxed text-[#D7E3F0] max-w-2xl">{meta.lead}</p>
+      </div></div>
 
-      <p className="max-w-3xl mx-auto px-6 pt-8 text-sm leading-relaxed text-[#1d1d1f]"><strong>{meta.qa}</strong></p>
+      <div className="ks-container pt-10"><p className="max-w-3xl border-l-4 border-[#0F6CBD] pl-5 sm:pl-7 text-[17px] leading-[1.7] text-[#2B3A4F]" data-reveal><strong className="text-[#0A1628]">{meta.qa}</strong></p></div>
 
-      <div className="max-w-4xl mx-auto px-6 pt-10">
+      <div className="ks-container pt-10"><div className="max-w-4xl">
         <div
-          className="bg-white rounded-2xl border border-[#e8e8ed] p-6 sm:p-8 text-[15px] leading-7 text-[#3a3a3c]
+          className="ks-card bg-[#F6F9FC] p-6 sm:p-8 text-[15.5px] leading-[1.75] text-[#33475E]
             [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_li]:mb-2
             [&_a]:text-[#1E3A5F] [&_a]:underline [&_a]:underline-offset-2"
           dangerouslySetInnerHTML={{ __html: meta.copyHtml }}
         />
-      </div>
+      </div></div>
 
-      <div className="max-w-7xl mx-auto px-6 py-14">
+      <div className="ks-container py-14">
         {!loading && !error && catProducts.length === 0 ? (
-          <div className="text-center py-10">
-            <p className="text-[#6e6e73] mb-6">Nothing in this category is on sale right now. The full catalog shows what is.</p>
-            <Link to="/products" className="inline-block bg-[#1E3A5F] text-white text-sm font-semibold px-6 py-3 rounded-xl">All Products</Link>
+          <div className="ks-empty">
+            <h2>Nothing here right now</h2>
+            <p>Nothing in this category is on sale right now. The full catalog shows what is.</p>
+            <Link to="/products" className="ks-btn-primary no-underline">All Products</Link>
           </div>
         ) : (
-        <h2 className="text-xl font-bold mb-6 text-center">
+        <><p className="ks-eyebrow mb-2">On sale now</p><h2 className="text-[22px] font-bold text-[#0A1628] mb-6">
           {meta.h1.split("—")[0].trim()}{!loading && !error ? " (" + catProducts.length + " on sale)" : ""}
-        </h2>
+        </h2></>
         )}
         {loading && (
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -168,17 +169,17 @@ export default function CategoryLandingPage() {
         )}
         {error && <div className="text-red-500 text-center py-8">{t("store.load_error")}</div>}
         {!loading && !error && (
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {catProducts.map((x, i) => {
               const isSpecial = SPECIAL_OFFER_IDS.includes(x.slug);
               const orig = isSpecial ? (SITE.priceAnchors?.[x.slug] || x.regularPrice || 0) : 0;
               const off = x.price > 0 && orig > x.price ? Math.round((1 - x.price / orig) * 100) : 0;
               return (
-                <div key={i} className={"bg-white rounded-2xl border p-5 flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden " + (isSpecial ? "border-[#9A6700]/40" : "border-[#e8e8ed]")}>
+                <div key={i} className={"ks-card group bg-white p-5 flex flex-col justify-between relative overflow-hidden " + (isSpecial ? "border-[#9A6700]/40" : "border-[#e8e8ed]")}>
                   {isSpecial && off > 0 && <div className="absolute top-0 right-0 bg-[#9A6700] text-white text-xs font-bold px-2 py-0.5 rounded-bl-lg">-{off}%</div>}
                   <Link to={"/product/"+x.slug} className="block">
                     <ProductImage slug={x.slug} name={x.name} eager={i < 2} />
-                    <h3 className="text-sm font-bold text-[#1d1d1f] mb-4">{x.name}</h3>
+                    <h3 className="text-[17px] font-bold leading-snug text-[#0A1628] mt-3 mb-4 group-hover:text-[#0B5AA3] transition-colors">{x.name}</h3>
                   </Link>
                   <div>
                     <div className="flex items-baseline justify-between mb-2">
@@ -191,9 +192,9 @@ export default function CategoryLandingPage() {
                     </div>
                     <div className="flex gap-2">
                       <button onClick={(e) => { e.stopPropagation(); addToCart(x.slug, x.name, x.price); }}
-                        className={"flex-1 border-2 text-xs font-semibold py-2 rounded-xl transition " + (isSpecial ? "border-[#9A6700] text-[#9A6700] hover:bg-orange-50" : "border-[#1E3A5F] text-[#1E3A5F] hover:bg-[#E8EEF5]")}>{t("product.add_to_cart")}</button>
+                        className={"flex-1 min-h-[48px] border text-sm font-semibold rounded-full transition " + (isSpecial ? "border-[#9A6700] text-[#9A6700] hover:bg-orange-50" : "border-[#1E3A5F] text-[#1E3A5F] hover:bg-[#E8EEF5]")}>{t("product.add_to_cart")}</button>
                       <button onClick={(e) => { e.stopPropagation(); buyNow(x.slug, x.name, x.price); }}
-                        className={"flex-1 text-white text-xs font-semibold py-2 rounded-xl transition " + (isSpecial ? "bg-[#9A6700] hover:bg-[#b03a09]" : "bg-[#1E3A5F] hover:bg-[#152A47]")}>{t('product.buy_now', 'Buy Now')}</button>
+                        className={"flex-1 min-h-[48px] text-white text-sm font-semibold rounded-full transition " + (isSpecial ? "bg-[#9A6700] hover:bg-[#b03a09]" : "bg-[#1E3A5F] hover:bg-[#152A47]")}>{t('product.buy_now', 'Buy Now')}</button>
                     </div>
                   </div>
                 </div>

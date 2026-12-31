@@ -8,14 +8,14 @@ export function IncludesWont({ slug }: { slug: string }) {
   const entry = PRODUCT_INCLUDES[slug];
   if (!entry) return null;
   return (
-    <div className="md:col-span-2 mt-8 pt-8 border-t border-[#e8e8ed]">
+    <div className="md:col-span-2 mt-10 pt-8 border-t border-[#D5E0EC]">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <section aria-labelledby="includes-heading">
-          <h2 id="includes-heading" className="text-base font-bold mb-3">What&rsquo;s included</h2>
+          <h2 id="includes-heading" className="text-xl font-bold text-[#0A1628] mb-4">What&rsquo;s included</h2>
           <ul className="space-y-2">
             {entry.includes.map(function (f: string, i: number) {
               return (
-                <li key={i} className="flex items-start gap-2 text-sm leading-relaxed text-[#1d1d1f]">
+                <li key={i} className="flex items-start gap-2.5 text-[15px] leading-relaxed text-[#2B3A4F]">
                   <span className="text-green-600 mt-0.5">{"✓"}</span>
                   {f}
                 </li>
@@ -24,11 +24,11 @@ export function IncludesWont({ slug }: { slug: string }) {
           </ul>
         </section>
         <section aria-labelledby="wont-heading">
-          <h2 id="wont-heading" className="text-base font-bold mb-3">This key won&rsquo;t&hellip;</h2>
+          <h2 id="wont-heading" className="text-xl font-bold text-[#0A1628] mb-4">This key won&rsquo;t&hellip;</h2>
           <ul className="space-y-2">
             {entry.wont.map(function (f: string, i: number) {
               return (
-                <li key={i} className="flex items-start gap-2 text-sm leading-relaxed text-[#1d1d1f]">
+                <li key={i} className="flex items-start gap-2.5 text-[15px] leading-relaxed text-[#2B3A4F]">
                   <span className="text-[#9A6700] mt-0.5">{"✕"}</span>
                   {f}
                 </li>

@@ -82,14 +82,14 @@ export default function DisclaimerPage() {
             </nav>
           </div>
         </aside>
-        <div className="bg-white rounded-2xl border border-[#e8e8ed] p-8 sm:p-12 shadow-sm">
-          <div className="text-sm text-[#1d1d1f]/80 leading-relaxed">
+        <div className="ks-card bg-white p-6 sm:p-10">
+          <div className="text-[15.5px] text-[#33475E] leading-[1.75]">
             {SECTIONS.map(function (sec, i) {
               return (
                 <section key={sec.title} id={"s" + (i + 1)} className="scroll-mt-24 border-b border-[#f5f5f7] last:border-0 pb-6 mb-6">
                   <div className="flex items-start gap-3 mb-3">
                     <span className="mt-0.5 w-7 h-7 rounded-lg bg-[#1E3A5F]/10 text-[#1E3A5F] text-xs font-bold flex items-center justify-center flex-shrink-0">{i + 1}</span>
-                    <h2 className="text-lg font-bold text-[#1d1d1f] pt-0.5">{sec.title}</h2>
+                    <h2 className="text-xl font-bold text-[#0A1628] pt-0.5">{sec.title}</h2>
                   </div>
                   {sec.body.map(function (para, j) {
                     return <p key={j} className="mb-3 last:mb-0 pl-10">{para}</p>;

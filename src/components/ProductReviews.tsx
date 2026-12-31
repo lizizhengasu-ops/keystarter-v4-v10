@@ -9,16 +9,16 @@ export function ProductReviews({ reviews, t, heading }: { reviews: Review[]; t: 
   const pgArr = Array.from({ length: Math.max(1, totalPages) }, (_, i) => i + 1);
   if (reviews.length === 0) return null;
   return (
-    <div className="max-w-7xl mx-auto px-6 pb-8 mt-8 pt-6 border-t border-[#e8e8ed]">
-      <h2 className="text-base font-bold mb-4">{heading || t("reviews") || "Customer Reviews"}</h2>
+    <div className="ks-container pb-10 mt-12 pt-8 border-t border-[#D5E0EC]">
+      <p className="ks-eyebrow mb-2">Buyer evidence</p><h2 className="text-[22px] font-bold text-[#0A1628] mb-5">{heading || t("reviews") || "Customer Reviews"}</h2>
       <div className="space-y-3">
         {visible.map((r, i) => (
-          <div key={i} className="bg-white rounded-xl border border-[#e8e8ed] p-4 shadow-sm">
+          <div key={i} className="ks-card ks-quote bg-white p-5" data-reveal>
             <div className="flex items-center gap-2 mb-1.5">
-              <div className="text-yellow-500 text-sm">{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</div>
-              <span className="text-xs font-medium text-[#1d1d1f]">{r.author}</span>
+              <div className="ks-stars" aria-label={r.rating + " out of 5 stars"}>{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</div>
+              <span className="text-sm font-bold text-[#0A1628]">{r.author}</span>
             </div>
-            <div className="text-xs leading-relaxed text-[#6e6e73]">{r.text}</div>
+            <div className="ks-review-body">{r.text}</div>
           </div>
         ))}
       </div>

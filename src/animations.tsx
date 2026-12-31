@@ -8,20 +8,25 @@ export default function AnimInit() {
        content and CLS stays 0 (no layout properties animated). */
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduce && typeof IntersectionObserver !== "undefined") {
-      const els = Array.from(document.querySelectorAll("[data-reveal]"));
+      /* R4: only elements below the fold start hidden (in-view content
+         never flashes or blanks), rootMargin pre-reveals before entry,
+         and a short failsafe reveals everything regardless of IO. */
+      const els = Array.from(document.querySelectorAll("[data-reveal]"))
+        .filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.92);
       els.forEach((el, i) => {
-        (el as HTMLElement).style.transitionDelay = String(Math.min(i % 4, 3) * 70) + "ms";
+        (el as HTMLElement).style.transitionDelay = String(Math.min(i % 4, 3) * 60) + "ms";
         el.classList.add("ks-reveal-init");
       });
       const io = new IntersectionObserver((es) => {
         es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("ks-revealed"); io.unobserve(e.target); } });
-      }, { rootMargin: "0px 0px -8% 0px" });
+      }, { rootMargin: "0px 0px 12% 0px" });
       els.forEach((el) => io.observe(el));
-      const t = window.setTimeout(() => els.forEach((el) => el.classList.add("ks-revealed")), 2500);
+      const t = window.setTimeout(() => els.forEach((el) => el.classList.add("ks-revealed")), 4000);
       return () => { io.disconnect(); window.clearTimeout(t); };
     }
   }, []);
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let cancelled = false;
     const ANIM_SELECTORS = ['.hero-title', '.hero-subtitle', '.hero-cta', '.hero-link-large', '.float-in', '.scale-in', '.section-title', '.card-item', '.stagger-item', '.hero-image', '.parallax-up', '.parallax-slow', '.stagger-cards', '.content-block', '.section-in', '.img-zoom', '.fade-up', '.divider', '.text-reveal'];
     if (!ANIM_SELECTORS.some((s) => document.querySelector(s))) return;

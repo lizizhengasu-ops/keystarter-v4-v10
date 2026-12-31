@@ -18,24 +18,23 @@ export default function WooCartFlyout({ open, onClose }: { open: boolean; onClos
       onClick={onClose}
     >
       <div
-        className="absolute right-4 top-16 w-[360px] bg-white rounded-2xl shadow-2xl border border-[#e8e8ed] p-5 max-h-[80vh] overflow-y-auto"
+        className="ks-rise absolute right-3 sm:right-4 top-[72px] w-[min(92vw,384px)] bg-white rounded-3xl shadow-2xl border border-[#D5E0EC] p-6 max-h-[82vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        <p className="text-sm font-bold text-[#1d1d1f] mb-4">
-          Your Bag ({cart.items_count})
-        </p>
+        <p className="text-lg font-bold text-[#0A1628] mb-1">Your Bag <span className="text-[#41546B] font-semibold">({cart.items_count})</span></p>
+        <p className="text-sm text-[#41546B] mb-5">Key by email after payment · 14-day replacement or refund</p>
 
         {syncError && (
-          <div className="flex items-center justify-between text-xs text-[#b91c1c] bg-[#fef2f2] border border-[#fecaca] rounded-lg p-2 mb-3">
+          <div className="ks-status-err flex items-center justify-between gap-3 mb-4" role="alert">
             <span>Some items aren't synced.</span>
             <button onClick={() => flushCart()} className="font-semibold underline hover:text-[#7f1d1d]">Retry</button>
           </div>
         )}
 
         {cart.loading ? (
-          <p className="text-xs text-[#6e6e73]">Loading...</p>
+          <div aria-busy="true"><div className="shimmer h-4 w-2/3 mb-3 rounded" /><div className="shimmer h-4 w-1/2 mb-3 rounded" /><div className="shimmer h-11 w-full rounded-full" /></div>
         ) : cart.items.length === 0 ? (
-          <p className="text-xs text-[#6e6e73]">Your cart is empty</p>
+          <div className="ks-empty !py-10"><h3>Your cart is empty</h3><p>Licence type and binding rule are stated on every product card, before checkout.</p><a href="/products" className="ks-btn-primary no-underline">Browse products</a></div>
         ) : (
           <>
             {cart.items.map((item: WCItem) => (
@@ -44,29 +43,29 @@ export default function WooCartFlyout({ open, onClose }: { open: boolean; onClos
                 className="flex items-center gap-3 mb-3 pb-3 border-b border-[#f5f5f7] last:border-none last:mb-0 last:pb-0"
               >
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-semibold text-[#1d1d1f] truncate">
+                  <p className="text-[15px] font-semibold text-[#0A1628] leading-snug">
                     {item.name}
                   </p>
-                  <p className="text-xs text-[#6e6e73] flex items-center gap-2">
+                  <p className="text-sm text-[#41546B] flex items-center gap-2 mt-2">
                     Qty {item.quantity}
                     <button
                       onClick={() => decreaseQty(item.slug)}
                       aria-label={`Decrease quantity of ${item.name}`}
-                      className="w-5 h-5 rounded-md border border-[#d2d2d7] leading-none text-[#1d1d1f] hover:bg-[#f5f5f7] transition cursor-pointer"
+                      className="w-8 h-8 rounded-full border border-[#B9C6D6] leading-none text-base font-bold text-[#0A1628] hover:border-[#0F6CBD] hover:text-[#0B5AA3] transition cursor-pointer bg-white"
                     >−</button>
                     <button
                       onClick={() => increaseQty(item.slug)}
                       aria-label={`Increase quantity of ${item.name}`}
-                      className="w-5 h-5 rounded-md border border-[#d2d2d7] leading-none text-[#1d1d1f] hover:bg-[#f5f5f7] transition cursor-pointer"
+                      className="w-8 h-8 rounded-full border border-[#B9C6D6] leading-none text-base font-bold text-[#0A1628] hover:border-[#0F6CBD] hover:text-[#0B5AA3] transition cursor-pointer bg-white"
                     >+</button>
                     <button
                       onClick={() => removeItem(item.slug)}
                       aria-label={`Remove ${item.name}`}
-                      className="text-[#ff3b30] hover:underline ml-1"
+                      className="text-[#B3261E] font-semibold underline underline-offset-4 ml-1 min-h-[32px]"
                     >Remove</button>
                   </p>
                 </div>
-                <p className="text-sm font-bold text-[#1d1d1f] flex-shrink-0">
+                <p className="ks-price text-[17px] flex-shrink-0">
                   ${(parseInt(item.totals?.line_total || "0") / 100).toFixed(2)}
                 </p>
               </div>
@@ -74,13 +73,13 @@ export default function WooCartFlyout({ open, onClose }: { open: boolean; onClos
             <a
               href="/cart/"
               onClick={(e) => { e.preventDefault(); e.stopPropagation(); openCart(); }}
-              className="block text-center text-sm font-semibold bg-[#1E3A5F] text-white py-2.5 rounded-xl mt-4 no-underline hover:bg-[#152A47] transition"
+              className="ks-btn-primary flex w-full mt-5 no-underline"
             >
               View Cart
             </a>
             <button
               onClick={(e) => { e.stopPropagation(); checkout(); }}
-              className="block w-full text-center text-xs text-[#1E3A5F] mt-2 no-underline hover:underline cursor-pointer bg-transparent border-none"
+              className="block w-full min-h-[48px] text-center text-[15px] font-semibold text-[#0B5AA3] underline underline-offset-4 mt-1 cursor-pointer bg-transparent border-none"
             >
               Checkout
             </button>

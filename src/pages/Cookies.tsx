@@ -63,7 +63,7 @@ export default function CookiesPage() {
       </div>
       <div className="max-w-3xl mx-auto px-6 py-16">
         <div className="bg-white rounded-2xl p-8 sm:p-12 border border-[#e8e8ed]">
-          <div className="text-sm text-[#1d1d1f]/80 leading-relaxed">
+          <div className="text-[15.5px] text-[#33475E] leading-[1.75]">
             {SECTIONS.map(function (sec, i) {
               return (
                 <div key={sec.title}>

@@ -40,26 +40,25 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
   return <Portal>
     <div onClick={onClose} style={{
       position: "fixed", inset: 0, zIndex: 100,
-      background: "rgba(0,0,0,0.4)", backdropFilter: "blur(20px)",
+      background: "rgba(10,22,40,0.45)", backdropFilter: "blur(14px)",
       display: "flex", justifyContent: "center"
     }}>
       <div onClick={e => e.stopPropagation()} style={{
-        width: "100%", maxWidth: 650, marginTop: 100, padding: "0 20px"
+        width: "100%", maxWidth: 680, marginTop: 88, padding: "0 16px"
       }}>
         {/* Search input */}
         <div style={{
           display: "flex", alignItems: "center",
-          background: "#1d1d1f", borderRadius: 14, padding: "0 18px",
-          boxShadow: "0 8px 30px rgba(0,0,0,0.3)"
+          background: "#fff", borderRadius: 20, padding: "0 18px", border: "1px solid #D5E0EC",
+          boxShadow: "0 24px 48px -20px rgba(10,22,40,0.45)"
         }}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6e6e73" strokeWidth="1.5" style={{flexShrink:0}}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#41546B" strokeWidth="2" style={{flexShrink:0}}>
             <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
           </svg>
           <input ref={inputRef} autoFocus placeholder={t("search.placeholder")} value={q} onChange={e => setQ(e.target.value)}
             style={{
-              width: "100%", fontSize: 21, padding: "14px 14px", border: "none",
-              background: "transparent", color: "#f5f5f7", outline: "none",
-              fontFamily: "-apple-system, 'SF Pro Display', sans-serif"
+              width: "100%", fontSize: 19, padding: "16px 14px", border: "none",
+              background: "transparent", color: "#0A1628", outline: "none"
             }} />
           {q && (
             <div onClick={() => setQ("")} className="cursor-pointer shrink-0">
@@ -73,16 +72,16 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
         {/* Results */}
         {q.length >= 1 && (
           <div style={{
-            background: "#fff", borderRadius: 14, marginTop: 8, overflow: "hidden",
-            boxShadow: "0 8px 30px rgba(0,0,0,0.2)"
+            background: "#fff", borderRadius: 20, marginTop: 10, overflow: "hidden", border: "1px solid #D5E0EC",
+            boxShadow: "0 24px 48px -20px rgba(10,22,40,0.4)"
           }}>
             {results.length === 0 ? (
-              <div style={{padding:"24px 18px",textAlign:"center",color:"#6e6e73",fontSize:15}}>
+              <div style={{padding:"24px 18px",textAlign:"center",color:"#41546B",fontSize:15}}>
                 {t("search.no_results")} "{q}"
               </div>
             ) : (
               <>
-                <div style={{padding:"12px 18px 4px",fontSize:11,fontWeight:600,color:"#6e6e73",textTransform:"uppercase",letterSpacing:".05em"}}>
+                <div style={{padding:"12px 18px 4px",fontSize:12.5,fontWeight:700,color:"#41546B",textTransform:"uppercase",letterSpacing:".05em"}}>
                   {t("search.products", "Products")}
                 </div>
                 {results.map((p,i) => (
@@ -91,16 +90,16 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
                     style={{
                       display:"flex",alignItems:"center",gap:12,padding:"10px 18px",
                       textDecoration:"none",color:"inherit",transition:"background 0.15s",
-                      borderBottom: i < results.length-1 ? "1px solid #f0f0f2" : "none"
+                      borderBottom: i < results.length-1 ? "1px solid #E7EEF6" : "none"
                     }}
-                    onMouseEnter={e => e.currentTarget.style.background = "#f5f5f7"}
+                    onMouseEnter={e => e.currentTarget.style.background = "#EEF5FC"}
                     onMouseLeave={e => e.currentTarget.style.background = "transparent"}>
-                    <div style={{width:36,height:54,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden",borderRadius:6,background:"#f5f5f7"}}>
+                    <div style={{width:36,height:54,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden",borderRadius:6,background:"#EEF5FC"}}>
                       {PRODUCT_IMAGES[p.slug] ? <img src={PRODUCT_IMAGES[p.slug]} alt="" style={{width:"100%",height:"100%",objectFit:"contain"}} /> : <span style={{fontSize:14,fontWeight:600,color:"#6e6e73"}}>{p.n[0]}</span>}
                     </div>
                     <div style={{flex:1}}>
-                      <p style={{fontSize:15,fontWeight:600,color:"#1d1d1f",marginBottom:2}}>{p.n}</p>
-                      <p style={{fontSize:12,color:"#6e6e73"}}>{p.d}</p>
+                      <p style={{fontSize:15.5,fontWeight:700,color:"#0A1628",marginBottom:2}}>{p.n}</p>
+                      <p style={{fontSize:13.5,color:"#41546B"}}>{p.d}</p>
                     </div>
                   </Link>
                 ))}
@@ -112,10 +111,10 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
         {/* Suggestions when empty */}
         {q.length === 0 && (
           <div style={{
-            background: "#fff", borderRadius: 14, marginTop: 8, overflow: "hidden",
-            boxShadow: "0 8px 30px rgba(0,0,0,0.2)", padding: "18px"
+            background: "#fff", borderRadius: 20, marginTop: 10, overflow: "hidden", border: "1px solid #D5E0EC",
+            boxShadow: "0 24px 48px -20px rgba(10,22,40,0.4)", padding: "18px"
           }}>
-            <p style={{fontSize:11,fontWeight:600,color:"#6e6e73",textTransform:"uppercase",letterSpacing:".05em",marginBottom:12}}>{t("search.quick_links")}</p>
+            <p style={{fontSize:12.5,fontWeight:700,color:"#41546B",textTransform:"uppercase",letterSpacing:".05em",marginBottom:12}}>{t("search.quick_links")}</p>
             <div style={{display:"flex",flexDirection:"column",gap:8}}>
               {[{n:"Windows 11 Pro - ",s:"windows-11-pro"},{n:"Windows 10 Pro - ",s:"windows-10-pro"},{n:"Office 2021 Pro - ",s:"office-2021-pro"},{n:"Win Server 2022 - ",s:"win-svr-2022"},{n:t("store.title"),s:"store",a:"/products"}].map((l,i) => (
                 <Link key={i} to={l.a||"/product/"+l.s} onClick={onClose} style={{display:"block",fontSize:15,fontWeight:400,color:"#1E3A5F",textDecoration:"none",padding:"6px 0",borderBottom:i<4?"1px solid #f0f0f2":"none",transition:"color 0.2s"}} onMouseEnter={e=>e.currentTarget.style.color="#0077ed"} onMouseLeave={e=>e.currentTarget.style.color="#1E3A5F"}>{l.n}</Link>

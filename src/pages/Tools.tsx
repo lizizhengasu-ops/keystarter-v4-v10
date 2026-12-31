@@ -7,12 +7,11 @@ import { Link } from "react-router-dom";
    product lines as sold here. No price figures anywhere (site rule). */
 
 const wrap = "ks-container py-10 md:py-14";
-const card = "bg-white rounded-2xl border border-[#e8e8ed] p-6";
+const card = "ks-verdict";
 const h1 = "ks-h1 font-bold mb-4";
 const sub = "text-[17px] text-[#41546B] leading-relaxed mb-8 max-w-2xl";
-const btn = "px-4 py-2 rounded-xl text-sm font-semibold border cursor-pointer transition";
-const optBtn = (on: boolean) =>
-  btn + (on ? " bg-[#1E3A5F] text-white border-[#1E3A5F]" : " bg-white text-[#1d1d1f] border-[#e8e8ed] hover:border-[#1E3A5F]");
+const btn = "ks-opt";
+const optBtn = (on: boolean) => btn;
 
 export function ToolsHubPage() {
   const tools = [
@@ -86,27 +85,27 @@ export function ErrorCodeLookupPage() {
   const partial = useMemo(() => (norm.length >= 4 ? CODES.filter((c) => c.code.toUpperCase().includes(norm.toUpperCase().replace("0x", ""))) : []), [norm]);
   return (
     <main className={wrap}>
-      <p className="text-xs text-[#6e6e73] mb-2"><Link className="underline" to="/tools">Tools</Link> / Error code lookup</p>
+      <p className="text-sm font-medium text-[#41546B] mb-3"><Link className="underline" to="/tools">Tools</Link> / Error code lookup</p>
       <h1 className={h1}>Activation error code lookup</h1>
       <p className={sub}>Type the code exactly as Windows showed it, for example 0xC004F074. You get what it means, the next step, and — because it saves people money — what will not fix it.</p>
-      <label className="text-xs font-medium text-[#6e6e73] block mb-1" htmlFor="code-input">Error code</label>
+      <label className="ks-label" htmlFor="code-input">Error code</label>
       <input id="code-input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="0xC004F074"
-        className="w-full max-w-md p-3 border border-[#e8e8ed] rounded-xl text-sm font-mono bg-white" />
+        className="ks-field ks-code-input w-full max-w-md" />
       <div className="flex flex-wrap gap-2 mt-3">
-        {CODES.map((c) => <button key={c.code} className={optBtn(hit?.code === c.code)} onClick={() => setQ(c.code)}>{c.code}</button>)}
+        {CODES.map((c) => <button key={c.code} className={optBtn(hit?.code === c.code)} aria-pressed={hit?.code === c.code} onClick={() => setQ(c.code)}>{c.code}</button>)}
       </div>
       {hit ? (
         <section className={card + " mt-8"}>
-          <h2 className="text-xl font-bold mb-2">{hit.code} — {hit.title}</h2>
-          <p className="text-sm leading-relaxed mb-3"><strong>What it means.</strong> {hit.meaning}</p>
-          <p className="text-sm leading-relaxed mb-3"><strong>Next step.</strong> {hit.next}</p>
-          <p className="text-sm leading-relaxed mb-4"><strong>What won't fix it.</strong> {hit.wont}</p>
+          <p className="ks-eyebrow mb-2">Result</p><h2 className="text-2xl font-bold text-[#0A1628] mb-3">{hit.code} — {hit.title}</h2>
+          <p className="text-[15.5px] leading-[1.7] text-[#33475E] mb-3 max-w-[68ch]"><strong>What it means.</strong> {hit.meaning}</p>
+          <p className="text-[15.5px] leading-[1.7] text-[#33475E] mb-3 max-w-[68ch]"><strong>Next step.</strong> {hit.next}</p>
+          <p className="text-[15.5px] leading-[1.7] text-[#33475E] mb-4 max-w-[68ch]"><strong>What won't fix it.</strong> {hit.wont}</p>
           <p className="text-sm">Long version: <Link className="text-[#1E3A5F] underline" to={`/blog/${hit.slug}`}>the full {hit.code} guide</Link>. Still stuck after that? <Link className="text-[#1E3A5F] underline" to="/support">Ask support</Link> with the code and your edition.</p>
         </section>
       ) : norm.length >= 4 ? (
         <section className={card + " mt-8"}>
-          <h2 className="text-lg font-bold mb-2">No exact match in this tool</h2>
-          <p className="text-sm text-[#6e6e73] leading-relaxed mb-3">This lookup covers the six codes our guides cover in depth. {partial.length > 0 ? "Close matches are highlighted above. " : ""}For anything else, start with the <Link className="text-[#1E3A5F] underline" to="/blog/windows-activation-error-codes-complete-fix-index">complete error-code index</Link> — and do not buy a new key until you know whether the old one is blocked, mismatched, or just pointing at a KMS server that is no longer there. Those are three different problems with three different costs.</p>
+          <p className="ks-eyebrow mb-2">No exact match</p><h2 className="text-2xl font-bold text-[#0A1628] mb-3">No exact match in this tool</h2>
+          <p className="text-[15.5px] text-[#33475E] leading-[1.7] mb-3 max-w-[68ch]">This lookup covers the six codes our guides cover in depth. {partial.length > 0 ? "Close matches are highlighted above. " : ""}For anything else, start with the <Link className="text-[#1E3A5F] underline" to="/blog/windows-activation-error-codes-complete-fix-index">complete error-code index</Link> — and do not buy a new key until you know whether the old one is blocked, mismatched, or just pointing at a KMS server that is no longer there. Those are three different problems with three different costs.</p>
         </section>
       ) : null}
     </main>
@@ -140,13 +139,13 @@ export function LicenseChooserPage() {
   }
   const Q = ({ label, val, set, opts }: { label: string; val: string; set: (v: string) => void; opts: [string, string][] }) => (
     <div className="mb-6">
-      <p className="text-sm font-bold mb-2">{label}</p>
-      <div className="flex flex-wrap gap-2">{opts.map(([v, t]) => <button key={v} className={optBtn(val === v)} onClick={() => set(v)}>{t}</button>)}</div>
+      <p className="text-base font-bold text-[#0A1628] mb-3">{label}</p>
+      <div className="flex flex-wrap gap-2">{opts.map(([v, t]) => <button key={v} className={optBtn(val === v)} aria-pressed={val === v} onClick={() => set(v)}>{t}</button>)}</div>
     </div>
   );
   return (
     <main className={wrap}>
-      <p className="text-xs text-[#6e6e73] mb-2"><Link className="underline" to="/tools">Tools</Link> / Licence chooser</p>
+      <p className="text-sm font-medium text-[#41546B] mb-3"><Link className="underline" to="/tools">Tools</Link> / Licence chooser</p>
       <h1 className={h1}>Which licence type fits?</h1>
       <p className={sub}>OEM, Retail and Volume differ in binding and transfer rules, not in the Windows you get. Three questions, answered honestly — including the case where the right answer is a Volume agreement we do not sell.</p>
       <Q label="1. How many PCs?" val={pcs} set={setPcs} opts={[["one", "One PC"], ["several", "Several PCs (a team, a lab, a small office)"], ["fleet", "A fleet we manage centrally"]]} />
@@ -154,9 +153,9 @@ export function LicenseChooserPage() {
       <Q label="3. Do you want to move this licence to a different PC later?" val={move} set={setMove} opts={[["no", "No"], ["yes", "Yes — the licence should outlive this PC"]]} />
       {done && (
         <section className={card + " mt-4"}>
-          <h2 className="text-xl font-bold mb-2">{verdict}</h2>
-          <p className="text-sm leading-relaxed mb-3">{why}</p>
-          <p className="text-sm leading-relaxed mb-4"><strong>The limit to know first:</strong> {wont}</p>
+          <p className="ks-eyebrow mb-2">Result</p><h2 className="text-2xl font-bold text-[#0A1628] mb-3">{verdict}</h2>
+          <p className="text-[15.5px] leading-[1.7] text-[#33475E] mb-3 max-w-[68ch]">{why}</p>
+          <p className="text-[15.5px] leading-[1.7] text-[#33475E] mb-4 max-w-[68ch]"><strong>The limit to know first:</strong> {wont}</p>
           <p className="text-sm flex flex-wrap gap-4">
             <Link className="text-[#1E3A5F] underline" to="/products">See the products</Link>
             <Link className="text-[#1E3A5F] underline" to="/b2b">Ask for a batch quote</Link>
@@ -184,13 +183,13 @@ export function EsuCheckerPage() {
   }
   const Q = ({ label, val, set, opts }: { label: string; val: string; set: (v: string) => void; opts: [string, string][] }) => (
     <div className="mb-6">
-      <p className="text-sm font-bold mb-2">{label}</p>
-      <div className="flex flex-wrap gap-2">{opts.map(([v, t]) => <button key={v} className={optBtn(val === v)} onClick={() => set(v)}>{t}</button>)}</div>
+      <p className="text-base font-bold text-[#0A1628] mb-3">{label}</p>
+      <div className="flex flex-wrap gap-2">{opts.map(([v, t]) => <button key={v} className={optBtn(val === v)} aria-pressed={val === v} onClick={() => set(v)}>{t}</button>)}</div>
     </div>
   );
   return (
     <main className={wrap}>
-      <p className="text-xs text-[#6e6e73] mb-2"><Link className="underline" to="/tools">Tools</Link> / ESU checker</p>
+      <p className="text-sm font-medium text-[#41546B] mb-3"><Link className="underline" to="/tools">Tools</Link> / ESU checker</p>
       <h1 className={h1}>Windows 10 ESU eligibility check</h1>
       <p className={sub}>Windows 10 support ended on 14 October 2025. Extended Security Updates (ESU) keep security fixes coming on enrolled PCs — consumer enrolment runs to 12 October 2027, commercial cover up to three years past end of support. Four questions sort out which route is actually yours. Source: <a className="text-[#1E3A5F] underline" href="https://learn.microsoft.com/en-us/windows/whats-new/extended-security-updates" target="_blank" rel="noreferrer">Microsoft Learn, ESU program for Windows 10</a>.</p>
       <Q label="1. What is the PC running?" val={os} set={setOs} opts={[["win10", "Windows 10 (Home or Pro, version 22H2)"], ["ltsc", "Windows 10 LTSC / IoT Enterprise"], ["win11", "Windows 11 already"]]} />
@@ -199,9 +198,9 @@ export function EsuCheckerPage() {
       <Q label="4. Does the PC meet Windows 11 requirements?" val={upgrade} set={setUpgrade} opts={[["yes", "Yes"], ["no", "No — hardware is too old"], ["unsure", "Not sure"]]} />
       {done && (
         <section className={card + " mt-4"}>
-          <h2 className="text-xl font-bold mb-2">{verdict}</h2>
-          <p className="text-sm leading-relaxed mb-3">{why}</p>
-          {(joined === "unsure" || upgrade === "unsure") && <p className="text-sm leading-relaxed mb-3">You answered "not sure" — that answer changes the route, so check before enrolling: Settings, Accounts, Access work or school shows joined/managed state, and Microsoft's PC Health Check app answers the Windows 11 question.</p>}
+          <p className="ks-eyebrow mb-2">Result</p><h2 className="text-2xl font-bold text-[#0A1628] mb-3">{verdict}</h2>
+          <p className="text-[15.5px] leading-[1.7] text-[#33475E] mb-3 max-w-[68ch]">{why}</p>
+          {(joined === "unsure" || upgrade === "unsure") && <p className="text-[15.5px] leading-[1.7] text-[#33475E] mb-3 max-w-[68ch]">You answered "not sure" — that answer changes the route, so check before enrolling: Settings, Accounts, Access work or school shows joined/managed state, and Microsoft's PC Health Check app answers the Windows 11 question.</p>}
           <p className="text-sm flex flex-wrap gap-4">
             <Link className="text-[#1E3A5F] underline" to="/blog/windows-10-esu-enrollment-guide">ESU enrolment guide</Link>
             <Link className="text-[#1E3A5F] underline" to="/microsoft-licensing-rules">All the rule dates</Link>

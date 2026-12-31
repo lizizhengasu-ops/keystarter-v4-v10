@@ -9,7 +9,7 @@ const CARD_SIZES = "(max-width: 768px) 45vw, 300px";
 function srcSet(src: string): string | undefined {
   const widths = VARIANTS[src as keyof typeof VARIANTS] as number[] | undefined;
   if (!widths || !widths.length) return undefined;
-  const stem = src.replace(/\.webp$/, "");
+  const stem = src.replace(/\.(webp|jpg|jpeg|png)$/, "");
   return [
     ...widths.map((w) => `${stem}-${w}w.webp ${w}w`),
     `${src} ${widths[widths.length - 1] + 1}w`,
@@ -30,7 +30,8 @@ export default function ProductImage({ slug, name, className = "", eager = false
   const set = srcSet(src);
   return (
     <div className={"ks-stage " + stage + " w-full aspect-[4/3] flex items-center justify-center " + className}>
-      <img src={src} alt={name} className="w-full h-full object-contain p-2 sm:p-3" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : "auto"} srcSet={set} sizes={set ? CARD_SIZES : undefined} />
+      <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center text-5xl font-bold text-[#1E3A5F]/20">{name ? name[0] : "K"}</span>
+      <img src={src} alt={name} className="w-full h-full object-contain p-2 sm:p-3" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : "auto"} srcSet={set} sizes={set ? CARD_SIZES : undefined} onError={(e) => { (e.currentTarget as HTMLImageElement).style.visibility = "hidden"; }} />
     </div>
   );
 }

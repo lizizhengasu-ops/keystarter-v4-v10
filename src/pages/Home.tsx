@@ -338,7 +338,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
           <div className="max-w-2xl mb-10">
             <p className="ks-eyebrow mb-3"><span className="ks-chapter-num">01</span> Choose by machine</p>
             <h2 className="ks-h2 font-bold mb-3" data-reveal>{t("store.section_title")}</h2>
-            <p className="text-sm text-[#6e6e73]">{t("store.section_desc")}</p>
+            <p className="ks-lede">{t("store.section_desc")}</p>
           </div>
 
           {/* Filter Categories */}
@@ -410,6 +410,15 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                 </div>
               </div>
             ))}
+            <div className="ks-band-dark p-6 sm:p-8 flex flex-col justify-center md:col-span-2 lg:col-span-2" data-reveal>
+              <p className="ks-eyebrow mb-3" style={{color:"#9CC3E5"}}>Not sure which fits?</p>
+              <p className="text-xl sm:text-2xl font-bold leading-snug mb-3">Start with the machine, not the edition name.</p>
+              <p className="text-[15px] leading-relaxed text-[#D7E3F0] mb-6 max-w-[52ch]">Three questions sort OEM, perpetual and device licences — including when the honest answer is a licence we do not sell. The full catalog groups all thirty listings the same way.</p>
+              <div className="flex flex-wrap gap-3">
+                <Link to="/tools/license-chooser" className="inline-flex min-h-[48px] items-center gap-2 bg-white text-[#0A1628] px-6 rounded-full font-semibold text-[15px] no-underline hover:bg-[#EAF2FA] transition">Answer three questions <span className="ks-arrow" aria-hidden="true">→</span></Link>
+                <Link to="/products" className="inline-flex min-h-[48px] items-center px-6 rounded-full font-semibold text-[15px] text-white border border-white/40 no-underline hover:bg-white/10 transition">See all products</Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -423,19 +432,20 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
         </p>
       </QuickAnswer>
 
-      {/* G9 orphan page internal links (R21/R53) */}
-      <div className="max-w-4xl mx-auto px-4 py-3 text-xs text-[#6e6e73]">
-        <span className="font-semibold text-[#1d1d1f]">Guides &amp; Comparisons: </span>
-        <a href="/compare/oem-vs-retail" className="text-[#1E3A5F] hover:underline">OEM vs Retail License</a>
-        <span className="mx-1.5">·</span>
-        <a href="/compare/windows-11-pro-vs-home" className="text-[#1E3A5F] hover:underline">Windows 11 Pro vs Home</a>
-        <span className="mx-1.5">·</span>
-        <a href="/compare/windows-iot-enterprise-vs-windows-11-pro" className="text-[#1E3A5F] hover:underline">IoT Enterprise vs Pro</a>
-        <span className="mx-1.5">·</span>
-        <a href="/guide/activate-windows-error-codes" className="text-[#1E3A5F] hover:underline">Activation Error Codes</a>
-        <span className="mx-1.5">·</span>
-        <a href="/guide/digital-license-vs-product-key" className="text-[#1E3A5F] hover:underline">Digital License vs Product Key</a>
-      </div>
+      {/* G9 orphan page internal links (R21/R53) — R4: link cards, same destinations */}
+      <section aria-label="Guides and comparisons" className="bg-white">
+        <div className="ks-container py-10 md:py-12">
+          <p className="ks-eyebrow mb-5">Guides &amp; Comparisons</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            {[["OEM vs Retail License","/compare/oem-vs-retail"],["Windows 11 Pro vs Home","/compare/windows-11-pro-vs-home"],["IoT Enterprise vs Pro","/compare/windows-iot-enterprise-vs-windows-11-pro"],["Activation Error Codes","/guide/activate-windows-error-codes"],["Digital License vs Product Key","/guide/digital-license-vs-product-key"]].map(([label,href]) => (
+              <a key={href} href={href} className="ks-card group flex items-start justify-between gap-3 p-4 no-underline" data-reveal>
+                <span className="text-[15px] font-semibold leading-snug text-[#0A1628] group-hover:text-[#0B5AA3] transition-colors">{label}</span>
+                <span className="ks-arrow text-[#0B5AA3] font-bold" aria-hidden="true">→</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {heroPersona === "enterprise" && (
       <section className="py-16 bg-[#f3f4f6] border-t border-[#d1d5db] text-center">
@@ -483,17 +493,18 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
     cards entirely. Full 24-review dataset stays in src/data/testimonials.ts
     for a future dedicated reviews page. */}
       {heroPersona === "retail" && (
-<section id="testimonials" className={`py-14 ks-warm border-b border-[#EDE6DA] ${heroPersona!=="retail"?"persona-hidden":""}`}>
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
-          <div className="text-center mb-8">
-            <span className="text-xs font-semibold text-[#1E3A5F] tracking-wider uppercase">Reviews</span>
-            <h2 className="text-2xl font-bold tracking-tight text-[#1d1d1f] mt-2">What buyers wrote after ordering</h2>
+<section id="testimonials" className={`py-16 md:py-20 ks-band-warm ${heroPersona!=="retail"?"persona-hidden":""}`}>
+        <div className="ks-container">
+          <div className="ks-chapter max-w-3xl">
+            <p className="ks-eyebrow"><span className="ks-chapter-num">02</span> Reviews</p>
+            <h2 className="ks-section-title" data-reveal>What buyers wrote after ordering</h2>
+            <p className="ks-lede"><span className="ks-stars" aria-hidden="true">★★★★★</span> <span className="sr-only">Five-star reviews.</span> Unedited words from order follow-ups — the same reviews shown on each product page.</p>
           </div>
         </div>
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {TESTIMONIALS.slice(0,6).map((t,i) => (
-              <div key={i} className="ks-card bg-white p-6" data-reveal>
+              <div key={i} className="ks-card ks-quote bg-white p-6" data-reveal>
                 <div className="text-yellow-500 text-sm mb-2">
                   {[...Array(5)].map((_,s) => (
                     <span key={s} className={s < t.stars ? "text-yellow-500" : "text-gray-300"}>
@@ -501,8 +512,8 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                     </span>
                   ))}
                 </div>
-                <p className="text-[15px] text-[#2B3A4F] leading-relaxed mb-3">&ldquo;{t.text}&rdquo;</p>
-                <p className="text-xs font-semibold text-[#1d1d1f]">- {t.name}</p>
+                <p className="ks-review-body mb-4">&ldquo;{t.text}&rdquo;</p>
+                <p className="text-sm font-bold text-[#0A1628] border-t border-[#E7EEF6] pt-3">{t.name}</p>
               </div>
             ))}
           </div>
@@ -531,7 +542,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mt-6 mb-6 leading-tight">
                 Paperwork your licence file can actually use
               </h2>
-              <p className="text-sm text-[#6e6e73] leading-relaxed mb-8">
+              <p className="text-[16px] text-[#D7E3F0] leading-relaxed mb-8 max-w-[58ch]">
                 When a licence review lands, the questions are simple: what did you buy, for how many machines, and where is the invoice? Business orders here come with an invoice and a delivery record listing the keys supplied, so those answers are already in your file.
               </p>
               <p className="text-sm leading-relaxed mb-8">
@@ -544,14 +555,14 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                   <div className="w-8 h-8 rounded-lg bg-[#1E3A5F]/10 flex items-center justify-center shrink-0"><svg className="w-4 h-4 text-[#1E3A5F]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
                   <div>
                     <h3 className="text-sm font-semibold">{t("home.enterprise.compliance_verified_label")}</h3>
-                    <p className="text-xs text-[#6e6e73] mt-1">{t("home.compare.enterprise_desc")}</p>
+                    <p className="text-sm text-[#B9CBE0] mt-1 leading-relaxed">{t("home.compare.enterprise_desc")}</p>
                   </div>
                 </div>
                 <div className="flex space-x-4 v5-card-light bg-white/5 p-4 rounded-xl border border-white/10 hover:border-blue-500/40 transition duration-300">
                   <div className="w-8 h-8 rounded-lg bg-[#1E3A5F]/10 flex items-center justify-center shrink-0"><svg className="w-4 h-4 text-[#1E3A5F]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div>
                   <div>
                     <h3 className="text-sm font-semibold">{t("home.enterprise.volume_pricing_title")}</h3>
-                    <p className="text-xs text-[#6e6e73] mt-1">{t("home.enterprise.compliance_flexible")}</p>
+                    <p className="text-sm text-[#B9CBE0] mt-1 leading-relaxed">{t("home.enterprise.compliance_flexible")}</p>
                   </div>
                 </div>
               </div>
@@ -560,18 +571,18 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
             {/* B2B Interactive Intake Form */}
             <div className="bg-white text-[#1d1d1f] p-8 rounded-2xl border border-[#e8e8ed] shadow-2xl relative">
               <h3 className="text-xl font-bold mb-2">{t("home.b2b.contact_title")}</h3>
-              <p className="text-xs text-[#6e6e73] mb-6">{t("home.b2b.quote")}</p>
+              <p className="text-[15px] text-[#41546B] mb-6">{t("home.b2b.quote")}</p>
               
               <form onSubmit={handleB2BSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#1d1d1f] mb-1">{t("home.b2b.company")}</label>
-                  <input type="text" name="company" required placeholder="e.g. TechCorp Solutions Ltd." className="w-full px-3 py-2 text-sm bg-[#f5f5f7] border border-[#d2d2d7] rounded-lg focus:outline-none focus:border-[#1E3A5F] transition" />
+                  <label className="ks-label">{t("home.b2b.company")}</label>
+                  <input type="text" name="company" required placeholder="e.g. TechCorp Solutions Ltd." className="ks-field" />
                 </div>
                 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-medium text-[#1d1d1f] mb-1">{t("home.b2b.employees")}</label>
-                    <select name="units" aria-label="Estimated licenses" className="w-full px-3 py-2 text-sm bg-[#f5f5f7] border border-[#d2d2d7] rounded-lg focus:outline-none focus:border-[#1E3A5F] transition">
+                    <label className="ks-label">{t("home.b2b.employees")}</label>
+                    <select name="units" aria-label="Estimated licenses" className="ks-field">
                       <option>5 - 20 Units</option>
                       <option>21 - 50 Units</option>
                       <option>51 - 100 Units</option>
@@ -579,8 +590,8 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#1d1d1f] mb-1">{t("home.b2b.needs")}</label>
-                    <select name="product" aria-label="Primary product needs" className="w-full px-3 py-2 text-sm bg-[#f5f5f7] border border-[#d2d2d7] rounded-lg focus:outline-none focus:border-[#1E3A5F] transition">
+                    <label className="ks-label">{t("home.b2b.needs")}</label>
+                    <select name="product" aria-label="Primary product needs" className="ks-field">
                       <option>{t("home.b2b.windows")}</option>
                       <option>{t("home.b2b.m365")}</option>
                       <option>{t("home.b2b.server")}</option>
@@ -591,12 +602,12 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-medium text-[#1d1d1f] mb-1">{t("home.b2b.contact_name")}</label>
-                    <input type="text" name="contact" required placeholder="Your name" className="w-full px-3 py-2 text-sm bg-[#f5f5f7] border border-[#d2d2d7] rounded-lg focus:outline-none focus:border-[#1E3A5F] transition" />
+                    <label className="ks-label">{t("home.b2b.contact_name")}</label>
+                    <input type="text" name="contact" required placeholder="Your name" className="ks-field" />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#1d1d1f] mb-1">{t("home.b2b.phone")}</label>
-                    <input type="text" name="phone" required placeholder="manager@company.com" className="w-full px-3 py-2 text-sm bg-[#f5f5f7] border border-[#d2d2d7] rounded-lg focus:outline-none focus:border-[#1E3A5F] transition" />
+                    <label className="ks-label">{t("home.b2b.phone")}</label>
+                    <input type="text" name="phone" required placeholder="manager@company.com" className="ks-field" />
                   </div>
                 </div>
 
@@ -621,48 +632,48 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
 
       {}
       {/* Compare Section */}
-      <section id="compare" className="py-20 bg-white">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
-          <div className="max-w-2xl mx-auto mb-16 text-center">
-            <p className="text-xs font-semibold text-[#1E3A5F] tracking-wider uppercase mb-2">{t("home.compare.title")}</p>
-            <h2  className="text-3xl font-bold tracking-tight text-[#1d1d1f]">{t("home.compare.subtitle")}</h2>
-            <p className="text-sm text-[#6e6e73] mt-3">The binding rule matters more than the edition name. Read this row first, then pick a card below.</p>
+      <section id="compare" className="py-16 md:py-24 bg-white">
+        <div className="ks-container">
+          <div className="ks-chapter max-w-3xl">
+            <p className="ks-eyebrow"><span className="ks-chapter-num">03</span> {t("home.compare.title")}</p>
+            <h2 className="ks-section-title" data-reveal>{t("home.compare.subtitle")}</h2>
+            <p className="ks-lede">The binding rule matters more than the edition name. Read this row first, then pick a card below.</p>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-[#e8e8ed] shadow-sm">
-            <table className="w-full text-left border-collapse bg-white">
+          <div className="ks-table-wrap" data-reveal>
+            <table className="ks-table min-w-[720px]">
               <thead>
                 <tr className="bg-[#f5f5f7] border-b border-[#e8e8ed]">
-                  <th className="p-6 text-sm font-semibold text-[#1d1d1f] w-1/4">{t("home.compare.dimension")}</th>
-                  <th className="p-6 text-sm font-semibold text-[#1d1d1f] w-1/4">{t("home.compare.retail")}</th>
-                  <th className="p-6 text-sm font-semibold text-[#1d1d1f] w-1/4">{t("home.compare.smb")}</th>
-                  <th className="p-6 text-sm font-semibold text-[#1d1d1f] w-1/4">{t("home.compare.enterprise")}</th>
+                  <th className="w-1/4">{t("home.compare.dimension")}</th>
+                  <th className="w-1/4">{t("home.compare.retail")}</th>
+                  <th className="w-1/4">{t("home.compare.smb")}</th>
+                  <th className="w-1/4">{t("home.compare.enterprise")}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#f5f5f7] text-xs text-[#1d1d1f]/80">
+              <tbody>
                 <tr>
-                  <td className="p-6 font-semibold text-[#1d1d1f] text-sm">{t("home.compare.features")}</td>
-                  <td className="p-6">{t("home.compare.lowest_price")}</td>
-                  <td className="p-6">{t("home.compare.retail_desc")}</td>
-                  <td className="p-6">{t("home.compare.smb_desc")}</td>
+                  <th scope="row">{t("home.compare.features")}</th>
+                  <td>{t("home.compare.lowest_price")}</td>
+                  <td>{t("home.compare.retail_desc")}</td>
+                  <td>{t("home.compare.smb_desc")}</td>
                 </tr>
                 <tr>
-                  <td className="p-6 font-semibold text-[#1d1d1f] text-sm">{t("home.compare.ownership")}</td>
-                  <td className="p-6">{t("home.compare.retail_ownership")}</td>
-                  <td className="p-6">{t("home.compare.smb_ownership")}</td>
-                  <td className="p-6">{t("home.compare.enterprise_ownership")}</td>
+                  <th scope="row">{t("home.compare.ownership")}</th>
+                  <td>{t("home.compare.retail_ownership")}</td>
+                  <td>{t("home.compare.smb_ownership")}</td>
+                  <td>{t("home.compare.enterprise_ownership")}</td>
                 </tr>
                 <tr>
-                  <td className="p-6 font-semibold text-[#1d1d1f] text-sm">{t("home.compare.reinstall")}</td>
-                  <td className="p-6">Reinstall on the same motherboard as often as you need.</td>
-                  <td className="p-6">Reinstall on the same PC; a second PC needs a second key.</td>
-                  <td className="p-6">Reimage the device within its LTSC baseline; tier follows the hardware class.</td>
+                  <th scope="row">{t("home.compare.reinstall")}</th>
+                  <td>Reinstall on the same motherboard as often as you need.</td>
+                  <td>Reinstall on the same PC; a second PC needs a second key.</td>
+                  <td>Reimage the device within its LTSC baseline; tier follows the hardware class.</td>
                 </tr>
                 <tr>
-                  <td className="p-6 font-semibold text-[#1d1d1f] text-sm">Paperwork supplied</td>
-                  <td className="p-6">Order email; invoice if you ask.</td>
-                  <td className="p-6">Order email plus an invoice for the file.</td>
-                  <td className="p-6">Invoice plus a delivery record listing keys supplied.</td>
+                  <th scope="row">Paperwork supplied</th>
+                  <td>Order email; invoice if you ask.</td>
+                  <td>Order email plus an invoice for the file.</td>
+                  <td>Invoice plus a delivery record listing keys supplied.</td>
                 </tr>
               </tbody>
             </table>
@@ -672,38 +683,38 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
 
       {}
       {/* Support & FAQ Section */}
-      <section id="support" className="py-20 bg-[#f5f5f7]">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
-          <div className="max-w-2xl mx-auto mb-16 text-center">
-            <span className="text-xs font-semibold text-[#1E3A5F] tracking-wider uppercase mb-2">{t("home.support.help_guides")}</span>
-            <h2  className="text-3xl font-bold tracking-tight text-[#1d1d1f]">{t("home.support.tech_center")}</h2>
-            <p className="text-sm text-[#6e6e73] mt-3">{t("home.b2b.self_service")}</p>
+      <section id="support" className="py-16 md:py-24 ks-band-surface">
+        <div className="ks-container">
+          <div className="ks-chapter max-w-3xl">
+            <p className="ks-eyebrow"><span className="ks-chapter-num">04</span> {t("home.support.help_guides")}</p>
+            <h2 className="ks-section-title" data-reveal>{t("home.support.tech_center")}</h2>
+            <p className="ks-lede">{t("home.b2b.self_service")}</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-            <div className="bg-white v5-card-light rounded-2xl border border-[#e8e8ed] p-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+            <div className="ks-card bg-white p-6" data-reveal>
               <div className="w-8 h-8 rounded-lg bg-[#1E3A5F]/10 flex items-center justify-center mb-4"><svg className="w-4 h-4 text-[#1E3A5F]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></div>
-              <h3 className="text-base font-bold mb-2">{t("home.support.activation_faq")}</h3>
-              <p className="text-xs text-[#6e6e73] leading-relaxed mb-4">{t("home.support.activation_guide")}</p>
-              <button onClick={() => scrollToSection('portal')} className="text-xs font-semibold text-[#1E3A5F] hover:underline focus:outline-none text-left">Go to User Portal{' > '}</button>
+              <h3 className="text-[17px] font-bold text-[#0A1628] mb-2">{t("home.support.activation_faq")}</h3>
+              <p className="text-[15px] text-[#41546B] leading-relaxed mb-4">{t("home.support.activation_guide")}</p>
+              <button onClick={() => scrollToSection('portal')} className="text-sm font-semibold text-[#0B5AA3] underline underline-offset-4 hover:text-[#0C4A82] focus:outline-none text-left">Go to User Portal{' > '}</button>
             </div>
-            <div className="bg-white v5-card-light rounded-2xl border border-[#e8e8ed] p-6">
+            <div className="ks-card bg-white p-6" data-reveal>
               <div className="w-8 h-8 rounded-lg bg-[#1E3A5F]/10 flex items-center justify-center mb-4"><svg className="w-4 h-4 text-[#1E3A5F]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M16.5 9.4L7.55 4.24"/><path strokeLinecap="round" strokeLinejoin="round" d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
-              <h3 className="text-base font-bold mb-2">{t("support.download_title")}</h3>
-              <p className="text-xs text-[#6e6e73] leading-relaxed mb-4">{t("support.download_desc")}</p>
-              <a href="https://setup.office.com" target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-[#1E3A5F] hover:underline">{t("home.support.activation_link")}{' > '}</a>
+              <h3 className="text-[17px] font-bold text-[#0A1628] mb-2">{t("support.download_title")}</h3>
+              <p className="text-[15px] text-[#41546B] leading-relaxed mb-4">{t("support.download_desc")}</p>
+              <a href="https://setup.office.com" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#0B5AA3] underline underline-offset-4 hover:text-[#0C4A82]">{t("home.support.activation_link")}{' > '}</a>
             </div>
-            <div className="bg-white v5-card-light rounded-2xl border border-[#e8e8ed] p-6">
+            <div className="ks-card bg-white p-6" data-reveal>
               <div className="w-8 h-8 rounded-lg bg-[#1E3A5F]/10 flex items-center justify-center mb-4"><svg className="w-4 h-4 text-[#1E3A5F]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div>
-              <h3 className="text-base font-bold mb-2">{t("support.server_title")}</h3>
-              <p className="text-xs text-[#6e6e73] leading-relaxed mb-4">{t("support.server_desc")}</p>
-              <button onClick={() => window.open("https://wa.me/" + SITE.whatsappNumber + "?text=" + encodeURIComponent("Hello KeyStarter, I need help with my license."), "_blank")} className="text-xs font-semibold text-[#1E3A5F] hover:underline text-left focus:outline-none">{t("home.support.contact_expert")} &gt;</button>
+              <h3 className="text-[17px] font-bold text-[#0A1628] mb-2">{t("support.server_title")}</h3>
+              <p className="text-[15px] text-[#41546B] leading-relaxed mb-4">{t("support.server_desc")}</p>
+              <button onClick={() => window.open("https://wa.me/" + SITE.whatsappNumber + "?text=" + encodeURIComponent("Hello KeyStarter, I need help with my license."), "_blank")} className="text-sm font-semibold text-[#0B5AA3] underline underline-offset-4 hover:text-[#0C4A82] text-left focus:outline-none">{t("home.support.contact_expert")} &gt;</button>
             </div>
           </div>
 
           {/* Interactive Collapsible FAQ */}
-          <div className="max-w-3xl mx-auto bg-white rounded-2xl border border-[#e8e8ed] p-8">
-            <h3 className="text-lg font-bold mb-6 text-center text-[#1d1d1f]">Questions buyers ask before ordering</h3>
+          <div className="max-w-3xl bg-white rounded-3xl border border-[#D5E0EC] shadow-[0_12px_32px_-16px_rgba(15,60,110,.16)] p-6 sm:p-8" data-reveal>
+            <h3 className="text-xl font-bold mb-2 text-[#0A1628]">Questions buyers ask before ordering</h3>
             
             <div className="space-y-4 divide-y divide-[#f5f5f7]">
               
@@ -713,13 +724,13 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                   <div key={n} className={idx === 0 ? "pt-4 first:pt-0" : "pt-4"}>
                     <button
                       onClick={() => toggleFAQ(n)}
-                      className="w-full flex items-center justify-between font-semibold text-sm text-[#1d1d1f] hover:text-[#1E3A5F] focus:outline-none transition"
+                      className="w-full flex items-center justify-between gap-4 text-left font-semibold text-base text-[#0A1628] hover:text-[#0B5AA3] focus:outline-none transition min-h-[48px]"
                     >
                       <span>{item.q}</span>
                       <span className={`transform transition-transform duration-200 text-xs ${openFaqId === n ? 'rotate-180' : ''}`}>▼</span>
                     </button>
                     {openFaqId === n && (
-                      <p className="text-xs text-[#6e6e73] mt-3 leading-relaxed">{item.a}</p>
+                      <p className="text-[15px] text-[#41546B] mt-2 leading-[1.68] max-w-[68ch]">{item.a}</p>
                     )}
                   </div>
                 );
@@ -734,26 +745,30 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
      {/* Deliver & Account Portal Section */}
       {/* Latest from Blog */}
       {heroPersona === "retail" && (
-<section id="blog-preview" className={`py-20 bg-[#f5f5f7] ${heroPersona!=="retail"?"persona-hidden":""}`}>
-        <div className="max-w-4xl px-4 mx-auto">
-          <div className="text-center mb-12">
-            <span className="text-xs font-semibold text-[#1E3A5F] tracking-wider uppercase mb-2">{t("blog.section_label")}</span>
-            <h2 className="text-3xl font-bold tracking-tight text-[#1d1d1f]">{t("home.blog.guides_resources")}</h2>
-            <p className="text-sm text-[#6e6e73] mt-3 max-w-2xl mx-auto">{t("blog.section_desc")}</p>
+<section id="blog-preview" className={`py-16 md:py-24 bg-white ${heroPersona!=="retail"?"persona-hidden":""}`}>
+        <div className="ks-container">
+          <div className="ks-chapter max-w-3xl">
+            <p className="ks-eyebrow"><span className="ks-chapter-num">05</span> {t("blog.section_label")}</p>
+            <h2 className="ks-section-title" data-reveal>{t("home.blog.guides_resources")}</h2>
+            <p className="ks-lede">{t("blog.section_desc")}</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {blogPosts.length === 0 ? (
               <div className="md:col-span-3 text-center text-sm text-[#6e6e73] py-8">Loading latest articles...</div>
             ) : blogPosts.slice(0, 3).map(post => (
-              <a key={post.id} href={`/blog/${post.slug || post.id}`} className="block bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden group">
-                <div className="p-5">
-                  <h3 className="text-base font-semibold text-[#1d1d1f] group-hover:text-[#1E3A5F] transition-colors mb-2 line-clamp-2">{stripTags(post.title.rendered)}</h3>
-                  <span className="text-xs text-[#1E3A5F] font-medium">{t("home.blog.read_more")}</span>
+              <a key={post.id} href={`/blog/${post.slug || post.id}`} className="ks-card group flex flex-col overflow-hidden no-underline" data-reveal>
+                <div className="ks-cover-fallback px-5 py-4 flex items-center justify-between" aria-hidden="true">
+                  <span className="text-xs font-bold uppercase tracking-[.08em] text-[#0B5AA3]">Guide</span>
+                  <span className="text-[13px] font-medium text-[#46586E]">{post.date ? new Date(post.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : ""}</span>
+                </div>
+                <div className="p-5 flex flex-col flex-1">
+                  <h3 className="text-[17px] font-bold leading-snug text-[#0A1628] group-hover:text-[#0B5AA3] transition-colors mb-3 line-clamp-3">{stripTags(post.title.rendered)}</h3>
+                  <span className="mt-auto text-sm font-semibold text-[#0B5AA3]">{t("home.blog.read_more")} <span className="ks-arrow" aria-hidden="true">→</span></span>
                 </div>
               </a>
             ))}
           </div>
-          <div className="text-center mt-10">
+          <div className="mt-8">
             <a href="/blog" className="inline-flex items-center gap-2 text-sm font-medium text-[#1E3A5F] hover:text-[#1E3A5F] transition-colors">
               View All Articles
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -765,35 +780,39 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
 
       {}
       {heroPersona === "retail" && (
-<section id="portal" className={`py-20 bg-white border-t border-[#e8e8ed] ${heroPersona!=="retail"?"persona-hidden":""}`}>
-        <div className="max-w-4xl px-4 mx-auto">
-          <div className="text-center mb-12">
-            <span className="text-xs font-semibold text-[#1E3A5F] tracking-wider uppercase mb-2">{t("portal.label")}</span>
-            <h2  className="text-3xl font-bold tracking-tight text-[#1d1d1f]">{t("portal.title")}</h2>
-            <p className="text-sm text-[#6e6e73] mt-2">{t("portal.desc")}</p>
+<section id="portal" className={`py-16 md:py-24 ks-band-surface ${heroPersona!=="retail"?"persona-hidden":""}`}>
+        <div className="ks-container">
+          <div className="ks-chapter max-w-3xl">
+            <p className="ks-eyebrow"><span className="ks-chapter-num">06</span> {t("portal.label")}</p>
+            <h2 className="ks-section-title" data-reveal>{t("portal.title")}</h2>
+            <p className="ks-lede">{t("portal.desc")}</p>
           </div>
-
-          <div className="bg-[#f5f5f7] rounded-3xl p-6 sm:p-10 border border-[#e8e8ed] shadow-sm">
-            <div className="text-center py-10">
-              <h3 className="text-sm font-bold text-[#1d1d1f] mb-2">Already ordered?</h3>
-              <p className="text-xs text-[#6e6e73] mb-4">Use the email address from checkout. If the key email went to spam, the order record here still shows what was supplied.</p>
-              <button onClick={() => window.location.href="/account"} className="inline-block bg-[#1E3A5F] text-white text-xs font-semibold px-5 py-2.5 rounded-xl border-none cursor-pointer hover:bg-[#152A47] transition">{t("account.signin")}</button>
+          <div className="ks-card bg-white p-6 sm:p-10 grid md:grid-cols-[1fr_auto] gap-8 items-center" data-reveal>
+            <div>
+              <h3 className="text-xl font-bold text-[#0A1628] mb-2">Already ordered?</h3>
+              <p className="text-[15px] leading-relaxed text-[#41546B] max-w-[58ch]">Use the email address from checkout. If the key email went to spam, the order record here still shows what was supplied.</p>
+              <ol className="mt-5 space-y-2 text-[15px] text-[#33475E]">
+                <li><strong className="text-[#0B5AA3] mr-2">1</strong>Sign in with the checkout email</li>
+                <li><strong className="text-[#0B5AA3] mr-2">2</strong>Open the order to see the key supplied</li>
+                <li><strong className="text-[#0B5AA3] mr-2">3</strong>Still missing? Support replies within 24 hours</li>
+              </ol>
             </div>
+            <button onClick={() => window.location.href="/account"} className="ks-btn-primary border-none cursor-pointer">{t("account.signin")} <span className="ks-arrow" aria-hidden="true">→</span></button>
           </div>
         </div>
       </section>
 )}
 
 
-      <section id="trusted-secure" className="py-14 bg-white border-t border-[#e8e8ed]">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#6e6e73]">Payment and records</span>
-            <h2 className="text-2xl font-bold tracking-tight text-[#1d1d1f] mt-2">How payment, delivery and invoices work</h2>
+      <section id="trusted-secure" className="py-16 md:py-20 bg-white">
+        <div className="ks-container">
+          <div className="ks-chapter max-w-3xl">
+            <p className="ks-eyebrow"><span className="ks-chapter-num">07</span> Payment and records</p>
+            <h2 className="ks-section-title" data-reveal>How payment, delivery and invoices work</h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-5">
             {TRUST_ITEMS.map((item, i) => (
-              <div key={i} className="group bg-[#f5f5f7] rounded-2xl border border-[#e8e8ed] overflow-hidden transition hover:border-[#1E3A5F]/40 hover:shadow-md">
+              <div key={i} className="ks-card group bg-white overflow-hidden" data-reveal>
                 <div className="flex h-32 items-center justify-center bg-white border-b border-[#e8e8ed]">
                   {item.img ? (
                     <img src={item.img} alt={item.alt || item.title} loading="lazy" className="max-h-12 max-w-[130px] object-contain" />
@@ -804,8 +823,8 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                   )}
                 </div>
                 <div className="p-4">
-                  <h3 className="text-sm font-bold text-[#1d1d1f]">{item.title}</h3>
-                  <p className="text-xs text-[#6e6e73] mt-1 leading-relaxed">{item.desc}</p>
+                  <h3 className="text-[15px] font-bold text-[#0A1628]">{item.title}</h3>
+                  <p className="text-sm text-[#41546B] mt-1 leading-relaxed">{item.desc}</p>
                 </div>
               </div>
             ))}

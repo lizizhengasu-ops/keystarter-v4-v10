@@ -148,7 +148,7 @@ export default function StorePage() {
       </div>
 
       <div className="ks-container py-5 sm:py-10">
-        <div className="flex overflow-x-auto pb-2 mb-5 sm:mb-10 ks-fade-x ks-no-scrollbar">
+        <div className="ks-filterbar flex overflow-x-auto mb-5 sm:mb-10 ks-fade-x ks-no-scrollbar">
           <div className="flex space-x-1.5 bg-[#f5f5f7] p-1.5 rounded-full border border-[#e8e8ed] whitespace-nowrap" role="tablist" aria-label="Product filter">
             {filterTabs.map(function (tb) {
               var cnt = countByTab(tb.key);
@@ -177,7 +177,7 @@ export default function StorePage() {
           </div>
         )}
 
-        {error && <div className="text-[#9A6700] text-center py-8">{t("store.load_error")}</div>}
+        {error && <div className="ks-empty" role="alert"><h2>Catalogue did not load</h2><p>{t("store.load_error")}</p><button type="button" onClick={() => window.location.reload()} className="ks-btn-secondary">Try again</button></div>}
 
         {!loading && !error && (
           <div>
@@ -195,8 +195,8 @@ export default function StorePage() {
               <section aria-labelledby="device-heading">
                 <p className="ks-eyebrow mb-2"><span className="ks-chapter-num">02</span> IoT, Server &amp; SQL</p><h2 id="device-heading" className="ks-h2 font-bold mb-2" data-reveal>For devices &amp; servers</h2>
                 <p className="text-[15px] text-[#41546B] mb-8 max-w-2xl">IoT Enterprise LTSC and Server/SQL for fixed-purpose devices. The IoT tier follows the processor — check the exact CPU model before ordering. Not sure which licence type fits? <Link to="/tools/license-chooser" className="text-[#1E3A5F] underline underline-offset-2">Answer three questions</Link>.</p>
-                <div className="overflow-x-auto border border-[#e8e8ed] rounded-2xl mb-8">
-                  <table className="w-full text-sm min-w-[640px]">
+                <div className="ks-table-wrap mb-8" data-reveal>
+                  <table className="ks-table min-w-[640px]">
                     <thead>
                       <tr className="bg-[#f5f5f7] text-left">
                         <th className="px-5 py-3 font-semibold text-[#1d1d1f]">IoT Enterprise LTSC</th>
@@ -226,9 +226,10 @@ export default function StorePage() {
             )}
           </div>
         )}
-<div className="grid md:grid-cols-2 gap-6 mt-16 mb-4">
+<div className="ks-chapter max-w-3xl mt-20"><p className="ks-eyebrow"><span className="ks-chapter-num">03</span> Before you order</p><h2 className="ks-section-title" data-reveal>Read the binding rule, then the price</h2></div>
+<div className="grid md:grid-cols-2 gap-6 mb-4">
           <div className="ks-card p-6 sm:p-8 text-[15px] leading-7 text-[#3a3a3c]">
-            <h2 className="text-lg font-bold mb-3">Start with the device, not the edition</h2>
+            <h3 className="text-xl font-bold text-[#0A1628] mb-3">Start with the device, not the edition</h3>
             <p className="mb-4">A desktop you will keep, an Office suite for one PC, a kiosk that must not change, a server counting cores — each takes a different licence type. Pick the category that matches the machine, then check the binding rule on the product page. A supplied key that will not activate, through no fault of yours, is swapped or refunded inside 14 days.</p>
             <ul className="list-disc pl-6 space-y-2">
               <li><Link to="/product-category/windows" className="text-[#1E3A5F] underline underline-offset-2">Windows license keys</Link> — Home for the everyday machine, Pro where BitLocker, Remote Desktop hosting or domain join actually get used.</li>
@@ -238,7 +239,7 @@ export default function StorePage() {
             </ul>
           </div>
           <div className="ks-card p-6 sm:p-8 text-[15px] leading-7 text-[#3a3a3c]">
-            <h2 className="text-lg font-bold mb-3">Four checks before the cart</h2>
+            <h3 className="text-xl font-bold text-[#0A1628] mb-3">Four checks before the cart</h3>
             <p className="mb-4">Edition first. Open Settings on the target machine and read what is installed today, because a Pro key typed into a Home install, a 2021 Office key redeemed against 2019, or an LTSC sticker applied to a consumer image all fail in ways that look exactly like a bad key and are not.</p>
             <p className="mb-4">Then the binding rule. OEM Windows stays with its motherboard through reinstalls and drive swaps, and dies with that board; IoT and server stickers belong to the device they were affixed to; perpetual Office redeems into a Microsoft account for one PC. If the machine is about to be rebuilt, sold or moved to another role, that sentence matters more than any card below.</p>
             <p className="mb-4">Dates third. Windows 10 support ended in October 2025, Office 2019 with it, Office 2021 runs to October 2026, and the LTSC releases stretch from 2029 to 2034 depending on the baseline — each product page states its own horizon, and buying against a date you have not read is how a cheap key becomes an expensive migration.</p>

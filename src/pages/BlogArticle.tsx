@@ -107,9 +107,9 @@ export default function BlogArticlePage() {
         <p className="ks-eyebrow ks-eyebrow-ink mb-3">Activation guides</p>
         <h1 className="ks-h1 font-bold mb-4">{stripTags(article.title.rendered)}</h1>
         {article.excerpt?.rendered && <p className="text-[19px] leading-[1.55] text-[#33475E] mb-5">{stripTags(article.excerpt.rendered).slice(0, 220)}</p>}
-        <p className="text-[13.5px] font-medium text-[#41546B] mb-8 pb-6 border-b border-[#D5E0EC]">{dateLabel ? dateLabel + " · " : ""}Reviewed against Microsoft documentation · Sources linked · <Link to="/about" className="text-[#0B5AA3] underline underline-offset-2">About the KeyStarter team</Link></p>
+        <p className="text-sm font-medium text-[#41546B] mb-8 pb-6 border-b border-[#D5E0EC] flex flex-wrap gap-x-2 gap-y-1">{dateLabel ? dateLabel + " · " : ""}Reviewed against Microsoft documentation · Sources linked · <Link to="/about" className="text-[#0B5AA3] underline underline-offset-2">About the KeyStarter team</Link></p>
         {headings.length > 2 && (
-          <details className="xl:hidden mb-8 border border-[#D5E0EC] rounded-2xl p-4 bg-[#F6F9FC]">
+          <details className="xl:hidden mb-8 border border-[#D5E0EC] rounded-2xl p-5 bg-[#F6F9FC]">
             <summary className="font-bold text-[#0A1628] cursor-pointer">On this page</summary>
             <nav className="ks-toc mt-3" aria-label="On this page">
               {headings.map((h, i) => <a key={i} href={"#section-" + (i + 1)}>{h}</a>)}
@@ -118,13 +118,13 @@ export default function BlogArticlePage() {
         )}
         <div className="article-body" dangerouslySetInnerHTML={{__html: sanitizeHtml(article.content.rendered)}} />
         {slug ? <SourcesChecked slug={slug} /> : null}
-        <aside className="mt-12 border border-[#e8e8ed] rounded-2xl p-6 bg-[#F6F9FC]" data-reveal>
-          <p className="ks-eyebrow mb-2">Next step</p>
-          <h2 className="text-xl font-bold mb-2">Still stuck, or buying next?</h2>
-          <p className="text-[15px] leading-relaxed text-[#33475E] mb-4">The error-code lookup reads the code on your screen and gives the next step. If the fix is a different licence, the catalogue is grouped by the machine it has to fit.</p>
+        <aside className="ks-band-dark mt-14 p-6 sm:p-8" data-reveal>
+          <p className="ks-eyebrow mb-2" style={{color:"#9CC3E5"}}>Next step</p>
+          <h2 className="text-2xl font-bold mb-3">Still stuck, or buying next?</h2>
+          <p className="text-[15.5px] leading-relaxed text-[#D7E3F0] mb-6 max-w-[58ch]">The error-code lookup reads the code on your screen and gives the next step. If the fix is a different licence, the catalogue is grouped by the machine it has to fit.</p>
           <div className="flex flex-wrap gap-3">
-            <Link to="/tools/error-code-lookup" className="ks-btn-primary min-h-[48px] text-sm">Look up an error code</Link>
-            <Link to="/products" className="ks-btn-secondary min-h-[48px] text-sm">Browse products</Link>
+            <Link to="/tools/error-code-lookup" className="inline-flex min-h-[48px] items-center gap-2 bg-white text-[#0A1628] px-6 rounded-full font-semibold text-[15px] no-underline hover:bg-[#EAF2FA] transition">Look up an error code <span className="ks-arrow" aria-hidden="true">→</span></Link>
+            <Link to="/products" className="inline-flex min-h-[48px] items-center px-6 rounded-full font-semibold text-[15px] text-white border border-white/40 no-underline hover:bg-white/10 transition">Browse products</Link>
           </div>
         </aside>
         </div>

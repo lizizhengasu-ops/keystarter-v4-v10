@@ -80,6 +80,7 @@ function Layout({ children }: { children: any }) {
   const [cartOpen, setCartOpen] = useState(false);
   const [scrollPct, setScrollPct] = useState(0);
   const [navOpen, setNavOpen] = useState(false);
+  const [newsMsg, setNewsMsg] = useState("");
   const { t } = useTranslation();
   const { cart, flushCart } = useCart();
 
@@ -141,7 +142,7 @@ function Layout({ children }: { children: any }) {
           </Link>
           <div className="hidden md:flex items-center gap-7 text-[15px] font-medium text-[#2B3A4F]">
             <div className="nav-item py-5">
-              <Link to="/products" className="hover:text-[#1E3A5F] transition-colors">{t("nav.products", "Products")} <span aria-hidden="true" className="text-xs">▾</span></Link>
+              <Link to="/products" aria-current={location.pathname.startsWith("/products") ? "page" : undefined} className={"transition-colors hover:text-[#0B5AA3] " + (location.pathname.startsWith("/products") ? "ks-nav-active" : "")}>{t("nav.products", "Products")} <span aria-hidden="true" className="text-xs">▾</span></Link>
               <div className="nav-dropdown">
                 <Link to="/product-category/windows" className="dropdown-link">Windows keys<small>Windows 11 / 10, Home and Pro</small></Link>
                 <Link to="/product-category/office" className="dropdown-link">Office keys<small>Office 2021 / 2019, paid once per PC</small></Link>
@@ -152,7 +153,7 @@ function Layout({ children }: { children: any }) {
               </div>
             </div>
             <div className="nav-item py-5">
-              <Link to="/b2b" className="hover:text-[#1E3A5F] transition-colors">{t("nav.for_business", "For Business")} <span aria-hidden="true" className="text-xs">▾</span></Link>
+              <Link to="/b2b" aria-current={location.pathname.startsWith("/b2b") ? "page" : undefined} className={"transition-colors hover:text-[#0B5AA3] " + (location.pathname.startsWith("/b2b") ? "ks-nav-active" : "")}>{t("nav.for_business", "For Business")} <span aria-hidden="true" className="text-xs">▾</span></Link>
               <div className="nav-dropdown">
                 <Link to="/b2b" className="dropdown-link">B2B volume quotes<small>From 5 keys, written quote</small></Link>
                 <Link to="/resellers" className="dropdown-link">Resellers<small>For shops and integrators</small></Link>
@@ -160,10 +161,10 @@ function Layout({ children }: { children: any }) {
                 <Link to="/licensing" className="dropdown-link">Licensing<small>Types, binding and transfer rules</small></Link>
               </div>
             </div>
-            <Link to="/tools" className="hover:text-[#1E3A5F] transition-colors">{t("nav.tools", "Tools")}</Link>
-            <Link to="/blog" className="hover:text-[#1E3A5F] transition-colors">{t("nav.guides", "Guides")}</Link>
+            <Link to="/tools" aria-current={location.pathname.startsWith("/tools") ? "page" : undefined} className={"transition-colors hover:text-[#0B5AA3] " + (location.pathname.startsWith("/tools") ? "ks-nav-active" : "")}>{t("nav.tools", "Tools")}</Link>
+            <Link to="/blog" aria-current={location.pathname.startsWith("/blog") ? "page" : undefined} className={"transition-colors hover:text-[#0B5AA3] " + (location.pathname.startsWith("/blog") ? "ks-nav-active" : "")}>{t("nav.guides", "Guides")}</Link>
             <div className="nav-item py-5">
-              <Link to="/support" className="hover:text-[#1E3A5F] transition-colors">{t("nav.support", "Support")} <span aria-hidden="true" className="text-xs">▾</span></Link>
+              <Link to="/support" aria-current={location.pathname.startsWith("/support") ? "page" : undefined} className={"transition-colors hover:text-[#0B5AA3] " + (location.pathname.startsWith("/support") ? "ks-nav-active" : "")}>{t("nav.support", "Support")} <span aria-hidden="true" className="text-xs">▾</span></Link>
               <div className="nav-dropdown">
                 <Link to="/support" className="dropdown-link">Support<small>Activation help and order questions</small></Link>
                 <Link to="/faq" className="dropdown-link">FAQ<small>Delivery, refunds, binding rules</small></Link>
@@ -209,14 +210,21 @@ function Layout({ children }: { children: any }) {
         </Suspense>
       ) : (<>
       <section aria-label="Delivery and guarantee" className="ks-guarantee border-t border-[#EDE6DA]">
-        <div className="ks-container py-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
+        <div className="ks-container py-10 grid grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
           {[["14-day replacement or refund","A key that fails through no fault of yours is swapped or refunded."],["Key by email","Sent to your order email after payment — keep that email."],["Invoice on request","Business orders get an invoice and a delivery record."],["Support in your timezone","Replies within 24 hours from Shenzhen (GMT+8)."]].map(([h,d]) => (
-            <div key={h}><p className="font-bold text-[#0A1628] mb-1"><span aria-hidden="true" className="text-[#107C41] mr-1.5">✓</span>{h}</p><p className="text-[#41546B] leading-relaxed">{d}</p></div>
+            <div key={h} data-reveal><span aria-hidden="true" className="ks-guarantee-icon">✓</span><p className="font-bold text-[15px] text-[#0A1628] mb-1">{h}</p><p className="text-[#41546B] leading-relaxed">{d}</p></div>
           ))}
         </div>
       </section>
-      <footer className="ks-dark-glow text-white pt-14 pb-8">
+      <footer className="ks-dark-glow ks-footer text-white pt-14 pb-8" style={{borderRadius:0}}>
       <div className="ks-container">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 pb-10">
+          <div>
+            <p className="text-2xl font-extrabold tracking-tight">{t("brand.name")} <span className="text-sm font-bold text-[#9CC3E5] align-middle ml-1">{t("brand.partner")}</span></p>
+            <p className="text-[15px] leading-relaxed text-[#B9CBE0] mt-2 max-w-[52ch]">Windows and Office keys, with the licence limits stated up front — binding rule first, price second, key by email after payment.</p>
+          </div>
+          <p className="text-sm text-[#B9CBE0]">Support within 24 hours · Shenzhen (GMT+8)</p>
+        </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-10 border-b border-white/10">
           <div>
             <h3 className="text-sm font-semibold text-white mb-3">Products</h3>
@@ -262,15 +270,21 @@ function Layout({ children }: { children: any }) {
           </div>
         </div>
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between pt-8">
-          <div className="flex items-center gap-3">
-            <input id="newsletter-email" name="email" aria-label="Email" type="email" placeholder={t("footer.email_placeholder")} className="min-h-[44px] px-3 py-2 rounded-lg text-sm bg-white/10 border border-white/15 text-white placeholder-white/80 focus:outline-none focus:border-[#1E3A5F]" />
-            <button onClick={function(){ const el=document.getElementById("newsletter-email") as HTMLInputElement | null; if(el&&el.value){ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())){ alert("Please enter a valid email address."); el.focus(); return; } pushEvent("lead",{form_name:"footer_newsletter",email_present:true}); fetch(api("/api/consumer/newsletter"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:el.value.trim()})}).then(function(r){return r.json()}).then(function(d){ el.value=""; alert(d.message||"Subscribed!"); }).catch(function(){ alert("Error. Please try again."); }); } }} className="min-h-[44px] bg-[#1E3A5F] text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-[#152A47] transition border-none cursor-pointer">{t("footer.subscribe")}</button>
-            <a href="https://www.facebook.com/profile.php?id=61595087136328" target="_blank" rel="noopener noreferrer" className="text-white/90 hover:text-white transition-colors" aria-label="Facebook">
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          <div>
+            <label htmlFor="newsletter-email" className="block text-sm font-semibold text-white mb-2">Licence dates and guide updates, occasionally</label>
+            <div className="flex items-center gap-3">
+            <div className="ks-newsletter">
+            <input id="newsletter-email" name="email" type="email" autoComplete="email" placeholder={t("footer.email_placeholder")} />
+            <button onClick={function(){ const el=document.getElementById("newsletter-email") as HTMLInputElement | null; if(el&&el.value){ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())){ setNewsMsg("Please enter a valid email address."); el.focus(); return; } pushEvent("lead",{form_name:"footer_newsletter",email_present:true}); fetch(api("/api/consumer/newsletter"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:el.value.trim()})}).then(function(r){return r.json()}).then(function(d){ el.value=""; setNewsMsg(d.message||"Subscribed!"); }).catch(function(){ setNewsMsg("Error. Please try again."); }); } }}>{t("footer.subscribe")}</button>
+            </div>
+            <a href="https://www.facebook.com/profile.php?id=61595087136328" target="_blank" rel="noopener noreferrer" className="text-white/90 hover:text-white transition-colors flex-none" aria-label="Facebook">
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
             </a>
+            </div>
+            {newsMsg && <p className="text-sm text-[#B9CBE0] mt-2" role="status">{newsMsg}</p>}
           </div>
         </div>
-        <p className="text-sm text-white/80 pt-4">{t("footer.rights_ext")}</p>
+        <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between border-t border-white/10 mt-8 pt-6"><p className="text-sm text-white/80">{t("footer.rights_ext")}</p><p className="text-sm text-[#B9CBE0]">OEM Windows · Perpetual Office · IoT &amp; Server</p></div>
       </div>
     </footer>
       </>)}
