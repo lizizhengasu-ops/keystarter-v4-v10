@@ -64,10 +64,10 @@ const TerminalFooter = lazy(() => import("./theme/terminal/TerminalChrome").then
 
 function KeyStarterLogo() {
   return (
-    <svg className="w-5 h-5" viewBox="0 0 100 100" fill="none">
-      <circle cx="50" cy="50" r="40" stroke="#1d1d1f" strokeWidth="1.2" />
-      <ellipse cx="50" cy="50" rx="36" ry="14" stroke="#1E3A5F" strokeWidth="1.2" transform="rotate(-30 50 50)" className="anim-spin-cw" style={{ transformOrigin: "50px 50px" }} />
-      <ellipse cx="50" cy="50" rx="36" ry="14" stroke="#1E3A5F" strokeWidth="1.2" transform="rotate(30 50 50)" className="anim-spin-ccw" style={{ transformOrigin: "50px 50px" }} />
+    <svg className="w-6 h-6 shrink-0" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <circle cx="50" cy="50" r="40" stroke="#1d1d1f" strokeWidth="3" />
+      <ellipse cx="50" cy="50" rx="36" ry="14" stroke="#1E3A5F" strokeWidth="3" transform="rotate(-30 50 50)" className="anim-spin-cw" style={{ transformOrigin: "50px 50px" }} />
+      <ellipse cx="50" cy="50" rx="36" ry="14" stroke="#1E3A5F" strokeWidth="3" transform="rotate(30 50 50)" className="anim-spin-ccw" style={{ transformOrigin: "50px 50px" }} />
       <circle cx="50" cy="50" r="5" fill="#1E3A5F" className="anim-pulse" />
     </svg>
   );
@@ -129,15 +129,15 @@ function Layout({ children }: { children: any }) {
           <TerminalHeader onSearch={() => setSearchOpen(true)} onCart={() => { flushCart(); setCartOpen(true); }} cartCount={cart.items_count} />
         </Suspense>
       ) : (
-      <nav className="fixed top-0 z-50 w-full h-16 bg-white/95 border-b border-[#e8e8ed] backdrop-blur-[12px]">
-        <div className="ks-container h-full flex items-center justify-between gap-4">
-                    <button onClick={()=>setNavOpen(true)} className="md:hidden min-w-11 min-h-11 flex items-center justify-center text-[#1d1d1f]/70 hover:text-[#1d1d1f] transition-colors" aria-label="Menu">
+      <nav className="ks-header fixed top-0 z-50 w-full h-16 bg-white/85 border-b border-[#e8e8ed]">
+        <div className="ks-container h-full flex items-center justify-between gap-1 sm:gap-4">
+                    <button onClick={()=>setNavOpen(true)} className="md:hidden min-w-10 min-h-11 sm:min-w-11 flex items-center justify-center text-[#1d1d1f]/70 hover:text-[#1d1d1f] transition-colors" aria-label="Menu">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
 <Link to="/" className="flex items-center space-x-2 rounded-lg px-2 -ml-2" aria-label={SITE.siteName + " Home"}>
             <KeyStarterLogo />
-            <span className="max-[420px]:hidden text-[17px] font-semibold tracking-tight text-[#1d1d1f]">{t("brand.name")}</span>
-            <span className="hidden sm:inline bg-[#E8EEF5] text-[#1E3A5F] text-xs font-semibold px-2 py-0.5 rounded-full">{t("brand.partner")}</span>
+            <span className="text-base sm:text-[17px] font-bold tracking-tight text-[#1d1d1f] whitespace-nowrap">{t("brand.name")}</span>
+            <span className="hidden lg:inline bg-[#E8EEF5] text-[#1E3A5F] text-xs font-semibold px-2 py-0.5 rounded-full whitespace-nowrap">{t("brand.partner")}</span>
           </Link>
           <div className="hidden md:flex items-center gap-7 text-[15px] font-medium text-[#1d1d1f]/80">
             <div className="nav-item py-5">
@@ -174,14 +174,14 @@ function Layout({ children }: { children: any }) {
             </div>
           </div>
           <div className="flex items-center space-x-1 sm:space-x-3">
-            <button onClick={()=>setSearchOpen(true)} className="min-w-11 min-h-11 flex items-center justify-center text-[#1d1d1f]/70 hover:text-[#1d1d1f] transition-colors" aria-label="Search">
+            <button onClick={()=>setSearchOpen(true)} className="min-w-10 min-h-11 sm:min-w-11 flex items-center justify-center text-[#1d1d1f]/70 hover:text-[#1d1d1f] transition-colors" aria-label="Search">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             </button>
-          <LanguageSwitcher />
-              <a href="/my-account/" className="min-w-11 min-h-11 flex items-center justify-center text-[#1d1d1f]/70 hover:text-[#1d1d1f] transition-colors" aria-label={t("nav.account")}>
+          <span className="hidden sm:inline-flex"><LanguageSwitcher /></span>
+              <a href="/my-account/" className="min-w-10 min-h-11 sm:min-w-11 flex items-center justify-center text-[#1d1d1f]/70 hover:text-[#1d1d1f] transition-colors" aria-label={t("nav.account")}>
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
               </a>
-            <button onClick={() => { flushCart(); setCartOpen(true); }} className="relative min-w-11 min-h-11 flex items-center justify-center text-[#1d1d1f]/70 hover:text-[#1d1d1f] transition-colors" aria-label="Cart">
+            <button onClick={() => { flushCart(); setCartOpen(true); }} className="relative min-w-10 min-h-11 sm:min-w-11 flex items-center justify-center text-[#1d1d1f]/70 hover:text-[#1d1d1f] transition-colors" aria-label="Cart">
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M6 2L3 6v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="16" y1="10" x2="16" y2="14"/><line x1="8" y1="10" x2="8" y2="14"/></svg>
                 {cart.items_count > 0 && (
                   <span className="absolute -top-1.5 -right-1.5 bg-[#1E3A5F] text-white text-xs font-bold w-4 h-4 rounded-full flex items-center justify-center">
@@ -198,7 +198,7 @@ function Layout({ children }: { children: any }) {
 
       {/* V5.2: Page enter animation */}
       <main className={"page-enter flex-1 min-h-[1100px]" + (KS_TERMINAL ? "" : " pt-16")}>
-        <Suspense fallback={<div className="min-h-[60vh]"></div>}>
+        <Suspense fallback={<div className="ks-container py-14" aria-hidden="true"><div className="shimmer h-5 w-32 mb-5 rounded" /><div className="shimmer h-11 w-2/3 max-w-xl mb-4 rounded" /><div className="shimmer h-4 w-1/2 max-w-md mb-10 rounded" /><div className="grid sm:grid-cols-3 gap-6"><div className="shimmer aspect-[4/3] rounded-2xl" /><div className="shimmer aspect-[4/3] rounded-2xl" /><div className="shimmer aspect-[4/3] rounded-2xl" /></div></div>}>
           {children}
         </Suspense>
       </main>
@@ -207,7 +207,14 @@ function Layout({ children }: { children: any }) {
         <Suspense fallback={null}>
           <TerminalFooter />
         </Suspense>
-      ) : (
+      ) : (<>
+      <section aria-label="Delivery and guarantee" className="bg-[#F6F9FC] border-t border-[#e8e8ed]">
+        <div className="ks-container py-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
+          {[["14-day replacement or refund","A key that fails through no fault of yours is swapped or refunded."],["Key by email","Sent to your order email after payment — keep that email."],["Invoice on request","Business orders get an invoice and a delivery record."],["Support in your timezone","Replies within 24 hours from Shenzhen (GMT+8)."]].map(([h,d]) => (
+            <div key={h}><p className="font-bold text-[#1d1d1f] mb-1">{h}</p><p className="text-[#515154] leading-relaxed">{d}</p></div>
+          ))}
+        </div>
+      </section>
       <footer className="bg-[#0b0b0d] text-white pt-14 pb-8">
       <div className="ks-container">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-10 border-b border-white/10">
@@ -266,7 +273,7 @@ function Layout({ children }: { children: any }) {
         <p className="text-sm text-white/80 pt-4">{t("footer.rights_ext")}</p>
       </div>
     </footer>
-      )}
+      </>)}
 
       <WhatsAppButton />
     </div>

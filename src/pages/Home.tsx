@@ -266,17 +266,17 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
       {}
       {/* Hero — light canvas, single alignment axis (uxui-redesign) */}
       <section id="hero" className="bg-[#f5f5f7] border-b border-[#e8e8ed]">
-        <div className="ks-container pt-14 pb-12 md:pt-20 md:pb-16">
-          <div className="inline-flex bg-white border border-[#e8e8ed] p-1 rounded-full mb-8" role="tablist" aria-label="Buyer type">
-            <button onClick={() => setHeroPersona("retail")} className={"px-5 py-2 text-sm font-semibold rounded-full transition " + (heroPersona==="retail" ? "bg-[#1E3A5F] text-white" : "text-[#6e6e73] hover:text-[#1d1d1f]")}><svg className="w-4 h-4 inline-block -mt-0.5 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>{t("home.persona.retail")}</button>
-            <button onClick={() => setHeroPersona("enterprise")} className={"px-5 py-2 text-sm font-semibold rounded-full transition " + (heroPersona==="enterprise" ? "bg-[#1E3A5F] text-white" : "text-[#6e6e73] hover:text-[#1d1d1f]")}><svg className="w-4 h-4 inline-block -mt-0.5 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>{t("home.persona.enterprise")}</button>
+        <div className="ks-container pt-8 pb-8 md:pt-12 md:pb-10"><div className="grid lg:grid-cols-[1.05fr_.95fr] gap-10 lg:gap-14 items-center"><div>
+          <div className="flex w-full sm:inline-flex sm:w-auto bg-white border border-[#e8e8ed] p-1 rounded-full mb-5 sm:mb-7" role="tablist" aria-label="Buyer type">
+            <button onClick={() => setHeroPersona("retail")} className={"flex-1 min-w-0 sm:flex-none px-2 sm:px-5 min-h-[44px] text-[13px] sm:text-sm font-semibold rounded-full transition whitespace-nowrap overflow-hidden " + (heroPersona==="retail" ? "bg-[#1E3A5F] text-white" : "text-[#6e6e73] hover:text-[#1d1d1f]")}><svg className="w-4 h-4 inline-block -mt-0.5 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>{t("home.persona.retail")}</button>
+            <button onClick={() => setHeroPersona("enterprise")} className={"flex-1 min-w-0 sm:flex-none px-2 sm:px-5 min-h-[44px] text-[13px] sm:text-sm font-semibold rounded-full transition whitespace-nowrap overflow-hidden " + (heroPersona==="enterprise" ? "bg-[#1E3A5F] text-white" : "text-[#6e6e73] hover:text-[#1d1d1f]")}><svg className="w-4 h-4 inline-block -mt-0.5 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>{t("home.persona.enterprise")}</button>
           </div>
 
           <p className="ks-eyebrow mb-4">{heroPersona==="retail" ? t("home.retail.portal_title") : t("home.enterprise.heading")}</p>
-          <h1 className="text-4xl md:text-[52px] font-bold leading-[1.08] max-w-3xl mb-5">
+          <h1 className="ks-h1-hero font-bold max-w-3xl mb-5">
             {heroPersona==="retail" ? t("home.hero.headline") : t("home.enterprise.sub_heading")}
           </h1>
-          <p className="text-lg leading-relaxed text-[#515154] max-w-2xl mb-8">
+          <p className="text-base sm:text-lg leading-relaxed text-[#515154] max-w-2xl mb-6 sm:mb-8">
             {heroPersona==="retail" ? t("hero.desc") : t("home.enterprise.sub_desc")}
           </p>
 
@@ -287,21 +287,37 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
             <button onClick={() => window.location.href="/b2b#enterprise-b2b"} className="ks-btn-secondary w-full sm:w-auto">
               {heroPersona==="retail" ? t("hero.enterprise") : t("home.enterprise.verify_btn")} {String.fromCharCode(0x203A)}
             </button>
-            <a href="/products" className="text-[15px] font-semibold text-[#1E3A5F] hover:underline underline-offset-4 px-2 py-2">New Year offers →</a>
+            <a href="/products" className="text-[15px] font-semibold text-[#1E3A5F] hover:underline underline-offset-4 px-2 py-2 whitespace-nowrap">New Year offers →</a>
           </div>
 
           {heroPersona==="retail" && (
-            <p className="text-sm text-[#6e6e73] mb-10">
+            <p className="hidden sm:block text-sm text-[#515154] mb-2">
               Prices sit on each card below — the licence type named there decides whether it fits your machine
             </p>
           )}
 
-          <dl className="grid grid-cols-2 md:grid-cols-4 border-t border-[#e8e8ed]">
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:gap-4" aria-label="Featured products" data-reveal>
+            {PREMIUM_SKUS.filter(sku => ["windows-11-pro","office-2021-pro-plus"].includes(sku.id)).map((sku) => (
+              <Link key={sku.id} to={"/product/" + sku.id} className="ks-card group block p-4 sm:p-5 bg-white">
+                <ProductImage slug={sku.id} name={sku.title} eager />
+                <p className="text-base sm:text-lg font-bold text-[#1d1d1f] leading-snug mt-3 mb-1">{sku.title}</p>
+                <p className="text-sm text-[#515154] leading-relaxed mb-3">{sku.subtitle}</p>
+                <p className="flex items-baseline justify-between gap-2">
+                  <span className="ks-price text-xl">{getLiveData(sku).price > 0 ? "$" + getLiveData(sku).price : "See price"}</span>
+                  <span className="text-sm font-semibold text-[#1E3A5F] group-hover:underline underline-offset-4">View →</span>
+                </p>
+              </Link>
+            ))}
+            <p className="col-span-2 text-sm text-[#515154]">Licence type and binding rule are stated on every product page, before checkout. <Link to="/products" className="font-semibold text-[#1E3A5F] underline underline-offset-4">See all products</Link></p>
+          </div>
+          </div>
+<dl className="grid grid-cols-2 md:grid-cols-4 border-t border-[#e8e8ed] mt-8">
             {(heroPersona==="retail" ? [
-              { num: "OEM", label: "One Motherboard" },
-              { num: "Email", label: "Key Delivery" },
-              { num: "Invoice", label: "On Request" },
-              { num: "GMT+8", label: "Shenzhen Support" }
+              { num: "Binds to one motherboard", label: "OEM Windows" },
+              { num: "Key by email", label: "After payment" },
+              { num: "Invoice on request", label: "For business orders" },
+              { num: "Support within 24h", label: "Shenzhen (GMT+8)" }
             ] : [
               { num: t("home.enterprise.vat_label"), label: t("home.enterprise.dedicated_invoice") },
               { num: t("home.enterprise.enterprise_label"), label: "Volume Pricing" },
@@ -310,13 +326,98 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
             ]).map((s, i) => (
               <div key={i} className="py-5 pr-6">
                 <dt className="sr-only">{s.label}</dt>
-                <dd className="text-xl font-bold text-[#1d1d1f]">{s.num}</dd>
+                <dd className="text-lg sm:text-xl font-bold text-[#1d1d1f] leading-snug">{s.num}</dd>
                 <dd className="text-xs font-semibold uppercase tracking-wide text-[#6e6e73] mt-1">{s.label}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
+
+      {heroPersona === "retail" && (
+<section id="store" className={`py-14 md:py-20 bg-white ${heroPersona!=="retail"?"persona-hidden":""}`}>
+        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-10">
+            <p className="ks-eyebrow mb-3"><span className="ks-chapter-num">01</span> Choose by machine</p>
+            <h2 className="ks-h2 font-bold mb-3" data-reveal>{t("store.section_title")}</h2>
+            <p className="text-sm text-[#6e6e73]">{t("store.section_desc")}</p>
+          </div>
+
+          {/* Filter Categories */}
+          <div className="flex mb-8 py-1 overflow-x-auto">
+            <div className="flex space-x-1.5 bg-white p-1.5 rounded-full border border-[#e8e8ed] shadow-[0_4px_12px_rgba(0,0,0,0.03)] whitespace-nowrap">
+              <button 
+                onClick={() => setActiveTab('all')} 
+                className={`px-6 py-2 rounded-full text-xs font-semibold transition ${activeTab === 'all' ? 'bg-[#1d1d1f] text-white' : 'text-[#6e6e73] hover:text-black'}`}
+              >
+                All Products ({catalogSkus.length})
+              </button>
+              <button 
+                onClick={() => setActiveTab('windows')} 
+                className={`px-6 py-2 rounded-full text-xs font-semibold transition ${activeTab === 'windows' ? 'bg-[#1d1d1f] text-white' : 'text-[#6e6e73] hover:text-black'}`}
+              >
+                Windows ({windowsCount})
+              </button>
+              <button 
+                onClick={() => setActiveTab('office')} 
+                className={`px-6 py-2 rounded-full text-xs font-semibold transition ${activeTab === 'office' ? 'bg-[#1d1d1f] text-white' : 'text-[#6e6e73] hover:text-black'}`}
+              >
+                Office ({officeCount})
+              </button>
+              <button 
+                onClick={() => setActiveTab('server')} 
+                className={`px-6 py-2 rounded-full text-xs font-semibold transition ${activeTab === 'server' ? 'bg-[#1d1d1f] text-white' : 'text-[#6e6e73] hover:text-black'}`}
+              >
+                Server / SQL ({serverCount})
+              </button>
+            </div>
+          </div>
+
+          {/* Featured SKU grid (catalogSkus) with preserved premium copy */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {filteredSkus.map((sku, i) => (
+              <div 
+                key={sku.id} 
+                className={`bg-white v5-card rounded-2xl border ${SPECIAL_OFFER_IDS.includes(sku.id)?"border-[#ff6b35]/30":"border-[#e8e8ed]"} p-6 flex flex-col justify-between cursor-pointer hover:shadow-md transition-shadow relative`}
+              >
+                <Link to={`/product/${sku.id}`} aria-label={sku.title} className="absolute inset-0 z-10" />
+                {SPECIAL_OFFER_IDS.includes(sku.id) && getLiveData(sku).originalPrice > getLiveData(sku).price && getLiveData(sku).price > 0 && <div className="absolute top-0 right-0 bg-[#c2410c] text-white text-xs font-bold px-2 py-0.5 rounded-bl-lg">-{Math.round((1 - getLiveData(sku).price/getLiveData(sku).originalPrice)*100)}%</div>}
+                <div>
+                  <ProductImage slug={sku.id} name={sku.title} eager={i < 2} />
+                  <h3 className="text-lg font-bold text-[#1d1d1f] mt-2 mb-4">{sku.title}</h3>
+               </div>
+
+               <div>
+                 <div className="flex items-baseline justify-between mb-4">
+                    <div>
+                      <span className="text-2xl font-extrabold text-[#1d1d1f]">{getLiveData(sku).price > 0 ? "$" + getLiveData(sku).price : "See price"}</span>
+                      {getLiveData(sku).originalPrice > getLiveData(sku).price && getLiveData(sku).price > 0 && <span className="text-xs text-[#6e6e73] line-through ml-1.5">${getLiveData(sku).originalPrice}</span>}
+                    </div>
+                  </div>
+                  
+                  <div className="flex gap-2 relative z-20">
+                    <button 
+                      onClick={(e) => { e.stopPropagation(); addToCart(sku.id, sku.title, getLiveData(sku).price) }} 
+                      className="flex-1 border-2 border-[#1E3A5F] text-[#1E3A5F] hover:bg-blue-50 text-xs font-semibold py-2.5 rounded-xl transition"
+                    >
+                      {t('product.add_to_cart', 'Add to Cart')}
+                    </button>
+                    <button 
+                      onClick={(e) => { e.stopPropagation(); buyNow(sku.id, sku.title, getLiveData(sku).price) }} 
+                      className="flex-1 bg-[#1E3A5F] hover:bg-[#152A47] text-white text-xs font-semibold py-2.5 rounded-xl transition"
+                    >
+                      {t('product.buy_now', 'Buy Now')}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+)}
+
+
 
       <QuickAnswer title="What we sell, and what we don't">
         <p>
@@ -402,7 +503,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                     </span>
                   ))}
                 </div>
-                <p className="text-xs text-[#1d1d1f]/80 leading-relaxed mb-3 italic">&ldquo;{t.text}&rdquo;</p>
+                <p className="text-sm text-[#3a3a3c] leading-relaxed mb-3">&ldquo;{t.text}&rdquo;</p>
                 <p className="text-xs font-semibold text-[#1d1d1f]">- {t.name}</p>
               </div>
             ))}
@@ -413,89 +514,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
 
 
      
-      {heroPersona === "retail" && (
-<section id="store" className={`py-20 bg-[#f5f5f7] ${heroPersona!=="retail"?"persona-hidden":""}`}>
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
-          <div className="max-w-2xl mx-auto mb-12 text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-[#1d1d1f] mb-4">{t("store.section_title")}</h2>
-            <p className="text-sm text-[#6e6e73]">{t("store.section_desc")}</p>
-          </div>
-
-          {/* Filter Categories */}
-          <div className="flex justify-center mb-10 py-2 overflow-x-auto">
-            <div className="flex space-x-1.5 bg-white p-1.5 rounded-full border border-[#e8e8ed] shadow-[0_4px_12px_rgba(0,0,0,0.03)] whitespace-nowrap">
-              <button 
-                onClick={() => setActiveTab('all')} 
-                className={`px-6 py-2 rounded-full text-xs font-semibold transition ${activeTab === 'all' ? 'bg-[#1d1d1f] text-white' : 'text-[#6e6e73] hover:text-black'}`}
-              >
-                All Products ({catalogSkus.length})
-              </button>
-              <button 
-                onClick={() => setActiveTab('windows')} 
-                className={`px-6 py-2 rounded-full text-xs font-semibold transition ${activeTab === 'windows' ? 'bg-[#1d1d1f] text-white' : 'text-[#6e6e73] hover:text-black'}`}
-              >
-                Windows ({windowsCount})
-              </button>
-              <button 
-                onClick={() => setActiveTab('office')} 
-                className={`px-6 py-2 rounded-full text-xs font-semibold transition ${activeTab === 'office' ? 'bg-[#1d1d1f] text-white' : 'text-[#6e6e73] hover:text-black'}`}
-              >
-                Office ({officeCount})
-              </button>
-              <button 
-                onClick={() => setActiveTab('server')} 
-                className={`px-6 py-2 rounded-full text-xs font-semibold transition ${activeTab === 'server' ? 'bg-[#1d1d1f] text-white' : 'text-[#6e6e73] hover:text-black'}`}
-              >
-                Server / SQL ({serverCount})
-              </button>
-            </div>
-          </div>
-
-          {/* Featured SKU grid (catalogSkus) with preserved premium copy */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredSkus.map((sku, i) => (
-              <div 
-                key={sku.id} 
-                className={`bg-white v5-card rounded-2xl border ${SPECIAL_OFFER_IDS.includes(sku.id)?"border-[#ff6b35]/30":"border-[#e8e8ed]"} p-6 flex flex-col justify-between cursor-pointer hover:shadow-md transition-shadow relative`}
-              >
-                <Link to={`/product/${sku.id}`} aria-label={sku.title} className="absolute inset-0 z-10" />
-                {SPECIAL_OFFER_IDS.includes(sku.id) && getLiveData(sku).originalPrice > getLiveData(sku).price && getLiveData(sku).price > 0 && <div className="absolute top-0 right-0 bg-[#c2410c] text-white text-[9px] font-bold px-2 py-0.5 rounded-bl-lg">-{Math.round((1 - getLiveData(sku).price/getLiveData(sku).originalPrice)*100)}%</div>}
-                <div>
-                  <ProductImage slug={sku.id} name={sku.title} eager={i < 2} />
-                  <h3 className="text-lg font-bold text-[#1d1d1f] mt-2 mb-4">{sku.title}</h3>
-               </div>
-
-               <div>
-                 <div className="flex items-baseline justify-between mb-4">
-                    <div>
-                      <span className="text-2xl font-extrabold text-[#1d1d1f]">{getLiveData(sku).price > 0 ? "$" + getLiveData(sku).price : "See price"}</span>
-                      {getLiveData(sku).originalPrice > getLiveData(sku).price && getLiveData(sku).price > 0 && <span className="text-xs text-[#6e6e73] line-through ml-1.5">${getLiveData(sku).originalPrice}</span>}
-                    </div>
-                  </div>
-                  
-                  <div className="flex gap-2 relative z-20">
-                    <button 
-                      onClick={(e) => { e.stopPropagation(); addToCart(sku.id, sku.title, getLiveData(sku).price) }} 
-                      className="flex-1 border-2 border-[#1E3A5F] text-[#1E3A5F] hover:bg-blue-50 text-xs font-semibold py-2.5 rounded-xl transition"
-                    >
-                      {t('product.add_to_cart', 'Add to Cart')}
-                    </button>
-                    <button 
-                      onClick={(e) => { e.stopPropagation(); buyNow(sku.id, sku.title, getLiveData(sku).price) }} 
-                      className="flex-1 bg-[#1E3A5F] hover:bg-[#152A47] text-white text-xs font-semibold py-2.5 rounded-xl transition"
-                    >
-                      {t('product.buy_now', 'Buy Now')}
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-)}
-
-
+      
       {}
       {/* B2B Section */}
       {heroPersona === "enterprise" && (
@@ -592,7 +611,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                     Get Quote by WhatsApp
                   </button>
                 </div>
-                <p className="text-[10px] text-center text-[#6e6e73] mt-3">We use these details only to prepare your quote. See the Privacy Policy for how order data is handled.</p>
+                <p className="text-xs text-center text-[#6e6e73] mt-3">We use these details only to prepare your quote. See the Privacy Policy for how order data is handled.</p>
               </form>
             </div>
 

@@ -112,7 +112,7 @@ export default function SoftwarePortfolio({ compact = false, iconOnly = false }:
           {!compact && !iconOnly && <p className="text-xs text-[#6e6e73] leading-relaxed mb-3">{cat.desc}</p>}
           <div className="flex flex-wrap gap-1.5">
             {cat.brands.map((brand) => (
-              <span key={brand.name} title={brand.name} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white border border-[#e8e8ed] text-[#515154]">
+              <span key={brand.name} title={brand.name} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-white border border-[#e8e8ed] text-[#515154]">
                 {brand.icon && <img src={brand.icon} alt={brand.name} className={iconOnly ? "h-5 max-w-[72px] object-contain" : "w-4 h-4 object-contain"} loading="lazy" />}
                 {(!iconOnly || !brand.icon) && brand.name}
               </span>

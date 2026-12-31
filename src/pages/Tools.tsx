@@ -8,7 +8,7 @@ import { Link } from "react-router-dom";
 
 const wrap = "ks-container py-14";
 const card = "bg-white rounded-2xl border border-[#e8e8ed] p-6";
-const h1 = "text-4xl md:text-[40px] font-bold leading-tight mb-4";
+const h1 = "ks-h1 font-bold mb-4";
 const sub = "text-base text-[#515154] leading-relaxed mb-10 max-w-2xl";
 const btn = "px-4 py-2 rounded-xl text-sm font-semibold border cursor-pointer transition";
 const optBtn = (on: boolean) =>
@@ -16,27 +16,44 @@ const optBtn = (on: boolean) =>
 
 export function ToolsHubPage() {
   const tools = [
-    { to: "/tools/error-code-lookup", t: "Activation error code lookup", d: "Type the code Windows showed you — 0xC004F074 and friends — and get what it means and the next step, before you buy anything." },
-    { to: "/tools/license-chooser", t: "Which licence type fits?", d: "Three questions — how many PCs, motherboard plans, moving the licence later — and a straight OEM, Retail or volume answer, including when the answer is none of ours." },
-    { to: "/tools/esu-checker", t: "Windows 10 ESU eligibility check", d: "Windows 10 support ended on 14 October 2025. Answer four questions to see whether consumer ESU, commercial ESU, an upgrade or a new PC is your actual route." },
+    { to: "/tools/error-code-lookup", n: "01", t: "Activation error code lookup", d: "Type the code Windows showed you — 0xC004F074 and friends — and get what it means and the next step, before you buy anything.", icon: (<><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></>) },
+    { to: "/tools/license-chooser", n: "02", t: "Which licence type fits?", d: "Three questions — how many PCs, motherboard plans, moving the licence later — and a straight OEM, Retail or volume answer, including when the answer is none of ours.", icon: (<><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v6M18 6a3 3 0 1 0-3 3c0 4-6 3-6 6"/></>) },
+    { to: "/tools/esu-checker", n: "03", t: "Windows 10 ESU eligibility check", d: "Windows 10 support ended on 14 October 2025. Answer four questions to see whether consumer ESU, commercial ESU, an upgrade or a new PC is your actual route.", icon: (<><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></>) },
   ];
   return (
     <main className={wrap}>
+      <p className="ks-eyebrow mb-3">Free tools · No email needed</p>
       <h1 className={h1}>Tools</h1>
       <p className={sub}>Small tools that answer one question each. They run in your browser, they ask for no email address, and two of the three can tell you not to buy anything — that is deliberate. Dates and rules are checked against Microsoft's own pages; the rule dates live on the <Link className="text-[#1E3A5F] underline" to="/microsoft-licensing-rules">licensing rules tracker</Link>.</p>
       <div className="grid md:grid-cols-3 gap-6">
         {tools.map((x) => (
-          <Link key={x.to} to={x.to} className="ks-card group block p-6">
-            <span className="inline-flex w-11 h-11 rounded-xl bg-[#E8EEF5] text-[#1E3A5F] items-center justify-center mb-4" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>
+          <Link key={x.to} to={x.to} className="ks-card group flex h-full flex-col p-6" data-reveal>
+            <span className="flex items-center justify-between mb-4">
+              <span className="inline-flex w-11 h-11 rounded-xl bg-[#E8EEF5] text-[#0F6CBD] items-center justify-center" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{x.icon}</svg>
+              </span>
+              <span className="ks-chapter-num" aria-hidden="true">{x.n}</span>
             </span>
             <p className="text-[17px] font-semibold text-[#1d1d1f] mb-2">{x.t}</p>
-            <p className="text-sm text-[#6e6e73] leading-relaxed mb-5">{x.d}</p>
-            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E3A5F]">Open tool <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span></span>
+            <p className="text-[15px] text-[#33475E] leading-relaxed mb-5">{x.d}</p>
+            <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E3A5F]">Open tool <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span></span>
           </Link>
         ))}
       </div>
-      <p className="text-xs text-[#6e6e73] mt-8">Stuck on something the tools do not cover? The <Link className="text-[#1E3A5F] underline" to="/blog/windows-activation-guides">activation guides hub</Link> collects the long versions, and <Link className="text-[#1E3A5F] underline" to="/support">support</Link> answers the rest.</p>
+      <div className="grid md:grid-cols-3 gap-6 mt-6">
+        {[
+          { to: "/microsoft-licensing-rules", t: "Licensing rules tracker", d: "The rule dates behind these tools, checked against Microsoft's pages." },
+          { to: "/blog/windows-activation-guides", t: "Activation guides hub", d: "The long versions, organised by error code and problem type." },
+          { to: "/support", t: "Ask support", d: "Send the order number, error code and a screenshot — replies within 24 hours." },
+        ].map((x) => (
+          <Link key={x.to} to={x.to} className="ks-card group flex h-full flex-col p-6" data-reveal>
+            <p className="text-[17px] font-semibold text-[#1d1d1f] mb-2">{x.t}</p>
+            <p className="text-[15px] text-[#33475E] leading-relaxed mb-5">{x.d}</p>
+            <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E3A5F]">Open <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span></span>
+          </Link>
+        ))}
+      </div>
+      <p className="text-sm text-[#515154] mt-8">Stuck on something the tools do not cover? The <Link className="text-[#1E3A5F] underline" to="/blog/windows-activation-guides">activation guides hub</Link> collects the long versions, and <Link className="text-[#1E3A5F] underline" to="/support">support</Link> answers the rest.</p>
     </main>
   );
 }

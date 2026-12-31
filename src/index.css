@@ -313,3 +313,104 @@ main p { max-width: 72ch; }
 .bg-green-100, .bg-emerald-50 { background-color: var(--ks-success-soft); }
 .text-red-500, .text-red-600 { color: var(--ks-danger); }
 .bg-red-50 { background-color: var(--ks-danger-soft); }
+
+/* ============================================================
+   R2 editorial trust commerce (2026-12-31)
+   research-awards.md tokens + visual-audit-r1.md P0/P1.
+   Contrast: muted #5B6B7F = 5.45:1 on white (AA); #6B7A8F and
+   placeholder #B9C6D6/#A0A0A8 are retired for text.
+   ============================================================ */
+:root {
+  --ks-primary-hover: #0B5AA3;
+  --ks-primary-soft: #EEF5FC;
+  --ks-ink-700: #33475E;
+  --ks-ink-500: #5B6B7F;
+  --ks-ink-400: #5B6B7F;
+  --ks-surface: #F6F9FC;
+  --ks-border: #E3EAF2;
+  --ks-border-strong: #B9C6D6;
+  --ks-on-dark-2: #B9CBE0;
+  --ks-radius-sm: 10px;
+  --ks-radius: 12px;
+  --ks-radius-lg: 16px;
+  --ks-radius-xl: 20px;
+  --ks-shadow-card: 0 1px 2px rgba(10,22,40,.04), 0 8px 24px -12px rgba(10,22,40,.12);
+  --ks-shadow-hover: 0 2px 4px rgba(10,22,40,.05), 0 16px 40px -16px rgba(10,22,40,.18);
+  --ks-shadow-pop: 0 12px 32px -12px rgba(10,22,40,.22);
+  --ks-container: 1240px;
+  --ks-dur-fast: 120ms;
+  --ks-dur-base: 200ms;
+  --ks-dur-slow: 300ms;
+  --ks-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ks-ease-in: cubic-bezier(0.5, 0, 1, 1);
+  --ks-ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+}
+body { color: var(--ks-ink-700); }
+.ks-container { padding-left:20px; padding-right:20px; }
+@media (min-width:640px){ .ks-container{ padding-left:32px; padding-right:32px; } }
+@media (min-width:1024px){ .ks-container{ padding-left:40px; padding-right:40px; } }
+
+/* Type ladder: hero / page / section — extreme contrast, balance wrap */
+.ks-h1-hero { font-size:clamp(34px,4.6vw,60px); line-height:1.04; letter-spacing:-0.025em; color:var(--ks-ink-900); text-wrap:balance; }
+.ks-h1 { font-size:clamp(32px,4vw,50px); line-height:1.08; letter-spacing:-0.02em; color:var(--ks-ink-900); text-wrap:balance; }
+.ks-h2 { font-size:clamp(27px,3vw,38px); line-height:1.12; letter-spacing:-0.018em; color:var(--ks-ink-900); text-wrap:balance; }
+.ks-eyebrow { font-size:12.5px; font-weight:650; letter-spacing:.08em; }
+.ks-chapter-num { font-variant-numeric:tabular-nums; color:var(--ks-ink-500); margin-right:.35em; }
+main h2, main h3 { text-wrap:balance; }
+
+/* Radius gradient 10/12/16/20 + pill buttons; blue-tinted shadow */
+.rounded-lg { border-radius: var(--ks-radius-sm); }
+.rounded-xl { border-radius: var(--ks-radius); }
+.rounded-2xl { border-radius: var(--ks-radius-lg); }
+.rounded-3xl { border-radius: var(--ks-radius-xl); }
+.ks-card { border-radius:var(--ks-radius-lg); box-shadow:var(--ks-shadow-card);
+  transition:border-color var(--ks-dur-base) var(--ks-ease-std), box-shadow var(--ks-dur-base) var(--ks-ease-std), transform var(--ks-dur-base) var(--ks-ease-out); }
+.ks-card:hover { border-color:color-mix(in srgb, var(--ks-primary) 40%, var(--ks-border)); box-shadow:var(--ks-shadow-hover); transform:translateY(-3px); }
+.ks-btn-primary { min-height:52px; padding:0 28px; font-size:16px; box-shadow:0 8px 20px -8px rgba(15,108,189,.55);
+  transition:background var(--ks-dur-fast) var(--ks-ease-std), transform var(--ks-dur-fast) var(--ks-ease-std); }
+.ks-btn-primary:active { transform:scale(.98); }
+.ks-btn-secondary { min-height:52px; padding:0 28px; font-size:16px;
+  transition:border-color var(--ks-dur-fast) var(--ks-ease-std), color var(--ks-dur-fast) var(--ks-ease-std), background var(--ks-dur-fast) var(--ks-ease-std); }
+.ks-btn-secondary:active { transform:scale(.98); }
+
+/* Header: frosted, hairline + soft shadow; nav one step darker */
+.ks-header { backdrop-filter:blur(16px) saturate(180%); -webkit-backdrop-filter:blur(16px) saturate(180%);
+  box-shadow:0 1px 12px -6px rgba(10,22,40,.14); }
+.nav-link { color:#33475E; font-weight:550; }
+
+/* WhatsApp: above mobile sticky buy bar, clear of text edge */
+.ks-whatsapp { right:14px; bottom:calc(92px + env(safe-area-inset-bottom)); box-shadow:0 10px 28px -10px rgba(10,22,40,.35);
+  transition:opacity var(--ks-dur-base) var(--ks-ease-std), transform var(--ks-dur-fast) var(--ks-ease-out); }
+@media (min-width:1024px){ .ks-whatsapp{ right:24px; bottom:24px; width:52px; height:52px; } }
+
+/* Blog cover fallback: designed tint block, AA text (was #B9C6D6) */
+.ks-cover-fallback { background:linear-gradient(135deg,#EEF5FC 0%,#DCEBF8 55%,#C9DEF2 100%); }
+
+/* Article reading column */
+.article-body { font-size:17.5px; line-height:1.72; color:#33475E; }
+.article-body h2 { font-family:var(--ks-font-display); font-size:28px; line-height:1.2; letter-spacing:-0.015em; color:var(--ks-ink-900); margin:2.1em 0 .55em; }
+.article-body h3 { font-size:21px; color:var(--ks-ink-900); margin:1.7em 0 .45em; }
+.article-body p { margin:0 0 1.15em; }
+.article-body blockquote { border-left:3px solid var(--ks-primary); padding:.2em 0 .2em 1em; margin:1.4em 0; font-size:19px; line-height:1.55; color:var(--ks-ink-800); }
+.article-body code { background:var(--ks-surface); border:1px solid var(--ks-border); border-radius:6px; padding:.08em .35em; font-family:var(--ks-font-mono); font-size:.88em; }
+.article-body pre { background:var(--ks-surface); border:1px solid var(--ks-border); border-radius:var(--ks-radius); padding:16px; overflow-x:auto; }
+.article-body img { border-radius:var(--ks-radius-lg); max-width:100%; height:auto; }
+.article-body table { font-size:15px; }
+.article-body th, .article-body td { border-color:var(--ks-border); }
+
+/* Reveal: transform/opacity only, 500ms, IO-triggered (animations.tsx).
+   Init class is JS-added, so content is never hidden without JS. */
+.ks-reveal-init { opacity:0; transform:translateY(14px); transition:opacity 500ms var(--ks-ease-out), transform 500ms var(--ks-ease-out); will-change:opacity,transform; }
+.ks-reveal-init.ks-revealed { opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce) {
+  .ks-reveal-init { opacity:1; transform:none; transition:none; }
+  .ks-card:hover, .ks-btn-primary:active, .ks-btn-secondary:active { transform:none; }
+}
+
+/* Floor: nothing textual below 12px; placeholders AA */
+.text-\[8px\], .text-\[9px\], .text-\[10px\], .text-\[11px\] { font-size:12.5px; }
+::placeholder { color:#5B6B7F; opacity:1; }
+input, select, textarea { font-size:16px; }
+
+.ks-btn-primary, .ks-btn-secondary { white-space:nowrap; }
+@media (max-width:639px){ .ks-btn-primary,.ks-btn-secondary{ padding:0 20px; font-size:15.5px; } }

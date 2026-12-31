@@ -2,6 +2,26 @@ import { useEffect } from 'react';
 
 export default function AnimInit() {
   useEffect(() => {
+    /* R2 reveal: IntersectionObserver, transform/opacity only, once.
+       Elements start visible in CSS; JS adds .ks-reveal-init only when IO
+       exists and motion is allowed, so no-JS / reduced-motion never hides
+       content and CLS stays 0 (no layout properties animated). */
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce && typeof IntersectionObserver !== "undefined") {
+      const els = Array.from(document.querySelectorAll("[data-reveal]"));
+      els.forEach((el, i) => {
+        (el as HTMLElement).style.transitionDelay = String(Math.min(i % 4, 3) * 70) + "ms";
+        el.classList.add("ks-reveal-init");
+      });
+      const io = new IntersectionObserver((es) => {
+        es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("ks-revealed"); io.unobserve(e.target); } });
+      }, { rootMargin: "0px 0px -8% 0px" });
+      els.forEach((el) => io.observe(el));
+      const t = window.setTimeout(() => els.forEach((el) => el.classList.add("ks-revealed")), 2500);
+      return () => { io.disconnect(); window.clearTimeout(t); };
+    }
+  }, []);
+  useEffect(() => {
     let cancelled = false;
     const ANIM_SELECTORS = ['.hero-title', '.hero-subtitle', '.hero-cta', '.hero-link-large', '.float-in', '.scale-in', '.section-title', '.card-item', '.stagger-item', '.hero-image', '.parallax-up', '.parallax-slow', '.stagger-cards', '.content-block', '.section-in', '.img-zoom', '.fade-up', '.divider', '.text-reveal'];
     if (!ANIM_SELECTORS.some((s) => document.querySelector(s))) return;

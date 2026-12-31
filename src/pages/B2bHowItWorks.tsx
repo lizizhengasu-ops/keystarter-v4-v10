@@ -16,8 +16,8 @@ const STEPS = [
 export default function B2bHowItWorksPage() {
   return (
     <main className="ks-container py-14">
-      <p className="text-xs text-[#6e6e73] mb-2"><Link className="underline" to="/b2b">For business</Link> / How it works</p>
-      <h1 className="text-4xl md:text-[40px] font-bold leading-tight mb-4">How B2B ordering works</h1>
+      <p className="text-sm text-[#515154] mb-3"><Link className="underline" to="/b2b">For business</Link> / How it works</p>
+      <p className="ks-eyebrow mb-3">For business</p><h1 className="ks-h1 font-bold mb-4">How B2B ordering works</h1>
       <p className="text-base text-[#515154] leading-relaxed mb-10 max-w-2xl">
         Five steps, written down so you know what happens after you press send. The short version: an inquiry is not an order, the quote is written and itemised, and nothing is charged until you confirm.
       </p>
@@ -43,7 +43,7 @@ export default function B2bHowItWorksPage() {
         <Link className="text-[#1E3A5F] underline" to="/tools/license-chooser">Not sure which licence type?</Link>
         <Link className="text-[#1E3A5F] underline" to="/resellers">Reselling instead?</Link>
       </p>
-      <p className="text-xs text-[#6e6e73] mt-4">An inquiry starts a conversation. It doesn't place an order.</p>
+      <p className="text-sm text-[#515154] mt-4">An inquiry starts a conversation. It doesn't place an order.</p>
     </main>
   );
 }

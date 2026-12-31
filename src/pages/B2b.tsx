@@ -112,12 +112,12 @@ export default function B2bPage() {
   };
   return (
     <div className="bg-[#f5f5f7] text-[#1d1d1f] antialiased">
-      <div id="enterprise-b2b" className="bg-[#1E3A5F] text-white px-6 sm:px-12 py-20 text-center">
-        <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-4">{t("b2b.title")}</h1>
-        <p className="text-lg font-light max-w-2xl mx-auto mb-8">{t("b2b.desc")}</p>
-        <a href="#quote-form" className="inline-block bg-white text-[#152A47] px-8 py-3 rounded-xl font-semibold text-sm no-underline hover:bg-gray-100 transition">{t("b2b.contact")}</a>
+      <div id="enterprise-b2b" className="bg-[#0A1628] text-white"><div className="ks-container py-14 md:py-20">
+        <p className="ks-eyebrow mb-4" style={{color:"#9CC3E5"}}>For business · From 5 keys</p><h1 className="ks-h1 font-bold mb-4 max-w-3xl" style={{color:"#FFFFFF"}}>{t("b2b.title")}</h1>
+        <p className="text-lg leading-relaxed text-[#D7E3F0] max-w-2xl mb-8">{t("b2b.desc")}</p>
+        <a href="#quote-form" className="inline-flex min-h-[52px] items-center bg-white text-[#0A1628] px-7 rounded-full font-semibold text-base no-underline hover:bg-[#EAF2FA] transition">{t("b2b.contact")}</a>
         <p className="text-sm font-light mt-6">Buying to resell? <a href="/resellers" className="text-white font-semibold underline underline-offset-4 hover:text-[#B9C9E2]">See our Reseller Programme — trade pricing after approval</a></p>
-      </div>
+      </div></div>
       <section aria-labelledby="b2b-qa-heading" className="bg-white border-b border-[#e8e8ed]">
         <div className="max-w-3xl mx-auto px-6 py-10">
           <h2 id="b2b-qa-heading" className="text-xs font-semibold uppercase tracking-wider text-[#1E3A5F] mb-3">How business ordering works</h2>
@@ -137,7 +137,7 @@ export default function B2bPage() {
       <section className="max-w-7xl mx-auto px-6 pt-12">
         <div className="bg-white rounded-2xl border border-[#e8e8ed] p-6">
           <h2 className="text-lg font-bold mb-4">Who Is KeyStarter B2B For?</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs text-[#6e6e73] leading-relaxed">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm text-[#515154] leading-relaxed">
             <div>
               <p className="font-bold text-[#1d1d1f] mb-1">IT teams &amp; MSPs</p>
               Provision client fleets and employee machines with keys delivered by email plus CSV export for automated install tools.
@@ -157,7 +157,7 @@ export default function B2bPage() {
       {/* License-type comparison (question H2) */}
       <section className="max-w-7xl mx-auto px-6 pt-12">
         <h2 className="text-2xl font-bold mb-2">Which License Types Fit Business Deployment?</h2>
-        <p className="text-xs text-[#6e6e73] mb-6">The three licence families behave differently once machines change hands. Only the OEM column is sold in this catalog; Retail and Volume are shown so the comparison is honest — if your fleet needs those rights, we will say so in the quote.</p>
+        <p className="text-sm text-[#515154] mb-6">The three licence families behave differently once machines change hands. Only the OEM column is sold in this catalog; Retail and Volume are shown so the comparison is honest — if your fleet needs those rights, we will say so in the quote.</p>
         <div className="overflow-x-auto bg-white rounded-2xl border border-[#e8e8ed]">
           <table className="w-full text-xs min-w-[640px]">
             <thead>
@@ -190,7 +190,7 @@ export default function B2bPage() {
             </tbody>
           </table>
         </div>
-        <p className="text-xs text-[#6e6e73] mt-3">
+        <p className="text-sm text-[#515154] mt-3">
           Dig deeper: <a href="/blog/windows-iot-licensing-models-oem-vs-volume" className="text-[#1E3A5F] hover:underline">IoT licensing models (OEM vs volume)</a> · <a href="/compare/oem-vs-retail" className="text-[#1E3A5F] hover:underline">OEM vs retail comparison</a> · <a href="/blog/bulk-windows-licenses-business" className="text-[#1E3A5F] hover:underline">bulk Windows licenses for business</a>
         </p>
       </section>
@@ -198,12 +198,12 @@ export default function B2bPage() {
       {/* Volume pricing (question H2) */}
       <section className="max-w-7xl mx-auto px-6 pt-12">
         <h2 className="text-2xl font-bold mb-2">How Does Volume Pricing Work?</h2>
-        <p className="text-xs text-[#6e6e73] mb-6">Pricing is quoted per order because SKU costs move and product mix matters as much as quantity. Send seat count and editions, and the written quote — itemised by licence type — comes back within 24 hours.</p>
+        <p className="text-sm text-[#515154] mb-6">Pricing is quoted per order because SKU costs move and product mix matters as much as quantity. Send seat count and editions, and the written quote — itemised by licence type — comes back within 24 hours.</p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {["5-20 Units", "21-50 Units", "51-200 Units", "200+ Units"].map((b) => (
             <div key={b} className="bg-white rounded-2xl border border-[#e8e8ed] p-5 text-center">
               <p className="text-sm font-bold">{b}</p>
-              <p className="text-xs text-[#6e6e73] mt-1">Tiered volume discount</p>
+              <p className="text-sm text-[#515154] mt-1">Tiered volume discount</p>
               <a href="#quote-form" className="inline-block mt-3 text-xs font-semibold text-[#1E3A5F] hover:underline">Request pricing →</a>
             </div>
           ))}
@@ -223,7 +223,7 @@ export default function B2bPage() {
             <div key={step.s} className="bg-white rounded-2xl border border-[#e8e8ed] p-5">
               <span className="inline-flex w-7 h-7 rounded-full bg-[#1E3A5F] text-white text-xs font-bold items-center justify-center mb-3">{step.s}</span>
               <p className="text-sm font-bold mb-1">{step.t}</p>
-              <p className="text-xs text-[#6e6e73] leading-relaxed">{step.d}</p>
+              <p className="text-sm text-[#515154] leading-relaxed">{step.d}</p>
             </div>
           ))}
         </div>
@@ -234,18 +234,18 @@ export default function B2bPage() {
           {solutions.map((s,i) => (
             <div key={i} className="bg-white rounded-2xl p-6 border border-[#e8e8ed]">
               <h3 className="font-bold text-sm mb-2">{s.n}</h3>
-              <p className="text-xs text-[#6e6e73]">{s.d}</p>
+              <p className="text-sm text-[#515154]">{s.d}</p>
             </div>
           ))}
         </div>
         <div className="mb-16">
           <h2 className="text-2xl font-bold mb-2">Windows, Office, Server &amp; IoT Licensing — and the Ecosystems We Support</h2>
-          <p className="text-xs text-[#6e6e73] mb-8">We sell Microsoft Windows, Office, Server and IoT keys. The brands below are environments and platforms our integration work touches; listing them does not make us their reseller. </p>
+          <p className="text-sm text-[#515154] mb-8">We sell Microsoft Windows, Office, Server and IoT keys. The brands below are environments and platforms our integration work touches; listing them does not make us their reseller. </p>
           <SoftwarePortfolio iconOnly />
         </div>
         <div className="mb-16">
           <h2 className="text-2xl font-bold mb-2">Industries We Serve</h2>
-          <p className="text-xs text-[#6e6e73] mb-8">Where the devices we licence actually run: factories, clinics, vehicles, warehouses and terminals.</p>
+          <p className="text-sm text-[#515154] mb-8">Where the devices we licence actually run: factories, clinics, vehicles, warehouses and terminals.</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {INDUSTRIES.map((s) => (
               <div key={s.img} className="bg-white rounded-2xl border border-[#e8e8ed] overflow-hidden">
@@ -259,7 +259,7 @@ export default function B2bPage() {
         </div>
         <div id="quote-form" className="text-center py-12 pb-32 md:pb-12 border-t border-[#e8e8ed]">
           <h2 className="text-2xl font-bold mb-4">{t("b2b.ready")}</h2>
-          <p className="text-xs text-[#6e6e73] mb-6">An inquiry starts a conversation — it does not place an order. <a href="/b2b/how-it-works" className="text-[#1E3A5F] underline">How it works, step by step</a>.</p>
+          <p className="text-sm text-[#515154] mb-6">An inquiry starts a conversation — it does not place an order. <a href="/b2b/how-it-works" className="text-[#1E3A5F] underline">How it works, step by step</a>.</p>
   {formStatus === "sent" ? (
     <div className="text-center">
     <p className="text-green-600 font-semibold text-sm">Thank you! Our team will contact you within 24 hours.</p>
@@ -272,27 +272,27 @@ export default function B2bPage() {
         <input tabIndex={-1} aria-hidden="true" value={form.honeypot_website} onChange={e=>setForm({...form,honeypot_website:e.target.value})} />
       </div>
                   <input type="text" name="company" aria-label="Company / Organization Name" placeholder="Company / Organization Name" value={form.company} onChange={e=>setForm({...form,company:e.target.value})} required
-        className="w-full p-3 border border-[#e8e8ed] rounded-xl text-sm" />
+        className="w-full min-h-[48px] px-3.5 border border-[#e8e8ed] rounded-xl text-base bg-white" />
       {errors.company && <p className="text-red-500 text-xs">{errors.company}</p>}
       
       <label className="text-xs font-medium text-[#6e6e73] block mb-1">{t("b2b.estimated_licenses")}</label>
       <select name="units" aria-label="Estimated licenses" value={form.units} onChange={e=>setForm({...form,units:e.target.value})}
-        className="w-full p-3 border border-[#e8e8ed] rounded-xl text-sm bg-white">
+        className="w-full min-h-[48px] px-3.5 border border-[#e8e8ed] rounded-xl text-base bg-white">
         <option>5-20 Units</option><option>21-50 Units</option><option>51-200 Units</option><option>200+ Units</option><option>Not sure yet</option>
       </select>
       
       <label className="text-xs font-medium text-[#6e6e73] block mb-1">{t("b2b.primary_needs")}</label>
       <select name="product" aria-label="Primary product needs" value={form.product} onChange={e=>setForm({...form,product:e.target.value})}
-        className="w-full p-3 border border-[#e8e8ed] rounded-xl text-sm bg-white">
+        className="w-full min-h-[48px] px-3.5 border border-[#e8e8ed] rounded-xl text-base bg-white">
         <option>{t("b2b.product_windows11")}</option><option>{t("b2b.product_windows10")}</option><option>{t("b2b.product_office")}</option><option>{t("b2b.product_server")}</option><option>{t("b2b.product_other")}</option><option>Not sure yet — advise me</option>
       </select>
       
       <input type="text" name="contact" aria-label="Contact Name" placeholder="Contact Name" value={form.contact} onChange={e=>setForm({...form,contact:e.target.value})} required
-        className="w-full p-3 border border-[#e8e8ed] rounded-xl text-sm" />
+        className="w-full min-h-[48px] px-3.5 border border-[#e8e8ed] rounded-xl text-base bg-white" />
       {errors.contact && <p className="text-red-500 text-xs">{errors.contact}</p>}
       
       <input type="text" name="phone" aria-label="Phone / Email" placeholder="Phone / Email" value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})} required
-        className="w-full p-3 border border-[#e8e8ed] rounded-xl text-sm" />
+        className="w-full min-h-[48px] px-3.5 border border-[#e8e8ed] rounded-xl text-base bg-white" />
       {errors.phone && <p className="text-red-500 text-xs">{errors.phone}</p>}
                   
               <div className="flex flex-col gap-3 sm:flex-row">
@@ -301,7 +301,7 @@ export default function B2bPage() {
                   {formStatus==="sending" ? "Sending..." : "Get Free Custom Quote"}
                 </button>
                 <button type="button" onClick={handleWhatsAppQuote}
-                  className="flex-1 inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1faa55] text-white py-3 rounded-xl font-semibold transition">
+                  className="flex-1 inline-flex items-center justify-center gap-2 bg-[#1FA855] hover:bg-[#178A45] text-white py-3 rounded-xl font-semibold transition">
                   <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
                   Get Quote by WhatsApp
                 </button>
@@ -317,7 +317,7 @@ export default function B2bPage() {
           {B2B_FAQS.map((f, i) => (
             <details key={i} className="bg-white rounded-xl border border-[#e8e8ed] p-4">
               <summary className="text-sm font-semibold cursor-pointer">{f.q}</summary>
-              <p className="text-xs text-[#6e6e73] mt-2 leading-relaxed">{f.a}</p>
+              <p className="text-sm text-[#515154] mt-2 leading-relaxed">{f.a}</p>
               {i === 2 && (
                 <p className="text-xs mt-2 leading-relaxed">
                   <a href="/blog/windows-iot-licensing-models-oem-vs-volume" className="text-[#1E3A5F] hover:underline">IoT licensing models (OEM vs volume)</a> · <a href="/blog/bulk-windows-licenses-business" className="text-[#1E3A5F] hover:underline">bulk Windows licenses for business</a> · <a href="/compare/oem-vs-retail" className="text-[#1E3A5F] hover:underline">OEM vs retail comparison</a>
@@ -326,7 +326,7 @@ export default function B2bPage() {
             </details>
           ))}
         </div>
-        <p className="text-xs text-[#6e6e73] mt-6">
+        <p className="text-sm text-[#515154] mt-6">
           {/* 2026-10-26 (E20): /compare/<slug> variants of these two pages never
               existed (worker COMPARE_PAGES has no such entries, edge 404s); the
               live pages are the /blog/ counterparts. Links fixed to /blog/. */}

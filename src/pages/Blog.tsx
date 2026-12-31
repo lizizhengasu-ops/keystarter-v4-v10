@@ -47,6 +47,18 @@ const STATIC_POSTS: Post[] = Object.entries(BLOG_ARTICLES).map(([slug, a], i) =>
   cover: a.cover,
 }));
 
+const CATEGORY_LABELS: Record<string, string> = {
+  "uncategorized": "More guides", "uncategorised": "More guides",
+  "licensing": "Licensing & buying", "office-guides": "Office",
+  "windows-guides": "Windows guides", "b2b": "Business",
+  "activation": "Activation & errors", "news": "Windows news",
+};
+function humanCategory(name: string): string {
+  const key = name.trim().toLowerCase();
+  if (CATEGORY_LABELS[key]) return CATEGORY_LABELS[key];
+  return name.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
 function coverOf(p: Post): string | undefined {
   return p.cover || p._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
 }
@@ -168,7 +180,7 @@ export default function BlogPage() {
     [posts]
   );
   const categoryOf = (p: Post): string[] =>
-    hasRealCategories ? (p.categories && p.categories.length ? p.categories : ["Uncategorised"]) : [topicOf(p)];
+    hasRealCategories ? (p.categories && p.categories.length ? p.categories.map(humanCategory) : ["More guides"]) : [topicOf(p)];
   const categoryOptions = useMemo(() => {
     const counts = new Map<string, number>();
     for (const p of posts) {
@@ -198,11 +210,11 @@ export default function BlogPage() {
 
   return (
     <div className="bg-white text-[#1d1d1f] antialiased">
-      <div className="ks-container py-12">
+      <div className="ks-container py-10">
         <p className="ks-eyebrow mb-3">Guides &amp; News</p>
-        <h1 className="text-4xl md:text-[40px] font-bold leading-tight mb-3">{t("blog.title")}</h1>
+        <h1 className="ks-h1 font-bold mb-3">{t("blog.title")}</h1>
         <p className="text-lg leading-relaxed text-[#515154] max-w-2xl mb-3">{t("blog.desc")}</p>
-        <p className="text-sm text-[#6e6e73] max-w-3xl mb-8">Start from the symptom, not the product name. An activation error code, an edition mismatch, a key that redeemed into the wrong account — each has a known sequence of checks, and the guides below are ordered the way support actually works through them: read the code, confirm the edition, then touch the key. {posts.length} {t("blog.articles", "articles")}.</p>
+        <p className="hidden sm:block text-[15px] leading-relaxed text-[#515154] max-w-3xl mb-6">Start from the symptom, not the product name. An activation error code, an edition mismatch, a key that redeemed into the wrong account — each has a known sequence of checks, and the guides below are ordered the way support actually works through them: read the code, confirm the edition, then touch the key. {posts.length} {t("blog.articles", "articles")}.</p>
 
         {/* Search */}
         <input
@@ -210,7 +222,7 @@ export default function BlogPage() {
           value={query}
           onChange={(e) => { setQuery(e.target.value); setPage(1); }}
           placeholder={t("blog.search", "Search by title or keyword...")}
-          className="w-full max-w-xl rounded-full border border-[#e8e8ed] bg-white px-5 min-h-[48px] text-base placeholder:text-[#a0a0a8] focus:border-[#1E3A5F] focus:outline-none focus:ring-2 focus:ring-[#B9C9E2] mb-6"
+          className="w-full max-w-xl rounded-xl border border-[#e8e8ed] bg-white px-5 min-h-[48px] text-base placeholder:text-[#5B6B7F] focus:border-[#1E3A5F] focus:outline-none focus:ring-2 focus:ring-[#B9C9E2] mb-6"
         />
 
         <div className="flex flex-wrap items-center gap-2 mb-3" role="group" aria-label={hasRealCategories ? "Filter by category" : "Filter by topic"}>
@@ -262,8 +274,9 @@ export default function BlogPage() {
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-[#c0c0c8] text-xs font-semibold">
-                        KeyStarter
+                      <div className="ks-cover-fallback w-full h-full flex flex-col items-start justify-end p-5" aria-hidden="true">
+                        <span className="text-xs font-bold uppercase tracking-[.08em] text-[#0F6CBD]">KeyStarter guide</span>
+                        <span className="text-2xl font-bold text-[#0A1628] leading-tight mt-1">{topicOf(p)}</span>
                       </div>
                     )}
                   </div>
@@ -272,22 +285,20 @@ export default function BlogPage() {
                       <span
                         className={
                           "text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full " +
-                          (isDaily
-                            ? "bg-[#1E3A5F] text-white"
-                            : "bg-[#E8EEF5] text-[#1E3A5F]")
+                          "bg-[#E8EEF5] text-[#0B5AA3]"
                         }
                       >
                         {isDaily ? "Windows AI News" : categoryOf(p)[0]}
                       </span>
                       <span className="text-xs text-[#6e6e73]">
-                        {new Date(p.date).toLocaleDateString()}
+                        {new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
                       </span>
                     </div>
                     <h2 className="text-lg font-bold mb-2 text-[#1d1d1f] group-hover:text-[#152A47] transition-colors line-clamp-2">
                       {title}
                     </h2>
-                    <p className="text-sm text-[#6e6e73] mb-4 line-clamp-2">
-                      {stripTags(p.excerpt.rendered).substring(0, 80)}
+                    <p className="text-[15px] leading-relaxed text-[#515154] mb-1 line-clamp-3">
+                      {stripTags(p.excerpt.rendered)}
                     </p>
                   </div>
                 </Link>
@@ -310,7 +321,7 @@ export default function BlogPage() {
               .filter((n) => n === 1 || n === pageCount || Math.abs(n - safePage) <= 2)
               .map((n, idx, arr) => (
                 <span key={n} className="flex items-center gap-2">
-                  {idx > 0 && arr[idx - 1] !== n - 1 && <span className="text-[#a0a0a8]">…</span>}
+                  {idx > 0 && arr[idx - 1] !== n - 1 && <span className="text-[#5B6B7F]">…</span>}
                   <button
                     type="button"
                     aria-current={n === safePage ? "page" : undefined}

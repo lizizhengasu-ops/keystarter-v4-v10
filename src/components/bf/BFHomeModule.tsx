@@ -47,7 +47,7 @@ export default function BFHomeModule(): React.ReactElement | null {
       <div className="max-w-6xl mx-auto px-4 py-10">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div className="max-w-xl">
-            <p className="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-[#1E3A5F] mb-3">
+            <p className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-[#1E3A5F] mb-3">
               Black Friday · Nov 27-30
             </p>
             <h2 className="text-2xl sm:text-3xl font-extrabold mb-2">
@@ -78,7 +78,7 @@ export default function BFHomeModule(): React.ReactElement | null {
           ].map((x) => (
             <div key={x.l} className="bg-[#111827] rounded-lg py-3 text-center border border-[#1f2937]">
               <div className="text-xl font-extrabold text-white">{x.v}</div>
-              <div className="text-[10px] uppercase text-[#9ca3af] tracking-wide">{x.l}</div>
+              <div className="text-xs uppercase text-[#9ca3af] tracking-wide">{x.l}</div>
             </div>
           ))}
         </div>

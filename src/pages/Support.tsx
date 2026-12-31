@@ -77,10 +77,10 @@ export default function SupportPage() {
     }
   };
   return (
-    <div className="bg-[#f5f5f7] text-[#1d1d1f] antialiased px-6 py-12">
-      <div className="max-w-4xl mx-auto">
-        <h1 className="text-3xl font-bold mb-2">{t("support.title")}</h1>
-        <p className="text-[#6e6e73] mb-10">{t("support.desc")}</p>
+    <div className="bg-white text-[#1d1d1f] antialiased"><div className="ks-container py-10 md:py-14"><div className="max-w-4xl">
+        <p className="ks-eyebrow mb-3">Support</p>
+        <h1 className="ks-h1 font-bold mb-3">{t("support.title")}</h1>
+        <p className="text-lg leading-relaxed text-[#515154] mb-10">{t("support.desc")}</p>
 
         <QuickAnswer title="Before you write to us">
         <p>
@@ -92,8 +92,8 @@ export default function SupportPage() {
           {topics.map((tp,i) => (
             <a key={i} href={tp.href} className="bg-white rounded-2xl p-5 border border-[#e8e8ed] block hover:border-[#1E3A5F] transition-colors">
               <div className="w-8 h-8 rounded-lg bg-[#1E3A5F]/10 flex items-center justify-center mb-3"><svg className="w-4 h-4 text-[#1E3A5F]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">{tp.icon}</svg></div>
-              <h3 className="font-semibold text-sm mb-1">{tp.n}</h3>
-              <p className="text-xs text-[#6e6e73]">{tp.d}</p>
+              <h3 className="font-semibold text-base mb-1">{tp.n}</h3>
+              <p className="text-sm leading-relaxed text-[#515154]">{tp.d}</p>
             </a>
           ))}
         </div>
@@ -116,18 +116,18 @@ export default function SupportPage() {
       <div style={{position:"absolute",left:"-9999px"}} aria-hidden="true">
         <input name="website" tabIndex={-1} aria-hidden="true" value={form.honeypot_website} onChange={e=>setForm({...form,honeypot_website:e.target.value})} />
       </div>
-              <input type="text" name="name" aria-label="Name" placeholder="Name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})} required autoFocus
-        className="w-full p-3 border border-[#e8e8ed] rounded-xl text-sm" />
+              <input type="text" name="name" aria-label="Name" placeholder="Name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})} required
+        className="w-full min-h-[48px] px-3.5 border border-[#e8e8ed] rounded-xl text-base" />
       {errors.name && <p className="text-red-500 text-xs -mt-2">{errors.name}</p>}
       <input type="email" name="email" aria-label="Email" placeholder="Email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} required
-        className="w-full p-3 border border-[#e8e8ed] rounded-xl text-sm" />
+        className="w-full min-h-[48px] px-3.5 border border-[#e8e8ed] rounded-xl text-base" />
       {errors.email && <p className="text-red-500 text-xs -mt-2">{errors.email}</p>}
       <input type="tel" name="phone" aria-label="Phone" placeholder="Phone (optional)" value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})}
-                className="w-full p-3 border border-[#e8e8ed] rounded-xl text-sm" />
+                className="w-full min-h-[48px] px-3.5 border border-[#e8e8ed] rounded-xl text-base" />
               <input type="text" name="subject" aria-label="Subject" placeholder="Subject" value={form.subject} onChange={e=>setForm({...form,subject:e.target.value})} required
-                className="w-full p-3 border border-[#e8e8ed] rounded-xl text-sm" />
+                className="w-full min-h-[48px] px-3.5 border border-[#e8e8ed] rounded-xl text-base" />
       <textarea name="message" aria-label="Message" placeholder="Message" value={form.message} onChange={e=>setForm({...form,message:e.target.value})} required rows={4}
-        className="w-full p-3 border border-[#e8e8ed] rounded-xl text-sm resize-none" />
+        className="w-full px-3.5 py-3 border border-[#e8e8ed] rounded-xl text-base resize-none" />
       {errors.message && <p className="text-red-500 text-xs -mt-2">{errors.message}</p>}
               <button type="submit" disabled={formStatus==="sending"}
                 className="w-full bg-[#1E3A5F] text-white py-3 rounded-xl font-semibold hover:bg-[#152A47] transition disabled:opacity-50">
@@ -137,7 +137,6 @@ export default function SupportPage() {
             </form>
           )}
         </div>
-      </div>
-    </div>
+      </div></div></div>
   );
 }

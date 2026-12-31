@@ -234,8 +234,8 @@ const [reviews, setReviews] = useState([]);
   if (productImage && SECOND_IMAGE_SLUGS.has(slug || "")) galleryImages.push("/assets/images/retail-box-verify.webp");
   const imageBlock = galleryImages.length > 0 ? (
     <div>
-      <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-white border border-[#e8e8ed] flex items-center justify-center">
-        <img src={galleryImages[imgIdx] || galleryImages[0]} alt={displayProduct?.name || ""} className="w-full h-full object-contain p-4" loading="eager" fetchPriority="high" />
+      <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#F6F9FC] border border-[#e8e8ed] flex items-center justify-center">
+        <img src={galleryImages[imgIdx] || galleryImages[0]} alt={displayProduct?.name || ""} className="w-full h-full object-contain p-2 sm:p-3" loading="eager" fetchPriority="high" />
       </div>
       {galleryImages.length > 1 && (
         <div className="flex gap-2 mt-3">
@@ -337,10 +337,10 @@ const [reviews, setReviews] = useState([]);
       {displayProduct && 
       <div className="ks-container pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-10 items-start">
-        <div>{imageBlock}</div>
+        <div>{imageBlock}<p className="text-sm text-[#515154] mt-3">What you receive is the licence key by email; the installer is a free Microsoft download. The binding rule below decides whether this licence fits your machine.</p></div>
         <div className="lg:sticky lg:top-24 border border-[#e8e8ed] rounded-2xl p-6 shadow-lg bg-white">
           {displayProduct!.specs?.type && <div className="text-xs text-[#1E3A5F] font-semibold uppercase tracking-wider mb-2">{displayProduct!.specs.type}</div>}
-          <h1 className="text-3xl md:text-[34px] font-bold leading-tight mb-3">{displayProduct!.name}</h1>
+          <h1 className="text-[32px] md:text-4xl font-bold leading-[1.12] mb-3">{displayProduct!.name}</h1>
           <div className="flex items-center gap-2 mb-4">
             {(() => {
               const reg = displayProduct!.regularPrice;
@@ -358,9 +358,11 @@ const [reviews, setReviews] = useState([]);
             })()}
           </div>
           {descBlock}
-          <div className="text-sm leading-relaxed text-[#515154] bg-[#f5f5f7] rounded-xl px-4 py-3 mb-4">
-            <p>{(slug && BUYBOX_COPY[slug]?.buy) || "Taxes are calculated and shown at checkout before you pay. Delivery details are confirmed by email after payment."}</p>
-          </div>
+          <ul className="text-sm leading-relaxed text-[#33475E] space-y-2 mb-4" aria-label="Delivery and guarantee">
+            <li className="flex gap-2"><span aria-hidden="true" className="font-bold text-[#107C41]">✓</span>Key by email after payment; invoice on request</li>
+            <li className="flex gap-2"><span aria-hidden="true" className="font-bold text-[#107C41]">✓</span>14-day replacement or refund if the key fails through no fault of yours</li>
+            <li className="flex gap-2"><span aria-hidden="true" className="font-bold text-[#107C41]">✓</span>{(slug && BUYBOX_COPY[slug]?.buy) || "Taxes are calculated and shown at checkout before you pay."}</li>
+          </ul>
 
 
           <button onClick={() => addToCart(displayProduct!.slug, displayProduct!.name, displayProduct!.price)}
@@ -368,8 +370,8 @@ const [reviews, setReviews] = useState([]);
             {t("product.add_to_cart")}
           </button>
           <button onClick={() => buyNow(displayProduct!.slug, displayProduct!.name, displayProduct!.price)}
-            className="ks-btn-secondary w-full min-h-[52px] mb-2">
-            {t("product.buy_now", "Buy Now")}
+            className="w-full min-h-[48px] mb-1 text-[15px] font-semibold text-[#1E3A5F] underline underline-offset-4 hover:text-[#0B5AA3]">
+            {t("product.buy_now", "Buy Now")} →
           </button>
         </div>
       </div>
