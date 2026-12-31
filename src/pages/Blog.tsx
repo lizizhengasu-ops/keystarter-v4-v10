@@ -59,6 +59,47 @@ function humanCategory(name: string): string {
   return name.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
+// Cover fallback differentiation: a specific subtopic label (not the same
+// "Windows guides" on every card) + one of four blue tints picked by slug
+// hash, so no-image cards read as distinct covers. Text stays ink-900 (AA).
+const COVER_LABELS: Array<[RegExp, string]> = [
+  [/ai-news|microsoft-ai/i, "Windows & AI news"],
+  [/error|0x[0-9a-f]{4}|slmgr|watermark|not-activated/i, "Activation errors"],
+  [/office-2021|office2021/i, "Office 2021"],
+  [/office-2019|office2019/i, "Office 2019"],
+  [/office/i, "Office guides"],
+  [/iot|ltsc/i, "IoT & LTSC"],
+  [/sql/i, "SQL Server"],
+  [/server/i, "Windows Server"],
+  [/hyper-v|virtual/i, "Virtual machines"],
+  [/esu/i, "Extended Security Updates"],
+  [/oem/i, "OEM licensing"],
+  [/retail/i, "Retail licensing"],
+  [/volume|b2b|bulk/i, "Volume licensing"],
+  [/install|iso|download|media-creation/i, "Install & ISO"],
+  [/update|upgrade|downgrade/i, "Updates & upgrades"],
+  [/windows-11|win-11|win11/i, "Windows 11"],
+  [/windows-10|win-10|win10/i, "Windows 10"],
+  [/activat/i, "Activation"],
+  [/licen[cs]/i, "Licensing"],
+];
+function coverLabel(p: Post): string {
+  const hay = p.slug + " " + stripTags(p.title.rendered);
+  for (const [re, label] of COVER_LABELS) if (re.test(hay)) return label;
+  return topicOf(p);
+}
+const COVER_TINTS = [
+  "linear-gradient(135deg,#EEF5FC 0%,#DCEBF8 55%,#C9DEF2 100%)",
+  "linear-gradient(135deg,#EAF2FB 0%,#D3E4F6 55%,#BDD4EE 100%)",
+  "linear-gradient(135deg,#F2F7FC 0%,#E2EDF8 55%,#CFE0F2 100%)",
+  "linear-gradient(135deg,#E8F0F9 0%,#CFE1F3 55%,#B4CDEA 100%)",
+];
+function coverTint(slug: string): string {
+  let h = 0;
+  for (let i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) >>> 0;
+  return COVER_TINTS[h % COVER_TINTS.length];
+}
+
 function coverOf(p: Post): string | undefined {
   return p.cover || p._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
 }
@@ -274,9 +315,9 @@ export default function BlogPage() {
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     ) : (
-                      <div className="ks-cover-fallback w-full h-full flex flex-col items-start justify-end p-5" aria-hidden="true">
+                      <div className="ks-cover-fallback w-full h-full flex flex-col items-start justify-end p-5" style={{ background: coverTint(p.slug) }} aria-hidden="true">
                         <span className="text-xs font-bold uppercase tracking-[.08em] text-[#0F6CBD]">KeyStarter guide</span>
-                        <span className="text-2xl font-bold text-[#0A1628] leading-tight mt-1">{topicOf(p)}</span>
+                        <span className="text-2xl font-bold text-[#0A1628] leading-tight mt-1">{coverLabel(p)}</span>
                       </div>
                     )}
                   </div>

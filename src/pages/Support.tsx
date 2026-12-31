@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { SITE, api } from "../site-config";
-import { QuickAnswer } from "../components/QuickAnswer";
 
 
 const topics = [
@@ -77,18 +76,19 @@ export default function SupportPage() {
     }
   };
   return (
-    <div className="bg-white text-[#1d1d1f] antialiased"><div className="ks-container py-10 md:py-14"><div className="max-w-4xl">
+    <div className="bg-white text-[#1d1d1f] antialiased"><div className="ks-container py-10 md:py-14"><div>
         <p className="ks-eyebrow mb-3">Support</p>
         <h1 className="ks-h1 font-bold mb-3">{t("support.title")}</h1>
-        <p className="text-lg leading-relaxed text-[#515154] mb-10">{t("support.desc")}</p>
+        <p className="text-lg leading-relaxed text-[#515154] mb-8 max-w-2xl">{t("support.desc")}</p>
 
-        <QuickAnswer title="Before you write to us">
-        <p>
+        <section aria-labelledby="quick-answer-heading" className="max-w-3xl mb-10 border-b border-[#e8e8ed] pb-8">
+        <h2 id="quick-answer-heading" className="text-xs font-semibold uppercase tracking-wider text-[#1E3A5F] mb-3">Before you write to us</h2>
+        <p className="text-base leading-relaxed text-[#1d1d1f]">
           <strong>Most activation failures are an edition mismatch, and the error code on your screen names the fix.</strong> Check that the installed edition matches the key (Home vs Pro, Office 2019 vs 2021), re-enter the key by typing it, then run the Activation Troubleshooter. Key not arrived? Check spam for the order email before anything else. Still stuck, or the key itself looks invalid? Send the order number, error code and a screenshot below — replies land within 24 hours from Shenzhen (GMT+8), and a key that fails through no fault of yours is replaced or refunded within 14 days.
         </p>
-      </QuickAnswer>
+        </section>
         <h2 className="text-xl font-bold mb-4">{t("support.topics")}</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
           {topics.map((tp,i) => (
             <a key={i} href={tp.href} className="bg-white rounded-2xl p-5 border border-[#e8e8ed] block hover:border-[#1E3A5F] transition-colors">
               <div className="w-8 h-8 rounded-lg bg-[#1E3A5F]/10 flex items-center justify-center mb-3"><svg className="w-4 h-4 text-[#1E3A5F]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">{tp.icon}</svg></div>
@@ -97,7 +97,8 @@ export default function SupportPage() {
             </a>
           ))}
         </div>
-        <div className="bg-white rounded-2xl p-6 border border-[#e8e8ed] mb-12 text-sm leading-7 text-[#3a3a3c]">
+        <div className="grid lg:grid-cols-2 gap-6 items-start">
+        <div className="bg-white rounded-2xl p-6 border border-[#e8e8ed] text-sm leading-7 text-[#3a3a3c]">
           <h2 className="text-xl font-bold mb-3">Reading the error code</h2>
           <p className="mb-3">Codes beginning 0xC004 usually point at the licence or the activation channel: wrong edition, a key already bound to another board, or a machine that cannot reach Microsoft's activation servers. Type the key again by hand first — pasted text carries stray spaces — then confirm the installed edition matches the key, then run the Activation Troubleshooter and note what it reports.</p>
           <p>Office failures split differently. A perpetual key that will not redeem is often an account-region clash or a trial installation still claiming the file associations; a key that redeemed but will not activate usually means the wrong Office version is installed. Send the order number, the exact code and a screenshot of the error. That trio separates a five-minute fix from a replacement, and guessing without it wastes your afternoon and ours.</p>
@@ -136,6 +137,7 @@ export default function SupportPage() {
               {formStatus === "error" && <p className="text-red-500 text-sm text-center">{errorMsg}<br/><span className="text-xs">{t("support.email_admin_direct")}</span></p>}
             </form>
           )}
+        </div>
         </div>
       </div></div></div>
   );

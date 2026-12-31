@@ -112,21 +112,21 @@ export default function StorePage() {
   return (
     <div className="bg-white text-[#1d1d1f] antialiased">
       <div className="bg-[#f5f5f7] border-b border-[#e8e8ed]">
-        <div className="ks-container pt-10 pb-8">
+        <div className="ks-container pt-6 pb-5 sm:pt-10 sm:pb-8">
           <p className="ks-eyebrow mb-3">Products</p>
           <h1 className="ks-h1 font-bold mb-3">{t("store.title")}</h1>
-          <p className="text-lg leading-relaxed text-[#515154] max-w-2xl">Windows, Office, IoT Enterprise and Server/SQL keys. The licence type on each card — OEM, perpetual, device-bound — decides whether it fits your machine.</p>
-          <div className="flex flex-wrap gap-x-6 gap-y-2 pt-6 text-sm font-medium text-[#515154]">
+          <p className="text-[15px] leading-snug sm:text-lg sm:leading-relaxed text-[#515154] max-w-2xl">Windows, Office, IoT Enterprise and Server/SQL keys. The licence type on each card — OEM, perpetual, device-bound — decides whether it fits your machine.</p>
+          <div className="flex flex-wrap gap-x-5 gap-y-1 pt-3.5 sm:pt-6 text-[13px] sm:text-sm font-medium text-[#515154]">
             <span>OEM Windows · perpetual Office · IoT/Server</span>
             <span>Key emailed after payment</span>
             <span>Retail and Microsoft 365 not listed</span>
           </div>
-          <div className="flex flex-wrap items-center gap-3 pt-5 text-sm text-[#515154]"><span>Current offer ends in</span><CountdownTimer /></div>
+          <div className="flex flex-wrap items-center gap-3 pt-3 sm:pt-5 text-sm text-[#515154]"><span>Current offer ends in</span><CountdownTimer /></div>
         </div>
       </div>
 
-      <div className="ks-container py-10">
-        <div className="flex overflow-x-auto pb-2 mb-10">
+      <div className="ks-container py-5 sm:py-10">
+        <div className="flex overflow-x-auto pb-2 mb-5 sm:mb-10">
           <div className="flex space-x-1.5 bg-[#f5f5f7] p-1.5 rounded-full border border-[#e8e8ed] whitespace-nowrap" role="tablist" aria-label="Product filter">
             {filterTabs.map(function (tb) {
               var cnt = countByTab(tb.key);
@@ -162,7 +162,7 @@ export default function StorePage() {
             {retail.length > 0 && (
               <section aria-labelledby="retail-heading" className="mb-16">
                 <p className="ks-eyebrow mb-2"><span className="ks-chapter-num">01</span> Windows &amp; Office</p><h2 id="retail-heading" className="ks-h2 font-bold mb-2" data-reveal>For one PC</h2>
-                <p className="text-[15px] text-[#6e6e73] mb-8 max-w-2xl">Windows and Office for a machine you own and keep. OEM stays with its motherboard; perpetual Office redeems to one PC.</p>
+                <p className="text-sm sm:text-[15px] text-[#6e6e73] mb-4 sm:mb-8 max-w-2xl">Windows and Office for a machine you own and keep. OEM stays with its motherboard; perpetual Office redeems to one PC.</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {retail.map((x, i) => card(x, i))}
                 </div>

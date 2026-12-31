@@ -378,9 +378,13 @@ main h2, main h3 { text-wrap:balance; }
   box-shadow:0 1px 12px -6px rgba(10,22,40,.14); }
 .nav-link { color:#33475E; font-weight:550; }
 
-/* WhatsApp: above mobile sticky buy bar, clear of text edge */
-.ks-whatsapp { right:14px; bottom:calc(92px + env(safe-area-inset-bottom)); box-shadow:0 10px 28px -10px rgba(10,22,40,.35);
+/* WhatsApp float: desktop only. Mobile entry stays in footer/contact/support;
+   a fixed button at 360-390px inevitably covers body text. Hard media-query
+   hide (not just the Tailwind `hidden lg:flex` utilities) so no utility
+   cascade or stale chunk can resurrect it below lg. */
+.ks-whatsapp { box-shadow:0 10px 28px -10px rgba(10,22,40,.35);
   transition:opacity var(--ks-dur-base) var(--ks-ease-std), transform var(--ks-dur-fast) var(--ks-ease-out); }
+@media (max-width:1023.98px){ .ks-whatsapp{ display:none !important; } }
 @media (min-width:1024px){ .ks-whatsapp{ right:24px; bottom:24px; width:52px; height:52px; } }
 
 /* Blog cover fallback: designed tint block, AA text (was #B9C6D6) */

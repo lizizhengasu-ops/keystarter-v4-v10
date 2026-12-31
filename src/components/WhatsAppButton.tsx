@@ -5,9 +5,10 @@ import Portal from "../Portal";
 const WHATSAPP_NUMBER = SITE.whatsappNumber;
 const WHATSAPP_TEXT = SITE.whatsappText;
 
-/* R2: 48px, white ring, sits above the mobile sticky buy bar and fades out
-   when the footer (which carries contact links) is on screen, so it stops
-   covering body text / chips at 360-390px widths. */
+/* R2: desktop only (hidden below lg, hard-hidden in index.css too) — at
+   360-390px a fixed button inevitably covers body text; mobile entry stays
+   in footer/contact/support. 52px white-ring, fades out when the footer
+   (which carries contact links) is on screen. */
 export default function WhatsAppButton() {
   const [atFooter, setAtFooter] = useState(false);
   useEffect(() => {
