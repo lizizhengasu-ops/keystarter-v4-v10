@@ -70,7 +70,7 @@ const inSiteCatalog = (id: string) => !SITE.productSlugs || SITE.productSlugs.in
 
 const TRUST_ITEMS = [
   { img: "/assets/images/trust-paypal.jpg?v=3", title: "PayPal or Stripe checkout", desc: "Card details go to the payment provider, not to us", alt: "PayPal" },
-  { icon: "delivery", bg: "#c2410c", title: "Key by email", desc: "Sent to the address on your order; keep that email" },
+  { icon: "delivery", bg: "#9A6700", title: "Key by email", desc: "Sent to the address on your order; keep that email" },
   { icon: "genuine", bg: "#00aa13", title: "Licence type stated", desc: "OEM, perpetual or IoT — on the product page, before checkout" },
   { icon: "refund", bg: "#2563eb", title: "Invoice on request", desc: "Business orders get an invoice and a delivery record" },
   { icon: "ssl", bg: "#1E3A5F", title: "TLS checkout", desc: "Encrypted connection from cart to payment" }
@@ -265,29 +265,27 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
 
       {}
       {/* Hero — light canvas, single alignment axis (uxui-redesign) */}
-      <section id="hero" className="bg-[#f5f5f7] border-b border-[#e8e8ed]">
-        <div className="ks-container pt-8 pb-8 md:pt-12 md:pb-10"><div className="grid lg:grid-cols-[1.05fr_.95fr] gap-10 lg:gap-14 items-center"><div>
-          <div className="flex w-full sm:inline-flex sm:w-auto bg-white border border-[#e8e8ed] p-1 rounded-full mb-5 sm:mb-7" role="tablist" aria-label="Buyer type">
+      <section id="hero" className="ks-glow border-b border-[#D5E0EC]">
+        <div className="ks-container pt-6 pb-8 md:pt-14 md:pb-12"><div className="grid lg:grid-cols-[1.05fr_.95fr] gap-10 lg:gap-14 items-center"><div>
+          <div className="flex w-full sm:inline-flex sm:w-auto bg-white border border-[#e8e8ed] p-1 rounded-full mb-4 sm:mb-7 shadow-sm" role="tablist" aria-label="Buyer type">
             <button onClick={() => setHeroPersona("retail")} className={"flex-1 min-w-0 sm:flex-none px-2 sm:px-5 min-h-[44px] text-[13px] sm:text-sm font-semibold rounded-full transition whitespace-nowrap overflow-hidden " + (heroPersona==="retail" ? "bg-[#1E3A5F] text-white" : "text-[#6e6e73] hover:text-[#1d1d1f]")}><svg className="w-4 h-4 inline-block -mt-0.5 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>{t("home.persona.retail")}</button>
             <button onClick={() => setHeroPersona("enterprise")} className={"flex-1 min-w-0 sm:flex-none px-2 sm:px-5 min-h-[44px] text-[13px] sm:text-sm font-semibold rounded-full transition whitespace-nowrap overflow-hidden " + (heroPersona==="enterprise" ? "bg-[#1E3A5F] text-white" : "text-[#6e6e73] hover:text-[#1d1d1f]")}><svg className="w-4 h-4 inline-block -mt-0.5 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>{t("home.persona.enterprise")}</button>
           </div>
 
-          <p className="ks-eyebrow mb-4">{heroPersona==="retail" ? t("home.retail.portal_title") : t("home.enterprise.heading")}</p>
           <h1 className="ks-h1-hero font-bold max-w-3xl mb-5">
             {heroPersona==="retail" ? t("home.hero.headline") : t("home.enterprise.sub_heading")}
           </h1>
-          <p className="text-base sm:text-lg leading-relaxed text-[#515154] max-w-2xl mb-6 sm:mb-8">
+          <p className="text-[15px] sm:text-lg leading-relaxed text-[#41546B] max-w-[560px] mb-5 sm:mb-8">
             {heroPersona==="retail" ? t("hero.desc") : t("home.enterprise.sub_desc")}
           </p>
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 mb-4 sm:mb-6">
             <button onClick={() => scrollToSection(heroPersona==="retail" ? "store" : "business")} className="ks-btn-primary w-full sm:w-auto">
               {heroPersona==="retail" ? t("hero.cta") : t("home.enterprise.compliance_btn")}
             </button>
             <button onClick={() => window.location.href="/b2b#enterprise-b2b"} className="ks-btn-secondary w-full sm:w-auto">
               {heroPersona==="retail" ? t("hero.enterprise") : t("home.enterprise.verify_btn")} {String.fromCharCode(0x203A)}
             </button>
-            <a href="/products" className="text-[15px] font-semibold text-[#1E3A5F] hover:underline underline-offset-4 px-2 py-2 whitespace-nowrap">New Year offers →</a>
           </div>
 
           {heroPersona==="retail" && (
@@ -299,22 +297,22 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
           </div>
           <div className="grid grid-cols-2 gap-3 sm:gap-4" aria-label="Featured products" data-reveal>
             {PREMIUM_SKUS.filter(sku => ["windows-11-pro","office-2021-pro-plus"].includes(sku.id)).map((sku) => (
-              <Link key={sku.id} to={"/product/" + sku.id} className="ks-card group block p-4 sm:p-5 bg-white">
+              <Link key={sku.id} to={"/product/" + sku.id} className="ks-card group flex flex-col h-full p-4 sm:p-5 bg-white">
                 <ProductImage slug={sku.id} name={sku.title} eager />
-                <p className="text-base sm:text-lg font-bold text-[#1d1d1f] leading-snug mt-3 mb-1">{sku.title}</p>
-                <p className="text-sm text-[#515154] leading-relaxed mb-3">{sku.subtitle}</p>
-                <p className="flex items-baseline justify-between gap-2">
-                  <span className="ks-price text-xl">{getLiveData(sku).price > 0 ? "$" + getLiveData(sku).price : "See price"}</span>
-                  <span className="text-sm font-semibold text-[#1E3A5F] group-hover:underline underline-offset-4">View →</span>
+                <p className="text-base sm:text-lg font-bold text-[#0A1628] leading-snug mt-3 mb-1 min-h-[44px] sm:min-h-[50px]">{sku.title}</p>
+                <p className="text-sm text-[#41546B] leading-relaxed mb-3"><span className="ks-chip mr-2">{sku.type}</span></p>
+                <p className="mt-auto flex items-baseline justify-between gap-2">
+                  <span className="ks-price text-[22px]">{getLiveData(sku).price > 0 ? "$" + getLiveData(sku).price : "See price"}</span>
+                  <span className="text-sm font-semibold text-[#0B5AA3]">View <span className="ks-arrow" aria-hidden="true">→</span></span>
                 </p>
               </Link>
             ))}
-            <p className="col-span-2 text-sm text-[#515154]">Licence type and binding rule are stated on every product page, before checkout. <Link to="/products" className="font-semibold text-[#1E3A5F] underline underline-offset-4">See all products</Link></p>
+            <p className="col-span-2 text-sm text-[#41546B]">Licence type and binding rule are stated on every product page, before checkout. <Link to="/products" className="font-semibold text-[#0B5AA3] underline underline-offset-4">See all products</Link> · <a href="/products" className="font-semibold text-[#0B5AA3] underline underline-offset-4">New Year offers</a></p>
           </div>
           </div>
 <dl className="grid grid-cols-2 md:grid-cols-4 border-t border-[#e8e8ed] mt-8">
             {(heroPersona==="retail" ? [
-              { num: "Binds to one motherboard", label: "OEM Windows" },
+              { num: "Binds to its motherboard", label: "OEM Windows" },
               { num: "Key by email", label: "After payment" },
               { num: "Invoice on request", label: "For business orders" },
               { num: "Support within 24h", label: "Shenzhen (GMT+8)" }
@@ -324,10 +322,10 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
               { num: t("home.enterprise.po_terms"), label: t("home.enterprise.corporate_transfer") },
               { num: t("home.enterprise.support_247"), label: t("home.enterprise.sla_manager") }
             ]).map((s, i) => (
-              <div key={i} className="py-5 pr-6">
+              <div key={i} className={"py-5 pr-6 " + (i > 0 ? "md:border-l md:border-[#D5E0EC] md:pl-6" : "")}>
                 <dt className="sr-only">{s.label}</dt>
-                <dd className="text-lg sm:text-xl font-bold text-[#1d1d1f] leading-snug">{s.num}</dd>
-                <dd className="text-xs font-semibold uppercase tracking-wide text-[#6e6e73] mt-1">{s.label}</dd>
+                <dd className="text-lg sm:text-xl font-bold text-[#0A1628] leading-snug min-h-[50px] sm:min-h-0">{s.num}</dd>
+                <dd className="text-[13px] font-medium text-[#46586E] mt-1">{s.label}</dd>
               </div>
             ))}
           </dl>
@@ -378,35 +376,35 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
             {filteredSkus.map((sku, i) => (
               <div 
                 key={sku.id} 
-                className={`bg-white v5-card rounded-2xl border ${SPECIAL_OFFER_IDS.includes(sku.id)?"border-[#ff6b35]/30":"border-[#e8e8ed]"} p-6 flex flex-col justify-between cursor-pointer hover:shadow-md transition-shadow relative`}
+                className={`bg-white v5-card rounded-2xl border ${SPECIAL_OFFER_IDS.includes(sku.id)?"border-[#9A6700]/30":"border-[#e8e8ed]"} p-6 flex flex-col justify-between cursor-pointer hover:shadow-md transition-shadow relative`}
               >
                 <Link to={`/product/${sku.id}`} aria-label={sku.title} className="absolute inset-0 z-10" />
-                {SPECIAL_OFFER_IDS.includes(sku.id) && getLiveData(sku).originalPrice > getLiveData(sku).price && getLiveData(sku).price > 0 && <div className="absolute top-0 right-0 bg-[#c2410c] text-white text-xs font-bold px-2 py-0.5 rounded-bl-lg">-{Math.round((1 - getLiveData(sku).price/getLiveData(sku).originalPrice)*100)}%</div>}
+                {SPECIAL_OFFER_IDS.includes(sku.id) && getLiveData(sku).originalPrice > getLiveData(sku).price && getLiveData(sku).price > 0 && <div className="absolute top-0 right-0 bg-[#9A6700] text-white text-xs font-bold px-2 py-0.5 rounded-bl-lg">-{Math.round((1 - getLiveData(sku).price/getLiveData(sku).originalPrice)*100)}%</div>}
                 <div>
                   <ProductImage slug={sku.id} name={sku.title} eager={i < 2} />
-                  <h3 className="text-lg font-bold text-[#1d1d1f] mt-2 mb-4">{sku.title}</h3>
+                  <p className="mt-3"><span className="ks-chip">{sku.type}</span></p><h3 className="text-lg font-bold text-[#0A1628] mt-2 mb-4">{sku.title}</h3>
                </div>
 
                <div>
                  <div className="flex items-baseline justify-between mb-4">
                     <div>
-                      <span className="text-2xl font-extrabold text-[#1d1d1f]">{getLiveData(sku).price > 0 ? "$" + getLiveData(sku).price : "See price"}</span>
+                      <span className="ks-price text-2xl">{getLiveData(sku).price > 0 ? "$" + getLiveData(sku).price : "See price"}</span>
                       {getLiveData(sku).originalPrice > getLiveData(sku).price && getLiveData(sku).price > 0 && <span className="text-xs text-[#6e6e73] line-through ml-1.5">${getLiveData(sku).originalPrice}</span>}
                     </div>
                   </div>
                   
-                  <div className="flex gap-2 relative z-20">
-                    <button 
-                      onClick={(e) => { e.stopPropagation(); addToCart(sku.id, sku.title, getLiveData(sku).price) }} 
-                      className="flex-1 border-2 border-[#1E3A5F] text-[#1E3A5F] hover:bg-blue-50 text-xs font-semibold py-2.5 rounded-xl transition"
-                    >
-                      {t('product.add_to_cart', 'Add to Cart')}
-                    </button>
-                    <button 
-                      onClick={(e) => { e.stopPropagation(); buyNow(sku.id, sku.title, getLiveData(sku).price) }} 
-                      className="flex-1 bg-[#1E3A5F] hover:bg-[#152A47] text-white text-xs font-semibold py-2.5 rounded-xl transition"
+                  <div className="flex items-center gap-3 relative z-20">
+                    <button
+                      onClick={(e) => { e.stopPropagation(); buyNow(sku.id, sku.title, getLiveData(sku).price) }}
+                      className="flex-1 min-h-[48px] bg-[#0F6CBD] hover:bg-[#0B5AA3] text-white text-sm font-semibold rounded-full transition"
                     >
                       {t('product.buy_now', 'Buy Now')}
+                    </button>
+                    <button
+                      onClick={(e) => { e.stopPropagation(); addToCart(sku.id, sku.title, getLiveData(sku).price) }}
+                      className="min-h-[48px] px-1 text-sm font-semibold text-[#0B5AA3] underline underline-offset-4 hover:text-[#0C4A82] whitespace-nowrap"
+                    >
+                      {t('product.add_to_cart', 'Add to Cart')}
                     </button>
                   </div>
                 </div>
@@ -485,7 +483,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
     cards entirely. Full 24-review dataset stays in src/data/testimonials.ts
     for a future dedicated reviews page. */}
       {heroPersona === "retail" && (
-<section id="testimonials" className={`py-12 bg-white border-b border-[#f5f5f7] ${heroPersona!=="retail"?"persona-hidden":""}`}>
+<section id="testimonials" className={`py-14 ks-warm border-b border-[#EDE6DA] ${heroPersona!=="retail"?"persona-hidden":""}`}>
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="text-center mb-8">
             <span className="text-xs font-semibold text-[#1E3A5F] tracking-wider uppercase">Reviews</span>
@@ -495,7 +493,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {TESTIMONIALS.slice(0,6).map((t,i) => (
-              <div key={i} className="bg-[#f5f5f7] rounded-2xl p-5 border border-[#e8e8ed]">
+              <div key={i} className="ks-card bg-white p-6" data-reveal>
                 <div className="text-yellow-500 text-sm mb-2">
                   {[...Array(5)].map((_,s) => (
                     <span key={s} className={s < t.stars ? "text-yellow-500" : "text-gray-300"}>
@@ -503,7 +501,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                     </span>
                   ))}
                 </div>
-                <p className="text-sm text-[#3a3a3c] leading-relaxed mb-3">&ldquo;{t.text}&rdquo;</p>
+                <p className="text-[15px] text-[#2B3A4F] leading-relaxed mb-3">&ldquo;{t.text}&rdquo;</p>
                 <p className="text-xs font-semibold text-[#1d1d1f]">- {t.name}</p>
               </div>
             ))}
@@ -518,7 +516,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
       {}
       {/* B2B Section */}
       {heroPersona === "enterprise" && (
-<section id="business" className={`relative py-24 bg-[#161617] text-white overflow-hidden ${heroPersona!=="enterprise"?"persona-hidden":""}`}>
+<section id="business" className={`relative py-24 ks-dark-glow text-white overflow-hidden ${heroPersona!=="enterprise"?"persona-hidden":""}`}>
         <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-blue-500/5 rounded-full blur-[140px] pointer-events-none"></div>
         <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-[#1E3A5F]/5 rounded-full blur-[120px] pointer-events-none"></div>
 

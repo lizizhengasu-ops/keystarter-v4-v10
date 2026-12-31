@@ -82,6 +82,13 @@ export default function StorePage() {
     return p && p.price > 0 ? new Intl.NumberFormat("en", { style: "currency", currency: "USD" }).format(p.price) : "See price";
   };
 
+  const bindingOf = (slug: string): [string, string] => {
+    if (/office/.test(slug)) return ["Perpetual", /3pc|5pc|pack/.test(slug) ? "Perpetual · multi-PC pack · key by email" : "Perpetual · 1 PC · key by email"];
+    if (/iot/.test(slug)) return ["IoT LTSC", "Device-bound · tier by processor · sticker"];
+    if (/svr|sql/.test(slug)) return ["Server / SQL", "Core & CAL rules on the product page"];
+    if (/bundle|pack/.test(slug)) return ["Bundle", "OEM Windows + perpetual Office · key by email"];
+    return ["OEM", "OEM · binds to motherboard · key by email"];
+  };
   const card = (x: SPAProduct, i: number) => {
     const isSpecial = SPECIAL_OFFER_IDS.includes(x.slug);
     const orig = isSpecial ? (SITE.priceAnchors?.[x.slug] || x.regularPrice || 0) : 0;
@@ -89,20 +96,24 @@ export default function StorePage() {
     return (
       <div key={x.slug} className="ks-card p-5 flex flex-col relative overflow-hidden">
         {isSpecial && off > 0 && <div className="absolute top-0 right-0 bg-[#E8EEF5] text-[#1E3A5F] text-xs font-bold px-2 py-0.5 rounded-bl-lg">-{off}%</div>}
-        <Link to={"/product/" + x.slug} className="block">
-          <ProductImage slug={x.slug} name={x.name} eager={i < 2} />
-          <h3 className="text-[17px] font-semibold leading-snug text-[#1d1d1f] mt-3 mb-1">{x.name}</h3><p className="text-sm text-[#515154]">Licence type &amp; binding on the product page · key by email</p>
+        <Link to={"/product/" + x.slug} className="block group">
+          <div className="relative">
+            <ProductImage slug={x.slug} name={x.name} eager={i < 2} />
+            <span className="ks-chip absolute top-3 left-3 z-[2]">{bindingOf(x.slug)[0]}</span>
+          </div>
+          <h3 className="text-[17px] font-bold leading-snug text-[#0A1628] mt-3 mb-1 group-hover:text-[#0B5AA3] transition-colors">{x.name}</h3>
+          <p className="text-[15px] text-[#41546B]">{bindingOf(x.slug)[1]}</p>
         </Link>
         <div className="mt-auto pt-3">
           <div className="flex items-baseline gap-2 mb-3">
-            <span className="ks-price text-xl">{x.price > 0 ? new Intl.NumberFormat("en", { style: "currency", currency: "USD" }).format(x.price) : "See price"}</span>
+            <span className="ks-price text-[22px]">{x.price > 0 ? new Intl.NumberFormat("en", { style: "currency", currency: "USD" }).format(x.price) : "See price"}</span>
             {off > 0 && <span className="text-xs text-[#6e6e73] line-through">{new Intl.NumberFormat("en", { style: "currency", currency: "USD" }).format(orig)}</span>}
           </div>
-          <div className="flex gap-2">
+          <div className="flex items-center gap-3">
             <button onClick={(e) => { e.stopPropagation(); buyNow(x.slug, x.name, x.price); }}
-              className="flex-1 min-h-[44px] bg-[#1E3A5F] hover:bg-[#152A47] text-white text-sm font-semibold rounded-full transition">{t("product.buy_now", "Buy Now")}</button>
+              className="flex-1 min-h-[48px] bg-[#0F6CBD] hover:bg-[#0B5AA3] text-white text-sm font-semibold rounded-full transition">{t("product.buy_now", "Buy Now")}</button>
             <button onClick={(e) => { e.stopPropagation(); addToCart(x.slug, x.name, x.price); }}
-              className="flex-1 min-h-[44px] border border-[#e8e8ed] text-[#1d1d1f] hover:border-[#1E3A5F] hover:text-[#1E3A5F] text-sm font-semibold rounded-full transition">{t("product.add_to_cart")}</button>
+              className="min-h-[48px] px-1 text-sm font-semibold text-[#0B5AA3] underline underline-offset-4 hover:text-[#0C4A82] whitespace-nowrap">{t("product.add_to_cart")}</button>
           </div>
         </div>
       </div>
@@ -111,22 +122,33 @@ export default function StorePage() {
 
   return (
     <div className="bg-white text-[#1d1d1f] antialiased">
-      <div className="bg-[#f5f5f7] border-b border-[#e8e8ed]">
-        <div className="ks-container pt-6 pb-5 sm:pt-10 sm:pb-8">
+      <div className="ks-glow border-b border-[#D5E0EC]">
+        <div className="ks-container pt-6 pb-5 sm:pt-12 sm:pb-10 lg:grid lg:grid-cols-[1fr_360px] lg:gap-14 lg:items-start">
+          <div>
           <p className="ks-eyebrow mb-3">Products</p>
           <h1 className="ks-h1 font-bold mb-3">{t("store.title")}</h1>
           <p className="text-[15px] leading-snug sm:text-lg sm:leading-relaxed text-[#515154] max-w-2xl">Windows, Office, IoT Enterprise and Server/SQL keys. The licence type on each card — OEM, perpetual, device-bound — decides whether it fits your machine.</p>
-          <div className="flex flex-wrap gap-x-5 gap-y-1 pt-3.5 sm:pt-6 text-[13px] sm:text-sm font-medium text-[#515154]">
-            <span>OEM Windows · perpetual Office · IoT/Server</span>
-            <span>Key emailed after payment</span>
-            <span>Retail and Microsoft 365 not listed</span>
+          <div className="flex flex-wrap gap-x-5 gap-y-1.5 pt-3.5 sm:pt-6 text-sm font-medium text-[#33475E]">
+            <span><span aria-hidden="true" className="text-[#107C41] font-bold mr-1.5">✓</span>OEM Windows · perpetual Office · IoT/Server</span>
+            <span><span aria-hidden="true" className="text-[#107C41] font-bold mr-1.5">✓</span>Key emailed after payment</span>
+            <span><span aria-hidden="true" className="text-[#107C41] font-bold mr-1.5">✓</span>Retail and Microsoft 365 not listed</span>
           </div>
-          <div className="flex flex-nowrap items-center gap-2 sm:gap-3 pt-3 sm:pt-5 text-[13px] sm:text-sm text-[#515154]"><span className="whitespace-nowrap"><span className="sm:hidden">Offer ends in</span><span className="hidden sm:inline">Current offer ends in</span></span><CountdownTimer /></div>
+          <div className="flex flex-nowrap items-center gap-3 sm:gap-4 pt-4 sm:pt-6 text-sm text-[#41546B]"><span className="whitespace-nowrap font-medium"><span className="sm:hidden">Offer ends in</span><span className="hidden sm:inline">Current offer ends in</span></span><CountdownTimer /></div>
+          </div>
+          <aside className="hidden lg:block ks-card bg-white p-6" aria-label="Licence type quick check">
+            <p className="ks-eyebrow mb-4">Which type fits?</p>
+            <ul className="space-y-4 text-[15px] leading-relaxed text-[#33475E]">
+              <li><strong className="text-[#0A1628]">OEM Windows</strong> — one PC, stays with its motherboard.</li>
+              <li><strong className="text-[#0A1628]">Perpetual Office</strong> — paid once, redeems to one PC.</li>
+              <li><strong className="text-[#0A1628]">IoT / Server</strong> — fixed devices; tier and core rules first.</li>
+            </ul>
+            <Link to="/tools/license-chooser" className="ks-action-link inline-block mt-5 text-sm">Answer three questions <span className="ks-arrow" aria-hidden="true">→</span></Link>
+          </aside>
         </div>
       </div>
 
       <div className="ks-container py-5 sm:py-10">
-        <div className="flex overflow-x-auto pb-2 mb-5 sm:mb-10">
+        <div className="flex overflow-x-auto pb-2 mb-5 sm:mb-10 ks-fade-x ks-no-scrollbar">
           <div className="flex space-x-1.5 bg-[#f5f5f7] p-1.5 rounded-full border border-[#e8e8ed] whitespace-nowrap" role="tablist" aria-label="Product filter">
             {filterTabs.map(function (tb) {
               var cnt = countByTab(tb.key);
@@ -135,7 +157,7 @@ export default function StorePage() {
                   onClick={function () { setActiveTab(tb.key) }}
                   className={"px-5 min-h-[40px] rounded-full text-sm font-semibold transition " + (activeTab === tb.key ? "bg-[#1E3A5F] text-white" : "text-[#6e6e73] hover:text-[#1d1d1f]")}
                 >
-                  {tb.label} ({cnt})
+                  {tb.label} <span className="font-medium opacity-70">({cnt})</span>
                 </button>
               );
             })}
@@ -155,14 +177,14 @@ export default function StorePage() {
           </div>
         )}
 
-        {error && <div className="text-[#c2410c] text-center py-8">{t("store.load_error")}</div>}
+        {error && <div className="text-[#9A6700] text-center py-8">{t("store.load_error")}</div>}
 
         {!loading && !error && (
           <div>
             {retail.length > 0 && (
               <section aria-labelledby="retail-heading" className="mb-16">
                 <p className="ks-eyebrow mb-2"><span className="ks-chapter-num">01</span> Windows &amp; Office</p><h2 id="retail-heading" className="ks-h2 font-bold mb-2" data-reveal>For one PC</h2>
-                <p className="text-sm sm:text-[15px] text-[#6e6e73] mb-4 sm:mb-8 max-w-2xl">Windows and Office for a machine you own and keep. OEM stays with its motherboard; perpetual Office redeems to one PC.</p>
+                <p className="text-[15px] text-[#41546B] mb-4 sm:mb-8 max-w-2xl">Windows and Office for a machine you own and keep. OEM stays with its motherboard; perpetual Office redeems to one PC.</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {retail.map((x, i) => card(x, i))}
                 </div>
@@ -172,7 +194,7 @@ export default function StorePage() {
             {devices.length > 0 && (
               <section aria-labelledby="device-heading">
                 <p className="ks-eyebrow mb-2"><span className="ks-chapter-num">02</span> IoT, Server &amp; SQL</p><h2 id="device-heading" className="ks-h2 font-bold mb-2" data-reveal>For devices &amp; servers</h2>
-                <p className="text-[15px] text-[#6e6e73] mb-8 max-w-2xl">IoT Enterprise LTSC and Server/SQL for fixed-purpose devices. The IoT tier follows the processor — check the exact CPU model before ordering. Not sure which licence type fits? <Link to="/tools/license-chooser" className="text-[#1E3A5F] underline underline-offset-2">Answer three questions</Link>.</p>
+                <p className="text-[15px] text-[#41546B] mb-8 max-w-2xl">IoT Enterprise LTSC and Server/SQL for fixed-purpose devices. The IoT tier follows the processor — check the exact CPU model before ordering. Not sure which licence type fits? <Link to="/tools/license-chooser" className="text-[#1E3A5F] underline underline-offset-2">Answer three questions</Link>.</p>
                 <div className="overflow-x-auto border border-[#e8e8ed] rounded-2xl mb-8">
                   <table className="w-full text-sm min-w-[640px]">
                     <thead>

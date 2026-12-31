@@ -22,13 +22,13 @@ export default function Deals(): React.ReactElement {
   return (
     <div className="min-h-screen bg-[#f5f5f7] text-[#1d1d1f]" data-testid="deals-page">
       <header className="max-w-5xl mx-auto px-4 pt-12 pb-6 text-center">
-        <p className="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest bg-[#c2410c] text-white mb-5">
+        <p className="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest bg-[#9A6700] text-white mb-5">
           Deals &amp; Coupons
         </p>
         <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
           Microsoft key deals,
           <br />
-          <span className="text-[#c2410c]">codes that work at checkout.</span>
+          <span className="text-[#9A6700]">codes that work at checkout.</span>
         </h1>
         <p className="text-[#6e6e73] max-w-2xl mx-auto">
           Two coupon codes and the multi-PC packs are the honest way to pay less here: the code applies at checkout, the pack price is in the catalog, and neither changes the licence type you receive. A coupon does not turn an OEM key into a Retail key.
@@ -41,7 +41,7 @@ export default function Deals(): React.ReactElement {
           {COUPONS.map((c) => (
             <div key={c.code} className="bg-white rounded-2xl border border-[#e8e8ed] p-6 shadow-[0_4px_12px_rgba(0,0,0,0.03)]">
               <div className="flex items-center justify-between mb-3">
-                <span className="font-mono text-lg font-bold tracking-widest bg-[#f5f5f7] border border-dashed border-[#c2410c] text-[#c2410c] px-4 py-2 rounded-lg">{c.code}</span>
+                <span className="font-mono text-lg font-bold tracking-widest bg-[#f5f5f7] border border-dashed border-[#9A6700] text-[#9A6700] px-4 py-2 rounded-lg">{c.code}</span>
               </div>
               <p className="font-semibold mb-1">{c.value}</p>
               <p className="text-xs text-[#6e6e73]">{c.terms}</p>

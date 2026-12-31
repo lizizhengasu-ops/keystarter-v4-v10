@@ -16,17 +16,18 @@
    ============================================================ */
 :root {
   --ks-primary: #0F6CBD;
-  --ks-primary-hover: #115EA3;
+  --ks-primary-hover: #0B5AA3;
   --ks-primary-pressed: #0C4A82;
-  --ks-primary-soft: #EAF2FA;
+  --ks-primary-soft: #EEF5FC;
   --ks-ink-900: #0A1628;
   --ks-ink-800: #12233B;
-  --ks-ink-700: #2B3A4F;
-  --ks-ink-500: #5B6B80;
-  --ks-ink-400: #8494A9;
+  --ks-ink-700: #33475E;
+  --ks-ink-600: #41546B;
+  --ks-ink-500: #46586E;
+  --ks-ink-400: #5B6B7F;
   --ks-canvas: #FFFFFF;
-  --ks-surface: #F4F7FA;
-  --ks-border: #DCE4ED;
+  --ks-surface: #F6F9FC;
+  --ks-border: #D5E0EC;
   --ks-border-strong: #B9C6D6;
   --ks-success: #107C41;
   --ks-success-soft: #E6F3EC;
@@ -36,18 +37,19 @@
   --ks-danger-soft: #FDECEC;
   --ks-star: #E8A33D;
   --ks-on-dark: #F2F6FB;
-  --ks-on-dark-2: #A9BCD2;
+  --ks-on-dark-2: #B9CBE0;
   --ks-border-dark: rgba(255,255,255,.14);
   --ks-font-sans: "Segoe UI Variable Text", "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --ks-font-display: "Segoe UI Variable Display", "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --ks-font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-  --ks-radius-sm: 8px;
+  --ks-radius-sm: 10px;
   --ks-radius: 12px;
   --ks-radius-lg: 16px;
+  --ks-radius-xl: 20px;
   --ks-radius-pill: 999px;
-  --ks-shadow-pop: 0 8px 28px rgba(18,35,59,.10);
-  --ks-shadow-hover: 0 4px 16px rgba(18,35,59,.08);
-  --ks-container: 1200px;
+  --ks-shadow-pop: 0 12px 32px -12px rgba(10,22,40,.22);
+  --ks-shadow-hover: 0 2px 6px rgba(10,22,40,.06), 0 24px 48px -20px rgba(15,60,110,.24);
+  --ks-container: 1240px;
   /* legacy aliases -> tokens */
   --v4-blue: var(--ks-primary);
   --v4-blue-hover: var(--ks-primary-hover);
@@ -65,12 +67,13 @@
 html, body { max-width:100%; overflow-x:clip; }
 body { font-family:var(--ks-font-sans); background:var(--ks-canvas); color:var(--ks-ink-700); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; }
 
-/* Type discipline: sans display headings (Georgia retired; article H2 keeps
-   an editorial serif as the single exception), three weights only. */
+/* Type discipline: sans display headings everywhere (Georgia retired R3). */
 main h1, main h2, main h3 { font-family: var(--ks-font-display); color: var(--ks-ink-800); letter-spacing: -0.014em; }
 main h1 { letter-spacing: -0.018em; }
-.article-body h2 { font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif; letter-spacing: 0; }
-.font-extrabold, .font-bold { font-weight: 650; }
+.article-body h2 { font-family: var(--ks-font-display); letter-spacing: -0.015em; }
+.font-extrabold { font-weight: 800; }
+.font-bold { font-weight: 700; }
+.font-semibold { font-weight: 600; }
 .font-light { font-weight: 400; }
 .text-xs { font-size: 12.5px; }
 
@@ -79,8 +82,8 @@ main h1 { letter-spacing: -0.018em; }
 .ks-container { max-width: var(--ks-container); margin-left:auto; margin-right:auto; padding-left:16px; padding-right:16px; }
 @media (min-width:640px){ .ks-container{ padding-left:24px; padding-right:24px; } }
 @media (min-width:1024px){ .ks-container{ padding-left:32px; padding-right:32px; } }
-.ks-eyebrow { font-size:12.5px; font-weight:650; letter-spacing:.08em; text-transform:uppercase; color:var(--ks-primary); }
-.ks-price { font-variant-numeric: tabular-nums; color: var(--ks-ink-800); font-weight:650; letter-spacing:-0.01em; }
+.ks-eyebrow { font-size:12.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ks-primary); }
+.ks-price { font-variant-numeric: tabular-nums; color: var(--ks-ink-800); font-weight:700; letter-spacing:-0.01em; }
 .ks-btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 24px; border-radius:var(--ks-radius-pill); background:var(--ks-primary); color:#fff; font-size:15.5px; font-weight:600; transition:background .15s ease-out; }
 .ks-btn-primary:hover { background:var(--ks-primary-hover); }
 .ks-btn-primary:active { background:var(--ks-primary-pressed); }
@@ -165,6 +168,7 @@ section, footer {
 /* Self-hosted Inter (latin) — Segoe stack leads on Windows, Inter elsewhere. */
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: optional; src: url('/fonts/inter-latin-400.woff2') format('woff2'); }
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: optional; src: url('/fonts/inter-latin-500.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: optional; src: url('/fonts/inter-latin-600.woff2') format('woff2'); }
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: optional; src: url('/fonts/inter-latin-700.woff2') format('woff2'); }
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 800; font-display: optional; src: url('/fonts/inter-latin-800.woff2') format('woff2'); }
 
@@ -209,7 +213,7 @@ main p { max-width: 72ch; }
 .text-\[\#1d1d1f\] { color: var(--ks-ink-800); }
 .text-\[\#6e6e73\] { color: var(--ks-ink-500); }
 .hover\:text-\[\#1d1d1f\]:hover { color: var(--ks-ink-800); }
-.text-\[\#c2410c\] { color: var(--ks-warning); }
+.text-\[\#9A6700\] { color: var(--ks-warning); }
 .hover\:bg-\[\#f5f5f7\]:hover { background-color: var(--ks-surface); }
 .bg-\[\#f5f5f7\] { background-color: var(--ks-surface); }
 .bg-\[\#1E3A5F\] { background-color: var(--ks-primary); }
@@ -220,7 +224,7 @@ main p { max-width: 72ch; }
 .hover\:text-\[\#B9C9E2\]:hover { color: var(--ks-on-dark-2); }
 .focus\:border-\[\#1E3A5F\]:focus { border-color: var(--ks-primary); }
 .hover\:bg-\[\#152A47\]:hover { background-color: var(--ks-primary-hover); }
-.border-\[\#ff6b35\]\/25 { border-color: color-mix(in srgb, var(--ks-star) 25%, transparent); }
+.border-\[\#9A6700\]\/25 { border-color: color-mix(in srgb, var(--ks-star) 25%, transparent); }
 .text-\[\#9a3412\] { color: var(--ks-warning); }
 .text-\[\#515154\] { color: var(--ks-ink-700); }
 .hover\:text-\[\#152A47\]:hover { color: var(--ks-primary-hover); }
@@ -239,21 +243,21 @@ main p { max-width: 72ch; }
 .text-\[\#555\] { color: var(--ks-ink-700); }
 .text-\[\#111827\] { color: var(--ks-ink-800); }
 .border-\[\#d1d5db\] { border-color: var(--ks-border); }
-.text-\[\#9ca3af\] { color: var(--ks-ink-400); }
+.text-\[\#5B6B7F\] { color: var(--ks-ink-400); }
 .text-\[\#4ade80\] { color: var(--ks-success); }
 .text-\[\#f87171\] { color: var(--ks-danger); }
 .bg-\[\#111827\] { background-color: var(--ks-ink-800); }
 .border-\[\#1f2937\] { border-color: var(--ks-ink-700); }
 .text-\[\#e5e7eb\] { color: var(--ks-border); }
 .bg-\[\#0b1020\] { background-color: var(--ks-ink-900); }
-.text-\[\#86868b\] { color: var(--ks-ink-400); }
+.text-\[\#5B6B7F\] { color: var(--ks-ink-400); }
 .border-\[\#f0f0f2\] { border-color: var(--ks-surface); }
 .border-\[\#1E3A5F\] { border-color: var(--ks-primary); }
 .hover\:border-\[\#1E3A5F\]\/40:hover { border-color: color-mix(in srgb, var(--ks-primary) 40%, transparent); }
 .text-\[\#B9C9E2\] { color: var(--ks-on-dark-2); }
 .hover\:border-\[\#1E3A5F\]:hover { border-color: var(--ks-primary); }
 .text-\[\#3a3a3c\] { color: var(--ks-ink-700); }
-.placeholder\:text-\[\#a0a0a8\]::placeholder { color: var(--ks-ink-400); }
+.placeholder\:text-\[\#5B6B7F\]::placeholder { color: var(--ks-ink-400); }
 .focus\:ring-\[\#B9C9E2\]:focus { --tw-ring-color: var(--ks-on-dark-2); }
 .hover\:border-\[\#1E3A5F\]\/50:hover { border-color: color-mix(in srgb, var(--ks-primary) 50%, transparent); }
 .hover\:border-\[\#B9C9E2\]:hover { border-color: var(--ks-on-dark-2); }
@@ -261,10 +265,10 @@ main p { max-width: 72ch; }
 .text-\[\#c0c0c8\] { color: var(--ks-border-strong); }
 .bg-\[\#f1edfb\] { background-color: var(--ks-primary-soft); }
 .group:hover .group-hover\:text-\[\#152A47\] { color: var(--ks-primary-hover); }
-.text-\[\#a0a0a8\] { color: var(--ks-ink-400); }
-.border-\[\#ff6b35\]\/40 { border-color: color-mix(in srgb, var(--ks-star) 40%, transparent); }
-.bg-\[\#c2410c\] { background-color: var(--ks-warning); }
-.border-\[\#c2410c\] { border-color: var(--ks-warning); }
+.text-\[\#5B6B7F\] { color: var(--ks-ink-400); }
+.border-\[\#9A6700\]\/40 { border-color: color-mix(in srgb, var(--ks-star) 40%, transparent); }
+.bg-\[\#9A6700\] { background-color: var(--ks-warning); }
+.border-\[\#9A6700\] { border-color: var(--ks-warning); }
 .hover\:bg-\[\#E8EEF5\]:hover { background-color: var(--ks-primary-soft); }
 .hover\:bg-\[\#b03a09\]:hover { background-color: var(--ks-warning); }
 .text-\[\#0078d4\] { color: var(--ks-primary); }
@@ -283,7 +287,7 @@ main p { max-width: 72ch; }
 .bg-\[\#f3f4f6\] { background-color: var(--ks-surface); }
 .hover\:border-\[\#1E3A5F\]\/30:hover { border-color: color-mix(in srgb, var(--ks-primary) 30%, transparent); }
 .bg-\[\#1d1d1f\] { background-color: var(--ks-ink-800); }
-.border-\[\#ff6b35\]\/30 { border-color: color-mix(in srgb, var(--ks-star) 30%, transparent); }
+.border-\[\#9A6700\]\/30 { border-color: color-mix(in srgb, var(--ks-star) 30%, transparent); }
 .bg-\[\#1E3A5F\]\/5 { background-color: color-mix(in srgb, var(--ks-primary) 5%, transparent); }
 .hover\:bg-\[\#1faa55\]:hover { background-color: var(--ks-success); }
 .divide-\[\#f5f5f7\] > :not([hidden]) ~ :not([hidden]) { border-color: var(--ks-surface); }
@@ -318,30 +322,14 @@ main p { max-width: 72ch; }
    R2 editorial trust commerce (2026-12-31)
    research-awards.md tokens + visual-audit-r1.md P0/P1.
    Contrast: muted #5B6B7F = 5.45:1 on white (AA); #6B7A8F and
-   placeholder #B9C6D6/#A0A0A8 are retired for text.
+   placeholder #B9C6D6/#5B6B7F are retired for text.
    ============================================================ */
 :root {
-  --ks-primary-hover: #0B5AA3;
-  --ks-primary-soft: #EEF5FC;
-  --ks-ink-700: #33475E;
-  --ks-ink-500: #5B6B7F;
-  --ks-ink-400: #5B6B7F;
-  --ks-surface: #F6F9FC;
-  --ks-border: #E3EAF2;
-  --ks-border-strong: #B9C6D6;
-  --ks-on-dark-2: #B9CBE0;
-  --ks-radius-sm: 10px;
-  --ks-radius: 12px;
-  --ks-radius-lg: 16px;
-  --ks-radius-xl: 20px;
-  --ks-shadow-card: 0 1px 2px rgba(10,22,40,.04), 0 8px 24px -12px rgba(10,22,40,.12);
-  --ks-shadow-hover: 0 2px 4px rgba(10,22,40,.05), 0 16px 40px -16px rgba(10,22,40,.18);
-  --ks-shadow-pop: 0 12px 32px -12px rgba(10,22,40,.22);
-  --ks-container: 1240px;
+  --ks-shadow-card: 0 1px 2px rgba(10,22,40,.05), 0 12px 32px -16px rgba(15,60,110,.16);
   --ks-dur-fast: 120ms;
   --ks-dur-base: 200ms;
   --ks-dur-slow: 300ms;
-  --ks-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ks-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ks-ease-in: cubic-bezier(0.5, 0, 1, 1);
   --ks-ease-std: cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -354,7 +342,7 @@ body { color: var(--ks-ink-700); }
 .ks-h1-hero { font-size:clamp(34px,4.6vw,60px); line-height:1.04; letter-spacing:-0.025em; color:var(--ks-ink-900); text-wrap:balance; }
 .ks-h1 { font-size:clamp(32px,4vw,50px); line-height:1.08; letter-spacing:-0.02em; color:var(--ks-ink-900); text-wrap:balance; }
 .ks-h2 { font-size:clamp(27px,3vw,38px); line-height:1.12; letter-spacing:-0.018em; color:var(--ks-ink-900); text-wrap:balance; }
-.ks-eyebrow { font-size:12.5px; font-weight:650; letter-spacing:.08em; }
+.ks-eyebrow { font-size:12.5px; font-weight:700; letter-spacing:.08em; }
 .ks-chapter-num { font-variant-numeric:tabular-nums; color:var(--ks-ink-500); margin-right:.35em; }
 main h2, main h3 { text-wrap:balance; }
 
@@ -376,7 +364,7 @@ main h2, main h3 { text-wrap:balance; }
 /* Header: frosted, hairline + soft shadow; nav one step darker */
 .ks-header { backdrop-filter:blur(16px) saturate(180%); -webkit-backdrop-filter:blur(16px) saturate(180%);
   box-shadow:0 1px 12px -6px rgba(10,22,40,.14); }
-.nav-link { color:#33475E; font-weight:550; }
+.nav-link { color:#33475E; font-weight:500; }
 
 /* WhatsApp float: desktop only. Mobile entry stays in footer/contact/support;
    a fixed button at 360-390px inevitably covers body text. Hard media-query
@@ -418,3 +406,131 @@ input, select, textarea { font-size:16px; }
 
 .ks-btn-primary, .ks-btn-secondary { white-space:nowrap; }
 @media (max-width:639px){ .ks-btn-primary,.ks-btn-secondary{ padding:0 20px; font-size:15.5px; } }
+
+/* ============================================================
+   R3 detail layer (2026-12-31): light, stage, tension.
+   research-detail.md §4/§10 + audit-r2.md texture trio.
+   One light source (top-left), brand-tinted shadows, card top
+   highlight; secondary text one step darker; real 600 face.
+   ============================================================ */
+:root {
+  --stage-win: linear-gradient(160deg,#EEF5FC,#DCEBF8);
+  --stage-office: linear-gradient(160deg,#FAF6F0,#F0E9DE);
+  --stage-server: linear-gradient(160deg,#E8EEF5,#D5DFEC);
+  --warm-band: #FAF8F5;
+  --card-top-light: inset 0 1px 0 rgba(255,255,255,.7);
+}
+/* Light fields: static gradients, no animation, no extra requests */
+.ks-glow { background:
+  radial-gradient(720px circle at 82% 12%, rgba(15,108,189,.13), transparent 62%),
+  radial-gradient(560px circle at 6% 96%, rgba(56,150,200,.08), transparent 60%),
+  linear-gradient(180deg,#F6F9FC,#EFF5FB); }
+.ks-glow-soft { background:
+  radial-gradient(640px circle at 88% 0%, rgba(15,108,189,.09), transparent 60%),
+  linear-gradient(180deg,#F8FBFD,#F2F7FC); }
+.ks-dark-glow { background:
+  radial-gradient(800px circle at 78% 26%, rgba(15,108,189,.30), transparent 60%),
+  radial-gradient(520px circle at 8% 100%, rgba(15,108,189,.14), transparent 62%),
+  #0A1628; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+.ks-warm { background: var(--warm-band); }
+
+/* Cards get an edge: deeper border + tinted shadow + top highlight.
+   Hover shadow is pre-rendered on ::after, opacity-only transition. */
+.ks-card { position:relative; border-color:var(--ks-border); border-radius:var(--ks-radius-xl);
+  box-shadow:var(--card-top-light), var(--ks-shadow-card); }
+.ks-card::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  box-shadow:var(--ks-shadow-hover); opacity:0; transition:opacity var(--ks-dur-base) var(--ks-ease-std); }
+.ks-card:hover { border-color:#B9C6D6; box-shadow:var(--card-top-light), var(--ks-shadow-card); transform:translateY(-3px); }
+.ks-card:hover::after { opacity:1; }
+@media (prefers-reduced-motion: reduce){ .ks-card:hover{ transform:none; } .ks-card::after{ transition:none; } }
+.v5-card, .v5-card-light { border-color:var(--ks-border) !important; box-shadow:var(--card-top-light), var(--ks-shadow-card); }
+.v5-card:hover, .v5-card-light:hover { box-shadow:var(--card-top-light), var(--ks-shadow-hover); }
+
+/* Type tension: tracking curve + bigger hero ceiling (mobile floor lower) */
+.ks-h1-hero { font-size:clamp(32px,5vw,72px); line-height:1.02; letter-spacing:-0.03em; }
+.ks-h1 { font-size:clamp(32px,4.2vw,54px); letter-spacing:-0.022em; }
+.ks-h2 { font-size:clamp(27px,3.1vw,40px); letter-spacing:-0.018em; }
+.ks-h2-sub { color:var(--ks-ink-500); }
+.ks-eyebrow { font-weight:700; }
+.ks-eyebrow-ink { color:var(--ks-ink-700); }
+.ks-eyebrow-ink::before { content:""; display:inline-block; width:24px; height:2px; background:var(--ks-primary);
+  vertical-align:middle; margin-right:10px; border-radius:2px; }
+.ks-price { font-weight:700; font-variant-numeric:tabular-nums; }
+.ks-num { font-variant-numeric:tabular-nums; }
+
+/* Product stage: category colour field, box art multiplied in (kills the
+   white matte halo), elliptical contact shadow so the box lands. */
+.ks-stage { position:relative; border-radius:var(--ks-radius-lg); overflow:hidden; }
+.ks-stage-win { background:var(--stage-win); }
+.ks-stage-office { background:var(--stage-office); }
+.ks-stage-server { background:var(--stage-server); }
+.ks-stage img { mix-blend-mode:multiply; position:relative; z-index:1; }
+.ks-stage::after { content:""; position:absolute; left:12%; right:12%; bottom:9%; height:16px; z-index:0;
+  background:radial-gradient(50% 100% at 50% 50%, rgba(10,22,40,.20), transparent 70%); filter:blur(4px); }
+.ks-chip { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px;
+  background:rgba(255,255,255,.88); color:var(--ks-ink-800); font-size:12.5px; font-weight:700;
+  border:1px solid rgba(213,224,236,.9); backdrop-filter:blur(4px); }
+
+/* Secondary text one step up: decision text is ink-600/700, ink-500 is meta */
+.text-\[\#515154\] { color:var(--ks-ink-600); }
+.text-\[\#6e6e73\] { color:var(--ks-ink-500); }
+.text-\[\#555\] { color:var(--ks-ink-600); }
+.text-\[\#5B6B7F\], .text-\[\#5B6B7F\], .text-\[\#5B6B7F\] { color:var(--ks-ink-500); }
+.placeholder\:text-\[\#5B6B7F\]::placeholder { color:var(--ks-ink-500); }
+::placeholder { color:#5B6B7F; }
+
+/* Links: one rule set */
+.article-body a { color:#0B5AA3; text-underline-offset:3px; }
+.article-body a:hover { color:var(--ks-primary-pressed); }
+.ks-action-link { color:#0B5AA3; font-weight:600; }
+.ks-action-link .ks-arrow, .group .ks-arrow { display:inline-block; transition:transform 180ms var(--ks-ease-out); }
+.ks-action-link:hover .ks-arrow, .group:hover .ks-arrow { transform:translateX(3px); }
+@media (prefers-reduced-motion: reduce){ .ks-arrow{ transition:none; } .group:hover .ks-arrow{ transform:none; } }
+
+/* Forms: visible labels, focus ring, error colour AA on white */
+.ks-label { display:block; font-size:14px; font-weight:600; color:var(--ks-ink-800); margin-bottom:6px; }
+.ks-helper { font-size:13px; color:var(--ks-ink-500); margin-top:4px; }
+.ks-field { width:100%; min-height:52px; padding:0 14px; border:1px solid #C9D6E4; border-radius:12px;
+  font-size:16px; background:#fff; color:var(--ks-ink-800); }
+textarea.ks-field { min-height:0; padding:12px 14px; }
+.ks-field:focus { outline:none; border-color:var(--ks-primary); box-shadow:0 0 0 3px rgba(15,108,189,.16); }
+.ks-field[aria-invalid="true"] { border-color:#B3261E; }
+.ks-error { font-size:13.5px; color:#B3261E; margin-top:6px; }
+
+/* Header: nav weight/colour, icon stroke via currentColor classes in TSX */
+.nav-link { color:#2B3A4F; font-weight:500; }
+.ks-header { box-shadow:0 1px 0 rgba(10,22,40,.04), 0 10px 28px -18px rgba(10,22,40,.28); }
+
+/* WhatsApp desktop: smaller, deeper green, white ring (mobile stays hidden) */
+@media (min-width:1024px){ .ks-whatsapp{ width:48px; height:48px; background:#178A46 !important;
+  box-shadow:0 0 0 2px #fff, 0 8px 24px rgba(10,22,40,.20); } }
+
+/* Horizontal filter rows: edge fade hints scrollability (mobile) */
+.ks-fade-x { -webkit-mask-image:linear-gradient(90deg,#000 92%,transparent); mask-image:linear-gradient(90deg,#000 92%,transparent); }
+@media (min-width:1024px){ .ks-fade-x{ -webkit-mask-image:none; mask-image:none; } }
+.ks-no-scrollbar { scrollbar-width:none; }
+.ks-no-scrollbar::-webkit-scrollbar { display:none; }
+
+/* Article: code chips + error-code rows + lead paragraph */
+.article-body > p:first-of-type { font-size:19px; line-height:1.6; color:#2B3A4F; }
+.article-body code { font-family:var(--ks-font-mono); font-weight:600; color:var(--ks-ink-800); }
+.ks-code-row { border:1px solid var(--ks-border); border-radius:var(--ks-radius-lg); background:#fff;
+  box-shadow:var(--card-top-light), var(--ks-shadow-card); padding:16px 18px !important; margin:0 0 14px !important; }
+.ks-code-row strong:first-child, .ks-code-row code:first-child { font-family:var(--ks-font-mono);
+  font-size:16px; font-weight:700; color:#0B5AA3; }
+.ks-toc a { display:block; padding:6px 0 6px 14px; border-left:2px solid var(--ks-border);
+  font-size:14px; font-weight:500; color:var(--ks-ink-600); text-decoration:none; }
+.ks-toc a:hover { color:var(--ks-ink-900); }
+.ks-toc a[aria-current="true"] { color:#0B5AA3; border-left-color:var(--ks-primary); font-weight:700; }
+
+/* Tool slice previews inside hub cards */
+.ks-slice { border:1px solid var(--ks-border); border-radius:12px; background:var(--ks-surface);
+  padding:12px; transition:transform var(--ks-dur-base) var(--ks-ease-out); }
+.group:hover .ks-slice { transform:translateY(-4px); }
+@media (prefers-reduced-motion: reduce){ .group:hover .ks-slice{ transform:none; } }
+
+/* Guarantee band -> warm evidence band, footer hard-cut softened */
+.ks-guarantee { background:linear-gradient(180deg,var(--warm-band),#F3EFE8); }
+
+/* Reveal stagger: IO sets --ks-i per element (animations.tsx) */
+.ks-reveal-init { transition-delay:calc(var(--ks-i,0) * 70ms); }

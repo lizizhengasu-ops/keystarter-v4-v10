@@ -42,6 +42,23 @@ export default function BlogArticlePage() {
     });
     return () => { cancelled = true; };
   }, [slug]);
+  const [activeHead, setActiveHead] = useState(0);
+  useEffect(() => {
+    if (!article) return;
+    const root = document.querySelector(".article-body");
+    if (!root) return;
+    const hs = Array.from(root.querySelectorAll("h2"));
+    hs.forEach((h, i) => { h.id = "section-" + (i + 1); (h as HTMLElement).style.scrollMarginTop = "96px"; });
+    root.querySelectorAll("p, li").forEach((el) => {
+      if (/^0x[0-9A-Fa-f]{8}/.test((el.textContent || "").trim())) el.classList.add("ks-code-row");
+    });
+    if (typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting) setActiveHead(hs.indexOf(e.target as HTMLHeadingElement)); });
+    }, { rootMargin: "-80px 0px -70% 0px" });
+    hs.forEach((h) => io.observe(h));
+    return () => io.disconnect();
+  }, [article]);
   if (loading) return (
     <div className="bg-white text-[#1d1d1f] px-5 py-12" aria-busy="true">
       <div className="max-w-[720px] mx-auto">
@@ -68,15 +85,37 @@ export default function BlogArticlePage() {
       </div>
     </div>
   );
+  const headings: string[] = (() => {
+    const html = String(article.content?.rendered || "");
+    const out: string[] = [];
+    const re = /<h2[^>]*>([\s\S]*?)<\/h2>/gi;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(html)) && out.length < 12) {
+      const t = stripTags(m[1]).trim();
+      if (t) out.push(t);
+    }
+    return out;
+  })();
   const dateLabel = article.date
     ? new Date(article.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
     : "";
   return (
     <div className="bg-white text-[#1d1d1f] antialiased px-5 py-10 md:py-14">
-      <div className="max-w-[720px] mx-auto">
-        <Link to="/blog" className="text-sm font-semibold text-[#1E3A5F] hover:underline underline-offset-4 mb-6 inline-block">&larr; {t("blog.back")}</Link>
+      <div className="max-w-[720px] xl:max-w-[1000px] mx-auto xl:grid xl:grid-cols-[720px_240px] xl:gap-10 xl:items-start">
+        <div className="min-w-0">
+        <Link to="/blog" className="text-sm font-semibold text-[#0B5AA3] hover:underline underline-offset-4 mb-6 inline-block">&larr; {t("blog.back")}</Link>
+        <p className="ks-eyebrow ks-eyebrow-ink mb-3">Activation guides</p>
         <h1 className="ks-h1 font-bold mb-4">{stripTags(article.title.rendered)}</h1>
-        <p className="text-sm text-[#515154] mb-8 pb-6 border-b border-[#e8e8ed]">{dateLabel ? dateLabel + " · " : ""}Reviewed against Microsoft documentation · Sources linked · <Link to="/about" className="text-[#1E3A5F] underline underline-offset-2">About the KeyStarter team</Link></p>
+        {article.excerpt?.rendered && <p className="text-[19px] leading-[1.55] text-[#33475E] mb-5">{stripTags(article.excerpt.rendered).slice(0, 220)}</p>}
+        <p className="text-[13.5px] font-medium text-[#41546B] mb-8 pb-6 border-b border-[#D5E0EC]">{dateLabel ? dateLabel + " · " : ""}Reviewed against Microsoft documentation · Sources linked · <Link to="/about" className="text-[#0B5AA3] underline underline-offset-2">About the KeyStarter team</Link></p>
+        {headings.length > 2 && (
+          <details className="xl:hidden mb-8 border border-[#D5E0EC] rounded-2xl p-4 bg-[#F6F9FC]">
+            <summary className="font-bold text-[#0A1628] cursor-pointer">On this page</summary>
+            <nav className="ks-toc mt-3" aria-label="On this page">
+              {headings.map((h, i) => <a key={i} href={"#section-" + (i + 1)}>{h}</a>)}
+            </nav>
+          </details>
+        )}
         <div className="article-body" dangerouslySetInnerHTML={{__html: sanitizeHtml(article.content.rendered)}} />
         {slug ? <SourcesChecked slug={slug} /> : null}
         <aside className="mt-12 border border-[#e8e8ed] rounded-2xl p-6 bg-[#F6F9FC]" data-reveal>
@@ -88,6 +127,22 @@ export default function BlogArticlePage() {
             <Link to="/products" className="ks-btn-secondary min-h-[48px] text-sm">Browse products</Link>
           </div>
         </aside>
+        </div>
+        {headings.length > 2 && (
+          <aside className="hidden xl:block sticky top-24" aria-label="On this page">
+            <p className="ks-eyebrow mb-3">On this page</p>
+            <nav className="ks-toc">
+              {headings.map((h, i) => (
+                <a key={i} href={"#section-" + (i + 1)} aria-current={activeHead === i ? "true" : undefined}>{h}</a>
+              ))}
+            </nav>
+            <div className="ks-card bg-[#F6F9FC] p-5 mt-8">
+              <p className="font-bold text-[#0A1628] mb-1">Have the code?</p>
+              <p className="text-sm leading-relaxed text-[#41546B] mb-3">Look it up before you buy anything.</p>
+              <Link to="/tools/error-code-lookup" className="ks-action-link text-sm">Error code lookup <span className="ks-arrow" aria-hidden="true">→</span></Link>
+            </div>
+          </aside>
+        )}
       </div>
     </div>
   );

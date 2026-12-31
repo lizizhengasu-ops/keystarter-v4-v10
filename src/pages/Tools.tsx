@@ -6,10 +6,10 @@ import { Link } from "react-router-dom";
    (slugs below); ESU dates from Microsoft Learn; licence rules match the
    product lines as sold here. No price figures anywhere (site rule). */
 
-const wrap = "ks-container py-14";
+const wrap = "ks-container py-10 md:py-14";
 const card = "bg-white rounded-2xl border border-[#e8e8ed] p-6";
 const h1 = "ks-h1 font-bold mb-4";
-const sub = "text-base text-[#515154] leading-relaxed mb-10 max-w-2xl";
+const sub = "text-[17px] text-[#41546B] leading-relaxed mb-8 max-w-2xl";
 const btn = "px-4 py-2 rounded-xl text-sm font-semibold border cursor-pointer transition";
 const optBtn = (on: boolean) =>
   btn + (on ? " bg-[#1E3A5F] text-white border-[#1E3A5F]" : " bg-white text-[#1d1d1f] border-[#e8e8ed] hover:border-[#1E3A5F]");
@@ -22,38 +22,49 @@ export function ToolsHubPage() {
   ];
   return (
     <main className={wrap}>
-      <p className="ks-eyebrow mb-3">Free tools · No email needed</p>
+      <p className="ks-eyebrow mb-3">Free tools · No email needed · Runs in your browser</p>
       <h1 className={h1}>Tools</h1>
       <p className={sub}>Small tools that answer one question each. They run in your browser, they ask for no email address, and two of the three can tell you not to buy anything — that is deliberate. Dates and rules are checked against Microsoft's own pages; the rule dates live on the <Link className="text-[#1E3A5F] underline" to="/microsoft-licensing-rules">licensing rules tracker</Link>.</p>
       <div className="grid md:grid-cols-3 gap-6">
         {tools.map((x) => (
           <Link key={x.to} to={x.to} className="ks-card group flex h-full flex-col p-6" data-reveal>
             <span className="flex items-center justify-between mb-4">
-              <span className="inline-flex w-11 h-11 rounded-xl bg-[#E8EEF5] text-[#0F6CBD] items-center justify-center" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{x.icon}</svg>
+              <span className="inline-flex w-11 h-11 rounded-xl bg-[#E3EEF9] text-[#0F6CBD] items-center justify-center" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{x.icon}</svg>
               </span>
               <span className="ks-chapter-num" aria-hidden="true">{x.n}</span>
             </span>
-            <p className="text-[17px] font-semibold text-[#1d1d1f] mb-2">{x.t}</p>
+            <p className="text-[17px] font-bold text-[#0A1628] mb-2">{x.t}</p>
             <p className="text-[15px] text-[#33475E] leading-relaxed mb-5">{x.d}</p>
-            <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E3A5F]">Open tool <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span></span>
+            <span className="ks-slice block mb-5" aria-hidden="true">
+              {x.n === "01" && (<span className="flex items-center justify-between gap-2"><span className="font-mono text-sm font-semibold text-[#0A1628] bg-white border border-[#C9D6E4] rounded-lg px-3 py-2">0xC004F074</span><span className="ks-chip">KMS unreachable</span></span>)}
+              {x.n === "02" && (<span className="flex flex-wrap gap-1.5"><span className="ks-chip !bg-[#0F6CBD] !text-white">OEM</span><span className="ks-chip">Retail</span><span className="ks-chip">Volume</span></span>)}
+              {x.n === "03" && (<span className="block text-sm text-[#33475E]"><span className="flex justify-between py-0.5"><span>Windows 10 support</span><strong className="text-[#0A1628]">Ended</strong></span><span className="flex justify-between py-0.5"><span>Consumer ESU</span><strong className="text-[#0A1628]">To Oct 2027</strong></span></span>)}
+            </span>
+            <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5AA3]">{x.n === "01" ? "Look up a code" : x.n === "02" ? "Answer three questions" : "Check eligibility"} <span aria-hidden="true" className="ks-arrow">→</span></span>
           </Link>
         ))}
       </div>
       <div className="grid md:grid-cols-3 gap-6 mt-6">
         {[
-          { to: "/microsoft-licensing-rules", t: "Licensing rules tracker", d: "The rule dates behind these tools, checked against Microsoft's pages." },
-          { to: "/blog/windows-activation-guides", t: "Activation guides hub", d: "The long versions, organised by error code and problem type." },
-          { to: "/support", t: "Ask support", d: "Send the order number, error code and a screenshot — replies within 24 hours." },
+          { to: "/microsoft-licensing-rules", n: "04", cta: "See the rule dates", t: "Licensing rules tracker", d: "The rule dates behind these tools, checked against Microsoft's pages.", icon: (<><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></>) },
+          { to: "/blog/windows-activation-guides", n: "05", cta: "Read the guides", t: "Activation guides hub", d: "The long versions, organised by error code and problem type.", icon: (<><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></>) },
+          { to: "/support", n: "06", cta: "Ask support", t: "Ask support", d: "Send the order number, error code and a screenshot — replies within 24 hours.", icon: (<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>) },
         ].map((x) => (
           <Link key={x.to} to={x.to} className="ks-card group flex h-full flex-col p-6" data-reveal>
-            <p className="text-[17px] font-semibold text-[#1d1d1f] mb-2">{x.t}</p>
+            <span className="flex items-center justify-between mb-4">
+              <span className="inline-flex w-11 h-11 rounded-xl bg-[#E3EEF9] text-[#0F6CBD] items-center justify-center" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{x.icon}</svg>
+              </span>
+              <span className="ks-chapter-num" aria-hidden="true">{x.n}</span>
+            </span>
+            <p className="text-[17px] font-bold text-[#0A1628] mb-2">{x.t}</p>
             <p className="text-[15px] text-[#33475E] leading-relaxed mb-5">{x.d}</p>
-            <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E3A5F]">Open <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span></span>
+            <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5AA3]">{x.cta} <span aria-hidden="true" className="ks-arrow">→</span></span>
           </Link>
         ))}
       </div>
-      <p className="text-sm text-[#515154] mt-8">Stuck on something the tools do not cover? The <Link className="text-[#1E3A5F] underline" to="/blog/windows-activation-guides">activation guides hub</Link> collects the long versions, and <Link className="text-[#1E3A5F] underline" to="/support">support</Link> answers the rest.</p>
+      <p className="text-[15px] text-[#41546B] mt-6">Stuck on something the tools do not cover? The <Link className="text-[#1E3A5F] underline" to="/blog/windows-activation-guides">activation guides hub</Link> collects the long versions, and <Link className="text-[#1E3A5F] underline" to="/support">support</Link> answers the rest.</p>
     </main>
   );
 }

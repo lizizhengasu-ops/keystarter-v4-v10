@@ -63,7 +63,7 @@ export default function AboutPage() {
       <section className="px-6 py-12 border-b border-[#e8e8ed] bg-gradient-to-b from-white to-[#f5f5f7]">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-3xl font-bold mb-2">{t("about.title")}</h1>
-          <p className="text-[#86868b] mb-6 text-lg max-w-2xl">{t("about.desc")}</p>
+          <p className="text-[#5B6B7F] mb-6 text-lg max-w-2xl">{t("about.desc")}</p>
           <div className="flex flex-wrap gap-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#1E3A5F] text-white">Microsoft AppSource Listed</span>
             <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#e8e8ed] text-[#515154]">{t("about.badge_distributor")}</span>
@@ -129,7 +129,7 @@ export default function AboutPage() {
                   <TeamIcon />
                 </div>
                 <h3 className="text-sm font-bold mb-1.5">{t(item.title)}</h3>
-                <p className="text-xs text-[#86868b] leading-relaxed">{t(item.text)}</p>
+                <p className="text-xs text-[#5B6B7F] leading-relaxed">{t(item.text)}</p>
               </div>
             ))}
           </div>
@@ -140,7 +140,7 @@ export default function AboutPage() {
         <div className="max-w-5xl mx-auto">
           <p className="text-xs font-semibold text-[#1E3A5F] uppercase mb-3">{t("about.eco_label")}</p>
           <h2 className="text-2xl font-bold mb-3">{t("about.eco_title")}</h2>
-          <p className="text-sm text-[#86868b] max-w-2xl mb-8">{t("about.eco_desc")}</p>
+          <p className="text-sm text-[#5B6B7F] max-w-2xl mb-8">{t("about.eco_desc")}</p>
           <SoftwarePortfolio iconOnly />
         </div>
       </section>
@@ -149,7 +149,7 @@ export default function AboutPage() {
         <div className="max-w-5xl mx-auto">
           <p className="text-xs font-semibold text-[#1E3A5F] uppercase mb-3">{t("about.team_label")}</p>
           <h2 className="text-2xl font-bold mb-3">{t("about.team_title")}</h2>
-          <p className="text-sm text-[#86868b] max-w-2xl mb-8">{t("about.team_desc")}</p>
+          <p className="text-sm text-[#5B6B7F] max-w-2xl mb-8">{t("about.team_desc")}</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {TEAM_ROLES.map((item) => (
               <div key={item.role} className="bg-[#f5f5f7] rounded-xl border border-[#e8e8ed] p-4">
@@ -157,7 +157,7 @@ export default function AboutPage() {
                   <TeamIcon />
                 </div>
                 <h3 className="text-sm font-bold mb-1">{t(item.role)}</h3>
-                <p className="text-xs text-[#86868b] leading-relaxed">{t(item.desc)}</p>
+                <p className="text-xs text-[#5B6B7F] leading-relaxed">{t(item.desc)}</p>
               </div>
             ))}
           </div>
@@ -169,7 +169,7 @@ export default function AboutPage() {
           <p className="text-xs font-semibold text-[#1E3A5F] uppercase mb-3">{t("about.cert_label")}</p>
           <h2 className="text-2xl font-bold mb-6">{t("about.cert_title")}</h2>
           <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e8e8ed]">
-            <p className="text-xs text-[#86868b] mt-4 text-center max-w-xl mx-auto">{t("about.cert_desc")}</p>
+            <p className="text-xs text-[#5B6B7F] mt-4 text-center max-w-xl mx-auto">{t("about.cert_desc")}</p>
           </div>
           <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e8e8ed] mt-6">
             <h3 className="text-sm font-bold mb-3">{t("about.appsource_title")}</h3>
@@ -179,7 +179,7 @@ export default function AboutPage() {
               className="w-full max-w-3xl mx-auto rounded-lg border border-[#f0f0f2]"
               loading="lazy"
             />
-            <p className="text-xs text-[#86868b] mt-4 text-center max-w-3xl mx-auto">{t("about.appsource_desc")}</p>
+            <p className="text-xs text-[#5B6B7F] mt-4 text-center max-w-3xl mx-auto">{t("about.appsource_desc")}</p>
           </div>
         </div>
       </section>
@@ -188,7 +188,7 @@ export default function AboutPage() {
         <div className="max-w-5xl mx-auto">
           <p className="text-xs font-semibold text-[#1E3A5F] uppercase mb-3">{t("about.clients_eyebrow")}</p>
           <h2 className="text-2xl font-bold mb-3">{t("about.clients_title")}</h2>
-          <p className="text-sm text-[#86868b] max-w-2xl mb-8">{t("about.clients_desc")}</p>
+          <p className="text-sm text-[#5B6B7F] max-w-2xl mb-8">{t("about.clients_desc")}</p>
           <div className="flex flex-wrap gap-4">
             {CLIENTS.map((client) => (
               <div
@@ -225,15 +225,15 @@ export default function AboutPage() {
         <div className="max-w-4xl mx-auto grid grid-cols-3 gap-6">
           <div className="bg-white rounded-2xl p-6 border border-[#e8e8ed] text-center">
             <div className="text-3xl font-extrabold text-[#1E3A5F] mb-1">30</div>
-            <div className="text-xs text-[#86868b]">Catalog listings</div>
+            <div className="text-xs text-[#5B6B7F]">Catalog listings</div>
           </div>
           <div className="bg-white rounded-2xl p-6 border border-[#e8e8ed] text-center">
             <div className="text-3xl font-extrabold text-[#1E3A5F] mb-1">5-5,000+</div>
-            <div className="text-xs text-[#86868b]">Seats per order</div>
+            <div className="text-xs text-[#5B6B7F]">Seats per order</div>
           </div>
           <div className="bg-white rounded-2xl p-6 border border-[#e8e8ed] text-center">
             <div className="text-3xl font-extrabold text-[#1E3A5F] mb-1">GMT+8</div>
-            <div className="text-xs text-[#86868b]">Support base</div>
+            <div className="text-xs text-[#5B6B7F]">Support base</div>
           </div>
         </div>
         <div className="max-w-4xl mx-auto mt-10 text-center">

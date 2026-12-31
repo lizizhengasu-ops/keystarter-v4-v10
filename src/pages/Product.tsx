@@ -149,19 +149,19 @@ const [reviews, setReviews] = useState([]);
   const leftCol = deai ? (
     <div className="md:col-span-2">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <section aria-labelledby="fit-heading">
-          <h2 id="fit-heading" className="text-base font-bold mb-3">{headingFor(slug || "", ["Who this is for", "Good fit if", "Buy it if", "Suited to"])}</h2>
+        <section aria-labelledby="fit-heading" className="ks-card bg-[#F6F9FC] p-5 sm:p-6">
+          <h2 id="fit-heading" className="text-lg font-bold mb-3 text-[#0A1628]">{headingFor(slug || "", ["Who this is for", "Good fit if", "Buy it if", "Suited to"])}</h2>
           <ul className="space-y-2">
             {deai.fit.map(function(f:string,i:number){return(
-              <li key={i} className="flex items-start gap-2 text-sm leading-relaxed text-[#1d1d1f]"><span className="text-green-600 mt-0.5">{"\u2713"}</span>{f}</li>
+              <li key={i} className="flex items-start gap-2.5 text-[15px] leading-relaxed text-[#2B3A4F]"><span className="text-[#107C41] font-bold text-lg leading-snug" aria-hidden="true">{"\u2713"}</span>{f}</li>
             );})}
           </ul>
         </section>
-        <section aria-labelledby="skip-heading">
-          <h2 id="skip-heading" className="text-base font-bold mb-3">{headingFor(slug || "", ["Skip it if", "Who should skip it", "Not for", "Walk away if"])}</h2>
+        <section aria-labelledby="skip-heading" className="ks-card bg-white p-5 sm:p-6">
+          <h2 id="skip-heading" className="text-lg font-bold mb-3 text-[#0A1628]">{headingFor(slug || "", ["Skip it if", "Who should skip it", "Not for", "Walk away if"])}</h2>
           <ul className="space-y-2">
             {deai.skip.map(function(f:string,i:number){return(
-              <li key={i} className="flex items-start gap-2 text-sm leading-relaxed text-[#1d1d1f]"><span className="text-[#c2410c] mt-0.5">{"\u2715"}</span>{f}</li>
+              <li key={i} className="flex items-start gap-2 text-sm leading-relaxed text-[#1d1d1f]"><span className="text-[#9A6700] mt-0.5">{"\u2715"}</span>{f}</li>
             );})}
           </ul>
         </section>
@@ -234,8 +234,8 @@ const [reviews, setReviews] = useState([]);
   if (productImage && SECOND_IMAGE_SLUGS.has(slug || "")) galleryImages.push("/assets/images/retail-box-verify.webp");
   const imageBlock = galleryImages.length > 0 ? (
     <div>
-      <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#F6F9FC] border border-[#e8e8ed] flex items-center justify-center">
-        <img src={galleryImages[imgIdx] || galleryImages[0]} alt={displayProduct?.name || ""} className="w-full h-full object-contain p-2 sm:p-3" loading="eager" fetchPriority="high" />
+      <div className={"ks-stage w-full aspect-[4/3] flex items-center justify-center " + (/office/.test(slug || "") ? "ks-stage-office" : /iot|svr|sql/.test(slug || "") ? "ks-stage-server" : "ks-stage-win")}>
+        <img src={galleryImages[imgIdx] || galleryImages[0]} alt={displayProduct?.name || ""} className="w-full h-full object-contain p-1 sm:p-2" loading="eager" fetchPriority="high" />
       </div>
       {galleryImages.length > 1 && (
         <div className="flex gap-2 mt-3">
@@ -335,11 +335,11 @@ const [reviews, setReviews] = useState([]);
       )}
 
       {displayProduct && 
-      <div className="ks-container pb-16">
+      <div className="ks-container pb-28 lg:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-10 items-start">
-        <div>{imageBlock}<p className="text-sm text-[#515154] mt-3">What you receive is the licence key by email; the installer is a free Microsoft download. The binding rule below decides whether this licence fits your machine.</p></div>
-        <div className="lg:sticky lg:top-24 border border-[#e8e8ed] rounded-2xl p-6 shadow-lg bg-white">
-          {displayProduct!.specs?.type && <div className="text-xs text-[#1E3A5F] font-semibold uppercase tracking-wider mb-2">{displayProduct!.specs.type}</div>}
+        <div>{imageBlock}<p className="text-[15px] font-semibold text-[#0A1628] mt-4">What you receive: the licence key by email.</p><p className="text-[13px] leading-relaxed text-[#46586E] mt-1 max-w-[56ch]">The installer is a free Microsoft download. The binding rule below decides whether this licence fits your machine.</p></div>
+        <div className="ks-card lg:sticky lg:top-24 p-6 sm:p-7 bg-white">
+          {displayProduct!.specs?.type && <div className="text-xs text-[#1E3A5F] font-semibold uppercase tracking-wider mb-3">{displayProduct!.specs.type}</div>}
           <h1 className="text-[32px] md:text-4xl font-bold leading-[1.12] mb-3">{displayProduct!.name}</h1>
           <div className="flex items-center gap-2 mb-4">
             {(() => {
@@ -348,7 +348,7 @@ const [reviews, setReviews] = useState([]);
               const off = hasReg && reg ? Math.round((1 - displayProduct!.price / reg) * 100) : 0;
               return (
                 <>
-                  <span className="ks-price text-[28px]">
+                  <span className="ks-price text-[34px] leading-none">
                     {displayProduct!.price > 0 ? new Intl.NumberFormat("en",{style:"currency",currency:"USD"}).format(displayProduct!.price) : "See checkout price"}
                   </span>
                   {hasReg && reg ? <span className="text-xs text-[#6e6e73] line-through">{new Intl.NumberFormat("en",{style:"currency",currency:"USD"}).format(reg)}</span> : null}
@@ -357,11 +357,17 @@ const [reviews, setReviews] = useState([]);
               );
             })()}
           </div>
+          {reviews.length > 0 && (
+            <p className="flex items-center gap-2 mb-4 text-sm text-[#41546B]">
+              <span aria-hidden="true" className="text-[#E8A33D] tracking-[2px]">★★★★★</span>
+              <span><strong className="text-[#0A1628]">{reviews.length}</strong> buyer reviews below</span>
+            </p>
+          )}
           {descBlock}
-          <ul className="text-sm leading-relaxed text-[#33475E] space-y-2 mb-4" aria-label="Delivery and guarantee">
+          <ul className="text-[15px] leading-relaxed text-[#2B3A4F] space-y-2.5 mb-5" aria-label="Delivery and guarantee">
             <li className="flex gap-2"><span aria-hidden="true" className="font-bold text-[#107C41]">✓</span>Key by email after payment; invoice on request</li>
             <li className="flex gap-2"><span aria-hidden="true" className="font-bold text-[#107C41]">✓</span>14-day replacement or refund if the key fails through no fault of yours</li>
-            <li className="flex gap-2"><span aria-hidden="true" className="font-bold text-[#107C41]">✓</span>{(slug && BUYBOX_COPY[slug]?.buy) || "Taxes are calculated and shown at checkout before you pay."}</li>
+            <li className="flex gap-2"><span aria-hidden="true" className="font-bold text-[#107C41]">✓</span>{(((slug && BUYBOX_COPY[slug]?.buy) || "Taxes are calculated and shown at checkout before you pay.").split(". ")[0] + ".")}</li>
           </ul>
 
 
@@ -370,9 +376,12 @@ const [reviews, setReviews] = useState([]);
             {t("product.add_to_cart")}
           </button>
           <button onClick={() => buyNow(displayProduct!.slug, displayProduct!.name, displayProduct!.price)}
-            className="w-full min-h-[48px] mb-1 text-[15px] font-semibold text-[#1E3A5F] underline underline-offset-4 hover:text-[#0B5AA3]">
-            {t("product.buy_now", "Buy Now")} →
+            className="group w-full min-h-[48px] mb-1 px-1 text-left text-[15px] font-semibold text-[#0B5AA3] underline underline-offset-4 hover:text-[#0C4A82]">
+            {t("product.buy_now", "Buy Now")} <span className="ks-arrow" aria-hidden="true">→</span>
           </button>
+          {slug && BUYBOX_COPY[slug]?.buy && BUYBOX_COPY[slug].buy.split(". ").length > 1 && (
+            <p className="text-[13px] leading-relaxed text-[#46586E] mt-2">{BUYBOX_COPY[slug].buy.split(". ").slice(1).join(". ")}</p>
+          )}
         </div>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mt-8 pt-8 border-t border-[#e8e8ed]">
@@ -426,7 +435,7 @@ const [reviews, setReviews] = useState([]);
 
       {displayProduct && (
         <Portal>
-        <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur border-t border-[#e8e8ed] px-4 py-3 flex items-center gap-3" style={{ paddingBottom: "calc(12px + env(safe-area-inset-bottom))" }}>
+        <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/92 backdrop-blur-[12px] border-t border-[#D5E0EC] shadow-[0_-12px_32px_-16px_rgba(10,22,40,.28)] px-4 py-3 flex items-center gap-3" style={{ paddingBottom: "calc(12px + env(safe-area-inset-bottom))" }}>
           <span className="ks-price text-xl">{displayProduct.price > 0 ? new Intl.NumberFormat("en",{style:"currency",currency:"USD"}).format(displayProduct.price) : "See price"}</span>
           <button onClick={() => addToCart(displayProduct.slug, displayProduct.name, displayProduct.price)} className="ks-btn-primary flex-1 min-h-[48px]">{t("product.add_to_cart")}</button>
         </div>

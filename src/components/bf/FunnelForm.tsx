@@ -61,7 +61,7 @@ export default function FunnelForm({ source = "bf_vip" }: { source?: string }): 
           {state === "sending" ? "..." : "Get early access"}
         </button>
       </div>
-      <label className="flex items-start gap-2 mt-3 text-xs text-[#9ca3af] cursor-pointer">
+      <label className="flex items-start gap-2 mt-3 text-xs text-[#5B6B7F] cursor-pointer">
         <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5" />
         Email me Black Friday offers and early access deals. Unsubscribe anytime.
       </label>

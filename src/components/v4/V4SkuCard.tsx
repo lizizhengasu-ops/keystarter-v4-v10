@@ -22,12 +22,12 @@ export default function V4SkuCard(props: any) {
           <span className={'text-xs font-bold tracking-wide uppercase px-2.5 py-1 rounded border ' + badge.cls}>
             <i className={'fa-solid ' + badge.icon + ' mr-1'}></i> {badge.text}
           </span>
-          <span className='text-xs text-[#86868b]'>{typeName}</span>
+          <span className='text-xs text-[#5B6B7F]'>{typeName}</span>
         </div>
         <ProductImage slug={p.slug} name={p.n} />
         <h3 className='text-lg font-bold text-[#1d1d1f] mb-1'>{p.n}</h3>
-        <p className='text-xs text-[#86868b] mb-4'>{specs.version || ''}</p>
-        <p className='text-xs text-[#86868b] leading-relaxed mb-4'>{p.d}</p>
+        <p className='text-xs text-[#5B6B7F] mb-4'>{specs.version || ''}</p>
+        <p className='text-xs text-[#5B6B7F] leading-relaxed mb-4'>{p.d}</p>
         <div className='flex flex-wrap gap-2 mb-4'>
           {tags.map(function(t, i) {
             return <span key={i} className='text-xs bg-[#f5f5f7] text-[#6e6e73] px-2 py-1 rounded'>{t}</span>;

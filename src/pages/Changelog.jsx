@@ -23,7 +23,7 @@ export default function ChangelogPage() {
     <div className="bg-[#f5f5f7] text-[#1d1d1f] antialiased px-6 py-12">
       <div className="max-w-3xl mx-auto">
         <h1 className="text-3xl font-bold mb-2">{t("changelog.title")}</h1>
-        <p className="text-[#86868b] mb-10">{t("changelog.desc")}</p>
+        <p className="text-[#5B6B7F] mb-10">{t("changelog.desc")}</p>
         <p className="text-sm text-[#3a3a3c] leading-7 mb-10">This page records storefront changes, not licence changes. Microsoft sets edition names, support dates and activation behaviour; we set how plainly those limits are stated before checkout. Entries run newest first, and the version number is the storefront build, unrelated to any Windows or Office release mentioned elsewhere on the site.</p>
         {versions.map((v,i) => (
           <div key={i} className="bg-white rounded-2xl p-6 border border-[#e8e8ed] mb-4">

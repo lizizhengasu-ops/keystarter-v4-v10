@@ -112,31 +112,53 @@ export default function B2bPage() {
   };
   return (
     <div className="bg-[#f5f5f7] text-[#1d1d1f] antialiased">
-      <div id="enterprise-b2b" className="bg-[#0A1628] text-white"><div className="ks-container py-14 md:py-20">
-        <p className="ks-eyebrow mb-4" style={{color:"#9CC3E5"}}>For business · From 5 keys</p><h1 className="ks-h1 font-bold mb-4 max-w-3xl" style={{color:"#FFFFFF"}}>{t("b2b.title")}</h1>
+      <div id="enterprise-b2b" className="ks-dark-glow text-white"><div className="ks-container py-14 md:py-20 lg:grid lg:grid-cols-[1fr_400px] lg:gap-16 lg:items-center">
+        <div>
+        <p className="ks-eyebrow mb-4" style={{color:"#9CC3E5",letterSpacing:".06em"}}>For business · From 5 keys</p><h1 className="ks-h1 font-bold mb-4 max-w-3xl" style={{color:"#FFFFFF"}}>{t("b2b.title")}</h1>
         <p className="text-lg leading-relaxed text-[#D7E3F0] max-w-2xl mb-8">{t("b2b.desc")}</p>
-        <a href="#quote-form" className="inline-flex min-h-[52px] items-center bg-white text-[#0A1628] px-7 rounded-full font-semibold text-base no-underline hover:bg-[#EAF2FA] transition">{t("b2b.contact")}</a>
-        <p className="text-sm font-light mt-6">Buying to resell? <a href="/resellers" className="text-white font-semibold underline underline-offset-4 hover:text-[#B9C9E2]">See our Reseller Programme — trade pricing after approval</a></p>
+        <a href="#quote-form" className="group inline-flex min-h-[52px] items-center gap-2 bg-white text-[#0A1628] px-7 rounded-full font-semibold text-base no-underline hover:bg-[#EAF2FA] transition">{t("b2b.contact")} <span className="ks-arrow" aria-hidden="true">→</span></a>
+        <p className="text-sm text-[#B9CBE0] mt-3">Written quote within 24 hours. An inquiry does not place an order.</p>
+        <p className="text-sm mt-6">Buying to resell? <a href="/resellers" className="text-white font-semibold underline underline-offset-4 hover:text-[#B9C9E2]">See our Reseller Programme — trade pricing after approval</a></p>
+        </div>
+        <aside className="hidden lg:block bg-white text-[#0A1628] rounded-[20px] p-6 shadow-[0_24px_48px_-20px_rgba(0,0,0,.45)]" aria-label="What a quote and delivery record contain">
+          <p className="ks-eyebrow mb-4">Quote &amp; delivery record</p>
+          <dl className="text-[15px]">
+            {[["Product mix","Itemised by licence type"],["Seats","From 5 keys, quoted per order"],["Invoice","Included with every order"],["Delivery","Keys by email · CSV on request"]].map(([k,v]) => (
+              <div key={k} className="flex justify-between gap-4 py-2.5 border-b border-[#E3EAF2]">
+                <dt className="font-semibold">{k}</dt><dd className="text-[#41546B] text-right">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="font-mono text-[13px] text-[#46586E] mt-4" aria-hidden="true">XXXXX-XXXXX-XXXXX-XXXXX-XXXXX</p>
+          <p className="text-[13px] text-[#46586E] mt-1">Key list masked here; the real list arrives on your order thread.</p>
+        </aside>
       </div></div>
-      <section aria-labelledby="b2b-qa-heading" className="bg-white border-b border-[#e8e8ed]">
-        <div className="max-w-3xl mx-auto px-6 py-10">
-          <h2 id="b2b-qa-heading" className="text-xs font-semibold uppercase tracking-wider text-[#1E3A5F] mb-3">How business ordering works</h2>
-          <p className="text-sm leading-relaxed text-[#1d1d1f]">
-            <strong>Send the seat count and product mix; the written quote comes back within 24 hours.</strong> Quotes start at 5 keys and run to fleet orders, priced per order rather than from a published table. Every order includes an invoice and a delivery record, PO purchasing is supported, larger orders can pay by wire, and keys arrive by email with CSV export on request. One limit worth knowing before you ask: a bulk order here is individual OEM, perpetual or IoT licences, not a Microsoft Volume agreement — if your estate needs agreement rights, the quote will say so. Any key in a business order that fails activation, through no fault of yours, is replaced or refunded within 14 days.</p>
-          <p className="text-sm mt-4"><a href="/b2b/how-it-works" className="text-[#1E3A5F] font-semibold underline underline-offset-4">How it works, step by step</a> — inquiry, quote, PO, delivery and the paperwork that comes with it.</p>
+      <section aria-labelledby="b2b-qa-heading" className="bg-white border-b border-[#D5E0EC]">
+        <div className="ks-container py-12">
+          <h2 id="b2b-qa-heading" className="ks-eyebrow mb-3">How business ordering works</h2>
+          <p className="text-[17px] leading-relaxed text-[#2B3A4F] max-w-3xl mb-8">
+            <strong className="text-[#0A1628]">Send the seat count and product mix; the written quote comes back within 24 hours.</strong> Quotes start at 5 keys and run to fleet orders, priced per order rather than from a published table.
+          </p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            {[["Invoice + delivery record","Every order includes both, listing the keys supplied."],
+              ["PO and wire","PO purchasing supported; larger orders can pay by wire."],
+              ["Keys by email, CSV on request","Formatted key list after payment, ready for install tools."],
+              ["14-day cover","A key that fails through no fault of yours is replaced or refunded."]].map(([h,d]) => (
+              <div key={h} className="ks-card bg-[#F6F9FC] p-5" data-reveal>
+                <p className="font-bold text-[#0A1628] mb-1"><span aria-hidden="true" className="text-[#107C41] mr-1.5">✓</span>{h}</p>
+                <p className="text-[15px] leading-relaxed text-[#33475E]">{d}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-[15px] leading-relaxed text-[#41546B] max-w-3xl">One limit worth knowing before you ask: a bulk order here is individual OEM, perpetual or IoT licences, not a Microsoft Volume agreement — if your estate needs agreement rights, the quote will say so.</p>
+          <p className="text-[15px] mt-4"><a href="/b2b/how-it-works" className="text-[#0B5AA3] font-semibold underline underline-offset-4">How it works, step by step</a> — inquiry, quote, PO, delivery and the paperwork that comes with it.</p>
         </div>
       </section>
-      <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 px-6 pt-6 text-xs font-medium text-[#1d1d1f]/80">
-        <span>Quotes from 5 keys</span>
-        <span>Invoice + delivery record</span>
-        <span>PO and wire supported</span>
-        <span>CSV key lists on request</span>
-      </div>
 
       {/* Who is this for */}
-      <section className="max-w-7xl mx-auto px-6 pt-12">
+      <section className="ks-container pt-12">
         <div className="bg-white rounded-2xl border border-[#e8e8ed] p-6">
-          <h2 className="text-lg font-bold mb-4">Who Is KeyStarter B2B For?</h2>
+          <h2 className="text-lg font-bold mb-4">Who KeyStarter B2B is for</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm text-[#515154] leading-relaxed">
             <div>
               <p className="font-bold text-[#1d1d1f] mb-1">IT teams &amp; MSPs</p>
@@ -155,11 +177,11 @@ export default function B2bPage() {
       </section>
 
       {/* License-type comparison (question H2) */}
-      <section className="max-w-7xl mx-auto px-6 pt-12">
+      <section className="ks-container pt-12">
         <h2 className="text-2xl font-bold mb-2">Which License Types Fit Business Deployment?</h2>
         <p className="text-sm text-[#515154] mb-6">The three licence families behave differently once machines change hands. Only the OEM column is sold in this catalog; Retail and Volume are shown so the comparison is honest — if your fleet needs those rights, we will say so in the quote.</p>
         <div className="overflow-x-auto bg-white rounded-2xl border border-[#e8e8ed]">
-          <table className="w-full text-xs min-w-[640px]">
+          <table className="w-full text-sm min-w-[640px]">
             <thead>
               <tr className="border-b border-[#e8e8ed] text-left text-[#1d1d1f]">
                 <th className="p-4 font-bold w-[18%]"> </th>
@@ -196,7 +218,7 @@ export default function B2bPage() {
       </section>
 
       {/* Volume pricing (question H2) */}
-      <section className="max-w-7xl mx-auto px-6 pt-12">
+      <section className="ks-container pt-12">
         <h2 className="text-2xl font-bold mb-2">How Does Volume Pricing Work?</h2>
         <p className="text-sm text-[#515154] mb-6">Pricing is quoted per order because SKU costs move and product mix matters as much as quantity. Send seat count and editions, and the written quote — itemised by licence type — comes back within 24 hours.</p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -211,7 +233,7 @@ export default function B2bPage() {
       </section>
 
       {/* Invoicing / PO / delivery (question H2) */}
-      <section className="max-w-7xl mx-auto px-6 pt-12">
+      <section className="ks-container pt-12">
         <h2 className="text-2xl font-bold mb-6">How Do Invoicing, Purchase Orders &amp; Delivery Work?</h2>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           {[
@@ -228,7 +250,7 @@ export default function B2bPage() {
           ))}
         </div>
       </section>
-      <div className="max-w-7xl mx-auto px-6 py-16">
+      <div className="ks-container py-16">
         <h2 className="text-2xl font-bold mb-8">{t("b2b.solutions")}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
           {solutions.map((s,i) => (
@@ -262,7 +284,7 @@ export default function B2bPage() {
           <p className="text-sm text-[#515154] mb-6">An inquiry starts a conversation — it does not place an order. <a href="/b2b/how-it-works" className="text-[#1E3A5F] underline">How it works, step by step</a>.</p>
   {formStatus === "sent" ? (
     <div className="text-center">
-    <p className="text-green-600 font-semibold text-sm">Thank you! Our team will contact you within 24 hours.</p>
+    <p className="font-bold text-[#0A1628]">Quote request sent.</p><p className="text-[15px] text-[#33475E] mt-2">Thank you! Our team will contact you within 24 hours.</p>
     <button onClick={()=>{setForm({company:"",units:"5-20 Units",product:"Windows 11 Series",contact:"",phone:"",honeypot_website:""});setFormStatus("");setErrors({});}}
       className="mt-3 bg-[#1E3A5F] text-white px-5 py-2 rounded-xl text-xs font-semibold border-none cursor-pointer hover:bg-[#152A47] transition">{t("b2b.send_another_quote")}</button>
     </div>
@@ -271,29 +293,30 @@ export default function B2bPage() {
       <div style={{position:"absolute",left:"-9999px"}} aria-hidden="true">
         <input tabIndex={-1} aria-hidden="true" value={form.honeypot_website} onChange={e=>setForm({...form,honeypot_website:e.target.value})} />
       </div>
-                  <input type="text" name="company" aria-label="Company / Organization Name" placeholder="Company / Organization Name" value={form.company} onChange={e=>setForm({...form,company:e.target.value})} required
-        className="w-full min-h-[48px] px-3.5 border border-[#e8e8ed] rounded-xl text-base bg-white" />
-      {errors.company && <p className="text-red-500 text-xs">{errors.company}</p>}
+                  <div><label className="ks-label" htmlFor="b2b-company">Company / organization</label>
+                  <input id="b2b-company" type="text" name="company" autoComplete="organization" placeholder="e.g. TechCorp Solutions Ltd." value={form.company} onChange={e=>setForm({...form,company:e.target.value})} required aria-invalid={!!errors.company} className="ks-field" />
+      {errors.company && <p className="ks-error">{errors.company}.</p>}</div>
       
-      <label className="text-xs font-medium text-[#6e6e73] block mb-1">{t("b2b.estimated_licenses")}</label>
-      <select name="units" aria-label="Estimated licenses" value={form.units} onChange={e=>setForm({...form,units:e.target.value})}
-        className="w-full min-h-[48px] px-3.5 border border-[#e8e8ed] rounded-xl text-base bg-white">
+      <div><label className="ks-label" htmlFor="b2b-units">{t("b2b.estimated_licenses")}</label>
+      <select id="b2b-units" name="units" value={form.units} onChange={e=>setForm({...form,units:e.target.value})}
+        className="ks-field">
         <option>5-20 Units</option><option>21-50 Units</option><option>51-200 Units</option><option>200+ Units</option><option>Not sure yet</option>
-      </select>
+      </select></div>
       
-      <label className="text-xs font-medium text-[#6e6e73] block mb-1">{t("b2b.primary_needs")}</label>
-      <select name="product" aria-label="Primary product needs" value={form.product} onChange={e=>setForm({...form,product:e.target.value})}
-        className="w-full min-h-[48px] px-3.5 border border-[#e8e8ed] rounded-xl text-base bg-white">
+      <div><label className="ks-label" htmlFor="b2b-product">{t("b2b.primary_needs")}</label>
+      <select id="b2b-product" name="product" value={form.product} onChange={e=>setForm({...form,product:e.target.value})}
+        className="ks-field">
         <option>{t("b2b.product_windows11")}</option><option>{t("b2b.product_windows10")}</option><option>{t("b2b.product_office")}</option><option>{t("b2b.product_server")}</option><option>{t("b2b.product_other")}</option><option>Not sure yet — advise me</option>
-      </select>
+      </select></div>
       
-      <input type="text" name="contact" aria-label="Contact Name" placeholder="Contact Name" value={form.contact} onChange={e=>setForm({...form,contact:e.target.value})} required
-        className="w-full min-h-[48px] px-3.5 border border-[#e8e8ed] rounded-xl text-base bg-white" />
-      {errors.contact && <p className="text-red-500 text-xs">{errors.contact}</p>}
+      <div><label className="ks-label" htmlFor="b2b-contact">Contact name</label>
+      <input id="b2b-contact" type="text" name="contact" autoComplete="name" placeholder="Your name" value={form.contact} onChange={e=>setForm({...form,contact:e.target.value})} required aria-invalid={!!errors.contact} className="ks-field" />
+      {errors.contact && <p className="ks-error">{errors.contact}.</p>}</div>
       
-      <input type="text" name="phone" aria-label="Phone / Email" placeholder="Phone / Email" value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})} required
-        className="w-full min-h-[48px] px-3.5 border border-[#e8e8ed] rounded-xl text-base bg-white" />
-      {errors.phone && <p className="text-red-500 text-xs">{errors.phone}</p>}
+      <div><label className="ks-label" htmlFor="b2b-phone">Phone / email</label>
+      <input id="b2b-phone" type="text" name="phone" autoComplete="email" placeholder="name@company.com" value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})} required aria-invalid={!!errors.phone} className="ks-field" />
+      <p className="ks-helper">The written quote comes back here within 24 hours.</p>
+      {errors.phone && <p className="ks-error">{errors.phone}.</p>}</div>
                   
               <div className="flex flex-col gap-3 sm:flex-row">
                 <button type="submit" disabled={formStatus==="sending"}
@@ -311,7 +334,7 @@ export default function B2bPage() {
           )}
         </div>
       </div>
-      <section className="max-w-7xl mx-auto px-6 pb-16">
+      <section className="ks-container pb-16">
         <h2 className="text-base font-bold mb-4">B2B &amp; Volume Pricing FAQ</h2>
         <div className="space-y-2">
           {B2B_FAQS.map((f, i) => (

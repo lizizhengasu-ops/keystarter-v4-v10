@@ -81,61 +81,102 @@ export default function SupportPage() {
         <h1 className="ks-h1 font-bold mb-3">{t("support.title")}</h1>
         <p className="text-lg leading-relaxed text-[#515154] mb-8 max-w-2xl">{t("support.desc")}</p>
 
-        <section aria-labelledby="quick-answer-heading" className="max-w-3xl mb-10 border-b border-[#e8e8ed] pb-8">
-        <h2 id="quick-answer-heading" className="text-xs font-semibold uppercase tracking-wider text-[#1E3A5F] mb-3">Before you write to us</h2>
-        <p className="text-base leading-relaxed text-[#1d1d1f]">
-          <strong>Most activation failures are an edition mismatch, and the error code on your screen names the fix.</strong> Check that the installed edition matches the key (Home vs Pro, Office 2019 vs 2021), re-enter the key by typing it, then run the Activation Troubleshooter. Key not arrived? Check spam for the order email before anything else. Still stuck, or the key itself looks invalid? Send the order number, error code and a screenshot below — replies land within 24 hours from Shenzhen (GMT+8), and a key that fails through no fault of yours is replaced or refunded within 14 days.
+        <section aria-labelledby="quick-answer-heading" className="mb-12 grid lg:grid-cols-[1fr_360px] gap-8 items-start">
+        <div>
+        <h2 id="quick-answer-heading" className="ks-eyebrow mb-3">Before you write to us</h2>
+        <p className="text-[17px] leading-relaxed text-[#2B3A4F] max-w-2xl mb-6">
+          <strong className="text-[#0A1628]">Most activation failures are an edition mismatch, and the error code on your screen names the fix.</strong>
         </p>
+        <ol className="space-y-4 max-w-2xl">
+          {[["Check the edition matches the key","Home vs Pro, Office 2019 vs 2021 — the installed edition decides."],
+            ["Re-enter the key by typing it","Pasted text carries stray spaces that look exactly like a bad key."],
+            ["Run the Activation Troubleshooter","Note what it reports; that line separates a fix from a replacement."]].map(([h,d],i) => (
+            <li key={h} className="flex gap-4">
+              <span aria-hidden="true" className="flex-none w-8 h-8 rounded-full bg-[#E3EEF9] text-[#0B5AA3] font-bold flex items-center justify-center">{i+1}</span>
+              <span><strong className="block text-[#0A1628]">{h}</strong><span className="text-[15px] text-[#41546B]">{d}</span></span>
+            </li>
+          ))}
+        </ol>
+        <p className="text-[15px] leading-relaxed text-[#41546B] max-w-2xl mt-6">Still stuck, or the key itself looks invalid? Send the order number, error code and a screenshot below — replies land within 24 hours from Shenzhen (GMT+8), and a key that fails through no fault of yours is replaced or refunded within 14 days.</p>
+        </div>
+        <aside className="ks-card bg-[#F6F9FC] p-6">
+          <p className="font-bold text-[#0A1628] mb-2">Key not arrived?</p>
+          <p className="text-[15px] leading-relaxed text-[#33475E] mb-4">Check spam for the order email before anything else — delivery goes to the address on the order.</p>
+          <p className="font-bold text-[#0A1628] mb-2">Have an error code?</p>
+          <div className="flex flex-wrap gap-1.5 mb-3">
+            {["0xC004F074","0xC004C003","0xC004F050"].map((c) => (
+              <a key={c} href="/tools/error-code-lookup" className="ks-chip font-mono hover:border-[#0F6CBD]">{c}</a>
+            ))}
+          </div>
+          <a href="/tools/error-code-lookup" className="ks-action-link text-sm">Look up the code <span className="ks-arrow" aria-hidden="true">→</span></a>
+        </aside>
         </section>
         <h2 className="text-xl font-bold mb-4">{t("support.topics")}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
           {topics.map((tp,i) => (
-            <a key={i} href={tp.href} className="bg-white rounded-2xl p-5 border border-[#e8e8ed] block hover:border-[#1E3A5F] transition-colors">
-              <div className="w-8 h-8 rounded-lg bg-[#1E3A5F]/10 flex items-center justify-center mb-3"><svg className="w-4 h-4 text-[#1E3A5F]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">{tp.icon}</svg></div>
-              <h3 className="font-semibold text-base mb-1">{tp.n}</h3>
-              <p className="text-sm leading-relaxed text-[#515154]">{tp.d}</p>
+            <a key={i} href={tp.href} className="ks-card group bg-white p-5 flex items-start gap-4">
+              <span className="flex-none w-11 h-11 rounded-xl bg-[#E3EEF9] flex items-center justify-center"><svg className="w-[22px] h-[22px] text-[#0F6CBD]" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">{tp.icon}</svg></span>
+              <span className="min-w-0">
+                <h3 className="font-bold text-[17px] text-[#0A1628] mb-1">{tp.n}</h3>
+                <p className="text-[15px] leading-relaxed text-[#41546B]">{tp.d}</p>
+              </span>
+              <span aria-hidden="true" className="ks-arrow ml-auto text-[#0B5AA3] font-bold">→</span>
             </a>
           ))}
         </div>
         <div className="grid lg:grid-cols-2 gap-6 items-start">
-        <div className="bg-white rounded-2xl p-6 border border-[#e8e8ed] text-sm leading-7 text-[#3a3a3c]">
+        <div className="ks-card bg-white p-6 sm:p-7 text-[15px] leading-7 text-[#2B3A4F]">
           <h2 className="text-xl font-bold mb-3">Reading the error code</h2>
           <p className="mb-3">Codes beginning 0xC004 usually point at the licence or the activation channel: wrong edition, a key already bound to another board, or a machine that cannot reach Microsoft's activation servers. Type the key again by hand first — pasted text carries stray spaces — then confirm the installed edition matches the key, then run the Activation Troubleshooter and note what it reports.</p>
           <p>Office failures split differently. A perpetual key that will not redeem is often an account-region clash or a trial installation still claiming the file associations; a key that redeemed but will not activate usually means the wrong Office version is installed. Send the order number, the exact code and a screenshot of the error. That trio separates a five-minute fix from a replacement, and guessing without it wastes your afternoon and ours.</p>
           <p className="mt-3">Have the code in front of you? Look it up first: the <a href="/tools/error-code-lookup" className="text-[#1E3A5F] underline">activation error code lookup</a> explains what each common code means and the next step, before you buy anything.</p>
         </div>
-        <div className="bg-white rounded-2xl p-6 border border-[#e8e8ed] text-center">
+        <div className="ks-card bg-white p-6 sm:p-7 text-left">
           <h2 className="text-xl font-bold mb-2">{t("support.more")}</h2>
   {formStatus === "sent" ? (
-    <div className="text-center">
-    <p className="text-green-600 font-semibold text-sm">Thank you! We will respond within 24 hours.</p>
+    <div className="text-left">
+    <p className="flex items-center gap-3 font-bold text-[#0A1628]"><span aria-hidden="true" className="w-9 h-9 rounded-full bg-[#E6F3EC] text-[#107C41] flex items-center justify-center text-lg">✓</span>Message sent.</p>
+    <p className="text-[15px] text-[#33475E] mt-3">Thank you! We will respond within 24 hours from Shenzhen (GMT+8).</p>
     <button onClick={()=>{setForm({name:"",email:"",phone:"",subject:"",message:"",honeypot_website:""});setFormStatus("");setErrors({});}}
       className="mt-3 bg-[#1E3A5F] text-white px-5 py-2 rounded-xl text-xs font-semibold border-none cursor-pointer hover:bg-[#152A47] transition">{t("support.send_another")}</button>
     </div>
   ) : (
-    <form onSubmit={handleSubmit} className="max-w-md mx-auto text-left space-y-4">
+    <form onSubmit={handleSubmit} className="text-left space-y-4" noValidate>
       <div style={{position:"absolute",left:"-9999px"}} aria-hidden="true">
         <input name="website" tabIndex={-1} aria-hidden="true" value={form.honeypot_website} onChange={e=>setForm({...form,honeypot_website:e.target.value})} />
       </div>
-              <input type="text" name="name" aria-label="Name" placeholder="Name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})} required
-        className="w-full min-h-[48px] px-3.5 border border-[#e8e8ed] rounded-xl text-base" />
-      {errors.name && <p className="text-red-500 text-xs -mt-2">{errors.name}</p>}
-      <input type="email" name="email" aria-label="Email" placeholder="Email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} required
-        className="w-full min-h-[48px] px-3.5 border border-[#e8e8ed] rounded-xl text-base" />
-      {errors.email && <p className="text-red-500 text-xs -mt-2">{errors.email}</p>}
-      <input type="tel" name="phone" aria-label="Phone" placeholder="Phone (optional)" value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})}
-                className="w-full min-h-[48px] px-3.5 border border-[#e8e8ed] rounded-xl text-base" />
-              <input type="text" name="subject" aria-label="Subject" placeholder="Subject" value={form.subject} onChange={e=>setForm({...form,subject:e.target.value})} required
-                className="w-full min-h-[48px] px-3.5 border border-[#e8e8ed] rounded-xl text-base" />
-      <textarea name="message" aria-label="Message" placeholder="Message" value={form.message} onChange={e=>setForm({...form,message:e.target.value})} required rows={4}
-        className="w-full px-3.5 py-3 border border-[#e8e8ed] rounded-xl text-base resize-none" />
-      {errors.message && <p className="text-red-500 text-xs -mt-2">{errors.message}</p>}
-              <button type="submit" disabled={formStatus==="sending"}
-                className="w-full bg-[#1E3A5F] text-white py-3 rounded-xl font-semibold hover:bg-[#152A47] transition disabled:opacity-50">
-                {formStatus==="sending" ? "Sending..." : "Send Request"}
-              </button>
-              {formStatus === "error" && <p className="text-red-500 text-sm text-center">{errorMsg}<br/><span className="text-xs">{t("support.email_admin_direct")}</span></p>}
-            </form>
+      <div>
+        <label className="ks-label" htmlFor="sup-name">Name</label>
+        <input id="sup-name" type="text" name="name" autoComplete="name" placeholder="Your name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})} required aria-invalid={!!errors.name} className="ks-field" />
+        {errors.name && <p className="ks-error">{errors.name} — so we know who to reply to.</p>}
+      </div>
+      <div>
+        <label className="ks-label" htmlFor="sup-email">Email</label>
+        <input id="sup-email" type="email" name="email" autoComplete="email" placeholder="name@company.com" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} required aria-invalid={!!errors.email} className="ks-field" />
+        <p className="ks-helper">Use the order email if you have one — it speeds up the lookup.</p>
+        {errors.email && <p className="ks-error">{errors.email} — check for a typo, then send again.</p>}
+      </div>
+      <div>
+        <label className="ks-label" htmlFor="sup-phone">Phone <span className="font-medium text-[#46586E]">(optional)</span></label>
+        <input id="sup-phone" type="tel" name="phone" autoComplete="tel" placeholder="+1 555 010 2030" value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})} className="ks-field" />
+      </div>
+      <div>
+        <label className="ks-label" htmlFor="sup-subject">Subject</label>
+        <input id="sup-subject" type="text" name="subject" placeholder="Order number + error code, if you have them" value={form.subject} onChange={e=>setForm({...form,subject:e.target.value})} required aria-invalid={!!errors.subject} className="ks-field" />
+        {errors.subject && <p className="ks-error">{errors.subject}.</p>}
+      </div>
+      <div>
+        <label className="ks-label" htmlFor="sup-message">Message</label>
+        <textarea id="sup-message" name="message" placeholder="What happened, and what the screen shows" value={form.message} onChange={e=>setForm({...form,message:e.target.value})} required rows={4} aria-invalid={!!errors.message} className="ks-field resize-none" />
+        {errors.message && <p className="ks-error">{errors.message} — a screenshot description helps most.</p>}
+      </div>
+      <button type="submit" disabled={formStatus==="sending"}
+        className="ks-btn-primary w-full disabled:opacity-50">
+        {formStatus==="sending" ? "Sending..." : "Send Request"}
+      </button>
+      <p className="text-[13px] text-[#46586E]">Replies within 24 hours from Shenzhen (GMT+8).</p>
+      {formStatus === "error" && <p className="ks-error">{errorMsg}<br/><span>{t("support.email_admin_direct")}</span></p>}
+    </form>
           )}
         </div>
         </div>

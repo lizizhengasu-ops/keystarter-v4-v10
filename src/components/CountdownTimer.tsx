@@ -39,9 +39,9 @@ export default function CountdownTimer({ className = "", large = false }: { clas
   return (
     <div className={"flex items-center " + (large ? "gap-2 " : "gap-1 ") + className}>
       {cells.map((c) => (
-        <div key={c.label} className={(large ? "min-w-[58px] rounded-xl px-2.5 py-2 " : "min-w-[44px] rounded-lg px-1.5 py-1 ") + "border border-[#e8e8ed] bg-white text-center"}>
-          <div className={(large ? "text-2xl " : "text-base ") + "font-bold leading-tight text-[#1d1d1f] tabular-nums"}>{c.value}</div>
-          <div className="text-xs uppercase tracking-wide text-[#515154]">{c.label}</div>
+        <div key={c.label} className={(large ? "min-w-[52px] " : "min-w-[40px] ") + "text-center"}>
+          <div className={(large ? "text-[28px] " : "text-xl ") + "font-bold leading-none text-[#0A1628] tabular-nums"}>{c.value}</div>
+          <div className="text-xs text-[#46586E] mt-1">{c.label}</div>
         </div>
       ))}
     </div>

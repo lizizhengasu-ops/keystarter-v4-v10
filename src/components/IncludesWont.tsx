@@ -29,7 +29,7 @@ export function IncludesWont({ slug }: { slug: string }) {
             {entry.wont.map(function (f: string, i: number) {
               return (
                 <li key={i} className="flex items-start gap-2 text-sm leading-relaxed text-[#1d1d1f]">
-                  <span className="text-[#c2410c] mt-0.5">{"✕"}</span>
+                  <span className="text-[#9A6700] mt-0.5">{"✕"}</span>
                   {f}
                 </li>
               );

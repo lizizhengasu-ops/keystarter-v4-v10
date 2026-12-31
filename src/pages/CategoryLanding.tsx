@@ -174,8 +174,8 @@ export default function CategoryLandingPage() {
               const orig = isSpecial ? (SITE.priceAnchors?.[x.slug] || x.regularPrice || 0) : 0;
               const off = x.price > 0 && orig > x.price ? Math.round((1 - x.price / orig) * 100) : 0;
               return (
-                <div key={i} className={"bg-white rounded-2xl border p-5 flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden " + (isSpecial ? "border-[#ff6b35]/40" : "border-[#e8e8ed]")}>
-                  {isSpecial && off > 0 && <div className="absolute top-0 right-0 bg-[#c2410c] text-white text-xs font-bold px-2 py-0.5 rounded-bl-lg">-{off}%</div>}
+                <div key={i} className={"bg-white rounded-2xl border p-5 flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden " + (isSpecial ? "border-[#9A6700]/40" : "border-[#e8e8ed]")}>
+                  {isSpecial && off > 0 && <div className="absolute top-0 right-0 bg-[#9A6700] text-white text-xs font-bold px-2 py-0.5 rounded-bl-lg">-{off}%</div>}
                   <Link to={"/product/"+x.slug} className="block">
                     <ProductImage slug={x.slug} name={x.name} eager={i < 2} />
                     <h3 className="text-sm font-bold text-[#1d1d1f] mb-4">{x.name}</h3>
@@ -183,7 +183,7 @@ export default function CategoryLandingPage() {
                   <div>
                     <div className="flex items-baseline justify-between mb-2">
                       <div className="flex items-baseline gap-1.5">
-                        <span className={"text-xl font-extrabold " + (isSpecial ? "text-[#c2410c]" : "text-[#1d1d1f]")}>
+                        <span className={"text-xl font-extrabold " + (isSpecial ? "text-[#9A6700]" : "text-[#1d1d1f]")}>
                           {x.price > 0 ? new Intl.NumberFormat("en", { style: "currency", currency: "USD" }).format(x.price) : "See price"}
                         </span>
                         {off > 0 && <span className="text-xs text-[#6e6e73] line-through">{new Intl.NumberFormat("en", { style: "currency", currency: "USD" }).format(orig)}</span>}
@@ -191,9 +191,9 @@ export default function CategoryLandingPage() {
                     </div>
                     <div className="flex gap-2">
                       <button onClick={(e) => { e.stopPropagation(); addToCart(x.slug, x.name, x.price); }}
-                        className={"flex-1 border-2 text-xs font-semibold py-2 rounded-xl transition " + (isSpecial ? "border-[#c2410c] text-[#c2410c] hover:bg-orange-50" : "border-[#1E3A5F] text-[#1E3A5F] hover:bg-[#E8EEF5]")}>{t("product.add_to_cart")}</button>
+                        className={"flex-1 border-2 text-xs font-semibold py-2 rounded-xl transition " + (isSpecial ? "border-[#9A6700] text-[#9A6700] hover:bg-orange-50" : "border-[#1E3A5F] text-[#1E3A5F] hover:bg-[#E8EEF5]")}>{t("product.add_to_cart")}</button>
                       <button onClick={(e) => { e.stopPropagation(); buyNow(x.slug, x.name, x.price); }}
-                        className={"flex-1 text-white text-xs font-semibold py-2 rounded-xl transition " + (isSpecial ? "bg-[#c2410c] hover:bg-[#b03a09]" : "bg-[#1E3A5F] hover:bg-[#152A47]")}>{t('product.buy_now', 'Buy Now')}</button>
+                        className={"flex-1 text-white text-xs font-semibold py-2 rounded-xl transition " + (isSpecial ? "bg-[#9A6700] hover:bg-[#b03a09]" : "bg-[#1E3A5F] hover:bg-[#152A47]")}>{t('product.buy_now', 'Buy Now')}</button>
                     </div>
                   </div>
                 </div>

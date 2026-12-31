@@ -45,7 +45,7 @@ export default function BlackFriday(): React.ReactElement {
           <br />
           <span className="text-[#B9C9E2]">Black Friday prices.</span>
         </h1>
-        <p className="text-[#9ca3af] max-w-2xl mx-auto mb-6">
+        <p className="text-[#5B6B7F] max-w-2xl mx-auto mb-6">
           Join the early-access list and the deal links arrive by email when they go live. One email, no follow-up campaign.</p>
         <FunnelForm source="bf_vip" />
       </header>
@@ -59,13 +59,13 @@ export default function BlackFriday(): React.ReactElement {
           ].map((x) => (
             <div key={x.l} className="bg-[#111827] rounded-xl py-4 border border-[#1f2937]">
               <div className="text-2xl sm:text-3xl font-extrabold text-[#B9C9E2]">{x.v}</div>
-              <div className="text-xs text-[#9ca3af] uppercase">{x.l}</div>
+              <div className="text-xs text-[#5B6B7F] uppercase">{x.l}</div>
             </div>
           ))}
         </div>
 
         <h2 className="text-2xl font-bold mb-2 text-center">What to expect on Black Friday</h2>
-        <p className="text-[#9ca3af] mb-6 text-center">
+        <p className="text-[#5B6B7F] mb-6 text-center">
           Early-access members get the links first. Prices are set in the catalog when the sale opens and shown at checkout; licence types do not change for the season. The sale covers products like these:</p>
         <div className="grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto" data-testid="bf-deals">
           {DEALS.map((d) => (
@@ -75,7 +75,7 @@ export default function BlackFriday(): React.ReactElement {
               className="block bg-[#111827] border border-[#1f2937] rounded-xl p-5 hover:border-[#1E3A5F] transition"
             >
               <div className="font-bold mb-1">{d.name}</div>
-              <div className="text-sm text-[#9ca3af]">{d.blurb}</div>
+              <div className="text-sm text-[#5B6B7F]">{d.blurb}</div>
               <div className="text-[#B9C9E2] text-sm font-semibold mt-3">View details →</div>
             </Link>
           ))}
@@ -85,15 +85,15 @@ export default function BlackFriday(): React.ReactElement {
         <div className="space-y-4 max-w-3xl mx-auto">
           <div className="bg-[#111827] rounded-xl p-4 border border-[#1f2937]">
             <h3 className="font-semibold mb-1">When do the deals go live?</h3>
-            <p className="text-sm text-[#9ca3af]">Black Friday, November 27, 2026. Early-access list members receive the links first, by email.</p>
+            <p className="text-sm text-[#5B6B7F]">Black Friday, November 27, 2026. Early-access list members receive the links first, by email.</p>
           </div>
           <div className="bg-[#111827] rounded-xl p-4 border border-[#1f2937]">
             <h3 className="font-semibold mb-1">Does the sale change the licence type?</h3>
-            <p className="text-sm text-[#9ca3af]">No. A Windows key sold here is OEM in November exactly as in June — one PC, bound to its motherboard. If a key fails to activate through no fault of yours, it is replaced or refunded within 14 days.</p>
+            <p className="text-sm text-[#5B6B7F]">No. A Windows key sold here is OEM in November exactly as in June — one PC, bound to its motherboard. If a key fails to activate through no fault of yours, it is replaced or refunded within 14 days.</p>
           </div>
           <div className="bg-[#111827] rounded-xl p-4 border border-[#1f2937]">
             <h3 className="font-semibold mb-1">How fast is delivery?</h3>
-            <p className="text-sm text-[#9ca3af]">By email after payment, usually within 10 minutes. Sticker products ship physically and are confirmed separately.</p>
+            <p className="text-sm text-[#5B6B7F]">By email after payment, usually within 10 minutes. Sticker products ship physically and are confirmed separately.</p>
           </div>
         </div>
       </section>

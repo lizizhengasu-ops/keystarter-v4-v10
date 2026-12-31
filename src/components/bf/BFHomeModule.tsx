@@ -53,7 +53,7 @@ export default function BFHomeModule(): React.ReactElement | null {
             <h2 className="text-2xl sm:text-3xl font-extrabold mb-2">
               Black Friday deals on genuine Microsoft keys
             </h2>
-            <p className="text-[#9ca3af] text-sm">
+            <p className="text-[#5B6B7F] text-sm">
               Join the early-access list and get the deals before everyone else. Windows
               and Office keys, instant email delivery, 14-day refund guarantee.
             </p>
@@ -78,7 +78,7 @@ export default function BFHomeModule(): React.ReactElement | null {
           ].map((x) => (
             <div key={x.l} className="bg-[#111827] rounded-lg py-3 text-center border border-[#1f2937]">
               <div className="text-xl font-extrabold text-white">{x.v}</div>
-              <div className="text-xs uppercase text-[#9ca3af] tracking-wide">{x.l}</div>
+              <div className="text-xs uppercase text-[#5B6B7F] tracking-wide">{x.l}</div>
             </div>
           ))}
         </div>

@@ -76,13 +76,13 @@ export default function ContactPage() {
     <div className="bg-[#f5f5f7] text-[#1d1d1f] antialiased px-6 py-12">
       <div className="max-w-4xl mx-auto">
         <h1 className="text-3xl font-bold mb-2">{t("contact.title")}</h1>
-        <p className="text-[#86868b] mb-10">{t("contact.desc")}</p>
+        <p className="text-[#5B6B7F] mb-10">{t("contact.desc")}</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="bg-white rounded-2xl p-6 border border-[#e8e8ed]">
             {fs === "sent" ? (
               <div className="text-center py-8">
                 <p className="text-green-600 font-semibold text-lg mb-2">✓ Thank you!</p>
-                <p className="text-sm text-[#86868b] mb-4">We'll respond within 24 hours.</p>
+                <p className="text-sm text-[#5B6B7F] mb-4">We'll respond within 24 hours.</p>
                 <button onClick={resetForm}
                   className="bg-[#1E3A5F] text-white px-6 py-2.5 rounded-xl font-semibold hover:bg-[#152A47] transition border-none cursor-pointer text-sm">
                   Send Another Message
@@ -127,17 +127,17 @@ export default function ContactPage() {
                   {fs==="sending" ? "Sending..." : t("contact.send")}
                 </button>
                 {fs === "error" && <p className="text-red-500 text-sm text-center mt-3">{errorMsg}<br/><span className="text-xs">Or email admin@keys-starter.com directly</span></p>}
-                <p className="text-xs text-[#86868b] text-center mt-3">{t("contact.response")}</p>
+                <p className="text-xs text-[#5B6B7F] text-center mt-3">{t("contact.response")}</p>
               </form>
             )}
           </div>
           <div className="space-y-4">
-            <div className="bg-white rounded-2xl p-6 border border-[#e8e8ed]"><div className="w-8 h-8 rounded-lg bg-[#1E3A5F]/10 flex items-center justify-center mb-3"><svg className="w-4 h-4 text-[#1E3A5F]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div><div className="font-semibold mb-1">{t("contact.email")}</div><div className="text-sm text-[#86868b]">admin@keys-starter.com</div></div>
-            <div className="bg-white rounded-2xl p-6 border border-[#e8e8ed]"><div className="w-8 h-8 rounded-lg bg-[#1E3A5F]/10 flex items-center justify-center mb-3"><svg className="w-4 h-4 text-[#1E3A5F]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div><div className="font-semibold mb-1">{t("contact.chat")}</div><div className="text-sm text-[#86868b]">{t("contact.chat_avail")}: <a className="text-[#1E3A5F] hover:underline" href={"https://wa.me/" + SITE.whatsappNumber} target="_blank" rel="noopener noreferrer">+{SITE.whatsappNumber}</a></div></div>
-            <div className="bg-white rounded-2xl p-6 border border-[#e8e8ed]"><div className="w-8 h-8 rounded-lg bg-[#1E3A5F]/10 flex items-center justify-center mb-3"><svg className="w-4 h-4 text-[#1E3A5F]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div className="font-semibold mb-1">{t("contact.phone")}</div><div className="text-sm text-[#86868b]">{t("contact.hours")}</div><div className="text-sm text-[#86868b] mt-1">No phone line is published — email reaches the same team.</div></div>
+            <div className="bg-white rounded-2xl p-6 border border-[#e8e8ed]"><div className="w-8 h-8 rounded-lg bg-[#1E3A5F]/10 flex items-center justify-center mb-3"><svg className="w-4 h-4 text-[#1E3A5F]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div><div className="font-semibold mb-1">{t("contact.email")}</div><div className="text-sm text-[#5B6B7F]">admin@keys-starter.com</div></div>
+            <div className="bg-white rounded-2xl p-6 border border-[#e8e8ed]"><div className="w-8 h-8 rounded-lg bg-[#1E3A5F]/10 flex items-center justify-center mb-3"><svg className="w-4 h-4 text-[#1E3A5F]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div><div className="font-semibold mb-1">{t("contact.chat")}</div><div className="text-sm text-[#5B6B7F]">{t("contact.chat_avail")}: <a className="text-[#1E3A5F] hover:underline" href={"https://wa.me/" + SITE.whatsappNumber} target="_blank" rel="noopener noreferrer">+{SITE.whatsappNumber}</a></div></div>
+            <div className="bg-white rounded-2xl p-6 border border-[#e8e8ed]"><div className="w-8 h-8 rounded-lg bg-[#1E3A5F]/10 flex items-center justify-center mb-3"><svg className="w-4 h-4 text-[#1E3A5F]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div className="font-semibold mb-1">{t("contact.phone")}</div><div className="text-sm text-[#5B6B7F]">{t("contact.hours")}</div><div className="text-sm text-[#5B6B7F] mt-1">No phone line is published — email reaches the same team.</div></div>
             <div className="bg-white rounded-2xl p-6 border border-[#e8e8ed]">
               <h2 className="font-semibold mb-2 text-base">What to expect</h2>
-              <ul className="text-sm text-[#86868b] space-y-1.5 list-disc pl-4">
+              <ul className="text-sm text-[#5B6B7F] space-y-1.5 list-disc pl-4">
                 <li>Replies land within 24 hours from Shenzhen, GMT+8; order problems go first</li>
                 <li>Key emails usually arrive inside ten minutes; check spam before writing</li>
                 <li>Activation trouble: send the error code and a screenshot, not just the key</li>

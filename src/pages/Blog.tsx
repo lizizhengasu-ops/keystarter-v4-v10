@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { stripTags } from "../utils/html";
@@ -84,19 +84,16 @@ const COVER_LABELS: Array<[RegExp, string]> = [
   [/licen[cs]/i, "Licensing"],
 ];
 function coverLabel(p: Post): string {
-  if (DAILY_RE.test(p.slug)) {
-    const d = new Date(p.date);
-    if (!isNaN(d.getTime())) return "Windows & AI news · " + d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
-  }
+  const code = (p.slug + " " + stripTags(p.title.rendered)).match(/0x[0-9a-fA-F]{8}/);
+  if (code) return code[0];
+  if (DAILY_RE.test(p.slug)) return "AI news";
   const hay = p.slug + " " + stripTags(p.title.rendered);
   for (const [re, label] of COVER_LABELS) if (re.test(hay)) return label;
   return topicOf(p);
 }
 const COVER_TINTS = [
-  "linear-gradient(135deg,#EEF5FC 0%,#DCEBF8 55%,#C9DEF2 100%)",
-  "linear-gradient(135deg,#EAF2FB 0%,#D3E4F6 55%,#BDD4EE 100%)",
-  "linear-gradient(135deg,#F2F7FC 0%,#E2EDF8 55%,#CFE0F2 100%)",
-  "linear-gradient(135deg,#E8F0F9 0%,#CFE1F3 55%,#B4CDEA 100%)",
+  "radial-gradient(420px circle at 85% 10%, rgba(15,108,189,.20), transparent 62%), linear-gradient(150deg,#EEF5FC,#C9DEF2)",
+  "radial-gradient(420px circle at 10% 0%, rgba(15,108,189,.16), transparent 62%), linear-gradient(150deg,#FAF6F0,#EADFCB)",
 ];
 function coverTint(slug: string): string {
   let h = 0;
@@ -116,6 +113,16 @@ export default function BlogPage() {
   const [page, setPage] = useState(1);
   const [email, setEmail] = useState("");
   const [newsStatus, setNewsStatus] = useState("");
+  const searchRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test((e.target as HTMLElement)?.tagName || "")) {
+        e.preventDefault(); searchRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  }, []);
 
   // /blog list freshness (2026-12-09): the bundled catalog is the initial
   // paint and the fallback — the posts API refreshes it on mount so new
@@ -255,22 +262,27 @@ export default function BlogPage() {
 
   return (
     <div className="bg-white text-[#1d1d1f] antialiased">
-      <div className="ks-container py-10">
-        <p className="ks-eyebrow mb-3">Guides &amp; News</p>
+      <div className="ks-container py-8 sm:py-12">
+        <p className="ks-eyebrow ks-eyebrow-ink mb-3">Guides &amp; News</p>
         <h1 className="ks-h1 font-bold mb-3">{t("blog.title")}</h1>
-        <p className="text-lg leading-relaxed text-[#515154] max-w-2xl mb-3">{t("blog.desc")}</p>
-        <p className="hidden sm:block text-[15px] leading-relaxed text-[#515154] max-w-3xl mb-6">Start from the symptom, not the product name. An activation error code, an edition mismatch, a key that redeemed into the wrong account — each has a known sequence of checks, and the guides below are ordered the way support actually works through them: read the code, confirm the edition, then touch the key. {posts.length} {t("blog.articles", "articles")}.</p>
+        <p className="text-[17px] sm:text-lg leading-relaxed text-[#41546B] max-w-2xl mb-2">{t("blog.desc")}</p>
+        <p className="hidden lg:block text-[15px] leading-relaxed text-[#41546B] max-w-3xl mb-6">Start from the symptom, not the product name. An activation error code, an edition mismatch, a key that redeemed into the wrong account — each has a known sequence of checks, and the guides below are ordered the way support actually works through them: read the code, confirm the edition, then touch the key. {posts.length} {t("blog.articles", "articles")}.</p>
 
         {/* Search */}
+        <div className="relative max-w-xl mb-4">
+          <svg aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-[#46586E]" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input
+          ref={searchRef}
           type="search"
           value={query}
           onChange={(e) => { setQuery(e.target.value); setPage(1); }}
           placeholder={t("blog.search", "Search by title or keyword...")}
-          className="w-full max-w-xl rounded-xl border border-[#e8e8ed] bg-white px-5 min-h-[48px] text-base placeholder:text-[#5B6B7F] focus:border-[#1E3A5F] focus:outline-none focus:ring-2 focus:ring-[#B9C9E2] mb-6"
+          className="w-full rounded-xl border border-[#C9D6E4] bg-white pl-11 pr-12 min-h-[52px] text-base placeholder:text-[#5B6B7F] focus:border-[#0F6CBD] focus:outline-none focus:ring-[3px] focus:ring-[#0F6CBD]/15"
         />
+          <kbd aria-hidden="true" className="hidden sm:flex absolute right-3.5 top-1/2 -translate-y-1/2 w-6 h-6 items-center justify-center rounded-md border border-[#D5E0EC] bg-[#F6F9FC] text-[13px] font-semibold text-[#46586E]">/</kbd>
+        </div>
 
-        <div className="flex flex-wrap items-center gap-2 mb-3" role="group" aria-label={hasRealCategories ? "Filter by category" : "Filter by topic"}>
+        <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 mb-3 overflow-x-auto ks-fade-x ks-no-scrollbar pb-1" role="group" aria-label={hasRealCategories ? "Filter by category" : "Filter by topic"}>
           <span className="text-xs font-semibold text-[#6e6e73] mr-1">{hasRealCategories ? "Category:" : "Topic:"}</span>
           {["All", ...categoryOptions.map(([name]) => name)].map((name) => {
             const count = name === "All" ? posts.filter((p) => !!p.slug).length : (categoryOptions.find(([n]) => n === name)?.[1] || 0);
@@ -283,12 +295,12 @@ export default function BlogPage() {
                 onClick={() => { setCategory(name); setPage(1); }}
                 className={"px-3.5 py-1.5 rounded-full text-xs font-semibold border transition min-h-[36px] " + (active ? "bg-[#1E3A5F] text-white border-[#1E3A5F]" : "bg-white text-[#515154] border-[#e8e8ed] hover:border-[#1E3A5F]/50")}
               >
-                {name} ({count})
+                {name} <span className="font-medium opacity-70">({count})</span>
               </button>
             );
           })}
         </div>
-        <p className="text-xs text-[#6e6e73] mb-8" aria-live="polite">
+        <p className="text-[13px] text-[#46586E] mb-6" aria-live="polite">
           {filtered.length} {filtered.length === 1 ? "article" : "articles"}
           {category !== "All" ? " in " + category : ""}
           {query.trim() ? ' matching "' + query.trim() + '"' : ""}
@@ -296,7 +308,11 @@ export default function BlogPage() {
         </p>
 
         {filtered.length === 0 ? (
-          <div className="text-center py-20 text-[#6e6e73]">{t("blog.empty")}</div>
+          <div className="text-center py-16">
+            <p className="text-2xl font-bold text-[#0A1628] mb-2">No guides match</p>
+            <p className="text-[15px] text-[#41546B] mb-6">{t("blog.empty")}</p>
+            <button type="button" onClick={() => { setQuery(""); setCategory("All"); setPage(1); }} className="ks-btn-secondary min-h-[48px] text-sm">Clear search and filters</button>
+          </div>
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {pagePosts.map((p, i) => {
@@ -307,42 +323,40 @@ export default function BlogPage() {
                 <Link
                   key={p.id}
                   to={"/blog/" + p.slug}
-                  className="ks-card group overflow-hidden"
+                  className={"ks-card group overflow-hidden flex flex-col " + (i === 0 && safePage === 1 ? "lg:col-span-2 lg:grid lg:grid-cols-2" : "")}
                 >
-                  <div className="aspect-video overflow-hidden bg-[#f0f0f2]">
+                  <div className={"overflow-hidden bg-[#EEF5FC] " + (i === 0 && safePage === 1 ? "aspect-[2/1] lg:aspect-auto lg:min-h-[280px]" : "aspect-[2/1]")}>
                     {cover ? (
                       <img
                         src={cover}
                         alt={title}
                         loading={i === 0 ? "eager" : "lazy"}
                         fetchPriority={i === 0 ? "high" : "auto"}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
                       />
                     ) : (
-                      <div className="ks-cover-fallback w-full h-full flex flex-col items-start justify-end p-5" style={{ background: coverTint(p.slug) }} aria-hidden="true">
-                        <span className="text-xs font-bold uppercase tracking-[.08em] text-[#0F6CBD]">KeyStarter guide</span>
-                        <span className="text-2xl font-bold text-[#0A1628] leading-tight mt-1">{coverLabel(p)}</span>
+                      <div className="ks-cover-fallback w-full h-full flex flex-col items-start justify-between p-5" style={{ background: coverTint(p.slug) }} aria-hidden="true">
+                        <span className="text-xs font-bold uppercase tracking-[.08em] text-[#0B5AA3]">{categoryOf(p)[0]}</span>
+                        <span className={"font-bold text-[#0A1628] leading-tight " + (/^0x/.test(coverLabel(p)) ? "font-mono text-[26px] tracking-tight" : "text-[26px]")}>{coverLabel(p)}</span>
+                        <span className="self-end text-[13px] font-medium text-[#46586E]">{new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</span>
                       </div>
                     )}
                   </div>
                   <div className="p-5">
-                    <div className="flex items-center gap-2 mb-3">
-                      <span
-                        className={
-                          "text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full " +
-                          "bg-[#E8EEF5] text-[#0B5AA3]"
-                        }
-                      >
+                    <div className="flex items-center gap-2.5 mb-3">
+                      {cover && (
+                      <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#E3EEF9] text-[#0B5AA3]">
                         {isDaily ? "Windows AI News" : categoryOf(p)[0]}
                       </span>
+                      )}
                       <span className="text-xs text-[#6e6e73]">
                         {new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
                       </span>
                     </div>
-                    <h2 className="text-lg font-bold mb-2 text-[#1d1d1f] group-hover:text-[#152A47] transition-colors line-clamp-2">
+                    <h2 className="text-[19px] font-bold leading-[1.35] mb-2 text-[#0A1628] group-hover:text-[#0B5AA3] transition-colors line-clamp-2">
                       {title}
                     </h2>
-                    <p className="text-[15px] leading-relaxed text-[#515154] mb-1 line-clamp-3">
+                    <p className="text-[15px] leading-[1.6] text-[#41546B] mb-1 line-clamp-3">
                       {stripTags(p.excerpt.rendered)}
                     </p>
                   </div>
