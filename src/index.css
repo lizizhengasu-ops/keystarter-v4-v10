@@ -537,3 +537,5 @@ textarea.ks-field { min-height:0; padding:12px 14px; }
 
 .article-body h2, .article-body h2 * { font-weight:700; }
 .ks-chip { white-space:nowrap; }
+
+@media (max-width:639px){ .ks-h1-hero{ font-size:31px; } }
