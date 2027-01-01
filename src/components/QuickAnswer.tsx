@@ -12,7 +12,8 @@ export function QuickAnswer({ title = "Quick Answer", children }: { title?: stri
     <section aria-labelledby="quick-answer-heading" className="ks-band-surface">
       <div className="ks-container py-12 md:py-14">
         <div className="max-w-3xl border-l-4 border-[#0F6CBD] pl-5 sm:pl-7" data-reveal>
-          <h2 id="quick-answer-heading" className="ks-eyebrow mb-3">{title}</h2>
+          <p className="ks-eyebrow mb-2">In short</p>
+          <h2 id="quick-answer-heading" className="text-[26px] sm:text-[30px] font-bold leading-[1.18] text-[#0A1628] mb-3">{title}</h2>
           <div className="text-[17px] leading-[1.7] text-[#2B3A4F] [&_strong]:text-[#0A1628] [&_a]:font-semibold [&_a]:underline [&_a]:underline-offset-4">{children}</div>
         </div>
       </div>

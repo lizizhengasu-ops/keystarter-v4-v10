@@ -19,7 +19,7 @@ export default function FaqPage() {
             <strong>Keys are emailed after payment, usually within 10 minutes, and each activates one device.</strong> Windows keys here are OEM, so they bind to the first motherboard; Office keys are perpetual for one PC; IoT and Server licences ship as stickers for fixed-purpose devices. Volume quotes start at 5 keys. The detailed answers — including what happens when a key will not activate — are below.
           </p>
         </QuickAnswer>
-        <p className="ks-eyebrow mt-12 mb-3">Buying &amp; delivery</p>
+        <div className="flex items-baseline justify-between gap-4 mt-12 mb-3"><h2 className="text-[22px] font-bold text-[#0A1628]">Buying &amp; delivery</h2><span className="ks-num text-[13.5px] font-semibold text-[#46586E]">{Math.min(4, faqs.length)} answers</span></div>
         <div className="faq-accordion">
           {faqs.slice(0, 4).map((item,i) => (
             <details key={item.q} className="faq-item" open={i === 0}>
@@ -28,7 +28,7 @@ export default function FaqPage() {
             </details>
           ))}
         </div>
-        <p className="ks-eyebrow mt-10 mb-3">Volume, support &amp; payment</p>
+        <div className="flex items-baseline justify-between gap-4 mt-10 mb-3"><h2 className="text-[22px] font-bold text-[#0A1628]">Volume, support &amp; payment</h2><span className="ks-num text-[13.5px] font-semibold text-[#46586E]">{Math.max(0, faqs.length - 4)} answers</span></div>
         <div className="faq-accordion">
           {faqs.slice(4).map((item) => (
             <details key={item.q} className="faq-item">
@@ -42,6 +42,11 @@ export default function FaqPage() {
         <p className="ks-eyebrow mb-3">Still stuck?</p>
         <p className="font-bold text-[17px] text-[#0A1628] mb-2">Send the error code, not just the symptom</p>
         <p className="text-[15px] leading-relaxed text-[#41546B] mb-5">Order number, exact code and a screenshot separate a five-minute fix from a replacement. Replies land within 24 hours from Shenzhen (GMT+8).</p>
+        <div className="ks-index mb-5">
+          <div className="ks-index-row" style={{padding:"10px 0"}}><span className="ks-index-t" style={{fontSize:"14.5px"}}>Order number</span><span className="ks-index-s">Send</span></div>
+          <div className="ks-index-row" style={{padding:"10px 0"}}><span className="ks-index-t" style={{fontSize:"14.5px"}}>Error code, as shown</span><span className="ks-index-s">Send</span></div>
+          <div className="ks-index-row" style={{padding:"10px 0"}}><span className="ks-index-t" style={{fontSize:"14.5px"}}>Screenshot</span><span className="ks-index-s">24h reply</span></div>
+        </div>
         <Link to="/support" className="ks-btn-primary no-underline w-full">Contact support</Link>
         <Link to="/tools/error-code-lookup" className="ks-action-link inline-block mt-4 text-sm">Look up an error code first <span className="ks-arrow" aria-hidden="true">→</span></Link>
       </aside>
@@ -49,7 +54,13 @@ export default function FaqPage() {
       <CtaBand dark={false} eyebrow="Answered?" title="Choose by machine, not by edition name"
         lede="The catalog groups every listing by the device it has to fit, with the binding rule stated before the price. Buying for a team? Volume quotes start at five keys."
         primary={{ label: "Browse products", to: "/products" }}
-        secondary={{ label: "Volume quotes", to: "/b2b" }} />
+        secondary={{ label: "Volume quotes", to: "/b2b" }}
+        aside={[
+          { k: "Delivery", v: "Key by email after payment" },
+          { k: "Binding", v: "Stated before the price" },
+          { k: "Volume", v: "From 5 keys, written quote", to: "/b2b" },
+          { k: "Cover", v: "14-day replacement or refund", to: "/refund" },
+        ]} />
     </div>
   );
 }

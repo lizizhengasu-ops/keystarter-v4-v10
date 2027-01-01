@@ -105,6 +105,42 @@ function coverOf(p: Post): string | undefined {
   return p.cover || p._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
 }
 
+/* R6: a cover that 404s (or is unreachable) swaps to the designed tint
+   block instead of leaving naked alt text on pale blue. Alt is
+   decorative — the card title directly below names the article. */
+function CoverBlock({ p, cover, featured }: { p: Post; cover?: string; featured: boolean }) {
+  const [failed, setFailed] = useState(false);
+  if (!cover || failed) {
+    return (
+      <div className="ks-cover-fallback w-full h-full flex flex-col items-start justify-between p-5" style={{ background: coverTint(p.slug) }} aria-hidden="true">
+        <span className="text-[13px] font-bold uppercase tracking-[.08em] text-[#0B5AA3]">{topicOf(p)}</span>
+        <span className={"font-bold text-[#0A1628] leading-tight " + (/^0x/.test(coverLabel(p)) ? "font-mono text-[26px] tracking-tight" : "text-[26px]")}>{coverLabel(p)}</span>
+        <span className="self-end text-[13.5px] font-medium text-[#33475E]">{new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</span>
+      </div>
+    );
+  }
+  return (
+    <img
+      src={cover}
+      alt=""
+      loading={featured ? "eager" : "lazy"}
+      fetchPriority={featured ? "high" : "auto"}
+      onError={() => setFailed(true)}
+      className={"ks-cover-img w-full h-full transition-transform duration-300 group-hover:scale-[1.03] " + (featured ? "ks-cover-contain" : "object-cover object-top")}
+    />
+  );
+}
+
+/* Excerpt ends at a sentence or word boundary, never mid-word. */
+function excerptOf(p: Post): string {
+  const raw = stripTags(p.excerpt.rendered).trim();
+  if (raw.length <= 180) return raw;
+  const cut = raw.slice(0, 180);
+  const sentence = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
+  if (sentence > 90) return cut.slice(0, sentence + 1);
+  return cut.slice(0, cut.lastIndexOf(" ")) + "…";
+}
+
 export default function BlogPage() {
   const { t } = useTranslation();
   const [posts, setPosts] = useState<Post[]>(STATIC_POSTS);
@@ -282,7 +318,7 @@ export default function BlogPage() {
           <kbd aria-hidden="true" className="hidden sm:flex absolute right-3.5 top-1/2 -translate-y-1/2 w-6 h-6 items-center justify-center rounded-md border border-[#D5E0EC] bg-[#F6F9FC] text-[13px] font-semibold text-[#46586E]">/</kbd>
         </div>
 
-        <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 mb-3 overflow-x-auto ks-fade-x ks-no-scrollbar pb-1" role="group" aria-label={hasRealCategories ? "Filter by category" : "Filter by topic"}>
+        <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 mb-3 max-w-xl overflow-x-auto ks-fade-x ks-no-scrollbar pb-1" role="group" aria-label={hasRealCategories ? "Filter by category" : "Filter by topic"}>
           <span className="text-sm font-semibold text-[#41546B] mr-1">{hasRealCategories ? "Category:" : "Topic:"}</span>
           {["All", ...categoryOptions.map(([name]) => name)].map((name) => {
             const count = name === "All" ? posts.filter((p) => !!p.slug).length : (categoryOptions.find(([n]) => n === name)?.[1] || 0);
@@ -330,50 +366,44 @@ export default function BlogPage() {
               const cover = coverOf(p);
               const isDaily = DAILY_RE.test(p.slug);
               const title = stripTags(p.title.rendered);
-              return (
+              return (<>
+                {i === 6 && safePage === 1 && (
+                  <div key="tools-break" className="ks-band-dark ks-spotlight sm:col-span-2 lg:col-span-3 px-6 py-7 sm:px-8 flex flex-col sm:flex-row sm:items-center gap-5">
+                    <div className="min-w-0">
+                      <p className="ks-eyebrow mb-2" style={{color:"#9CC3E5"}}>Before the next guide</p>
+                      <p className="text-xl font-bold leading-snug">Have the error code in front of you?</p>
+                      <p className="text-[15px] leading-relaxed text-[#D7E3F0] mt-1">The lookup reads the code and gives the next step — before you buy anything.</p>
+                    </div>
+                    <Link to="/tools/error-code-lookup" className="sm:ml-auto flex-none inline-flex min-h-[48px] items-center gap-2 bg-white text-[#0A1628] px-6 rounded-full font-semibold text-[15px] no-underline hover:bg-[#EAF2FA] transition">Look up a code <span className="ks-arrow" aria-hidden="true">→</span></Link>
+                  </div>
+                )}
                 <Link
                   key={p.id}
                   to={"/blog/" + p.slug}
                   className={"ks-card group overflow-hidden flex flex-col " + (i === 0 && safePage === 1 ? "lg:col-span-2 lg:grid lg:grid-cols-2" : "")}
                 >
                   <div className={"overflow-hidden bg-[#EEF5FC] " + (i === 0 && safePage === 1 ? "aspect-[2/1] lg:aspect-auto lg:min-h-[280px]" : "aspect-[2/1]")}>
-                    {cover ? (
-                      <img
-                        src={cover}
-                        alt={title}
-                        loading={i === 0 ? "eager" : "lazy"}
-                        fetchPriority={i === 0 ? "high" : "auto"}
-                        className={"w-full h-full transition-transform duration-300 group-hover:scale-[1.03] " + (i === 0 && safePage === 1 ? "ks-cover-contain" : "object-cover object-top")}
-                      />
-                    ) : (
-                      <div className="ks-cover-fallback w-full h-full flex flex-col items-start justify-between p-5" style={{ background: coverTint(p.slug) }} aria-hidden="true">
-                        <span className="text-xs font-bold uppercase tracking-[.08em] text-[#0B5AA3]">{categoryOf(p)[0]}</span>
-                        <span className={"font-bold text-[#0A1628] leading-tight " + (/^0x/.test(coverLabel(p)) ? "font-mono text-[26px] tracking-tight" : "text-[26px]")}>{coverLabel(p)}</span>
-                        <span className="self-end text-[13px] font-medium text-[#46586E]">{new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</span>
-                      </div>
-                    )}
+                    <CoverBlock p={p} cover={cover} featured={i === 0 && safePage === 1} />
                   </div>
                   <div className="p-5 flex flex-col flex-1">
                     <div className="flex items-center gap-2.5 mb-3">
-                      {cover && (
-                      <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#E3EEF9] text-[#0B5AA3]">
+                      <span className="text-[13px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#E3EEF9] text-[#0B5AA3]">
                         {isDaily ? "Windows AI News" : categoryOf(p)[0]}
                       </span>
-                      )}
-                      {cover && <span className="text-[13px] text-[#46586E]">
+                      <span className="text-[13.5px] font-medium text-[#33475E]">
                         {new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
-                      </span>}
+                      </span>
                     </div>
                     <h2 className="text-[19px] font-bold leading-[1.35] mb-2 text-[#0A1628] group-hover:text-[#0B5AA3] transition-colors line-clamp-2">
                       {title}
                     </h2>
                     <p className="text-[15px] leading-[1.6] text-[#41546B] mb-4 line-clamp-3">
-                      {stripTags(p.excerpt.rendered)}
+                      {excerptOf(p)}
                     </p>
                     <span className="mt-auto text-sm font-semibold text-[#0B5AA3]">Read the guide <span className="ks-arrow" aria-hidden="true">→</span></span>
                   </div>
                 </Link>
-              );
+              </>);
             })}
           </div>
         )}
@@ -414,7 +444,7 @@ export default function BlogPage() {
           </nav>
         )}
 
-        <section aria-labelledby="blog-tail-heading" className="mt-16 ks-band-dark px-6 py-10 sm:px-10">
+        <section aria-labelledby="blog-tail-heading" className="mt-16 ks-band-dark ks-spotlight px-6 py-10 sm:px-10"><div className="ks-cta-grid"><div>
           <p className="ks-eyebrow mb-3" style={{color:"#9CC3E5"}}>Keep the dates straight</p>
           <h2 id="blog-tail-heading" className="text-[26px] sm:text-[32px] font-bold leading-[1.15] mb-3 max-w-2xl">Licence dates and guide updates, occasionally</h2>
           <p className="text-[15.5px] leading-relaxed text-[#D7E3F0] mb-7 max-w-[62ch]">Support-end dates move, activation steps change with Windows builds, and new guides land here first. One email when something material changes — no weekly noise.</p>
@@ -425,10 +455,12 @@ export default function BlogPage() {
             <button type="submit" className="min-h-[52px] px-7 rounded-full bg-white text-[#0A1628] font-semibold text-[15.5px] hover:bg-[#EAF2FA] transition">Subscribe</button>
           </form>
           {newsStatus && <p className="text-sm text-[#B9CBE0] mt-3" role="status">{newsStatus}</p>}
-          <div className="flex flex-wrap gap-2.5 mt-9 pt-7 border-t border-white/15">
-            {[["Activation guides","/blog/windows-activation-guides"],["Error code lookup","/tools/error-code-lookup"],["Licence chooser","/tools/license-chooser"],["All products","/products"]].map(([label,to]) => (
-              <Link key={to} to={to} className="inline-flex min-h-[44px] items-center px-5 rounded-full border border-white/35 text-[14.5px] font-semibold text-white no-underline hover:bg-white/10 transition">{label}</Link>
+          </div>
+          <div className="ks-cta-aside" aria-label="Start from the symptom">
+            {[["Symptom","Activation guides hub","/blog/windows-activation-guides"],["Code","Error code lookup","/tools/error-code-lookup"],["Licence","Which type fits?","/tools/license-chooser"],["Catalog","All products, by machine","/products"]].map(([k,v,to]) => (
+              <Link key={to} to={to} className="ks-cta-row"><span className="k">{k}</span><span className="v">{v}</span></Link>
             ))}
+          </div>
           </div>
         </section>
       </div>

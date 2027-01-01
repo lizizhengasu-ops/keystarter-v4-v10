@@ -40,7 +40,7 @@ export function ToolsHubPage() {
       <h2 className="ks-section-title mb-6">The three tools</h2>
       <div className="grid md:grid-cols-3 gap-6">
         {tools.map((x) => (
-          <Link key={x.to} to={x.to} className="ks-card group flex h-full flex-col p-6" data-reveal>
+          <Link key={x.to} to={x.to} className="ks-card ks-spotlight group flex h-full flex-col p-6" data-reveal>
             <span className="flex items-center justify-between mb-4">
               <span className="inline-flex w-11 h-11 rounded-xl bg-[#E3EEF9] text-[#0F6CBD] items-center justify-center" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{x.icon}</svg>
@@ -50,7 +50,7 @@ export function ToolsHubPage() {
             <p className="text-[17px] font-bold text-[#0A1628] mb-2">{x.t}</p>
             <p className="text-[15px] text-[#33475E] leading-relaxed mb-5">{x.d}</p>
             <span className="ks-slice block mb-5" aria-hidden="true">
-              {x.n === "01" && (<span className="flex items-center justify-between gap-2"><span className="font-mono text-sm font-semibold text-[#0A1628] bg-white border border-[#C9D6E4] rounded-lg px-3 py-2">0xC004F074</span><span className="ks-chip">KMS unreachable</span></span>)}
+              {x.n === "01" && (<span className="flex items-center justify-between gap-2"><span className="ks-mono-num text-[16px] font-semibold text-[#0A1628] bg-white border border-[#C9D6E4] rounded-lg px-3 py-2">0xC004F074</span><span className="ks-chip">KMS unreachable</span></span>)}
               {x.n === "02" && (<span className="flex flex-wrap gap-1.5"><span className="ks-chip !bg-[#0F6CBD] !text-white">OEM</span><span className="ks-chip">Retail</span><span className="ks-chip">Volume</span></span>)}
               {x.n === "03" && (<span className="block text-sm text-[#33475E]"><span className="flex justify-between py-0.5"><span>Windows 10 support</span><strong className="text-[#0A1628]">Ended</strong></span><span className="flex justify-between py-0.5"><span>Consumer ESU</span><strong className="text-[#0A1628]">To Oct 2027</strong></span></span>)}
             </span>
@@ -66,19 +66,19 @@ export function ToolsHubPage() {
           { to: "/blog/windows-activation-guides", n: "05", cta: "Read the guides", t: "Activation guides hub", d: "The long versions, organised by error code and problem type.", icon: (<><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></>) },
           { to: "/support", n: "06", cta: "Ask support", t: "Ask support", d: "Send the order number, error code and a screenshot — replies within 24 hours.", icon: (<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>) },
         ].map((x) => (
-          <Link key={x.to} to={x.to} className="ks-card group flex h-full flex-col p-6" data-reveal>
+          <Link key={x.to} to={x.to} className="ks-card group flex h-full flex-col p-6 bg-[#F6F9FC]" data-reveal>
             <span className="flex items-center justify-between mb-4">
               <span className="inline-flex w-11 h-11 rounded-xl bg-[#E3EEF9] text-[#0F6CBD] items-center justify-center" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{x.icon}</svg>
               </span>
-              <span className="ks-chapter-num" aria-hidden="true">{x.n}</span>
+              <span className="ks-eyebrow" aria-hidden="true">{x.n === "04" ? "Rules" : x.n === "05" ? "Hub" : "A person"}</span>
             </span>
             <p className="text-[17px] font-bold text-[#0A1628] mb-2">{x.t}</p>
             <p className="text-[15px] text-[#33475E] leading-relaxed mb-5">{x.d}</p>
             <span className="ks-slice block mb-5" aria-hidden="true">
               {x.n === "04" && (<span className="flex flex-wrap gap-1.5"><span className="ks-chip">Support dates</span><span className="ks-chip">Binding rules</span><span className="ks-chip">Checked vs Microsoft</span></span>)}
               {x.n === "05" && (<span className="flex flex-wrap gap-1.5"><span className="ks-chip font-mono">0xC004F074</span><span className="ks-chip font-mono">0xC004C003</span><span className="ks-chip">By problem type</span></span>)}
-              {x.n === "06" && (<span className="block text-sm text-[#33475E]"><span className="flex justify-between py-0.5"><span>Order number</span><strong className="text-[#0A1628]">+</strong></span><span className="flex justify-between py-0.5"><span>Error code &amp; screenshot</span><strong className="text-[#0A1628]">24h reply</strong></span></span>)}
+              {x.n === "06" && (<span className="block text-[14px] text-[#33475E]"><span className="flex justify-between border-b border-[#E7EEF6] py-1.5"><span>Order number</span><strong className="text-[#0A1628]">send</strong></span><span className="flex justify-between border-b border-[#E7EEF6] py-1.5"><span>Error code, as shown</span><strong className="text-[#0A1628]">send</strong></span><span className="flex justify-between py-1.5"><span>Screenshot</span><strong className="text-[#0A1628]">24h reply</strong></span></span>)}
             </span>
             <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5AA3]">{x.cta} <span aria-hidden="true" className="ks-arrow">→</span></span>
           </Link>
@@ -88,7 +88,13 @@ export function ToolsHubPage() {
       <CtaBand bare eyebrow="Got your answer?" title="Now match the licence to the machine"
         lede="If a tool pointed you at a licence type, the catalog groups listings the same way — binding rule first, live price on the card. If it told you not to buy, that answer stands too."
         primary={{ label: "Browse products", to: "/products" }}
-        secondary={{ label: "Read the guides", to: "/blog" }} />
+        secondary={{ label: "Read the guides", to: "/blog" }}
+        aside={[
+          { k: "Code", v: "Meaning + next step", to: "/tools/error-code-lookup" },
+          { k: "Licence", v: "Four questions", to: "/tools/license-chooser" },
+          { k: "ESU", v: "Dates, honestly", to: "/tools/esu-checker" },
+          { k: "Person", v: "Answer within 24 hours", to: "/support" },
+        ]} />
       </div>
     </main>
   );
@@ -134,13 +140,13 @@ export function ErrorCodeLookupPage() {
       <p className={sub}>Type the code exactly as Windows showed it, for example 0xC004F074. You get what it means, the next step, and — because it saves people money — what will not fix it.</p>
       <label className="ks-label" htmlFor="code-input">Error code</label>
       <input id="code-input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="0xC004F074"
-        className="ks-field ks-code-input w-full max-w-md" />
+        className="ks-field ks-code-input ks-mono-num w-full max-w-md" />
       <div className="flex flex-wrap gap-2 mt-3">
         {CODES.map((c) => <button key={c.code} className={optBtn(hit?.code === c.code || partial.some((x) => x.code === c.code))} aria-pressed={hit?.code === c.code || partial.some((x) => x.code === c.code)} onClick={() => setQ(c.code)}>{c.code}</button>)}
       </div>
       {hit ? (
         <section className={card + " mt-8"}>
-          <p className="ks-eyebrow mb-2">Result</p><h2 className="text-2xl font-bold text-[#0A1628] mb-3">{hit.code} — {hit.title}</h2>
+          <p className="ks-eyebrow mb-2">Result</p><h2 className="text-2xl font-bold text-[#0A1628] mb-3"><span className="ks-mono-num">{hit.code}</span> — {hit.title}</h2>
           <p className="text-[15.5px] leading-[1.7] text-[#33475E] mb-3 max-w-[68ch]"><strong>What it means.</strong> {hit.meaning}</p>
           <p className="text-[15.5px] leading-[1.7] text-[#33475E] mb-3 max-w-[68ch]"><strong>Next step.</strong> {hit.next}</p>
           <p className="text-[15.5px] leading-[1.7] text-[#33475E] mb-4 max-w-[68ch]"><strong>What won't fix it.</strong> {hit.wont}</p>

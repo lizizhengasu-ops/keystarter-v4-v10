@@ -84,7 +84,8 @@ export default function SupportPage() {
 
         <section aria-labelledby="quick-answer-heading" className="mb-12 grid lg:grid-cols-[1fr_360px] gap-8 items-start">
         <div>
-        <h2 id="quick-answer-heading" className="ks-eyebrow mb-3">Before you write to us</h2>
+        <p className="ks-eyebrow mb-2">In short</p>
+        <h2 id="quick-answer-heading" className="text-[26px] sm:text-[30px] font-bold leading-[1.18] text-[#0A1628] mb-3">Before you write to us</h2>
         <p className="text-[17px] leading-relaxed text-[#2B3A4F] max-w-2xl mb-6">
           <strong className="text-[#0A1628]">Most activation failures are an edition mismatch, and the error code on your screen names the fix.</strong>
         </p>
@@ -112,10 +113,10 @@ export default function SupportPage() {
           <a href="/tools/error-code-lookup" className="ks-action-link text-sm">Look up the code <span className="ks-arrow" aria-hidden="true">→</span></a>
         </aside>
         </section>
-        <p className="ks-eyebrow mb-2">Start here</p><h2 className="text-[22px] font-bold text-[#0A1628] mb-5">{t("support.topics")}</h2>
+        <p className="ks-eyebrow mb-2">Start here</p><h2 className="ks-section-title mb-5">{t("support.topics")}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
           {topics.map((tp,i) => (
-            <a key={i} href={tp.href} className="ks-card group bg-white p-5 flex items-start gap-4">
+            <a key={i} href={tp.href} className={"ks-card group p-5 flex items-start gap-4 " + (i === 0 ? "lg:col-span-2 bg-[#F6F9FC]" : "bg-white")}>
               <span className="flex-none w-11 h-11 rounded-xl bg-[#E3EEF9] flex items-center justify-center"><svg className="w-[22px] h-[22px] text-[#0F6CBD]" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">{tp.icon}</svg></span>
               <span className="min-w-0">
                 <h3 className="font-bold text-[17px] text-[#0A1628] mb-1">{tp.n}</h3>
@@ -128,7 +129,8 @@ export default function SupportPage() {
         <div className="grid lg:grid-cols-2 gap-6 items-start">
         <div className="ks-card ks-support-copy bg-white p-6 sm:p-7 text-[15px] leading-7 text-[#2B3A4F]">
           <p className="ks-eyebrow mb-2">Self-help first</p>
-          <h2 className="text-[24px] font-bold text-[#0A1628] mb-2">Reading the error code</h2>
+          <h2 className="text-[24px] font-bold text-[#0A1628] mb-3">Reading the error code</h2>
+          <p className="ks-plate grid-cols-1 mb-5"><span className="ks-mono-num text-[22px] font-semibold text-[#0A1628]">0xC004…</span><span className="text-[14px] text-[#33475E]">Licence or activation channel — edition, binding, or reach. <a href="/tools/error-code-lookup" className="font-semibold text-[#0B5AA3] underline underline-offset-2">Look yours up</a></span></p>
           <h3>Windows codes: <code>0xC004…</code></h3>
           <p>Codes beginning <code>0xC004</code> usually point at the licence or the activation channel: wrong edition, a key already bound to another board, or a machine that cannot reach Microsoft's activation servers. Type the key again by hand first — pasted text carries stray spaces — then confirm the installed edition matches the key, then run the Activation Troubleshooter and note what it reports.</p>
           <h3>Office failures split differently</h3>
@@ -189,23 +191,30 @@ export default function SupportPage() {
         <section aria-labelledby="support-selfhelp-heading" className="mt-14">
           <p className="ks-eyebrow mb-2">While you wait</p>
           <h2 id="support-selfhelp-heading" className="ks-section-title mb-6">Self-help that solves most cases</h2>
-          <div className="grid md:grid-cols-3 gap-4">
-            {[["Error code lookup","Type the code Windows showed you and get the meaning plus the next step.","/tools/error-code-lookup"],
-              ["Activation guides hub","The long versions, organised by error code and problem type.","/blog/windows-activation-guides"],
-              ["FAQ","Delivery, binding rules, refunds and payment — answered plainly.","/faq"]].map(([h,d,to]) => (
-              <a key={to} href={to} className="ks-card group block p-5 no-underline" data-reveal>
-                <p className="font-bold text-[16.5px] text-[#0A1628] mb-1.5 group-hover:text-[#0B5AA3] transition-colors">{h}</p>
-                <p className="text-[14.5px] leading-relaxed text-[#41546B] mb-3">{d}</p>
-                <span className="text-sm font-semibold text-[#0B5AA3]">Open <span className="ks-arrow" aria-hidden="true">→</span></span>
+          <div className="ks-index">
+            {[["Error code lookup","Type the code Windows showed you and get the meaning plus the next step.","/tools/error-code-lookup","Tool"],
+              ["Activation guides hub","The long versions, organised by error code and problem type.","/blog/windows-activation-guides","Hub"],
+              ["FAQ","Delivery, binding rules, refunds and payment — answered plainly.","/faq","Answers"]].map(([h,d,to,tag]) => (
+              <a key={to} href={to} className="ks-index-row">
+                <span className="ks-index-t">{h}</span>
+                <span className="ks-index-s">{tag}</span>
+                <span className="ks-index-d">{d}</span>
               </a>
             ))}
           </div>
+          <p className="ks-statusline mt-6"><span className="ks-dot" aria-hidden="true" />Replies within 24 hours · Shenzhen (GMT+8) · Order problems first</p>
         </section>
       </div></div>
       <CtaBand dark={false} eyebrow="Still unresolved?" title="A person reads every message"
         lede="Replies land within 24 hours from Shenzhen (GMT+8), and a key that fails through no fault of yours is replaced or refunded within 14 days. Order problems go first."
         primary={{ label: "Back to the form", to: "/support" }}
-        secondary={{ label: "Browse products", to: "/products" }} />
+        secondary={{ label: "Browse products", to: "/products" }}
+        aside={[
+          { k: "Send", v: "Order number" },
+          { k: "Send", v: "Error code, as shown" },
+          { k: "Send", v: "Screenshot of the message" },
+          { k: "Reply", v: "Within 24 hours (GMT+8)" },
+        ]} />
     </div>
   );
 }

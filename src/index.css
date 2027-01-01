@@ -804,3 +804,245 @@ main .text-sm { line-height: 1.6; }
 .ks-support-copy h3:first-of-type { margin-top:.2em; }
 .ks-support-copy code { font-family:var(--ks-font-mono); font-weight:700; font-size:.92em; color:#0B5AA3;
   background:var(--ks-primary-soft); border:1px solid var(--ks-border); border-radius:6px; padding:.05em .35em; white-space:nowrap; }
+
+/* ============================================================
+   R6 "manual-grade trust" layer (2027-01-01)
+   Research main line: the site reads like a precision instrument's
+   nameplate + manual — promise at the top, checkable evidence
+   instruments in the middle, signature at the tail. Native CSS
+   physics only (scroll-driven view(), sticky stacking, marquee,
+   spotlight border light); no animation library, CLS 0,
+   prefers-reduced-motion turns every movement off.
+   Font note: the shipped Inter subset has only a wght axis and
+   calt/tnum features (verified in the woff2) — no opsz/ss02/zero,
+   so those are NOT declared as if they worked.
+   ============================================================ */
+:root {
+  --ks-star: #B25F00;            /* was #E8A33D, ratio 2.04 on warm band */
+  --ks-ink-400: #4E6076;         /* meta grey one step darker (AA+) */
+}
+html { scroll-padding-top: 84px; }
+body { font-feature-settings: "calt" 1; }
+.ks-num, .ks-price, .ks-table, .ks-plate-v { font-variant-numeric: tabular-nums lining-nums; }
+.ks-code, .ks-code-input, .article-body code, .ks-support-copy code {
+  font-family: var(--ks-font-mono); font-variant-numeric: tabular-nums; letter-spacing: .01em;
+}
+
+/* Font clarity pack: eyebrows/meta floor rises, decision text stays */
+.ks-eyebrow { font-size: 13.5px; letter-spacing: .07em; font-weight: 800; }
+.text-xs { font-size: 13.5px; }
+.ks-chip { font-size: 13px; padding: 5px 11px; }
+.ks-chapter-num { font-family: var(--ks-font-mono); font-size: 13px; }
+.ks-stars, .text-yellow-500, .text-amber-500 { color: var(--ks-star); }
+.faq-question h3 { font-size: 17px; font-weight: 700; }
+.faq-question { font-size: 17px; }
+.faq-item[open] { background: #EEF5FC; border-color: var(--ks-primary); }
+.ks-footer a { font-size: 14.5px; color: #C7D8EA; }
+.ks-footer h3 { font-size: 13.5px; }
+.ks-footer ul > li + li { margin-top: 7px; }
+.ks-toc a { font-size: 14.5px; }
+
+/* Skip link (keyboard layer): hidden until focused */
+.ks-skip { position: fixed; top: -60px; left: 16px; z-index: 10000; background: var(--ks-ink-900);
+  color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 700;
+  transition: top 160ms var(--ks-ease-out); }
+.ks-skip:focus-visible { top: 12px; color: #fff; }
+
+/* Reading progress: CSS scroll timeline, JS rAF fallback writes transform */
+.ks-progress { transform-origin: 0 50%; transform: scaleX(0); }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ks-progress { animation: ks-progress-grow linear both; animation-timeline: scroll(root); }
+    @keyframes ks-progress-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+}
+
+/* Scroll-driven reveal for mid/tail blocks (class added in TSX below the
+   fold only). Default state is fully visible: no-JS, old Firefox and
+   print never see hidden content; first-screen/LCP never carries it. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ks-r6-reveal { animation: ks-r6-up linear both; animation-timeline: view();
+      animation-range: entry 0% entry 55%; }
+    @keyframes ks-r6-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    .article-body img { animation: ks-r6-clip linear both; animation-timeline: view();
+      animation-range: entry 0% entry 60%; }
+    @keyframes ks-r6-clip { from { clip-path: inset(6% 4% 6% 4% round 16px); } to { clip-path: inset(0 0 0 0 round 16px); } }
+  }
+}
+
+/* Nameplate grid (specs / tiers / stats): hairline cells, mono label */
+.ks-plate { display: grid; gap: 1px; background: var(--ks-border); border: 1px solid var(--ks-border);
+  border-radius: 16px; overflow: hidden; }
+.ks-plate > div { background: #fff; padding: 16px 18px; }
+.ks-plate-k { font-family: var(--ks-font-mono); font-size: 11.5px; font-weight: 700;
+  letter-spacing: .09em; text-transform: uppercase; color: #46586E; margin-bottom: 5px; }
+.ks-plate-v { font-size: 16.5px; font-weight: 700; color: var(--ks-ink-900); line-height: 1.4; }
+.ks-plate-n { font-size: 13.5px; color: var(--ks-ink-600); line-height: 1.55; margin-top: 3px; }
+
+/* Evidence index rows (trust-center form): matter / scope / state */
+.ks-index { border-top: 1px solid var(--ks-border); }
+.ks-index-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; align-items: baseline;
+  padding: 15px 2px; border-bottom: 1px solid var(--ks-border); text-decoration: none; }
+a.ks-index-row:hover .ks-index-t { color: var(--ks-primary-hover); }
+.ks-index-t { font-size: 16px; font-weight: 700; color: var(--ks-ink-900); }
+.ks-index-d { grid-column: 1; font-size: 14.5px; line-height: 1.6; color: var(--ks-ink-600); max-width: 62ch; }
+.ks-index-s { grid-row: 1; grid-column: 2; font-family: var(--ks-font-mono); font-size: 12.5px;
+  font-weight: 700; letter-spacing: .04em; color: #0B5A30; background: var(--ks-success-soft);
+  border: 1px solid #BFE3CF; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+
+/* Status line: true-scope microcopy with a static dot (no fake live data) */
+.ks-statusline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  font-family: var(--ks-font-mono); font-size: 13px; color: var(--ks-ink-600); }
+.ks-statusline .ks-dot { width: 8px; height: 8px; border-radius: 999px; background: #178A46;
+  box-shadow: 0 0 0 4px rgba(23,138,70,.15); flex: none; }
+
+/* Comparison table 2.0: sticky head + frozen first column + sold column */
+.ks-compare { border-collapse: separate; border-spacing: 0; }
+.ks-compare thead th { position: sticky; top: 64px; z-index: 3; background: #EEF5FC; }
+.ks-compare th:first-child, .ks-compare td:first-child { position: sticky; left: 0; z-index: 2; background: #fff; }
+.ks-compare thead th:first-child { z-index: 4; background: #EEF5FC; }
+.ks-compare tbody tr:nth-child(even) td:first-child, .ks-compare tbody tr:nth-child(even) th:first-child { background: #FAFCFE; }
+.ks-compare .ks-rec { background: #EEF5FC !important; box-shadow: inset 2px 0 0 var(--ks-primary), inset -2px 0 0 var(--ks-primary); }
+.ks-compare thead .ks-rec { box-shadow: inset 2px 0 0 var(--ks-primary), inset -2px 0 0 var(--ks-primary), inset 0 2px 0 var(--ks-primary); }
+.ks-rec-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px;
+  background: var(--ks-primary); color: #fff; font-size: 12px; font-weight: 700; vertical-align: 2px; }
+.ks-not-badge { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px;
+  background: #fff; border: 1px solid var(--ks-border-strong); color: var(--ks-ink-600);
+  font-size: 12px; font-weight: 700; vertical-align: 2px; }
+
+/* Sticky stacking step cards (B2B paperwork flow, desktop) */
+@media (min-width: 1024px) {
+  .ks-stack { display: grid; gap: 20px; }
+  .ks-stack-card { position: sticky; top: calc(88px + var(--i, 0) * 14px); min-height: 196px; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .ks-stack-card { animation: ks-stack-recede linear both; animation-timeline: view(block);
+        animation-range: exit 0% exit 100%; transform-origin: center top; }
+      @keyframes ks-stack-recede { to { scale: .965; filter: brightness(.95); } }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .ks-stack-card { position: static; animation: none; } }
+
+/* Spotlight border light (dark bands + tool cards; pointer vars set by
+   delegated listener in animations.tsx, hover devices only) */
+.ks-spotlight { position: relative; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ks-spotlight::before { content: ""; position: absolute; inset: 0; border-radius: inherit;
+    pointer-events: none; opacity: 0; transition: opacity 400ms ease;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(88,166,255,.16), transparent 65%); }
+  .ks-spotlight:hover::before { opacity: 1; }
+}
+
+/* Logo marquee (accessible): pause control in TSX, edge mask, static
+   wrap under reduced motion instead of a frozen half-scrolled strip */
+.ks-marquee { overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent); }
+.ks-marquee-track { display: flex; gap: 14px; width: max-content; padding: 4px 0;
+  animation: ks-marquee 46s linear infinite; }
+.ks-marquee:hover .ks-marquee-track, .ks-marquee:focus-within .ks-marquee-track,
+.ks-marquee[data-paused="true"] .ks-marquee-track { animation-play-state: paused; }
+@keyframes ks-marquee { to { transform: translateX(calc(-50% - 7px)); } }
+@media (prefers-reduced-motion: reduce) {
+  .ks-marquee { -webkit-mask-image: none; mask-image: none; }
+  .ks-marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+  .ks-marquee-dup { display: none; }
+}
+
+/* Closing band: right half carries the page's own index, not empty navy */
+.ks-cta-grid { display: grid; gap: 28px; }
+@media (min-width: 1024px) { .ks-cta-grid { grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; } }
+.ks-cta-aside { border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05);
+  border-radius: 16px; padding: 8px 20px; }
+.ks-cta-aside-light { border-color: var(--ks-border); background: #fff; }
+.ks-cta-row { display: flex; justify-content: space-between; align-items: baseline; gap: 18px;
+  padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.14); text-decoration: none; }
+.ks-cta-row:last-child { border-bottom: 0; }
+.ks-cta-row .k { font-family: var(--ks-font-mono); font-size: 12px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; color: #9CC3E5; white-space: nowrap; }
+.ks-cta-row .v { font-size: 15px; font-weight: 600; color: #fff; text-align: right; }
+a.ks-cta-row:hover .v { text-decoration: underline; text-underline-offset: 3px; }
+.ks-cta-aside-light .ks-cta-row { border-bottom-color: #E7EEF6; }
+.ks-cta-aside-light .k { color: var(--ks-primary-hover); }
+.ks-cta-aside-light .v { color: var(--ks-ink-900); }
+
+/* Footer signature: giant ghost wordmark, cropped at the baseline.
+   Decorative only (aria-hidden in TSX); real name stays in brand row. */
+.ks-foot-mark-wrap { overflow: hidden; margin-top: 10px; }
+.ks-foot-mark { font-size: clamp(46px, 9.6vw, 132px); font-weight: 800; letter-spacing: -.03em;
+  line-height: .82; white-space: nowrap; text-align: center; user-select: none;
+  color: rgba(255,255,255,.07); transform: translateY(22%); }
+@supports (-webkit-text-stroke: 1px black) {
+  .ks-foot-mark { color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.20); }
+}
+.ks-footer { padding-top: 2.25rem; padding-bottom: 0; }
+.ks-guarantee .ks-container { padding-top: 1rem; padding-bottom: 1rem; }
+
+/* Product buy bar: slimmer, anchors land clear of header + bar */
+.ks-buybar { top: 72px; }
+@media (min-width: 1024px) { [id] { scroll-margin-top: 156px; } }
+
+/* Mobile product grids: two compact columns halve the long river;
+   buy actions stack so targets stay >=44px */
+@media (max-width: 639px) {
+  .ks-prod-grid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 12px !important; }
+  .ks-prod-grid > * { padding: 12px !important; }
+  .ks-prod-grid h3 { font-size: 15px !important; }
+  .ks-prod-grid .ks-price { font-size: 18px !important; }
+  .ks-prod-grid .ks-buyrow { flex-direction: column; align-items: stretch !important; gap: 2px !important; }
+  .ks-prod-grid .ks-buyrow button { width: 100%; text-align: center; }
+  .ks-whatsapp { right: 14px; bottom: calc(18px + env(safe-area-inset-bottom)); }
+  .ks-whatsapp-lifted { bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+
+/* Blog cover: broken external cover falls back to the designed tint
+   block (TSX onError swaps); alt is decorative, title sits below */
+.ks-cover-img { background: #EEF5FC; }
+
+/* Guide copy lead-ins read as manual sub-heads */
+.ks-guide-copy p > strong:first-child { color: var(--ks-ink-900); }
+.ks-guide-copy { font-size: 16px; }
+@media (min-width: 768px) { .ks-compare-wrap { overflow: visible; } }
+
+/* R6 aliases / base styles for TSX hooks */
+.ks-mono-num { font-family: var(--ks-font-mono); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.ks-rec-badge-mute { background: #fff; border: 1px solid var(--ks-border-strong); color: var(--ks-ink-600); }
+.ks-plate > a, .ks-plate > span { background: #fff; padding: 16px 18px; display: block; }
+.ks-plate-k { font-size: 12px; }
+.ks-stack { display: grid; gap: 16px; }
+.ks-stack-card { background: #fff; border: 1px solid var(--ks-border); border-radius: 20px;
+  padding: 26px 28px; box-shadow: var(--ks-shadow-card); }
+.ks-marquee-list { display: flex; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.ks-marquee-item { flex: none; width: 168px; min-height: 76px; display: flex; align-items: center;
+  justify-content: center; background: #fff; border: 1px solid var(--ks-border);
+  border-radius: 14px; padding: 14px 18px; }
+.ks-marquee-paused .ks-marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .ks-marquee-list { flex-wrap: wrap; justify-content: center; }
+  .ks-marquee-list[aria-hidden="true"] { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ks-clip-img { animation: ks-r6-clip linear both; animation-timeline: view();
+      animation-range: entry 0% entry 60%; }
+  }
+}
+
+/* R6 fix batch after first AFTER pass: label floor 13px, footer
+   signature slimmer than the pre-R6 footer, stack cards shorter */
+.ks-plate-k, .ks-cta-row .k, .ks-index-s { font-size: 13px; }
+.ks-rec-badge, .ks-not-badge { font-size: 12.5px; }
+.ks-foot-mark { font-size: clamp(40px, 7.2vw, 96px); line-height: .78; transform: translateY(30%); }
+.ks-foot-mark-wrap { margin-top: 4px; }
+.ks-footer { padding-top: 1.75rem; }
+.ks-guarantee .ks-container { padding-top: .8rem; padding-bottom: .8rem; }
+.ks-footer ul > li + li { margin-top: 5px; }
+@media (min-width: 1024px) { .ks-stack-card { min-height: 168px; } }
+@media (max-width: 767px) {
+  .ks-portfolio-desc { display: none; }
+  .ks-marquee-item { width: 140px; min-height: 68px; }
+  .ks-stack-card { padding: 20px; }
+}
+.ks-skip:focus { top: 12px; color: #fff; }

@@ -149,8 +149,16 @@ export default function CategoryLandingPage() {
         {!loading && !error && catProducts.length === 0 ? (
           <div className="ks-empty">
             <h2>Nothing here right now</h2>
-            <p>Nothing in this category is on sale right now. The full catalog shows what is.</p>
-            <Link to="/products" className="ks-btn-primary no-underline">All Products</Link>
+            <p>Nothing in this category is on sale right now. The full catalog shows what is — or answer three questions and let the licence type point you at the right shelf.</p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link to="/products" className="ks-btn-primary no-underline">All Products</Link>
+              <Link to="/tools/license-chooser" className="ks-btn-secondary no-underline">Which licence type fits?</Link>
+            </div>
+            <div className="ks-index mt-8 text-left max-w-xl mx-auto">
+              {[["Windows keys","OEM, board-bound","/product-category/windows"],["Office keys","Perpetual, 1 PC","/product-category/office"],["IoT Enterprise","Device-bound tiers","/product-category/iot-enterprise"],["Server & SQL","Sticker delivery","/product-category/server-sql"]].filter(([, , to]) => to !== "/product-category/" + slug).map(([h,d,to]) => (
+                <Link key={to} to={to} className="ks-index-row"><span className="ks-index-t">{h}</span><span className="ks-index-d">{d}</span></Link>
+              ))}
+            </div>
           </div>
         ) : (
         <><p className="ks-eyebrow mb-2">On sale now</p><h2 className="ks-h2 font-bold mb-6">
@@ -171,7 +179,7 @@ export default function CategoryLandingPage() {
         )}
         {error && <div className="text-red-500 text-center py-8">{t("store.load_error")}</div>}
         {!loading && !error && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="ks-prod-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {catProducts.map((x, i) => {
               const isSpecial = SPECIAL_OFFER_IDS.includes(x.slug);
               const orig = isSpecial ? (SITE.priceAnchors?.[x.slug] || x.regularPrice || 0) : 0;
@@ -192,7 +200,7 @@ export default function CategoryLandingPage() {
                         {off > 0 && <span className="text-xs text-[#6e6e73] line-through">{new Intl.NumberFormat("en", { style: "currency", currency: "USD" }).format(orig)}</span>}
                       </div>
                     </div>
-                    <div className="flex gap-2">
+                    <div className="ks-buyrow flex gap-2">
                       <button onClick={(e) => { e.stopPropagation(); addToCart(x.slug, x.name, x.price); }}
                         className="flex-1 min-h-[48px] border border-[#0F6CBD] text-sm font-semibold rounded-full transition text-[#0B5AA3] hover:bg-[#E8EEF5]">{t("product.add_to_cart")}</button>
                       <button onClick={(e) => { e.stopPropagation(); buyNow(x.slug, x.name, x.price); }}
@@ -211,7 +219,7 @@ export default function CategoryLandingPage() {
           <div>
             <p className="ks-eyebrow mb-2">Buyer guide</p>
             <h2 id="cat-guide-heading" className="ks-section-title mb-6">Choosing inside this category</h2>
-            <div className="ks-guide-copy text-[15.5px] leading-[1.75] text-[#33475E] max-w-[72ch]"
+            <div className="ks-guide-copy text-[16px] leading-[1.75] text-[#33475E] max-w-[72ch]"
               dangerouslySetInnerHTML={{ __html: meta.copyHtml }} />
           </div>
           <aside className="ks-card bg-white p-6 lg:sticky lg:top-24" aria-label="Choosing help">
@@ -219,7 +227,12 @@ export default function CategoryLandingPage() {
             <p className="font-bold text-[17px] text-[#0A1628] mb-2">Three questions sort the licence type</p>
             <p className="text-[15px] leading-relaxed text-[#41546B] mb-5">How many PCs, whether the motherboard stays, and whether the licence ever has to move — including when the honest answer is a licence we do not sell.</p>
             <Link to="/tools/license-chooser" className="ks-btn-primary no-underline w-full">Answer three questions</Link>
-            <Link to="/support" className="ks-action-link inline-block mt-4 text-sm">Ask support instead <span className="ks-arrow" aria-hidden="true">→</span></Link>
+            <div className="ks-plate grid-cols-1 mt-6">
+              <div><p className="ks-plate-k">Edition</p><p className="ks-plate-v">Read it in Settings first</p></div>
+              <div><p className="ks-plate-k">Binding</p><p className="ks-plate-v">Stated on every card</p></div>
+              <div><p className="ks-plate-k">Dates</p><p className="ks-plate-v">Support end, before price</p></div>
+            </div>
+            <Link to="/support" className="ks-action-link inline-block mt-5 text-sm">Ask support instead <span className="ks-arrow" aria-hidden="true">→</span></Link>
           </aside>
         </div>
       </section>
@@ -238,9 +251,13 @@ export default function CategoryLandingPage() {
           ))}
         </div>
         <p className="ks-eyebrow mt-12 mb-3">Other categories</p>
-        <div className="flex flex-wrap gap-2.5">
-          {[["Windows keys","/product-category/windows"],["Office keys","/product-category/office"],["IoT Enterprise","/product-category/iot-enterprise"],["Server & SQL","/product-category/server-sql"],["All products","/products"]].filter(([,to]) => to !== "/product-category/" + slug).map(([label,to]) => (
-            <Link key={to} to={to} className="inline-flex min-h-[44px] items-center px-5 rounded-full border border-[#D5E0EC] bg-white text-[14.5px] font-semibold text-[#0A1628] no-underline hover:border-[#0F6CBD] hover:text-[#0B5AA3] transition">{label}</Link>
+        <div className="ks-plate grid-cols-2 lg:grid-cols-4">
+          {[["Windows keys","OEM · board-bound","/product-category/windows"],["Office keys","Perpetual · 1 PC","/product-category/office"],["IoT Enterprise","Device-bound tiers","/product-category/iot-enterprise"],["Server & SQL","Sticker delivery","/product-category/server-sql"]].filter(([, , to]) => to !== "/product-category/" + slug).map(([label,note,to]) => (
+            <Link key={to} to={to} className="group no-underline">
+              <p className="ks-plate-k">Category</p>
+              <p className="ks-plate-v group-hover:text-[#0B5AA3] transition-colors">{label}</p>
+              <p className="ks-plate-n">{note}</p>
+            </Link>
           ))}
         </div>
       </section>
@@ -248,7 +265,13 @@ export default function CategoryLandingPage() {
       <CtaBand eyebrow="Still deciding" title="Match the licence to the machine, then order"
         lede="Edition, binding rule and support dates are stated on every product page before the price. Buying for a team instead? Volume quotes start at five keys with a written quote within 24 hours."
         primary={{ label: "See all products", to: "/products" }}
-        secondary={{ label: "Get a volume quote", to: "/b2b" }} />
+        secondary={{ label: "Get a volume quote", to: "/b2b" }}
+        aside={[
+          { k: "Edition", v: "Matches the installed edition" },
+          { k: "Binding", v: "On the card, before price" },
+          { k: "Volume", v: "From 5 keys, written quote", to: "/b2b" },
+          { k: "Cover", v: "14-day replacement or refund", to: "/refund" },
+        ]} />
     </div>
   );
 }

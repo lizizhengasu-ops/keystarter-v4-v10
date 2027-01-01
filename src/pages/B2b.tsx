@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import SoftwarePortfolio from "../components/SoftwarePortfolio";
 import { pushEvent } from "../tracking";
@@ -135,7 +135,8 @@ export default function B2bPage() {
       </div></div>
       <section aria-labelledby="b2b-qa-heading" className="bg-white border-b border-[#D5E0EC]">
         <div className="ks-container py-12">
-          <h2 id="b2b-qa-heading" className="ks-eyebrow mb-3">How business ordering works</h2>
+          <p className="ks-eyebrow mb-2">In short</p>
+          <h2 id="b2b-qa-heading" className="text-[26px] sm:text-[30px] font-bold leading-[1.18] text-[#0A1628] mb-3">How business ordering works</h2>
           <p className="text-[17px] leading-relaxed text-[#2B3A4F] max-w-3xl mb-8">
             <strong className="text-[#0A1628]">Send the seat count and product mix; the written quote comes back within 24 hours.</strong> Quotes start at 5 keys and run to fleet orders, priced per order rather than from a published table.
           </p>
@@ -182,32 +183,32 @@ export default function B2bPage() {
         <p className="ks-eyebrow mb-2"><span className="ks-chapter-num">02</span> Licence types</p>
         <h2 className="ks-section-title mb-3">Which License Types Fit Business Deployment?</h2>
         <p className="ks-lede mb-8">The three licence families behave differently once machines change hands. Only the OEM column is sold in this catalog; Retail and Volume are shown so the comparison is honest — if your fleet needs those rights, we will say so in the quote.</p>
-        <div className="ks-table-wrap" data-reveal>
-          <table className="ks-table min-w-[640px]">
+        <div className="ks-table-wrap ks-compare-wrap" data-reveal>
+          <table className="ks-table ks-compare min-w-[640px]">
             <thead>
               <tr className="border-b border-[#e8e8ed] text-left text-[#1d1d1f]">
                 <th className="p-4 font-bold w-[18%]"> </th>
-                <th className="p-4 font-bold">OEM</th>
-                <th className="p-4 font-bold">Retail</th>
-                <th className="p-4 font-bold">Volume</th>
+                <th className="p-4 font-bold ks-rec">OEM<span className="ks-rec-badge">Sold here</span></th>
+                <th className="p-4 font-bold">Retail<span className="ks-rec-badge ks-rec-badge-mute">Not listed</span></th>
+                <th className="p-4 font-bold">Volume<span className="ks-rec-badge ks-rec-badge-mute">Not listed</span></th>
               </tr>
             </thead>
             <tbody>
               <tr className="border-b border-[#e8e8ed]">
                 <td className="p-4 font-bold text-[#1d1d1f]">Best for</td>
-                <td className="p-4">New builds, refurbs, fixed-function devices</td>
+                <td className="p-4 ks-rec">New builds, refurbs, fixed-function devices</td>
                 <td className="p-4">Single machines that may need to move</td>
                 <td className="p-4">Teams from 5 seats with central purchasing</td>
               </tr>
               <tr className="border-b border-[#e8e8ed]">
                 <td className="p-4 font-bold text-[#1d1d1f]">Machine binding</td>
-                <td className="p-4">Tied to the first PC it activates on</td>
+                <td className="p-4 ks-rec">Tied to the first PC it activates on</td>
                 <td className="p-4">Transferable to another machine</td>
                 <td className="p-4">Assigned per your license agreement</td>
               </tr>
               <tr>
                 <td className="p-4 font-bold text-[#1d1d1f]">Typical buyer</td>
-                <td className="p-4">System builders, refurbishers, kiosk &amp; IoT</td>
+                <td className="p-4 ks-rec">System builders, refurbishers, kiosk &amp; IoT</td>
                 <td className="p-4">Small offices, individual professionals</td>
                 <td className="p-4">IT departments, MSPs, growing teams</td>
               </tr>
@@ -224,32 +225,39 @@ export default function B2bPage() {
         <p className="ks-eyebrow mb-2"><span className="ks-chapter-num">03</span> Volume pricing</p>
         <h2 className="ks-section-title mb-3">How Does Volume Pricing Work?</h2>
         <p className="ks-lede mb-8">Pricing is quoted per order because SKU costs move and product mix matters as much as quantity. Send seat count and editions, and the written quote — itemised by licence type — comes back within 24 hours.</p>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {["5-20 Units", "21-50 Units", "51-200 Units", "200+ Units"].map((b) => (
-            <div key={b} className="ks-card bg-white p-6 text-center" data-reveal>
-              <p className="text-lg font-bold text-[#0A1628]">{b}</p>
-              <p className="text-sm text-[#41546B] mt-1">Tiered volume discount</p>
-              <a href="#quote-form" className="inline-block mt-4 text-sm font-semibold text-[#0B5AA3] underline underline-offset-4">Request pricing <span className="ks-arrow" aria-hidden="true">→</span></a>
+        <div className="ks-plate grid-cols-2 md:grid-cols-4">
+          {[["5–20","Small office refresh"],["21–50","Department rollout"],["51–200","Fleet provisioning"],["200+","Programme pricing"]].map(([b,n]) => (
+            <div key={b} data-reveal>
+              <p className="ks-plate-k">Seats</p>
+              <p className="ks-num text-[30px] font-bold leading-none text-[#0A1628]">{b}</p>
+              <p className="text-[14.5px] text-[#33475E] mt-2">{n} — tiered volume discount, quoted per order.</p>
+              <a href="#quote-form" className="inline-flex min-h-[44px] items-center mt-2 text-sm font-semibold text-[#0B5AA3] underline underline-offset-4">Request pricing <span className="ks-arrow" aria-hidden="true">→</span></a>
             </div>
           ))}
         </div>
+        <p className="ks-statusline mt-4"><span className="ks-dot" aria-hidden="true" />Written quote within 24 hours · Itemised by licence type · Validity stated</p>
       </div></section>
 
       {/* Invoicing / PO / delivery (question H2) */}
       <section className="ks-container pt-14 md:pt-16">
         <p className="ks-eyebrow mb-2"><span className="ks-chapter-num">04</span> Paperwork &amp; delivery</p>
         <h2 className="ks-section-title mb-8">How Do Invoicing, Purchase Orders &amp; Delivery Work?</h2>
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div className="ks-stack max-w-3xl">
           {[
-            { s: "1", t: "Request a quote", d: "Form below or WhatsApp — company, seat count, product mix." },
-            { s: "2", t: "Written quote in 24h", d: "Itemised by product and licence type, with validity stated." },
-            { s: "3", t: "Pay your way", d: "Card checkout; wire transfer for orders above 20 keys; PO-based procurement supported." },
-            { s: "4", t: "Keys by email", d: "Formatted key list after payment, CSV export on request, invoice and delivery record included." },
-          ].map((step) => (
-            <div key={step.s} className="ks-card bg-white p-6" data-reveal>
-              <span className="inline-flex w-9 h-9 rounded-full bg-[#0F6CBD] text-white text-sm font-bold items-center justify-center mb-4">{step.s}</span>
-              <p className="text-[16px] font-bold text-[#0A1628] mb-1.5">{step.t}</p>
-              <p className="text-[15px] text-[#41546B] leading-relaxed">{step.d}</p>
+            { s: "1", t: "Request a quote", d: "Form below or WhatsApp — company, seat count, product mix. An inquiry does not place an order.", m: "Seat count · Product mix · Company" },
+            { s: "2", t: "Written quote in 24h", d: "Itemised by product and licence type, with validity stated — including when the honest answer is a licence we do not sell.", m: "Itemised · Validity stated · No obligation" },
+            { s: "3", t: "Pay your way", d: "Card checkout; wire transfer for orders above 20 keys; PO-based procurement supported.", m: "Card · Wire (20+) · Purchase order" },
+            { s: "4", t: "Keys by email", d: "Formatted key list after payment, CSV export on request, invoice and delivery record included.", m: "Key list · CSV on request · Invoice + record" },
+          ].map((step, i) => (
+            <div key={step.s} className="ks-stack-card" style={{ "--i": i } as CSSProperties}>
+              <div className="flex items-start gap-5">
+                <span className="ks-num text-[34px] font-bold leading-none text-[#0B5AA3]" aria-hidden="true">{step.s.padStart(2,"0")}</span>
+                <div>
+                  <p className="text-[19px] font-bold text-[#0A1628] mb-1.5">{step.t}</p>
+                  <p className="text-[15.5px] text-[#33475E] leading-relaxed max-w-[56ch]">{step.d}</p>
+                  <p className="ks-statusline mt-3">{step.m}</p>
+                </div>
+              </div>
             </div>
           ))}
         </div>
@@ -273,14 +281,30 @@ export default function B2bPage() {
         <div className="mb-12">
           <h2 className="ks-section-title mb-3">Industries We Serve</h2>
           <p className="ks-lede mb-8">Where the devices we licence actually run: factories, clinics, vehicles, warehouses and terminals.</p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="ks-plate grid-cols-2 lg:grid-cols-4">
             {INDUSTRIES.map((s) => (
-              <div key={s.img} className="ks-card group bg-white overflow-hidden" data-reveal>
-                <div className="aspect-[16/10] overflow-hidden bg-[#eef1f5]">
-                  <img src={s.img} alt={s.name} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" loading="lazy" />
+              <div key={s.img} className="group" data-reveal>
+                <div className="h-20 overflow-hidden rounded-xl bg-[#EEF5FC] mb-3">
+                  <img src={s.img} alt="" className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" loading="lazy" />
                 </div>
-                <div className="px-4 py-3.5 text-[15px] font-bold text-[#0A1628]">{s.name}</div>
+                <p className="text-[15.5px] font-bold text-[#0A1628]">{s.name}</p>
               </div>
+            ))}
+          </div>
+        </div>
+        <div className="mb-12">
+          <p className="ks-eyebrow mb-2">Before the form</p>
+          <h2 className="ks-section-title mb-4">What the paperwork proves</h2>
+          <div className="ks-index">
+            {[["Invoice + delivery record","Every order lists the keys supplied, so procurement can file it without asking us.","/b2b/how-it-works","Included"],
+              ["PO and wire","Purchase-order procurement supported; wire transfer for orders above 20 keys.","/b2b/how-it-works","Payment"],
+              ["14-day cover","A key that fails through no fault of yours is replaced or refunded.","/refund","Cover"],
+              ["Retail / Volume honesty","We sell OEM, perpetual and IoT licences — not a Microsoft Volume agreement. If your estate needs agreement rights, the quote says so.","/faq","Limits"]].map(([h,d,to,tag]) => (
+              <a key={h} href={to} className="ks-index-row">
+                <span className="ks-index-t">{h}</span>
+                <span className="ks-index-s">{tag}</span>
+                <span className="ks-index-d">{d}</span>
+              </a>
             ))}
           </div>
         </div>
@@ -354,13 +378,23 @@ export default function B2bPage() {
             </details>
           ))}
         </div>
-        <div className="ks-band-dark mt-14 px-6 py-10 sm:px-10" data-reveal>
-          <p className="ks-eyebrow mb-3" style={{color:"#9CC3E5"}}>Ready when you are</p>
-          <h2 className="text-[26px] sm:text-[32px] font-bold leading-[1.15] mb-3 max-w-2xl">Send the seat count. The quote does the rest.</h2>
-          <p className="text-[15.5px] leading-relaxed text-[#D7E3F0] mb-7 max-w-[62ch]">Written quote within 24 hours, itemised by licence type, with invoice and delivery record on every order. An inquiry does not place an order.</p>
-          <div className="flex flex-wrap gap-3">
-            <a href="#quote-form" className="inline-flex min-h-[52px] items-center gap-2 bg-white text-[#0A1628] px-7 rounded-full font-semibold text-[15.5px] no-underline hover:bg-[#EAF2FA] transition">Request a volume quote <span className="ks-arrow" aria-hidden="true">→</span></a>
-            <a href="/products" className="inline-flex min-h-[52px] items-center px-7 rounded-full font-semibold text-[15.5px] text-white border border-white/40 no-underline hover:bg-white/10 transition">Browse products</a>
+        <div className="ks-band-dark ks-spotlight mt-14 px-6 py-10 sm:px-10" data-reveal>
+          <div className="ks-cta-grid">
+            <div>
+              <p className="ks-eyebrow mb-3" style={{color:"#9CC3E5"}}>Ready when you are</p>
+              <h2 className="text-[26px] sm:text-[32px] font-bold leading-[1.15] mb-3 max-w-2xl">Send the seat count. The quote does the rest.</h2>
+              <p className="text-[15.5px] leading-relaxed text-[#D7E3F0] mb-7 max-w-[62ch]">Written quote within 24 hours, itemised by licence type, with invoice and delivery record on every order. An inquiry does not place an order.</p>
+              <div className="flex flex-wrap gap-3">
+                <a href="#quote-form" className="inline-flex min-h-[52px] items-center gap-2 bg-white text-[#0A1628] px-7 rounded-full font-semibold text-[15.5px] no-underline hover:bg-[#EAF2FA] transition">Request a volume quote <span className="ks-arrow" aria-hidden="true">→</span></a>
+                <a href="/products" className="inline-flex min-h-[52px] items-center px-7 rounded-full font-semibold text-[15.5px] text-white border border-white/40 no-underline hover:bg-white/10 transition">Browse products</a>
+              </div>
+            </div>
+            <div className="ks-cta-aside" aria-label="At a glance">
+              <div className="ks-cta-row"><span className="k">From</span><span className="v">5 keys, written quote</span></div>
+              <div className="ks-cta-row"><span className="k">Paperwork</span><span className="v">Invoice + delivery record</span></div>
+              <div className="ks-cta-row"><span className="k">Payment</span><span className="v">Card · wire · PO</span></div>
+              <div className="ks-cta-row"><span className="k">Cover</span><span className="v">14-day replacement or refund</span></div>
+            </div>
           </div>
         </div>
         <p className="text-sm text-[#515154] mt-8">
