@@ -5,6 +5,7 @@ import { CLIENTS } from "../data/clients";
 import SoftwarePortfolio from "../components/SoftwarePortfolio";
 import { Verdict, Rail, Plates, Timeline, Fold, Cards } from "../components/R7";
 import CtaBand from "../components/CtaBand";
+import { DeliveryLine, FieldRows } from "../components/R9";
 
 const ADVANTAGES = [
   {
@@ -86,11 +87,7 @@ export default function AboutPage() {
           <p className="ks-eyebrow ks-eyebrow-ink mb-3">About KeyStarter</p>
           <h1 className="ks-h1 font-bold mb-4">{t("about.title")}</h1>
           <p className="text-[#41546B] mb-6 text-lg leading-relaxed max-w-2xl">{t("about.desc")}</p>
-          <div className="flex flex-wrap gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[13px] font-bold bg-[#1E3A5F] text-white">Microsoft AppSource Listed</span>
-            <span className="inline-flex items-center px-3 py-1.5 rounded-full text-[13px] font-semibold bg-white border border-[#D5E0EC] text-[#33475E]">{t("about.badge_distributor")}</span>
-            <span className="inline-flex items-center px-3 py-1.5 rounded-full text-[13px] font-semibold bg-white border border-[#D5E0EC] text-[#33475E]">{t("about.badge_integration")}</span>
-          </div>
+          <p className="text-[15px] leading-relaxed text-[#41546B] border-t border-[#D5E0EC] pt-4 max-w-2xl">Listed in <strong className="text-[#0A1628]">Microsoft AppSource</strong>; {t("about.badge_distributor").toLowerCase()} and {t("about.badge_integration").toLowerCase()} work behind the store.</p>
         </div>
         <aside className="hidden lg:block ks-card bg-white p-6" aria-label="The short version">
           <p className="ks-eyebrow mb-4">The short version</p>
@@ -109,7 +106,8 @@ export default function AboutPage() {
         <div className="ks-container py-12 md:py-14">
           <p className="ks-eyebrow mb-2">In short</p>
           <h2 id="quick-answer-heading" className="text-[26px] sm:text-[30px] font-bold leading-[1.18] text-[#0A1628] mb-3">How an order runs</h2>
-          <Verdict>Pay → key by email. <em>Usually 10 minutes.</em></Verdict>
+          <Verdict>After payment the key arrives by email, usually within 10 minutes</Verdict>
+          <DeliveryLine />
           <Rail label="How an order runs" steps={[
             ["Pay", "Card checkout, TLS throughout"],
             ["Key by email", "Usually within 10 minutes"],
@@ -128,7 +126,7 @@ export default function AboutPage() {
         <div>
           <p className="ks-eyebrow mb-3">Who answers</p>
           <h2 className="ks-section-title mb-5">A real person, not a ticket queue</h2>
-<Verdict sub="Orders, licensing questions and corrections — read by a person, order problems first.">Shenzhen, GMT+8. <em>Reply within 24 hours.</em></Verdict>
+<Verdict sub="Orders, licensing questions and corrections — read by a person, order problems first.">We are in Shenzhen (GMT+8) and reply within 24 hours</Verdict>
           <Plates items={[
             ["2023", "Founded", "Shenzhen LogiCtech Technology Co., Ltd."],
             ["GMT+8", "Timezone", "深圳市络基刻科技有限公司"],
@@ -320,6 +318,7 @@ export default function AboutPage() {
           <div><p className="ks-plate-k">Support</p><p className="ks-num text-[30px] font-bold leading-none text-[#0A1628]">GMT+8</p><p className="ks-plate-n">Shenzhen base, 24h replies</p></div>
         </div>
       </section>
+      <div className="ks-container pb-4"><h2 className="text-xl font-bold text-[#0A1628] mb-2">Writing to us</h2><FieldRows rows={[["Email","admin@keys-starter.com"],["Timezone","Shenzhen (GMT+8)"],["Reply","Within 24 hours; order problems first"],["Operator","Shenzhen LogiCtech Technology Co., Ltd."]]} /></div>
       <CtaBand eyebrow="Talk to the people behind the keys" title="Questions first, order second"
         lede="A real person in Shenzhen (GMT+8), replies within 24 hours. Or start from the catalog."
         primary={{ label: "Contact support", to: "/support" }}

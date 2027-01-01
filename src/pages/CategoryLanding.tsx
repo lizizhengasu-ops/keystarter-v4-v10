@@ -9,6 +9,7 @@ import { SPECIAL_OFFER_IDS } from "../data/constants";
 import { SITE, filterBySiteCatalog } from "../site-config";
 import CtaBand from "../components/CtaBand";
 import { Verdict, Decide, Matrix, Timeline, Split, Rail, Fold, Cards, Plates } from "../components/R7";
+import { SupportLine, NextRows, bindingLine } from "../components/R9";
 
 // Category landing pages for /product-category/:slug (SEO landing routes).
 // Copy blocks target the commercial keyword clusters; grid reuses the Store card.
@@ -227,9 +228,9 @@ export default function CategoryLandingPage() {
         <aside className="hidden lg:block bg-white text-[#0A1628] rounded-[20px] p-6" aria-label="Before you choose">
           <p className="ks-eyebrow mb-4">Before you choose</p>
           <ul className="space-y-3.5 text-[15px] leading-relaxed text-[#33475E]">
-            <li><strong className="text-[#0A1628]">1 · Edition.</strong> Read it in Settings first.</li>
-            <li><strong className="text-[#0A1628]">2 · Binding.</strong> The rule on each card decides.</li>
-            <li><strong className="text-[#0A1628]">3 · Price.</strong> Live, on the cards below.</li>
+            <li><strong className="text-[#0A1628]">Edition.</strong> Read it in Settings first.</li>
+            <li><strong className="text-[#0A1628]">Binding.</strong> The rule on each card decides.</li>
+            <li><strong className="text-[#0A1628]">Price.</strong> Live, on the cards below.</li>
           </ul>
         </aside>
       </div></div>
@@ -280,7 +281,7 @@ export default function CategoryLandingPage() {
                   {isSpecial && off > 0 && <div className="absolute top-0 right-0 bg-[#E8EEF5] text-[#0B5AA3] text-xs font-bold px-2 py-0.5 rounded-bl-lg">-{off}%</div>}
                   <Link to={"/product/"+x.slug} className="block">
                     <ProductImage slug={x.slug} name={x.name} eager={i < 2} />
-                    <h3 className="text-[17px] font-bold leading-snug text-[#0A1628] mt-3 mb-4 group-hover:text-[#0B5AA3] transition-colors">{x.name}</h3>
+                    <h3 className="text-[17px] font-bold leading-snug text-[#0A1628] mt-3 mb-2 group-hover:text-[#0B5AA3] transition-colors">{x.name}</h3><p className="r9-bindline mb-4">{bindingLine("", x.slug + " " + x.name)}</p>
                   </Link>
                   <div>
                     <div className="flex items-baseline justify-between mb-2">
@@ -310,6 +311,7 @@ export default function CategoryLandingPage() {
           <div>
             <p className="ks-eyebrow mb-2">Buyer guide</p>
             <h2 id="cat-guide-heading" className="ks-section-title mb-6">Choosing inside this category</h2>
+            {slug === "windows" && <SupportLine />}
             <CatVisual slug={slug} />
             <Fold title="Read the full guide, word for word">
               <div dangerouslySetInnerHTML={{ __html: meta.copyHtml }} />
@@ -355,6 +357,7 @@ export default function CategoryLandingPage() {
         </div>
       </section>
 
+      <div className="ks-container pb-4"><NextRows rows={[{k:"Not sure which type",v:"Four questions about the machine and how it will be used",to:"/tools/license-chooser"},{k:"Error code on screen",v:"Meaning and next step before buying a second key",to:"/tools/error-code-lookup"},{k:"Five or more PCs",v:"Written volume quote within 24 hours",to:"/b2b"}]} /></div>
       <CtaBand eyebrow="Still deciding" title="Match the licence to the machine, then order"
         lede="Edition, binding rule and support dates are stated on every product page before the price. Buying for a team instead? Volume quotes start at five keys with a written quote within 24 hours."
         primary={{ label: "See all products", to: "/products" }}

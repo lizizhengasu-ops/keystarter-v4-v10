@@ -9,6 +9,7 @@ import { TESTIMONIALS } from '../data/testimonials';
 import { CLIENTS } from '../data/clients';
 import { BLOG_ARTICLES } from "../data/blog-articles";
 import SoftwarePortfolio from '../components/SoftwarePortfolio';
+import { DeliveryLine, bindingLine } from '../components/R9';
 import { HOME_FAQS } from "../data/home-faqs";
 import { useCart } from "../data/CartContext";
 import { products } from "../data/products";
@@ -301,7 +302,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
               <Link key={sku.id} to={"/product/" + sku.id} className="ks-card group flex flex-col h-full p-4 sm:p-5 bg-white">
                 <ProductImage slug={sku.id} name={sku.title} eager />
                 <p className="text-base sm:text-lg font-bold text-[#0A1628] leading-snug mt-3 mb-1 sm:min-h-[50px]">{sku.title}</p>
-                <p className="text-sm text-[#41546B] leading-relaxed mb-3"><span className="ks-chip mr-2">{sku.type.replace(" License","")}</span></p>
+                <p className="text-sm text-[#41546B] leading-relaxed mb-3"><span className="ks-chip mr-2">{sku.type.replace(" License","")}</span><span className="r9-bindline">{bindingLine(sku.type, sku.title)}</span></p>
                 <p className="mt-auto flex items-baseline justify-between gap-2">
                   <span className="ks-price text-[22px]">{getLiveData(sku).price > 0 ? "$" + getLiveData(sku).price : "See price"}</span>
                   <span className="text-sm font-semibold text-[#0B5AA3]">View <span className="ks-arrow" aria-hidden="true">→</span></span>
@@ -390,7 +391,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
                 {SPECIAL_OFFER_IDS.includes(sku.id) && getLiveData(sku).originalPrice > getLiveData(sku).price && getLiveData(sku).price > 0 && <div className="absolute top-0 right-0 bg-[#9A6700] text-white text-xs font-bold px-2 py-0.5 rounded-bl-lg">-{Math.round((1 - getLiveData(sku).price/getLiveData(sku).originalPrice)*100)}%</div>}
                 <div>
                   <ProductImage slug={sku.id} name={sku.title} eager={i < 2} />
-                  <p className="mt-3"><span className="ks-chip">{sku.type.replace(" License","")}</span></p><h3 className="text-lg font-bold text-[#0A1628] mt-2 mb-4">{sku.title}</h3>
+                  <p className="mt-3"><span className="ks-chip">{sku.type.replace(" License","")}</span></p><h3 className="text-lg font-bold text-[#0A1628] mt-2 mb-2">{sku.title}</h3><p className="r9-bindline mb-4">{sku.features[0]}</p>
                </div>
 
                <div>
@@ -525,11 +526,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
               <h2 className="ks-section-title" data-reveal>What buyers wrote after ordering</h2>
               <p className="ks-lede">Unedited, from order follow-ups.</p>
             </div>
-            <div className="ks-plate grid-cols-1" aria-label="Reviews shown here">
-              <div><p className="ks-plate-k">Shown here</p>
-              <p className="ks-plate-v"><span className="ks-stars" aria-hidden="true">★★★★★</span> <span className="ks-num">6</span> buyer notes</p>
-              <p className="ks-plate-n">Their words, not a computed rating.</p></div>
-            </div>
+            <p className="text-[15px] leading-relaxed text-[#41546B] border-t-2 border-[#201D18] pt-4"><span className="ks-stars" aria-hidden="true">★★★★★</span> Six buyer notes, unedited. Their words, not a computed rating.</p>
           </div>
         </div>
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
@@ -864,6 +861,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
             <h2 className="ks-section-title" data-reveal>How payment, delivery and invoices work</h2>
           </div>
           <Verdict sub="This is everything that arrives after payment, in order.">From payment to an activated PC, and the paperwork after</Verdict>
+          <DeliveryLine />
           <DeliveryDiagram />
           <Docs items={[
             ["Delivery email", ["From: KeyStarter orders", "Key: XXXXX-XXXXX-… (masked)", "Edition + binding rule stated"], "Keep this email — it is your licence drawer."],
@@ -882,8 +880,8 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
           <div className="ks-cta-grid">
             <div>
               <p className="ks-eyebrow mb-3" style={{color:"#9CC3E5"}}>08 — Next step</p>
-              <h2 className="text-[28px] sm:text-[36px] font-bold leading-[1.12] mb-3 max-w-2xl">Start with the machine you are licensing.</h2>
-              <p className="text-[15.5px] leading-relaxed text-[#D7E3F0] mb-7 max-w-[62ch]">Binding rule before price. 14-day cover. Teams from five keys.</p>
+              <h2 className="text-[28px] sm:text-[36px] font-bold leading-[1.12] mb-3 max-w-2xl">Tell us about the machine first; the right key follows from its motherboard and edition.</h2>
+              <p className="text-[15.5px] leading-relaxed text-[#D7E3F0] mb-7 max-w-[62ch]">Each product page states the binding rule before the price, with 14-day cover and volume quotes from five keys.</p>
               <div className="flex flex-wrap gap-3">
                 <Link to="/products" className="inline-flex min-h-[52px] items-center gap-2 bg-white text-[#0A1628] px-7 rounded-full font-semibold text-[15.5px] no-underline hover:bg-[#EAF2FA] transition">Browse products <span className="ks-arrow" aria-hidden="true">→</span></Link>
                 <Link to="/b2b" className="inline-flex min-h-[52px] items-center px-7 rounded-full font-semibold text-[15.5px] text-white border border-white/40 no-underline hover:bg-white/10 transition">Talk to us about bulk</Link>

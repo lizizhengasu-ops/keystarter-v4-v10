@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import CtaBand from "../components/CtaBand";
+import { FieldRows, CodeAnatomy, CommandBar, SupportLine } from "../components/R9";
 import { Verdict, Plates } from "../components/R7";
 
 /* Tools hub + three pure-front-end tools (UHC-assets batch, 2026-12-30).
@@ -42,12 +43,6 @@ export function ToolsHubPage() {
       <div className="grid md:grid-cols-3 gap-6">
         {tools.map((x) => (
           <Link key={x.to} to={x.to} className="ks-card ks-spotlight group flex h-full flex-col p-6" data-reveal>
-            <span className="flex items-center justify-between mb-4">
-              <span className="inline-flex w-11 h-11 rounded-xl bg-[#E3EEF9] text-[#0F6CBD] items-center justify-center" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{x.icon}</svg>
-              </span>
-              <span className="ks-chapter-num" aria-hidden="true">{x.n}</span>
-            </span>
             <p className="text-[17px] font-bold text-[#0A1628] mb-2">{x.t}</p>
             <p className="text-[15px] text-[#33475E] leading-relaxed mb-5">{x.d}</p>
             <span className="ks-slice block mb-5" aria-hidden="true">
@@ -68,12 +63,6 @@ export function ToolsHubPage() {
           { to: "/support", n: "06", cta: "Ask support", t: "Ask support", d: "Order number + code + screenshot → 24h reply.", icon: (<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>) },
         ].map((x) => (
           <Link key={x.to} to={x.to} className="ks-card group flex h-full flex-col p-6 bg-[#F6F9FC]" data-reveal>
-            <span className="flex items-center justify-between mb-4">
-              <span className="inline-flex w-11 h-11 rounded-xl bg-[#E3EEF9] text-[#0F6CBD] items-center justify-center" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{x.icon}</svg>
-              </span>
-              <span className="ks-eyebrow" aria-hidden="true">{x.n === "04" ? "Rules" : x.n === "05" ? "Hub" : "A person"}</span>
-            </span>
             <p className="text-[17px] font-bold text-[#0A1628] mb-2">{x.t}</p>
             <p className="text-[15px] text-[#33475E] leading-relaxed mb-5">{x.d}</p>
             <span className="ks-slice block mb-5" aria-hidden="true">
@@ -139,6 +128,7 @@ export function ErrorCodeLookupPage() {
       <p className="text-sm font-medium text-[#41546B] mb-3"><Link className="underline" to="/tools">Tools</Link> / Error code lookup</p>
       <h1 className={h1}>Activation error code lookup</h1>
       <p className={sub}>Type the code exactly as Windows showed it, for example 0xC004F074. You get what it means, the next step, and — because it saves people money — what will not fix it.</p>
+      <CodeAnatomy code={hit ? hit.code : "0xC004F074"} />
       <label className="ks-label" htmlFor="code-input">Error code</label>
       <input id="code-input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="0xC004F074"
         className="ks-field ks-code-input ks-mono-num w-full max-w-md" />
@@ -147,10 +137,9 @@ export function ErrorCodeLookupPage() {
       </div>
       {hit ? (
         <section className={card + " mt-8"}>
-          <p className="ks-eyebrow mb-2">Result</p><h2 className="text-2xl font-bold text-[#0A1628] mb-3"><span className="ks-mono-num">{hit.code}</span> — {hit.title}</h2>
-          <p className="text-[15.5px] leading-[1.7] text-[#33475E] mb-3 max-w-[68ch]"><strong>What it means.</strong> {hit.meaning}</p>
-          <p className="text-[15.5px] leading-[1.7] text-[#33475E] mb-3 max-w-[68ch]"><strong>Next step.</strong> {hit.next}</p>
-          <p className="text-[15.5px] leading-[1.7] text-[#33475E] mb-4 max-w-[68ch]"><strong>What won't fix it.</strong> {hit.wont}</p>
+          <p className="ks-eyebrow mb-2">Result for the code you entered</p><h2 className="text-2xl font-bold text-[#0A1628] mb-3"><span className="ks-mono-num">{hit.code}</span> — {hit.title}</h2>
+          <FieldRows rows={[["What it means", hit.meaning], ["Next step", hit.next], ["What won't fix it", hit.wont]]} />
+          <CommandBar cmd={"Error " + hit.code + " — " + hit.title} note="Copy this line into a support message so the code arrives exactly as Windows showed it." />
           {hit.cta && <p className="text-sm mb-3"><Link className="text-[#0B5AA3] font-semibold underline" to={hit.cta[1]}>{hit.cta[0]} →</Link></p>}
           <p className="text-sm">Long version: <Link className="text-[#1E3A5F] underline" to={`/blog/${hit.slug}`}>the full {hit.code} guide</Link>. Still stuck after that? <Link className="text-[#1E3A5F] underline" to="/support">Ask support</Link> with the code and your edition.</p>
         </section>
@@ -159,7 +148,13 @@ export function ErrorCodeLookupPage() {
           <p className="ks-eyebrow mb-2">No exact match</p><h2 className="text-2xl font-bold text-[#0A1628] mb-3">No exact match in this tool</h2>
           <p className="text-[15.5px] text-[#33475E] leading-[1.7] mb-3 max-w-[68ch]">This lookup covers the fourteen codes people hit most. {suggestion ? <>Did you mean <button className="text-[#0B5AA3] font-semibold underline" onClick={() => setQ(suggestion.code)}>{suggestion.code}</button>? </> : partial.length > 0 ? "Close matches are highlighted above. " : ""}For anything else, start with the <Link className="text-[#1E3A5F] underline" to="/blog/windows-activation-error-codes-complete-fix-index">complete error-code index</Link> — and do not buy a new key until you know whether the old one is blocked, mismatched, or just pointing at a KMS server that is no longer there. Those are three different problems with three different costs.</p>
         </section>
-      ) : null}
+      ) : (
+        <section className="mt-10 max-w-3xl" aria-label="Codes people hit most">
+          <h2 className="text-xl font-bold text-[#0A1628] mb-2">The codes people hit most</h2>
+          <FieldRows rows={CODES.slice(0, 5).map((c) => [c.code, c.title] as [string, string])} />
+          <p className="text-sm text-[#41546B]">Tap a code above, or type yours. Fourteen codes are covered here; the rest are in the complete index.</p>
+        </section>
+      )}
     </main>
   );
 }
@@ -216,8 +211,7 @@ export function LicenseChooserPage() {
       {done && (
         <section className={card + " mt-4"}>
           <p className="ks-eyebrow mb-2">Result</p><h2 className="text-2xl font-bold text-[#0A1628] mb-3">{verdict}</h2>
-          <p className="text-[15.5px] leading-[1.7] text-[#33475E] mb-3 max-w-[68ch]">{why}</p>
-          <p className="text-[15.5px] leading-[1.7] text-[#33475E] mb-4 max-w-[68ch]"><strong>The limit to know first:</strong> {wont}</p>
+          <FieldRows rows={[["Why this fits", why], ["The limit to know first", wont]]} />
           <p className="text-sm flex flex-wrap gap-4">
             {(kind === "oem" || kind === "oem-batch") && <Link className="text-[#0B5AA3] font-semibold underline" to="/products">See OEM Windows licences →</Link>}
             {(kind === "oem-batch" || kind === "volume") && <Link className="text-[#0B5AA3] font-semibold underline" to="/b2b">Ask for a batch quote →</Link>}
@@ -225,6 +219,12 @@ export function LicenseChooserPage() {
             {kind === "preinstalled" && <Link className="text-[#0B5AA3] font-semibold underline" to="/tools/error-code-lookup">Activation error instead? Look the code up →</Link>}
             <Link className="text-[#1E3A5F] underline" to="/licensing">How licensing works here</Link>
           </p>
+        </section>
+      )}
+      {!done && (
+        <section className="mt-8 max-w-3xl" aria-label="How the three types differ">
+          <h2 className="text-xl font-bold text-[#0A1628] mb-2">How the three types differ, before you answer</h2>
+          <FieldRows rows={[["OEM", "One PC, stays with its motherboard. Sold here."], ["Retail", "Moves to a different PC later. Not sold here, and the result will say so."], ["Volume", "Centrally managed fleets, through a Volume agreement."]]} />
         </section>
       )}
     </main>
@@ -260,6 +260,7 @@ export function EsuCheckerPage() {
       <p className="text-sm font-medium text-[#41546B] mb-3"><Link className="underline" to="/tools">Tools</Link> / ESU checker</p>
       <h1 className={h1}>Windows 10 ESU eligibility check</h1>
       <p className={sub}>Windows 10 support ended on 14 October 2025. Extended Security Updates (ESU) keep security fixes coming on enrolled PCs — consumer enrolment runs to 12 October 2027, commercial cover up to three years past end of support. A few questions sort out which route is actually yours. Source: <a className="text-[#1E3A5F] underline" href="https://learn.microsoft.com/en-us/windows/whats-new/extended-security-updates" target="_blank" rel="noreferrer">Microsoft Learn, ESU program for Windows 10</a>.</p>
+      <SupportLine />
       <Q label="1. What is the PC running?" val={os} set={setOs} opts={[["win10", "Windows 10, version 22H2 (Home, Pro, Enterprise or Education)"], ["ltsc", "Windows 10 LTSC / IoT Enterprise"], ["win11", "Windows 11 already"]]} />
       <Q label="2. How is the PC used?" val={use} set={setUse} opts={[["home", "At home, personal use"], ["business", "For a business or organisation"]]} />
       <Q label="3. Is it domain-joined, Microsoft Entra joined, or managed by MDM/Intune?" val={joined} set={setJoined} opts={[["no", "No"], ["yes", "Yes"], ["unsure", "Not sure"]]} />
@@ -272,7 +273,7 @@ export function EsuCheckerPage() {
       {done && (
         <section className={card + " mt-4"}>
           <p className="ks-eyebrow mb-2">Result</p><h2 className="text-2xl font-bold text-[#0A1628] mb-3">{verdict}</h2>
-          <p className="text-[15.5px] leading-[1.7] text-[#33475E] mb-3 max-w-[68ch]">{why}</p>
+          <FieldRows rows={[["Why", why], ["Dates", "Windows 10 support ended 14 Oct 2025; consumer ESU runs to 12 Oct 2027."]]} />
           {verdict.startsWith("Consumer ESU") && <p className="text-[15.5px] leading-[1.7] text-[#33475E] mb-3 max-w-[68ch]"><strong>How to enrol:</strong> on the PC, open Settings, Update &amp; Security, Windows Update — the ESU enrolment offer appears there once the prerequisites above are met; enrolment is tied to your Microsoft account and covers up to 10 devices. We do not sell consumer ESU; it is enrolled directly with Microsoft.</p>}
           {(joined === "unsure" || upgrade === "unsure" || edition === "unsure") && <p className="text-[15.5px] leading-[1.7] text-[#33475E] mb-3 max-w-[68ch]">You answered "not sure" — that answer changes the route, so check before enrolling: Settings, Accounts, Access work or school shows joined/managed state, and Microsoft's PC Health Check app answers the Windows 11 question.</p>}
           <p className="text-sm flex flex-wrap gap-4">

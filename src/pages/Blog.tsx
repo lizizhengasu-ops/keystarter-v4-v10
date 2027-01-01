@@ -303,7 +303,7 @@ export default function BlogPage() {
         <p className="ks-eyebrow ks-eyebrow-ink mb-3">Guides &amp; News</p>
         <h1 className="ks-h1 font-bold mb-3">{t("blog.title")}</h1>
         <Verdict sub="Activation fixes, licence comparisons, buying notes — from real customer questions.">Find the guide that matches what your screen is showing</Verdict>
-<p className="text-sm text-[#41546B] mb-4">{posts.length} {t("blog.articles", "articles")} · read the code → confirm the edition → touch the key.</p>
+<p className="text-sm text-[#41546B] mb-4">{posts.length} {t("blog.articles", "articles")} · read the code → confirm the edition → touch the key.{posts[0]?.date ? " Latest guide: " + new Date(posts[0].date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + "." : ""}</p>
 
         {/* Search */}
         <div className="relative max-w-xl mb-4">
@@ -330,7 +330,7 @@ export default function BlogPage() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => { setCategory(name); setPage(1); }}
-                className={"flex-none whitespace-nowrap px-4 py-2 rounded-full text-[13.5px] font-semibold border transition min-h-[40px] " + (active ? "bg-[#1E3A5F] text-white border-[#1E3A5F]" : "bg-white text-[#515154] border-[#e8e8ed] hover:border-[#1E3A5F]/50")}
+                className={"r9-topic flex-none whitespace-nowrap text-[14px] font-semibold transition min-h-[44px] " + (active ? "r9-topic-on" : "")}
               >
                 {name} <span className="font-medium opacity-70">({count})</span>
               </button>
@@ -396,7 +396,7 @@ export default function BlogPage() {
                   </div>
                   <div className="p-5 flex flex-col flex-1">
                     <div className="flex items-center gap-2.5 mb-3">
-                      <span className="text-[13px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#E3EEF9] text-[#0B5AA3]">
+                      <span className="ks-chip">
                         {isDaily ? "Windows AI News" : categoryOf(p)[0]}
                       </span>
                       <span className="text-[13.5px] font-medium text-[#33475E]">

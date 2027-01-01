@@ -10,6 +10,7 @@ import CtaBand from "../components/CtaBand";
 import { SPECIAL_OFFER_IDS } from "../data/constants";
 import { SITE, filterBySiteCatalog } from "../site-config";
 import { Verdict, Rail, EntryCards, Fold, Plates } from "../components/R7";
+import { CatalogLedger, NextRows } from "../components/R9";
 
 // categories removed - using filter tabs from homepage style
 
@@ -135,6 +136,7 @@ export default function StorePage() {
             <span><span aria-hidden="true" className="text-[#107C41] font-bold mr-1.5">✓</span>Key emailed after payment</span>
             <span><span aria-hidden="true" className="text-[#107C41] font-bold mr-1.5">✓</span>Retail and Microsoft 365 not listed</span>
           </div>
+          <CatalogLedger />
           <div className="flex flex-nowrap items-center gap-3 sm:gap-4 pt-4 sm:pt-6 text-sm text-[#41546B]"><span className="whitespace-nowrap font-medium"><span className="sm:hidden">Offer ends in</span><span className="hidden sm:inline">Current offer ends in</span></span><CountdownTimer /></div>
           </div>
           <aside className="hidden lg:block ks-card bg-white p-6" aria-label="Licence type quick check">
@@ -287,6 +289,7 @@ export default function StorePage() {
         </div>
         </Fold>
         <div className="mt-14">
+          <div className="ks-container"><NextRows rows={[{k:"Not sure which type",v:"Four questions, including “buy nothing” where that is the answer",to:"/tools/license-chooser"},{k:"Error code on screen",v:"Look it up before buying a second key",to:"/tools/error-code-lookup"},{k:"Five or more PCs",v:"Written volume quote within 24 hours",to:"/b2b"}]} /></div>
           <CtaBand bare eyebrow="Ready when the checks pass" title="Pick the card that matches the machine"
             lede="Live price on the card. Key by email. 14-day cover. Five or more? Quote in 24 hours."
             primary={{ label: "Back to the catalog", to: "/products" }}

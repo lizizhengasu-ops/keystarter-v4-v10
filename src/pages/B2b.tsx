@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import SoftwarePortfolio from "../components/SoftwarePortfolio";
+import { SeatBand, FieldRows } from "../components/R9";
 import { pushEvent } from "../tracking";
 import { SITE, api } from "../site-config";
 import { B2B_FAQS } from "../data/faq";
@@ -112,6 +113,7 @@ export default function B2bPage() {
         <p className="text-lg leading-relaxed text-[#D7E3F0] max-w-2xl mb-8">From 5 keys. Invoice + delivery record on every order. Written quote in 24 hours.</p>
         <a href="#quote-form" className="group inline-flex min-h-[52px] items-center gap-2 bg-white text-[#0A1628] px-7 rounded-full font-semibold text-base no-underline hover:bg-[#EAF2FA] transition">{t("b2b.contact")} <span className="ks-arrow" aria-hidden="true">→</span></a>
         <p className="text-sm text-[#B9CBE0] mt-3">Written quote within 24 hours. An inquiry does not place an order.</p>
+        <FieldRows dark rows={[["Quote back","Within 24 hours, itemised by licence type"],["You send","Seat count and product mix"],["You receive","Keys by email, invoice, delivery record"]]} />
         <p className="text-sm mt-6">Buying to resell? <a href="/resellers" className="text-white font-semibold underline underline-offset-4 hover:text-[#B9C9E2]">See our Reseller Programme — trade pricing after approval</a></p>
         </div>
         <aside className="hidden lg:block bg-white text-[#0A1628] rounded-[20px] p-6 shadow-[0_24px_48px_-20px_rgba(0,0,0,.45)]" aria-label="What a quote and delivery record contain">
@@ -219,6 +221,7 @@ export default function B2bPage() {
           ["51–200", "Seats", "fleet provisioning"],
           ["200+", "Seats", "programme pricing"],
         ]} />
+        <SeatBand />
         <p className="text-[15px]"><a href="#quote-form" className="font-semibold text-[#0B5AA3] underline underline-offset-4">Request pricing for your seat count <span className="ks-arrow" aria-hidden="true">→</span></a></p>
         <p className="ks-statusline mt-4"><span className="ks-dot" aria-hidden="true" />Written quote within 24 hours · Itemised by licence type · Validity stated</p>
       </div></section>

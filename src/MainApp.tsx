@@ -239,7 +239,7 @@ function Layout({ children }: { children: any }) {
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-5 pb-6">
           <div>
             <p className="text-2xl font-extrabold tracking-tight">{t("brand.name")} <span className="text-sm font-bold text-[#9CC3E5] align-middle ml-1">{t("brand.partner")}</span></p>
-            <p className="text-[15px] leading-relaxed text-[#B9CBE0] mt-2 max-w-[52ch]">Licence limits up front. Binding first, price second.</p>
+            <p className="text-[15px] leading-relaxed text-[#B9CBE0] mt-2 max-w-[52ch]">Licence limits are stated up front, with the binding rule before the price.</p>
           </div>
           <div className="w-full max-w-[460px] lg:pt-1">
             <p className="text-sm text-[#B9CBE0] mb-4">Support within 24 hours · Shenzhen (GMT+8)</p>
@@ -303,6 +303,8 @@ function Layout({ children }: { children: any }) {
           </div>
         </div>
         <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between mt-4 pt-4"><p className="text-sm text-white/85">{t("footer.rights_ext")}</p><p className="ks-statusline" style={{color:"#B9CBE0"}}><span className="ks-dot" aria-hidden="true" />Shenzhen (GMT+8) · Support within 24 hours · OEM Windows · Perpetual Office · IoT &amp; Server</p></div>
+        <p className="r9-foot-fields"><span>Operator <b>Shenzhen LogiCtech Technology Co., Ltd.</b></span><span>Support <b>within 24 hours, Shenzhen (GMT+8)</b></span><span>Catalogue <b>30 listings</b></span><span>Guides <b>185 articles</b></span></p>
+        <p className="r9-foot-fields" style={{borderTop:0,paddingTop:0}}><span>Tools:</span><Link to="/tools/error-code-lookup">Error code lookup</Link><Link to="/tools/license-chooser">Which licence type fits?</Link><Link to="/tools/esu-checker">Windows 10 ESU check</Link></p>
         <div className="ks-foot-mark-wrap" aria-hidden="true"><p className="ks-foot-mark">KEYS-STARTER</p></div>
       </div>
     </footer>

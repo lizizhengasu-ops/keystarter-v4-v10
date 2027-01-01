@@ -3,6 +3,7 @@ import { SITE_FAQS as faqs } from "../data/faq";
 import { Verdict, Plates, Fold } from "../components/R7";
 import { Link } from "react-router-dom";
 import CtaBand from "../components/CtaBand";
+import { NextRows } from "../components/R9";
 
 export default function FaqPage() {
   const { t } = useTranslation();
@@ -28,7 +29,8 @@ export default function FaqPage() {
             <p><strong>Keys are emailed after payment, usually within 10 minutes, and each activates one device.</strong> Windows keys here are OEM, so they bind to the first motherboard; Office keys are perpetual for one PC; IoT and Server licences ship as stickers for fixed-purpose devices. Volume quotes start at 5 keys. The detailed answers — including what happens when a key will not activate — are below.</p>
           </Fold>
         </section>
-        <div className="flex items-baseline justify-between gap-4 mt-12 mb-3"><h2 className="text-[22px] font-bold text-[#0A1628]">Buying &amp; delivery</h2><span className="ks-num text-[13.5px] font-semibold text-[#46586E]">{Math.min(4, faqs.length)} answers</span></div>
+        <nav className="ks-anchor-strip mt-10" aria-label="Answer groups"><a href="#faq-buying">Buying &amp; delivery</a><a href="#faq-volume">Volume, support &amp; payment</a></nav>
+        <div id="faq-buying" className="flex items-baseline justify-between gap-4 mt-8 mb-3"><h2 className="text-[22px] font-bold text-[#0A1628]">Buying &amp; delivery</h2><span className="ks-num text-[13.5px] font-semibold text-[#46586E]">{Math.min(4, faqs.length)} answers</span></div>
         <div className="faq-accordion">
           {faqs.slice(0, 4).map((item,i) => (
             <details key={item.q} className="faq-item" open={i === 0}>
@@ -37,7 +39,7 @@ export default function FaqPage() {
             </details>
           ))}
         </div>
-        <div className="flex items-baseline justify-between gap-4 mt-10 mb-3"><h2 className="text-[22px] font-bold text-[#0A1628]">Volume, support &amp; payment</h2><span className="ks-num text-[13.5px] font-semibold text-[#46586E]">{Math.max(0, faqs.length - 4)} answers</span></div>
+        <div id="faq-volume" className="flex items-baseline justify-between gap-4 mt-10 mb-3"><h2 className="text-[22px] font-bold text-[#0A1628]">Volume, support &amp; payment</h2><span className="ks-num text-[13.5px] font-semibold text-[#46586E]">{Math.max(0, faqs.length - 4)} answers</span></div>
         <div className="faq-accordion">
           {faqs.slice(4).map((item) => (
             <details key={item.q} className="faq-item">
@@ -60,6 +62,7 @@ export default function FaqPage() {
         <Link to="/tools/error-code-lookup" className="ks-action-link inline-block mt-4 text-sm">Look up an error code first <span className="ks-arrow" aria-hidden="true">→</span></Link>
       </aside>
       </div>
+      <div className="ks-container pb-4"><NextRows rows={[{k:"Which type fits?",v:"Four questions, including “buy nothing” where that is the answer",to:"/tools/license-chooser"},{k:"Error code on screen",v:"Look it up before buying a second key",to:"/tools/error-code-lookup"},{k:"Still stuck",v:"Send order number, code and screenshot; reply within 24 hours",to:"/support"}]} /></div>
       <CtaBand dark={false} eyebrow="Answered?" title="Choose by machine, not by edition name"
         lede="Binding rule before price. Teams from five keys."
         primary={{ label: "Browse products", to: "/products" }}

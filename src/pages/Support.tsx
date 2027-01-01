@@ -3,6 +3,7 @@ import CtaBand from "../components/CtaBand";
 import { useTranslation } from "react-i18next";
 import { SITE, api } from "../site-config";
 import { Verdict, Rail, Cards, Matrix, Fold } from "../components/R7";
+import { CodeAnatomy, FieldRows, CommandBar } from "../components/R9";
 
 
 const topics = [
@@ -116,7 +117,6 @@ export default function SupportPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
           {topics.map((tp,i) => (
             <a key={i} href={tp.href} className={"ks-card group p-5 flex items-start gap-4 " + (i === 0 ? "lg:col-span-2 bg-[#F6F9FC]" : "bg-white")}>
-              <span className="flex-none w-11 h-11 rounded-xl bg-[#E3EEF9] flex items-center justify-center"><svg className="w-[22px] h-[22px] text-[#0F6CBD]" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">{tp.icon}</svg></span>
               <span className="min-w-0">
                 <h3 className="font-bold text-[17px] text-[#0A1628] mb-1">{tp.n}</h3>
                 <p className="text-[15px] leading-relaxed text-[#41546B]">{tp.d}</p>
@@ -130,13 +130,8 @@ export default function SupportPage() {
           <p className="ks-eyebrow mb-2">Self-help first</p>
           <h2 className="text-[24px] font-bold text-[#0A1628] mb-3">Reading the error code</h2>
 <Verdict>Reading the first half of the error code</Verdict>
-          <div className="ks7-anatomy" role="img" aria-label="Error code anatomy: 0xC004 points at the licence or activation channel; the last four characters name the specific cause.">
-            <span className="seg hot"><b>0xC004</b><span>licence / activation channel</span></span>
-            <span className="arr" aria-hidden="true">→</span>
-            <span className="seg"><b>F074</b><span>the specific cause — look it up</span></span>
-            <span className="arr" aria-hidden="true">→</span>
-            <span className="seg"><b>Next step</b><span>fix, or replacement</span></span>
-          </div>
+<CodeAnatomy />
+          <CommandBar cmd="slmgr /dlv" note="Run this before writing: it shows the licence channel and activation state on the PC." />
           <Matrix head={["", "Windows 0xC004…", "Office redeem"]} caption="Windows versus Office failure families" rows={[
             ["Usual cause", "wrong edition / bound board", "region clash / trial still installed"],
             ["First move", "type key by hand, check edition", "remove trial, check account region"],
@@ -220,6 +215,8 @@ export default function SupportPage() {
           <p className="ks-statusline mt-6"><span className="ks-dot" aria-hidden="true" />Replies within 24 hours · Shenzhen (GMT+8) · Order problems first</p>
         </section>
       </div></div>
+      <div className="ks-container pb-4"><h2 className="text-xl font-bold text-[#0A1628] mb-2">Before you send, the three things that speed up the reply</h2>
+        <FieldRows rows={[["Order number","From the delivery email"],["Error code","Exactly as shown on screen, for example 0xC004F074"],["Screenshot","The message itself, not a summary of it"],["Reply","Within 24 hours from Shenzhen (GMT+8); order problems first"]]} /></div>
       <CtaBand dark={false} eyebrow="Still unresolved?" title="A person reads every message"
         lede="Reply within 24 hours (GMT+8). 14-day cover. Order problems first."
         primary={{ label: "Back to the form", to: "/support" }}

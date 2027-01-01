@@ -18,6 +18,7 @@ import { BUYBOX_COPY } from "../data/deai-copy-buybox";
 import { IncludesWont } from "../components/IncludesWont";
 import Portal from "../Portal";
 import { Verdict, Rail, Fold, Cards, PromiseRow, DeliveryDiagram } from "../components/R7";
+import { FieldRows, PathBar, CommandBar, bindingLine } from "../components/R9";
 
 // Per-SKU copy written for the de-AI batch (2026-12-30), split by family
 // and dynamically imported (2026-12-31 JS split): a product page only
@@ -255,6 +256,7 @@ const [reviews, setReviews] = useState([]);
       <section aria-labelledby="activation-notes-heading" className="ks-card bg-[#F6F9FC] p-5 sm:p-6">
         <p className="ks-eyebrow mb-2">After payment</p><h2 id="activation-notes-heading" className="text-[24px] font-bold text-[#0A1628] mb-3">{headingFor(slug || "", ["Activation notes", "Before you activate", "Getting it activated", "Activation, in order"])}</h2>
         <Rail label="Activation steps" steps={activationSteps(slug || "")} />
+        {/office|bundle/.test(slug || "") ? <PathBar steps={["setup.office.com","Sign in","Redeem the key","Install Office"]} /> : <><PathBar steps={["Settings","System","Activation","Change product key"]} /><CommandBar cmd="slmgr /dlv" note="Shows the licence channel and activation state already on this PC, before you change anything." /></>}
         <Fold title="Activation notes, in full">
           {deaiList(deai.activation).map(function(d:string,i:number){return(<p key={i}>{d}</p>);})}
         </Fold>
@@ -284,7 +286,7 @@ const [reviews, setReviews] = useState([]);
 
   const notesCol = notes ? (
     <div className="md:col-span-2 mt-8 pt-8 border-t border-[#e8e8ed]">
-      <p className="ks-eyebrow mb-2">Fine print</p><h2 className="text-[24px] font-bold text-[#0A1628] mb-3">{headingFor(slug || "", ["Worth knowing", "Fine print, plainly", "Records and lifecycle", "Before checkout"])}</h2>
+      <p className="ks-eyebrow mb-2">Records</p><h2 className="text-[24px] font-bold text-[#0A1628] mb-3">{headingFor(slug || "", ["Worth knowing", "Fine print, plainly", "Records and lifecycle", "Before checkout"])}</h2>
       <Cards cols={3} items={notes.slice(0, 3).map(function(n: string, i: number): [string, string, string] {
         return [["mail", "cal", "gear"][i % 3], wordClip(firstSentence(n).replace(/[.!?]$/, ""), 7), wordClip(n.split(/\.\s+/).slice(1).join(". "), 13) || "Details in the fold below."];
       })} />
@@ -433,7 +435,8 @@ const [reviews, setReviews] = useState([]);
       {displayProduct && 
       <div className="ks-container pb-28 lg:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-6 lg:gap-8 items-stretch">
-        <div className="ks-card ks-card-static ks-product-stage-card flex h-full flex-col p-4 sm:p-5 bg-white">{imageBlock}<div className="mt-4 lg:mt-0 pt-4"><p className="text-[15px] font-semibold text-[#0A1628]">What you receive: the licence key by email.</p><p className="text-[13px] leading-relaxed text-[#46586E] mt-1 max-w-[56ch]">Installer: free Microsoft download. Binding rule below decides the fit.</p></div></div>
+        <div className="ks-card ks-card-static ks-product-stage-card flex h-full flex-col p-4 sm:p-5 bg-white">{imageBlock}<div className="mt-4 lg:mt-0 pt-4"><p className="text-[15px] font-semibold text-[#0A1628]">What you receive: the licence key by email.</p><p className="text-[13px] leading-relaxed text-[#46586E] mt-1 max-w-[56ch]">Installer: free Microsoft download. Binding rule below decides the fit.</p>
+          <FieldRows rows={[["Delivered as","Licence key by email, usually within 10 minutes of payment"],["Key shown as","XXXXX-XXXXX-XXXXX-XXXXX-XXXXX (yours in full, in the email)"],["Binding",bindingLine(displayProduct!.specs?.type || "", displayProduct!.name)],["Paperwork","Invoice and delivery record on request"]]} /></div></div>
         <div className="ks-card ks-card-static flex h-full flex-col p-6 sm:p-7 bg-white">
           {displayProduct!.specs?.type && <div className="text-xs text-[#1E3A5F] font-semibold uppercase tracking-wider mb-3">{displayProduct!.specs.type}</div>}
           <h1 className="text-[32px] md:text-4xl font-bold leading-[1.12] mb-3">{displayProduct!.name}</h1>

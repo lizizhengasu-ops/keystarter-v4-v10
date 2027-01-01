@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { pushEvent } from "../tracking";
 import { SITE, api } from "../site-config";
 import { RESELLER_FAQS } from "../data/faq";
+import { FieldRows } from "../components/R9";
 
 // Reseller program page (2026-12-29, Tony approved build).
 // Pricing model: trade pricing confirmed after approval — no public discount
@@ -138,6 +139,7 @@ export default function ResellersPage() {
         </div>
       </section>
 
+      <div className="max-w-3xl mx-auto px-6 pt-8"><FieldRows rows={[["You apply","Registered business, business email, sales channel"],["We review","Individually; no public discount table"],["Trade pricing","Quoted per product line and volume after approval"],["Delivery","Keys by email or CSV, invoice and delivery record on every order"]]} /></div>
       <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 px-6 pt-6 text-xs font-medium text-[#1d1d1f]/80">
         <span>Trade pricing after approval</span>
         <span>30-product catalogue</span>
@@ -182,7 +184,6 @@ export default function ResellersPage() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           {STEPS.map((step) => (
             <div key={step.s} className="bg-white rounded-2xl border border-[#e8e8ed] p-5">
-              <span className="inline-flex w-7 h-7 rounded-full bg-[#1E3A5F] text-white text-xs font-bold items-center justify-center mb-3">{step.s}</span>
               <p className="text-sm font-bold mb-1">{step.t}</p>
               <p className="text-xs text-[#6e6e73] leading-relaxed">{step.d}</p>
             </div>

@@ -37,6 +37,27 @@ async function fetchArticle(slug: string): Promise<any | null> {
 function processArticleHtml(html: string): string {
   try {
     const doc = new DOMParser().parseFromString(html, "text/html");
+    /* R9: WP cover card -> ledger head sheet, author mark -> ink
+       square, fix-path box -> ruled steps. Presentation only;
+       every word of the body stays. */
+    doc.querySelectorAll("[style]").forEach((el) => {
+      const st = (el as HTMLElement).style;
+      const raw = el.getAttribute("style") || "";
+      if (/linear-gradient\(135deg,#7c3aed/.test(raw)) { st.background = "#201D18"; st.borderRadius = "3px"; }
+      if (/linear-gradient\(145deg,#0f172a/.test(raw)) {
+        st.background = "#F7F5F0"; st.borderRadius = "0"; st.borderTop = "3px solid #201D18"; st.padding = "22px 24px 18px";
+        el.querySelectorAll("[style]").forEach((c) => {
+          const cs = (c as HTMLElement).style; const craw = c.getAttribute("style") || "";
+          if (/letter-spacing:0\.14em/.test(craw)) { cs.color = "#655E54"; cs.letterSpacing = "0.01em"; cs.textTransform = "none"; }
+          if (/font-size:2\.05rem/.test(craw)) { cs.color = "#201D18"; cs.fontSize = "1.45rem"; cs.fontWeight = "620"; }
+          if (/color:#cbd5e1/.test(craw)) cs.color = "#45403A";
+          if (/color:#a7f3d0/.test(craw)) cs.color = "#2E6B3E";
+        });
+      }
+      if (/border-left:4px solid #16a34a/.test(raw)) { st.border = "0"; st.borderTop = "2px solid #201D18"; st.borderRadius = "0"; st.padding = "16px 0 4px"; }
+      if (/background:#111827;color:#fff/.test(raw) && /STEPS/.test(el.textContent || "")) { st.background = "transparent"; st.color = "#201D18"; st.border = "1px solid #B8B8B2"; }
+      if (/border-radius:50%;background:#16a34a/.test(raw)) { st.background = "transparent"; st.color = "#17557F"; st.border = "1px solid #17557F"; st.borderRadius = "3px"; }
+    });
     const qa = Array.from(doc.querySelectorAll("h2, h3")).find((h) => /quick answer/i.test(h.textContent || ""));
     if (!qa) return html;
     const sibs: Element[] = [];
@@ -161,7 +182,7 @@ export default function BlogArticlePage() {
           <details className="lg:hidden sticky top-[72px] z-30 mb-8 border border-[#D5E0EC] rounded-2xl px-5 py-4 bg-white shadow-[0_10px_24px_-16px_rgba(10,22,40,.35)]">
             <summary className="font-bold text-[#0A1628] cursor-pointer">On this page</summary>
             <nav className="ks-toc mt-3" aria-label="On this page">
-              {headings.map((h, i) => <a key={i} href={"#section-" + (i + 1)}>{h}</a>)}
+              {headings.map((h, i) => <a key={i} href={"#section-" + (i + 1)}>{h.replace(/^\d{1,2}\s+/, "")}</a>)}
             </nav>
           </details>
         )}
@@ -207,7 +228,7 @@ export default function BlogArticlePage() {
             <p className="ks-eyebrow mb-3">On this page</p>
             <nav className="ks-toc">
               {headings.map((h, i) => (
-                <a key={i} href={"#section-" + (i + 1)} aria-current={activeHead === i ? "true" : undefined}>{h}</a>
+                <a key={i} href={"#section-" + (i + 1)} aria-current={activeHead === i ? "true" : undefined}>{h.replace(/^\d{1,2}\s+/, "")}</a>
               ))}
             </nav>
             <div className="ks-card bg-[#F6F9FC] p-5 mt-8">

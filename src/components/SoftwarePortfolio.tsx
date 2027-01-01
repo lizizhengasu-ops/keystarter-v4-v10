@@ -105,19 +105,21 @@ const CATEGORIES: PortfolioCategory[] = [
 export default function SoftwarePortfolio({ compact = false, iconOnly = false }: { compact?: boolean; iconOnly?: boolean }) {
   const items = compact ? CATEGORIES.slice(0, 4) : CATEGORIES;
   return (
-    <div className={"grid grid-cols-1 md:grid-cols-2 gap-4 " + (compact ? "" : "lg:grid-cols-4")}>
+    <div className="r9-portfolio">
       {items.map((cat) => (
-        <div key={cat.title} className="bg-white rounded-2xl border border-[#D5E0EC] p-5">
-          <h3 className="font-bold text-[#0A1628] text-[15.5px] mb-2">{cat.title}</h3>
-          {!compact && <p className="ks-portfolio-desc text-[13.5px] text-[#41546B] leading-relaxed mb-3">{cat.desc}</p>}
-          <div className="flex flex-wrap gap-1.5">
+        <div key={cat.title} className="r9-portfolio-row">
+          <div className="r9-portfolio-head">
+            <h3>{cat.title}</h3>
+            {!compact && <p className="ks-portfolio-desc">{cat.desc}</p>}
+          </div>
+          <p className="r9-portfolio-names">
             {cat.brands.map((brand) => (
-              <span key={brand.name} title={brand.name} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[13.5px] font-semibold bg-[#F6F9FC] border border-[#D5E0EC] text-[#1E2F45]">
-                {brand.icon && <img src={brand.icon} alt="" className="h-6 max-w-[84px] object-contain" loading="lazy" />}
+              <span key={brand.name} title={brand.name} className="r9-portfolio-brand">
+                {brand.icon && <img src={brand.icon} alt="" loading="lazy" />}
                 {brand.name}
               </span>
             ))}
-          </div>
+          </p>
         </div>
       ))}
     </div>
