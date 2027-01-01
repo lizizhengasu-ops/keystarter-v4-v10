@@ -8,6 +8,7 @@ import ProductImage from "../components/ProductImage";
 import { SPECIAL_OFFER_IDS } from "../data/constants";
 import { SITE, filterBySiteCatalog } from "../site-config";
 import CtaBand from "../components/CtaBand";
+import { Verdict, Decide, Matrix, Timeline, Split, Rail, Fold, Cards, Plates } from "../components/R7";
 
 // Category landing pages for /product-category/:slug (SEO landing routes).
 // Copy blocks target the commercial keyword clusters; grid reuses the Store card.
@@ -84,6 +85,96 @@ const CATEGORIES: Record<string, CatMeta> = {
   },
 };
 
+
+/* R7: the buyer guide as visuals first; the full copy folds below. */
+function CatVisual({ slug }: { slug: string }) {
+  if (slug === "windows") return (<>
+    <Verdict>Three questions decide it. <em>Everything else is paperwork.</em></Verdict>
+    <Decide items={[
+      ["Will this motherboard stay?", "OEM fits. Reinstall freely.", "Transferable Retail wanted. Not listed — stop."],
+      ["Need BitLocker, RDP host or domain join?", "Buy Pro. Features, not speed.", "Home. Same speed, same hardware."],
+      ["Does the machine meet Windows 11 rules?", "TPM 2.0 + Secure Boot + CPU → Windows 11.", "Windows 10. Name reason + retirement date."],
+    ]} />
+    <Matrix head={["", "Home", "Pro"]} hi={2} caption="Windows Home versus Pro features" rows={[
+      ["Everyday, gaming, study", "✓", "✓"],
+      ["BitLocker encryption", "—", "✓"],
+      ["Remote Desktop host", "—", "✓"],
+      ["Hyper-V", "—", "✓"],
+      ["Domain join", "—", "✓"],
+      ["You need it if…", "one PC, one person", "managed / remote PC"],
+    ]} />
+    <Timeline items={[
+      ["14 Oct 2025", "Windows 10 support ended", "No default security updates."],
+      ["12 Oct 2027", "Consumer ESU ends", "Enrolled machines only."],
+      ["Before ordering", "Read the edition", "Settings → System → About."],
+    ]} />
+    <Split yesT="“Official” listing adds" noT="It does not add"
+      yes={["Order screenshot", "Asset-file paperwork", "Same edition, same activation"]}
+      no={["Transfer rights", "Different Windows", "Board-swap cover"]} />
+    <Rail label="Check your edition before checkout" steps={[
+      ["Settings", "Open Settings"],
+      ["System → About", "Edition line"],
+      ["Match the key", "Pro key ≠ Home install"],
+      ["Activate", "Covered if it refuses"],
+    ]} />
+  </>);
+  if (slug === "office") return (<>
+    <Verdict sub="The two keys are not interchangeable in either direction.">Pick the version you will <em>actually install.</em></Verdict>
+    <Matrix head={["", "Office 2019", "Office 2021"]} hi={2} caption="Office 2019 versus 2021" rows={[
+      ["Word, Excel, PowerPoint, Outlook", "✓", "✓"],
+      ["Access and Publisher", "✓", "✓"],
+      ["Microsoft 365 cloud / Teams", "—", "—"],
+      ["Mac", "—", "—"],
+      ["Support ends", "14 Oct 2025", "13 Oct 2026"],
+      ["You need it if…", "matching an older standard", "keeping the PC for years"],
+    ]} />
+    <Split yesT="Every key includes" noT="Never included"
+      yes={["One Windows PC, paid once", "Redeem to a Microsoft account", "14-day replace-or-refund cover"]}
+      no={["Cloud storage or Teams", "Subscription feature updates", "Mac redemption"]} />
+    <Rail label="Redeem in the right order" steps={[
+      ["Remove trials", "Uninstall trial / subscription Office"],
+      ["Pick the account", "Whose Microsoft account owns it?"],
+      ["Redeem", "At Microsoft's setup page"],
+      ["Keep the record", "Account + key together"],
+    ]} />
+  </>);
+  if (slug === "server-sql") return (<>
+    <Verdict sub="Server licence, core count and client access are three separate questions.">Count first. <em>Buy second.</em></Verdict>
+    <Decide items={[
+      ["Counted the physical cores?", "16-core listing may fit — check the hardware.", "Count before ordering; guessing is expensive."],
+      ["Who connects to it?", "People → user CALs. Shared machines → device CALs.", "CALs are separate unless stated otherwise."],
+      ["SQL inside one application?", "Runtime fits an embedded appliance.", "Free developer access needs full SQL licensing."],
+    ]} />
+    <Timeline items={[
+      ["Jan 2029", "Server IoT 2019 support ends", "Extended support horizon."],
+      ["Nov 2034", "Server IoT 2025 updates to", "Longest runway for new estates."],
+      ["Delivery", "Physical sticker ships", "Build postage into the plan; photograph it on arrival."],
+    ]} />
+    <Cards items={[
+      ["cpu", "Core count", "Of the actual hardware, not the VM wish."],
+      ["users", "CAL count", "People or shared devices — pick one basis."],
+      ["cal", "Support end date", "In the same asset record as the sticker."],
+    ]} />
+  </>);
+  return (<>
+    <Verdict sub="Release must match certification; tier follows the hardware class.">Two choices, in order: <em>release, then tier.</em></Verdict>
+    <Matrix head={["Tier", "Built for", "Watch out"]} caption="IoT Enterprise tiers" rows={[
+      ["Entry", "Signage, simple kiosks", "Cost-sensitive single-purpose devices"],
+      ["Value", "Industrial PCs, POS terminals", "Everyday workloads"],
+      ["High End", "Performance / GPU hardware", "Mission-critical machines"],
+      ["MultiLang", "One image, several languages", "Pointless for single-language fleets"],
+    ]} />
+    <Timeline items={[
+      ["9 Jan 2029", "LTSC 2019 support ends", "Only if certification pins you here."],
+      ["13 Jan 2032", "LTSC 2021 support ends", "Safe baseline for new estates."],
+      ["10 Oct 2034", "LTSC 2024 support ends", "Longest frozen baseline."],
+    ]} />
+    <Split yesT="LTSC gives you" noT="LTSC never gives"
+      yes={["Frozen feature set", "Security servicing", "Device-bound sticker licence"]}
+      no={["Feature updates", "A good general desktop", "Tier by project importance"]} />
+  </>);
+}
+
 export default function CategoryLandingPage() {
   const { t } = useTranslation();
   const { slug = "" } = useParams();
@@ -136,9 +227,9 @@ export default function CategoryLandingPage() {
         <aside className="hidden lg:block bg-white text-[#0A1628] rounded-[20px] p-6" aria-label="Before you choose">
           <p className="ks-eyebrow mb-4">Before you choose</p>
           <ul className="space-y-3.5 text-[15px] leading-relaxed text-[#33475E]">
-            <li><strong className="text-[#0A1628]">Edition first.</strong> Read the installed edition in Settings — a mismatched key reads as invalid.</li>
-            <li><strong className="text-[#0A1628]">Binding second.</strong> The rule on each card decides whether it fits the machine.</li>
-            <li><strong className="text-[#0A1628]">Price last.</strong> Live prices sit on the cards below; the guide under the grid explains the rest.</li>
+            <li><strong className="text-[#0A1628]">1 · Edition.</strong> Read it in Settings first.</li>
+            <li><strong className="text-[#0A1628]">2 · Binding.</strong> The rule on each card decides.</li>
+            <li><strong className="text-[#0A1628]">3 · Price.</strong> Live, on the cards below.</li>
           </ul>
         </aside>
       </div></div>
@@ -219,18 +310,20 @@ export default function CategoryLandingPage() {
           <div>
             <p className="ks-eyebrow mb-2">Buyer guide</p>
             <h2 id="cat-guide-heading" className="ks-section-title mb-6">Choosing inside this category</h2>
-            <div className="ks-guide-copy text-[16px] leading-[1.75] text-[#33475E] max-w-[72ch]"
-              dangerouslySetInnerHTML={{ __html: meta.copyHtml }} />
+            <CatVisual slug={slug} />
+            <Fold title="Read the full guide, word for word">
+              <div dangerouslySetInnerHTML={{ __html: meta.copyHtml }} />
+            </Fold>
           </div>
           <aside className="ks-card bg-white p-6 lg:sticky lg:top-24" aria-label="Choosing help">
             <p className="ks-eyebrow mb-3">Not sure?</p>
-            <p className="font-bold text-[17px] text-[#0A1628] mb-2">Three questions sort the licence type</p>
-            <p className="text-[15px] leading-relaxed text-[#41546B] mb-5">How many PCs, whether the motherboard stays, and whether the licence ever has to move — including when the honest answer is a licence we do not sell.</p>
+            <p className="font-bold text-[17px] text-[#0A1628] mb-2">Licence type, sorted</p>
+            <p className="text-[15px] leading-relaxed text-[#41546B] mb-5">Including “do not buy here”.</p>
             <Link to="/tools/license-chooser" className="ks-btn-primary no-underline w-full">Answer three questions</Link>
             <div className="ks-plate grid-cols-1 mt-6">
-              <div><p className="ks-plate-k">Edition</p><p className="ks-plate-v">Read it in Settings first</p></div>
-              <div><p className="ks-plate-k">Binding</p><p className="ks-plate-v">Stated on every card</p></div>
-              <div><p className="ks-plate-k">Dates</p><p className="ks-plate-v">Support end, before price</p></div>
+              <div><p className="ks-plate-k">Edition</p><p className="ks-plate-v">Settings first</p></div>
+              <div><p className="ks-plate-k">Binding</p><p className="ks-plate-v">On every card</p></div>
+              <div><p className="ks-plate-k">Dates</p><p className="ks-plate-v">Dates before price</p></div>
             </div>
             <Link to="/support" className="ks-action-link inline-block mt-5 text-sm">Ask support instead <span className="ks-arrow" aria-hidden="true">→</span></Link>
           </aside>

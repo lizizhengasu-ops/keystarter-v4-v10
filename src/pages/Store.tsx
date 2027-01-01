@@ -9,6 +9,7 @@ import CountdownTimer from "../components/CountdownTimer";
 import CtaBand from "../components/CtaBand";
 import { SPECIAL_OFFER_IDS } from "../data/constants";
 import { SITE, filterBySiteCatalog } from "../site-config";
+import { Verdict, Rail, EntryCards, Fold, Plates } from "../components/R7";
 
 // categories removed - using filter tabs from homepage style
 
@@ -128,7 +129,7 @@ export default function StorePage() {
           <div>
           <p className="ks-eyebrow mb-3">Products</p>
           <h1 className="ks-h1 font-bold mb-3">{t("store.title")}</h1>
-          <p className="text-[15px] leading-snug sm:text-lg sm:leading-relaxed text-[#515154] max-w-2xl">Windows, Office, IoT Enterprise and Server/SQL keys. The licence type on each card — OEM, perpetual, device-bound — decides whether it fits your machine.</p>
+          <p className="text-[15px] leading-snug sm:text-lg sm:leading-relaxed text-[#515154] max-w-2xl">The licence type on each card decides the fit. Price comes second.</p>
           <div className="flex flex-wrap gap-x-5 gap-y-1.5 pt-3.5 sm:pt-6 text-sm font-medium text-[#33475E]">
             <span><span aria-hidden="true" className="text-[#107C41] font-bold mr-1.5">✓</span>OEM Windows · perpetual Office · IoT/Server</span>
             <span><span aria-hidden="true" className="text-[#107C41] font-bold mr-1.5">✓</span>Key emailed after payment</span>
@@ -183,9 +184,9 @@ export default function StorePage() {
         {!loading && !error && (
           <div>
             {retail.length > 0 && (
-              <section aria-labelledby="retail-heading" className="mb-16">
+              <section aria-labelledby="retail-heading" className="mb-10">
                 <p className="ks-eyebrow mb-2"><span className="ks-chapter-num">01</span> Windows &amp; Office</p><h2 id="retail-heading" className="ks-h2 font-bold mb-2" data-reveal>For one PC</h2>
-                <p className="text-[15px] text-[#41546B] mb-4 sm:mb-8 max-w-2xl">Windows and Office for a machine you own and keep. OEM stays with its motherboard; perpetual Office redeems to one PC.</p>
+                <p className="text-[15px] text-[#41546B] mb-4 sm:mb-8 max-w-2xl">OEM stays with its motherboard. Office redeems to one PC.</p>
                 <div className="ks-prod-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                   {retail.map((x, i) => card(x, i))}
                   {retail.length % 3 === 1 && (
@@ -211,7 +212,7 @@ export default function StorePage() {
             {devices.length > 0 && (
               <section aria-labelledby="device-heading">
                 <p className="ks-eyebrow mb-2"><span className="ks-chapter-num">02</span> IoT, Server &amp; SQL</p><h2 id="device-heading" className="ks-h2 font-bold mb-2" data-reveal>For devices &amp; servers</h2>
-                <p className="text-[15px] text-[#41546B] mb-8 max-w-2xl">IoT Enterprise LTSC and Server/SQL for fixed-purpose devices. The IoT tier follows the processor — check the exact CPU model before ordering. Not sure which licence type fits? <Link to="/tools/license-chooser" className="text-[#1E3A5F] underline underline-offset-2">Answer three questions</Link>.</p>
+                <p className="text-[15px] text-[#41546B] mb-8 max-w-2xl">Tier follows the exact CPU model. Not sure? <Link to="/tools/license-chooser" className="text-[#1E3A5F] underline underline-offset-2">Answer three questions</Link>.</p>
                 <div className="ks-table-wrap ks-compare-wrap mb-6" data-reveal>
                   <table className="ks-table ks-compare min-w-[640px]">
                     <thead>
@@ -236,7 +237,7 @@ export default function StorePage() {
                     </tbody>
                   </table>
                 </div>
-                <p className="text-[15px] leading-relaxed text-[#33475E] mb-4 max-w-3xl">Read the matrix by processor tier, not by release year: Entry, Value and High End follow the exact CPU model, and the release follows what your application is certified on. Prices are live from the catalog — open a cell for the full listing.</p>
+                <Plates items={[["Entry","Tier","basic kiosk class"],["Value","Tier","standard POS / IPC"],["High End","Tier","performance hardware"],["Exact CPU","Decides","suffixes matter"]]} />
                 <p className="ks-statusline mb-8"><span className="ks-dot" aria-hidden="true" />Tier by exact CPU model · Release by certification · Sticker delivery</p>
                 <p className="ks-eyebrow mb-4">Server &amp; SQL listings</p>
                 <div className="ks-prod-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
@@ -246,8 +247,22 @@ export default function StorePage() {
             )}
           </div>
         )}
-<div className="ks-chapter max-w-3xl mt-20"><p className="ks-eyebrow"><span className="ks-chapter-num">03</span> Before you order</p><h2 className="ks-section-title" data-reveal>Read the binding rule, then the price</h2></div>
-<div className="grid md:grid-cols-2 gap-6 mb-4">
+<div className="ks-chapter max-w-3xl mt-12"><p className="ks-eyebrow"><span className="ks-chapter-num">03</span> Before you order</p><h2 className="ks-section-title" data-reveal>Read the binding rule, then the price</h2></div>
+<Verdict sub="Edition, binding, dates, counting — in that order, before any card.">Four checks. <em>Then the cart.</em></Verdict>
+        <Rail label="Four checks before the cart" steps={[
+          ["Edition ✓", "Read it in Settings on the target machine"],
+          ["Binding ✓", "OEM dies with the board; stickers stay on the device"],
+          ["Dates ✓", "Win10/Office 2019 ended Oct 2025; LTSC to 2029–2034"],
+          ["Counting ✓", "One key per PC; 16 cores; CALs separate; exact CPU tier"],
+        ]} />
+        <EntryCards items={[
+          ["home", "Windows keys", "Home everyday · Pro for BitLocker / RDP / domain", "/product-category/windows"],
+          ["doc", "Office keys", "2019 or 2021, paid once per PC", "/product-category/office"],
+          ["cpu", "IoT Enterprise", "Frozen LTSC, tiered by processor, stickers", "/product-category/iot-enterprise"],
+          ["layers", "Server & SQL", "Core count + CALs decide the order", "/product-category/server-sql"],
+        ]} />
+        <Fold title="Read the full binding rule">
+<div className="grid md:grid-cols-1 gap-6">
           <div className="ks-card p-6 sm:p-8 text-[15px] leading-7 text-[#3a3a3c]">
             <h3 className="text-xl font-bold text-[#0A1628] mb-3">Start with the device, not the edition</h3>
             <p className="mb-4">A desktop you will keep, an Office suite for one PC, a kiosk that must not change, a server counting cores — each takes a different licence type. Pick the category that matches the machine, then check the binding rule on the product page. A supplied key that will not activate, through no fault of yours, is swapped or refunded inside 14 days.</p>
@@ -270,9 +285,10 @@ export default function StorePage() {
             </ol>
           </div>
         </div>
+        </Fold>
         <div className="mt-14">
           <CtaBand bare eyebrow="Ready when the checks pass" title="Pick the card that matches the machine"
-            lede="Live prices sit on every card, the key arrives by email after payment, and a key that fails through no fault of yours is replaced or refunded within 14 days. Five or more? A written volume quote comes back within 24 hours."
+            lede="Live price on the card. Key by email. 14-day cover. Five or more? Quote in 24 hours."
             primary={{ label: "Back to the catalog", to: "/products" }}
             secondary={{ label: "Get a volume quote", to: "/b2b" }}
             aside={[

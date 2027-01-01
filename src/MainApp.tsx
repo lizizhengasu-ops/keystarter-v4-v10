@@ -229,7 +229,7 @@ function Layout({ children }: { children: any }) {
       ) : (<>
       <section aria-label="Delivery and guarantee" className="ks-guarantee">
         <div className="ks-container py-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-4">
-          {[["14-day replacement or refund","A key that fails through no fault of yours is swapped or refunded."],["Key by email","Sent to your order email after payment — keep that email."],["Invoice on request","Business orders get an invoice and a delivery record."],["Support in your timezone","Replies within 24 hours from Shenzhen (GMT+8)."]].map(([h,d]) => (
+          {[["14-day replacement or refund","Swapped or refunded, no fault of yours."],["Key by email","To your order email. Keep it."],["Invoice on request","With a delivery record for business."],["Support in your timezone","Within 24 hours, Shenzhen (GMT+8)."]].map(([h,d]) => (
             <div key={h} className="flex items-start gap-2.5"><span aria-hidden="true" className="ks-guarantee-icon inline-flex items-center justify-center">✓</span><p className="text-[13.5px] leading-snug text-[#41546B]"><strong className="block text-[14.5px] text-[#0A1628]">{h}</strong>{d}</p></div>
           ))}
         </div>
@@ -239,7 +239,7 @@ function Layout({ children }: { children: any }) {
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-5 pb-6">
           <div>
             <p className="text-2xl font-extrabold tracking-tight">{t("brand.name")} <span className="text-sm font-bold text-[#9CC3E5] align-middle ml-1">{t("brand.partner")}</span></p>
-            <p className="text-[15px] leading-relaxed text-[#B9CBE0] mt-2 max-w-[52ch]">Windows and Office keys, with the licence limits stated up front — binding rule first, price second, key by email after payment.</p>
+            <p className="text-[15px] leading-relaxed text-[#B9CBE0] mt-2 max-w-[52ch]">Licence limits up front. Binding first, price second.</p>
           </div>
           <div className="w-full max-w-[460px] lg:pt-1">
             <p className="text-sm text-[#B9CBE0] mb-4">Support within 24 hours · Shenzhen (GMT+8)</p>

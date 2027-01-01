@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { stripTags, sanitizeHtml } from "../utils/html";
@@ -31,6 +31,36 @@ async function fetchArticle(slug: string): Promise<any | null> {
   return null;
 }
 
+/* R7 framework layer: WP Quick Answer block -> conclusion + folded detail.
+   Render-time transform (WP body itself never edited) so React re-renders
+   cannot restore the unfolded DOM. No Quick Answer heading = untouched. */
+function processArticleHtml(html: string): string {
+  try {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const qa = Array.from(doc.querySelectorAll("h2, h3")).find((h) => /quick answer/i.test(h.textContent || ""));
+    if (!qa) return html;
+    const sibs: Element[] = [];
+    let n = qa.nextElementSibling;
+    while (n && n.tagName !== "H2" && n.tagName !== "H3") { sibs.push(n); n = n.nextElementSibling; }
+    const first = sibs.find((e) => (e.textContent || "").trim().length > 40 && !/^(on this page|disclosure)/i.test((e.textContent || "").trim()));
+    const sentence = (((first?.textContent || "").trim().replace(/^quick answer:\s*/i, "")).match(/^[^.!?]+[.!?]/) || [""])[0].trim();
+    if (!sentence || sibs.length <= 1) return html;
+    const box = doc.createElement("div"); box.className = "ks7-qa";
+    const v = doc.createElement("p"); v.className = "ks7-verdict-t";
+    v.textContent = sentence.split(/\s+/).slice(0, 22).join(" ");
+    box.appendChild(v);
+    const det = doc.createElement("details"); det.className = "ks7-fold";
+    const sum = doc.createElement("summary"); sum.textContent = "Quick answer, in full";
+    const plus = doc.createElement("span"); plus.className = "ks7-fold-plus"; plus.setAttribute("aria-hidden", "true");
+    sum.appendChild(plus);
+    const body = doc.createElement("div"); body.className = "ks7-fold-body";
+    sibs.forEach((e) => body.appendChild(e));
+    det.appendChild(sum); det.appendChild(body); box.appendChild(det);
+    qa.after(box);
+    return doc.body.innerHTML;
+  } catch { return html; }
+}
+
 export default function BlogArticlePage() {
   const { t } = useTranslation();
   const { slug } = useParams();
@@ -45,6 +75,7 @@ export default function BlogArticlePage() {
     });
     return () => { cancelled = true; };
   }, [slug]);
+  const processedHtml = useMemo(() => article ? processArticleHtml(sanitizeHtml(article.content.rendered)) : "", [article]);
   const [activeHead, setActiveHead] = useState(0);
   useEffect(() => {
     if (!article) return;
@@ -88,10 +119,10 @@ export default function BlogArticlePage() {
         <p className="ks-eyebrow mb-2">Most-read starting points</p>
         <h2 className="text-[24px] font-bold text-[#0A1628] mb-4">Start from the symptom</h2>
         <div className="ks-index">
-          {[["Activation guides hub","Every error code and problem type, organised the way support works through them.","/blog/windows-activation-guides","Hub"],
+          {[["Activation guides hub","By error code and problem type.","/blog/windows-activation-guides","Hub"],
             ["Windows 11 Pro vs Home","BitLocker, Remote Desktop host and domain join — the features that actually differ.","/blog/windows-11-pro-vs-home-which-one-do-you-need","Compare"],
             ["OEM vs Retail vs Volume","Binding and transfer rules for business deployment, without the sales gloss.","/blog/oem-vs-retail-vs-volume-license-business","Licensing"],
-            ["Which licence type fits?","Three questions — including when the answer is a licence we do not sell.","/tools/license-chooser","Tool"]].map(([h,d,to,tag]) => (
+            ["Which licence type fits?","Three questions. Sometimes: do not buy.","/tools/license-chooser","Tool"]].map(([h,d,to,tag]) => (
             <Link key={to} to={to} className="ks-index-row">
               <span className="ks-index-t">{h}</span>
               <span className="ks-index-s">{tag}</span>
@@ -124,7 +155,7 @@ export default function BlogArticlePage() {
         <Link to="/blog" className="text-sm font-semibold text-[#0B5AA3] hover:underline underline-offset-4 mb-6 inline-block">&larr; {t("blog.back")}</Link>
         <p className="ks-eyebrow ks-eyebrow-ink mb-3">Activation guides</p>
         <h1 className="ks-h1 font-bold mb-4">{stripTags(article.title.rendered)}</h1>
-        {article.excerpt?.rendered && <p className="text-[19px] leading-[1.55] text-[#33475E] mb-5">{stripTags(article.excerpt.rendered).slice(0, 220)}</p>}
+        {article.excerpt?.rendered && <p className="text-[19px] leading-[1.55] text-[#33475E] mb-5">{(stripTags(article.excerpt.rendered).trim().match(/^[^.!?]+[.!?]/) || [stripTags(article.excerpt.rendered).slice(0, 160)])[0]}</p>}
         <p className="text-sm font-medium text-[#41546B] mb-8 pb-6 border-b border-[#D5E0EC] flex flex-wrap gap-x-2 gap-y-1">{dateLabel ? dateLabel + " · " : ""}Reviewed against Microsoft documentation · Sources linked · <Link to="/about" className="text-[#0B5AA3] underline underline-offset-2">About the KeyStarter team</Link></p>
         {headings.length > 2 && (
           <details className="lg:hidden sticky top-[72px] z-30 mb-8 border border-[#D5E0EC] rounded-2xl px-5 py-4 bg-white shadow-[0_10px_24px_-16px_rgba(10,22,40,.35)]">
@@ -134,15 +165,15 @@ export default function BlogArticlePage() {
             </nav>
           </details>
         )}
-        <div className="article-body" dangerouslySetInnerHTML={{__html: sanitizeHtml(article.content.rendered)}} />
+        <div className="article-body" dangerouslySetInnerHTML={{__html: processedHtml}} />
         {slug ? <SourcesChecked slug={slug} /> : null}
         <section aria-labelledby="related-guides-heading" className="mt-14">
           <p className="ks-eyebrow mb-2">Keep reading</p>
           <h2 id="related-guides-heading" className="text-[24px] font-bold text-[#0A1628] mb-5">Related guides</h2>
           <div className="grid sm:grid-cols-2 gap-4">
-            {[["Activation guides hub","Every error code and problem type, organised the way support works through them.","/blog/windows-activation-guides"],
-              ["Error code lookup","Type the code on your screen and get the meaning plus the next step.","/tools/error-code-lookup"],
-              ["Which licence type fits?","Three questions — including when the answer is a licence we do not sell.","/tools/license-chooser"]].map(([h,d,to]) => (
+            {[["Activation guides hub","By error code and problem type.","/blog/windows-activation-guides"],
+              ["Error code lookup","Code in → meaning + next step.","/tools/error-code-lookup"],
+              ["Which licence type fits?","Three questions. Sometimes: do not buy.","/tools/license-chooser"]].map(([h,d,to]) => (
               <Link key={to} to={to} className={"ks-card ks-related-card group p-5 no-underline " + (to === "/blog/windows-activation-guides" ? "sm:col-span-2 bg-[#F6F9FC]" : "")} data-reveal>
                 <p className="ks-eyebrow mb-2">{to.startsWith("/tools") ? "Tool" : "Guide"}</p>
                 <p className="font-bold text-[16.5px] text-[#0A1628] mb-1.5 group-hover:text-[#0B5AA3] transition-colors">{h}</p>
@@ -157,7 +188,7 @@ export default function BlogArticlePage() {
             <div>
               <p className="ks-eyebrow mb-2" style={{color:"#9CC3E5"}}>Next step</p>
               <h2 className="text-2xl font-bold mb-3">Still stuck, or buying next?</h2>
-              <p className="text-[15.5px] leading-relaxed text-[#D7E3F0] mb-6 max-w-[58ch]">The error-code lookup reads the code on your screen and gives the next step. If the fix is a different licence, the catalogue is grouped by the machine it has to fit.</p>
+              <p className="text-[15.5px] leading-relaxed text-[#D7E3F0] mb-6 max-w-[58ch]">Lookup first. If the fix is a different licence, the catalogue is grouped by machine.</p>
               <div className="flex flex-wrap gap-3">
                 <Link to="/tools/error-code-lookup" className="inline-flex min-h-[48px] items-center gap-2 bg-white text-[#0A1628] px-6 rounded-full font-semibold text-[15px] no-underline hover:bg-[#EAF2FA] transition">Look up an error code <span className="ks-arrow" aria-hidden="true">→</span></Link>
                 <Link to="/products" className="inline-flex min-h-[48px] items-center px-6 rounded-full font-semibold text-[15px] text-white border border-white/40 no-underline hover:bg-white/10 transition">Browse products</Link>

@@ -2,15 +2,16 @@ import { useState } from "react";
 import CtaBand from "../components/CtaBand";
 import { useTranslation } from "react-i18next";
 import { SITE, api } from "../site-config";
+import { Verdict, Rail, Cards, Matrix, Fold } from "../components/R7";
 
 
 const topics = [
-  {n:"Activation", d:"How to activate your Windows, Office, or Server license.", href:"/guide/activate-windows-error-codes", icon:(<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />)},
-  {n:"Installation", d:"Step-by-step installation guides for all Microsoft products.", href:"/blog/how-to-install-windows-11-pro", icon:(<><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16.5 9.4L7.55 4.24" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /><polyline points="3.27 6.96 12 12.01 20.73 6.96" /><line x1="12" y1="22.08" x2="12" y2="12" /></>)},
-  {n:"Licensing", d:"OEM, Retail and Volume — and which types this catalog sells.", href:"/licensing", icon:(<><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><polyline points="10 9 9 9 8 9" /></>)},
-  {n:"Account", d:"Managing your orders, keys, and account settings.", href:"/account", icon:(<><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></>)},
-  {n:"Payments", d:"Payment methods, invoices, and billing questions.", href:"/faq", icon:(<><rect x="1" y="4" width="22" height="16" rx="2" ry="2" /><line x1="1" y1="10" x2="23" y2="10" /></>)},
-  {n:"Refunds", d:"The 14-day window, replacement first, and what to send us.", href:"/refund", icon:(<><polyline points="23 4 23 10 17 10" /><polyline points="1 20 1 14 7 14" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" /></>)},
+  {n:"Activation", d:"Windows, Office, Server — step by step.", href:"/guide/activate-windows-error-codes", icon:(<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />)},
+  {n:"Installation", d:"Install media and setup, in order.", href:"/blog/how-to-install-windows-11-pro", icon:(<><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16.5 9.4L7.55 4.24" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /><polyline points="3.27 6.96 12 12.01 20.73 6.96" /><line x1="12" y1="22.08" x2="12" y2="12" /></>)},
+  {n:"Licensing", d:"Which types this catalog sells.", href:"/licensing", icon:(<><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><polyline points="10 9 9 9 8 9" /></>)},
+  {n:"Account", d:"Orders and keys, in one place.", href:"/account", icon:(<><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></>)},
+  {n:"Payments", d:"Methods, invoices, billing.", href:"/faq", icon:(<><rect x="1" y="4" width="22" height="16" rx="2" ry="2" /><line x1="1" y1="10" x2="23" y2="10" /></>)},
+  {n:"Refunds", d:"14 days, replacement first.", href:"/refund", icon:(<><polyline points="23 4 23 10 17 10" /><polyline points="1 20 1 14 7 14" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" /></>)},
 ];
 
 export default function SupportPage() {
@@ -86,24 +87,22 @@ export default function SupportPage() {
         <div>
         <p className="ks-eyebrow mb-2">In short</p>
         <h2 id="quick-answer-heading" className="text-[26px] sm:text-[30px] font-bold leading-[1.18] text-[#0A1628] mb-3">Before you write to us</h2>
-        <p className="text-[17px] leading-relaxed text-[#2B3A4F] max-w-2xl mb-6">
-          <strong className="text-[#0A1628]">Most activation failures are an edition mismatch, and the error code on your screen names the fix.</strong>
-        </p>
-        <ol className="space-y-4 max-w-2xl">
-          {[["Check the edition matches the key","Home vs Pro, Office 2019 vs 2021 — the installed edition decides."],
-            ["Re-enter the key by typing it","Pasted text carries stray spaces that look exactly like a bad key."],
-            ["Run the Activation Troubleshooter","Note what it reports; that line separates a fix from a replacement."]].map(([h,d],i) => (
-            <li key={h} className="flex gap-4">
-              <span aria-hidden="true" className="flex-none w-8 h-8 rounded-full bg-[#E3EEF9] text-[#0B5AA3] font-bold flex items-center justify-center">{i+1}</span>
-              <span><strong className="block text-[#0A1628]">{h}</strong><span className="text-[15px] text-[#41546B]">{d}</span></span>
-            </li>
-          ))}
-        </ol>
-        <p className="text-[15px] leading-relaxed text-[#41546B] max-w-2xl mt-6">Still stuck, or the key itself looks invalid? Send the order number, error code and a screenshot below — replies land within 24 hours from Shenzhen (GMT+8), and a key that fails through no fault of yours is replaced or refunded within 14 days.</p>
+<Verdict sub="The error code on your screen names the fix.">Most failures are <em>an edition mismatch.</em></Verdict>
+        <Rail label="Three checks before you write" steps={[
+          ["Edition matches?", "Home vs Pro · Office 2019 vs 2021"],
+          ["Type the key by hand", "Pasted text carries stray spaces"],
+          ["Run the troubleshooter", "Note what it reports, word for word"],
+        ]} />
+        <Cards cols={3} items={[
+          ["doc", "Order number", "From the delivery email."],
+          ["code", "Exact error code", "As shown on screen."],
+          ["eye", "Screenshot", "The message, not a summary."],
+        ]} />
+        <p className="text-[15px] text-[#41546B]">That trio → reply within <strong>24 hours</strong> (Shenzhen, GMT+8) · 14-day cover.</p>
         </div>
         <aside className="ks-card bg-[#F6F9FC] p-6">
           <p className="font-bold text-[#0A1628] mb-2">Key not arrived?</p>
-          <p className="text-[15px] leading-relaxed text-[#33475E] mb-4">Check spam for the order email before anything else — delivery goes to the address on the order.</p>
+          <p className="text-[15px] leading-relaxed text-[#33475E] mb-4">Check spam first — delivery goes to the order address.</p>
           <p className="font-bold text-[#0A1628] mb-2">Have an error code?</p>
           <div className="flex flex-wrap gap-1.5 mb-3">
             {["0xC004F074","0xC004C003","0xC004F050"].map((c) => (
@@ -130,6 +129,21 @@ export default function SupportPage() {
         <div className="ks-card ks-support-copy bg-white p-6 sm:p-7 text-[15px] leading-7 text-[#2B3A4F]">
           <p className="ks-eyebrow mb-2">Self-help first</p>
           <h2 className="text-[24px] font-bold text-[#0A1628] mb-3">Reading the error code</h2>
+<Verdict>The prefix tells you <em>where it broke.</em></Verdict>
+          <div className="ks7-anatomy" role="img" aria-label="Error code anatomy: 0xC004 points at the licence or activation channel; the last four characters name the specific cause.">
+            <span className="seg hot"><b>0xC004</b><span>licence / activation channel</span></span>
+            <span className="arr" aria-hidden="true">→</span>
+            <span className="seg"><b>F074</b><span>the specific cause — look it up</span></span>
+            <span className="arr" aria-hidden="true">→</span>
+            <span className="seg"><b>Next step</b><span>fix, or replacement</span></span>
+          </div>
+          <Matrix head={["", "Windows 0xC004…", "Office redeem"]} caption="Windows versus Office failure families" rows={[
+            ["Usual cause", "wrong edition / bound board", "region clash / trial still installed"],
+            ["First move", "type key by hand, check edition", "remove trial, check account region"],
+            ["Then", "Activation Troubleshooter", "confirm installed Office version"],
+          ]} />
+          <p className="text-[15px]"><a href="/tools/error-code-lookup" className="font-semibold text-[#0B5AA3] underline underline-offset-2">Look up your exact code</a> — meaning + next step, before you buy anything.</p>
+          <Fold title="Reading the code, in full">
           <p className="ks-plate grid-cols-1 mb-5"><span className="ks-mono-num text-[22px] font-semibold text-[#0A1628]">0xC004…</span><span className="text-[14px] text-[#33475E]">Licence or activation channel — edition, binding, or reach. <a href="/tools/error-code-lookup" className="font-semibold text-[#0B5AA3] underline underline-offset-2">Look yours up</a></span></p>
           <h3>Windows codes: <code>0xC004…</code></h3>
           <p>Codes beginning <code>0xC004</code> usually point at the licence or the activation channel: wrong edition, a key already bound to another board, or a machine that cannot reach Microsoft's activation servers. Type the key again by hand first — pasted text carries stray spaces — then confirm the installed edition matches the key, then run the Activation Troubleshooter and note what it reports.</p>
@@ -138,6 +152,7 @@ export default function SupportPage() {
           <h3>What to send us</h3>
           <p>Send the order number, the exact code and a screenshot of the error. That trio separates a five-minute fix from a replacement, and guessing without it wastes your afternoon and ours.</p>
           <p className="mt-4">Have the code in front of you? Look it up first: the <a href="/tools/error-code-lookup" className="text-[#0B5AA3] font-semibold underline underline-offset-2">activation error code lookup</a> explains what each common code means and the next step, before you buy anything.</p>
+          </Fold>
         </div>
         <div className="ks-card bg-white p-6 sm:p-7 text-left">
           <h2 className="text-[22px] font-bold text-[#0A1628] mb-2">{t("support.more")}</h2>
@@ -192,9 +207,9 @@ export default function SupportPage() {
           <p className="ks-eyebrow mb-2">While you wait</p>
           <h2 id="support-selfhelp-heading" className="ks-section-title mb-6">Self-help that solves most cases</h2>
           <div className="ks-index">
-            {[["Error code lookup","Type the code Windows showed you and get the meaning plus the next step.","/tools/error-code-lookup","Tool"],
-              ["Activation guides hub","The long versions, organised by error code and problem type.","/blog/windows-activation-guides","Hub"],
-              ["FAQ","Delivery, binding rules, refunds and payment — answered plainly.","/faq","Answers"]].map(([h,d,to,tag]) => (
+            {[["Error code lookup","Code in → meaning + next step.","/tools/error-code-lookup","Tool"],
+              ["Activation guides hub","Long versions, by code and problem.","/blog/windows-activation-guides","Hub"],
+              ["FAQ","Delivery, binding, refunds, payment.","/faq","Answers"]].map(([h,d,to,tag]) => (
               <a key={to} href={to} className="ks-index-row">
                 <span className="ks-index-t">{h}</span>
                 <span className="ks-index-s">{tag}</span>
@@ -206,7 +221,7 @@ export default function SupportPage() {
         </section>
       </div></div>
       <CtaBand dark={false} eyebrow="Still unresolved?" title="A person reads every message"
-        lede="Replies land within 24 hours from Shenzhen (GMT+8), and a key that fails through no fault of yours is replaced or refunded within 14 days. Order problems go first."
+        lede="Reply within 24 hours (GMT+8). 14-day cover. Order problems first."
         primary={{ label: "Back to the form", to: "/support" }}
         secondary={{ label: "Browse products", to: "/products" }}
         aside={[

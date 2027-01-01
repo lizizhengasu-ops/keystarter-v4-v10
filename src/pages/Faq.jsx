@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { SITE_FAQS as faqs } from "../data/faq";
-import { QuickAnswer } from "../components/QuickAnswer";
+import { Verdict, Plates, Fold } from "../components/R7";
 import { Link } from "react-router-dom";
 import CtaBand from "../components/CtaBand";
 
@@ -14,11 +14,20 @@ export default function FaqPage() {
         <p className="text-lg leading-relaxed text-[#41546B]">{t("faq.desc")}</p>
       </div></div></div>
       <div className="ks-container py-10 md:py-14 grid lg:grid-cols-[1fr_340px] gap-10 items-start"><div className="min-w-0 max-w-3xl">
-        <QuickAnswer title="The short version">
-          <p>
-            <strong>Keys are emailed after payment, usually within 10 minutes, and each activates one device.</strong> Windows keys here are OEM, so they bind to the first motherboard; Office keys are perpetual for one PC; IoT and Server licences ship as stickers for fixed-purpose devices. Volume quotes start at 5 keys. The detailed answers — including what happens when a key will not activate — are below.
-          </p>
-        </QuickAnswer>
+<section aria-labelledby="quick-answer-heading">
+          <p className="ks-eyebrow mb-2">In short</p>
+          <h2 id="quick-answer-heading" className="text-[26px] sm:text-[30px] font-bold leading-[1.18] text-[#0A1628] mb-3">The short version</h2>
+          <Verdict>One key. <em>One device.</em></Verdict>
+          <Plates items={[
+            ["10 min", "Key by email", "usually, after payment"],
+            ["OEM", "Windows binds", "to the first motherboard"],
+            ["1 PC", "Office perpetual", "paid once, no subscription"],
+            ["5+", "Volume quotes", "written, within 24 hours"],
+          ]} />
+          <Fold title="The short version, in full">
+            <p><strong>Keys are emailed after payment, usually within 10 minutes, and each activates one device.</strong> Windows keys here are OEM, so they bind to the first motherboard; Office keys are perpetual for one PC; IoT and Server licences ship as stickers for fixed-purpose devices. Volume quotes start at 5 keys. The detailed answers — including what happens when a key will not activate — are below.</p>
+          </Fold>
+        </section>
         <div className="flex items-baseline justify-between gap-4 mt-12 mb-3"><h2 className="text-[22px] font-bold text-[#0A1628]">Buying &amp; delivery</h2><span className="ks-num text-[13.5px] font-semibold text-[#46586E]">{Math.min(4, faqs.length)} answers</span></div>
         <div className="faq-accordion">
           {faqs.slice(0, 4).map((item,i) => (
@@ -41,7 +50,7 @@ export default function FaqPage() {
       <aside className="ks-card bg-[#F6F9FC] p-6 lg:sticky lg:top-24" aria-label="Still stuck">
         <p className="ks-eyebrow mb-3">Still stuck?</p>
         <p className="font-bold text-[17px] text-[#0A1628] mb-2">Send the error code, not just the symptom</p>
-        <p className="text-[15px] leading-relaxed text-[#41546B] mb-5">Order number, exact code and a screenshot separate a five-minute fix from a replacement. Replies land within 24 hours from Shenzhen (GMT+8).</p>
+        <p className="text-[15px] leading-relaxed text-[#41546B] mb-5">The trio below → 24h reply (GMT+8).</p>
         <div className="ks-index mb-5">
           <div className="ks-index-row" style={{padding:"10px 0"}}><span className="ks-index-t" style={{fontSize:"14.5px"}}>Order number</span><span className="ks-index-s">Send</span></div>
           <div className="ks-index-row" style={{padding:"10px 0"}}><span className="ks-index-t" style={{fontSize:"14.5px"}}>Error code, as shown</span><span className="ks-index-s">Send</span></div>
@@ -52,7 +61,7 @@ export default function FaqPage() {
       </aside>
       </div>
       <CtaBand dark={false} eyebrow="Answered?" title="Choose by machine, not by edition name"
-        lede="The catalog groups every listing by the device it has to fit, with the binding rule stated before the price. Buying for a team? Volume quotes start at five keys."
+        lede="Binding rule before price. Teams from five keys."
         primary={{ label: "Browse products", to: "/products" }}
         secondary={{ label: "Volume quotes", to: "/b2b" }}
         aside={[

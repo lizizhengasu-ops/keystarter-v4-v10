@@ -5,6 +5,7 @@ import { stripTags } from "../utils/html";
 import { BLOG_ARTICLES } from "../data/blog-articles";
 import { pushEvent } from "../tracking";
 import { api } from "../site-config";
+import { Verdict, EntryCards } from "../components/R7";
 
 type Post = {
   id: number;
@@ -134,10 +135,10 @@ function CoverBlock({ p, cover, featured }: { p: Post; cover?: string; featured:
 /* Excerpt ends at a sentence or word boundary, never mid-word. */
 function excerptOf(p: Post): string {
   const raw = stripTags(p.excerpt.rendered).trim();
-  if (raw.length <= 180) return raw;
-  const cut = raw.slice(0, 180);
+  if (raw.length <= 105) return raw;
+  const cut = raw.slice(0, 105);
   const sentence = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
-  if (sentence > 90) return cut.slice(0, sentence + 1);
+  if (sentence > 55) return cut.slice(0, sentence + 1);
   return cut.slice(0, cut.lastIndexOf(" ")) + "…";
 }
 
@@ -301,8 +302,8 @@ export default function BlogPage() {
       <div className="ks-glow border-b border-[#D5E0EC]"><div className="ks-container pt-8 pb-2 sm:pt-12 lg:grid lg:grid-cols-[1fr_340px] lg:gap-14 lg:items-start"><div className="min-w-0">
         <p className="ks-eyebrow ks-eyebrow-ink mb-3">Guides &amp; News</p>
         <h1 className="ks-h1 font-bold mb-3">{t("blog.title")}</h1>
-        <p className="text-[17px] sm:text-lg leading-relaxed text-[#41546B] max-w-2xl mb-2">{t("blog.desc")}</p>
-        <p className="hidden lg:block text-[15px] leading-relaxed text-[#41546B] max-w-3xl mb-6">Start from the symptom, not the product name. An activation error code, an edition mismatch, a key that redeemed into the wrong account — each has a known sequence of checks, and the guides below are ordered the way support actually works through them: read the code, confirm the edition, then touch the key. {posts.length} {t("blog.articles", "articles")}.</p>
+        <Verdict sub="Activation fixes, licence comparisons, buying notes — from real customer questions.">Start from the symptom. <em>Not the product name.</em></Verdict>
+<p className="text-sm text-[#41546B] mb-4">{posts.length} {t("blog.articles", "articles")} · read the code → confirm the edition → touch the key.</p>
 
         {/* Search */}
         <div className="relative max-w-xl mb-4">
@@ -352,6 +353,14 @@ export default function BlogPage() {
         </ul>
       </aside>
       </div></div>
+      <div className="ks-container pt-8">
+        <EntryCards items={[
+          ["warn", "Error code on screen", "0xC004… → meaning + next step", "/tools/error-code-lookup"],
+          ["swap", "Edition mismatch", "Home key, Pro install (or reverse)", "/blog/windows-activation-guides"],
+          ["mail", "Wrong account", "Key redeemed where you cannot reach it", "/support"],
+          ["key", "Which licence fits?", "Three questions, straight answer", "/tools/license-chooser"],
+        ]} />
+      </div>
       <div className="ks-container py-8 sm:py-10">
 
         {filtered.length === 0 ? (
@@ -372,7 +381,7 @@ export default function BlogPage() {
                     <div className="min-w-0">
                       <p className="ks-eyebrow mb-2" style={{color:"#9CC3E5"}}>Before the next guide</p>
                       <p className="text-xl font-bold leading-snug">Have the error code in front of you?</p>
-                      <p className="text-[15px] leading-relaxed text-[#D7E3F0] mt-1">The lookup reads the code and gives the next step — before you buy anything.</p>
+                      <p className="text-[15px] leading-relaxed text-[#D7E3F0] mt-1">Meaning + next step, before you buy anything.</p>
                     </div>
                     <Link to="/tools/error-code-lookup" className="sm:ml-auto flex-none inline-flex min-h-[48px] items-center gap-2 bg-white text-[#0A1628] px-6 rounded-full font-semibold text-[15px] no-underline hover:bg-[#EAF2FA] transition">Look up a code <span className="ks-arrow" aria-hidden="true">→</span></Link>
                   </div>
@@ -397,7 +406,7 @@ export default function BlogPage() {
                     <h2 className="text-[19px] font-bold leading-[1.35] mb-2 text-[#0A1628] group-hover:text-[#0B5AA3] transition-colors line-clamp-2">
                       {title}
                     </h2>
-                    <p className="text-[15px] leading-[1.6] text-[#41546B] mb-4 line-clamp-3">
+                    <p className="text-[15px] leading-[1.6] text-[#41546B] mb-4 line-clamp-2">
                       {excerptOf(p)}
                     </p>
                     <span className="mt-auto text-sm font-semibold text-[#0B5AA3]">Read the guide <span className="ks-arrow" aria-hidden="true">→</span></span>
@@ -447,7 +456,7 @@ export default function BlogPage() {
         <section aria-labelledby="blog-tail-heading" className="mt-16 ks-band-dark ks-spotlight px-6 py-10 sm:px-10"><div className="ks-cta-grid"><div>
           <p className="ks-eyebrow mb-3" style={{color:"#9CC3E5"}}>Keep the dates straight</p>
           <h2 id="blog-tail-heading" className="text-[26px] sm:text-[32px] font-bold leading-[1.15] mb-3 max-w-2xl">Licence dates and guide updates, occasionally</h2>
-          <p className="text-[15.5px] leading-relaxed text-[#D7E3F0] mb-7 max-w-[62ch]">Support-end dates move, activation steps change with Windows builds, and new guides land here first. One email when something material changes — no weekly noise.</p>
+          <p className="text-[15.5px] leading-relaxed text-[#D7E3F0] mb-7 max-w-[62ch]">One email when something material changes. No weekly noise.</p>
           <form onSubmit={subscribe} className="flex flex-col sm:flex-row gap-3 max-w-xl">
             <label className="sr-only" htmlFor="blog-newsletter-email">Email address</label>
             <input id="blog-newsletter-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@company.com"

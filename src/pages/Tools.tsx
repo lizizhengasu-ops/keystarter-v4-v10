@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import CtaBand from "../components/CtaBand";
+import { Verdict, Plates } from "../components/R7";
 
 /* Tools hub + three pure-front-end tools (UHC-assets batch, 2026-12-30).
    Facts: error-code meanings match the site's existing error-code guides
@@ -17,22 +18,22 @@ const optBtn = (on: boolean) => btn;
 
 export function ToolsHubPage() {
   const tools = [
-    { to: "/tools/error-code-lookup", n: "01", t: "Activation error code lookup", d: "Type the code Windows showed you — 0xC004F074 and friends — and get what it means and the next step, before you buy anything.", icon: (<><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></>) },
-    { to: "/tools/license-chooser", n: "02", t: "Which licence type fits?", d: "Four questions — preinstalled or not, how many PCs, motherboard plans, moving the licence later — and a straight OEM, Retail or volume answer, including when the answer is none of ours.", icon: (<><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v6M18 6a3 3 0 1 0-3 3c0 4-6 3-6 6"/></>) },
-    { to: "/tools/esu-checker", n: "03", t: "Windows 10 ESU eligibility check", d: "Windows 10 support ended on 14 October 2025. Answer four questions to see whether consumer ESU, commercial ESU, an upgrade or a new PC is your actual route.", icon: (<><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></>) },
+    { to: "/tools/error-code-lookup", n: "01", t: "Activation error code lookup", d: "Code in → meaning + next step. Before you buy anything.", icon: (<><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></>) },
+    { to: "/tools/license-chooser", n: "02", t: "Which licence type fits?", d: "Four questions → OEM, Retail or volume. Sometimes: none of ours.", icon: (<><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v6M18 6a3 3 0 1 0-3 3c0 4-6 3-6 6"/></>) },
+    { to: "/tools/esu-checker", n: "03", t: "Windows 10 ESU eligibility check", d: "Support ended 14 Oct 2025. Four questions → your actual route.", icon: (<><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></>) },
   ];
   return (
     <main className={wrap}>
       <p className="ks-eyebrow mb-3">Free tools · No email needed · Runs in your browser</p>
       <h1 className={h1}>Tools</h1>
       <div className="lg:grid lg:grid-cols-[1fr_340px] lg:gap-14 lg:items-start">
-      <p className={sub}>Small tools that answer one question each. They run in your browser, they ask for no email address, and two of the three can tell you not to buy anything — that is deliberate. Dates and rules are checked against Microsoft's own pages; the rule dates live on the <Link className="text-[#1E3A5F] underline" to="/microsoft-licensing-rules">licensing rules tracker</Link>.</p>
+      <Verdict sub="No email. Runs in your browser. Two of three can tell you not to buy — deliberately.">One question each. <em>One straight answer.</em></Verdict>
       <aside className="hidden lg:block ks-card bg-[#F6F9FC] p-6 mb-8" aria-label="How to pick a tool">
         <p className="ks-eyebrow mb-3">Which one first?</p>
         <ul className="space-y-3 text-[15px] leading-relaxed text-[#33475E]">
-          <li><strong className="text-[#0A1628]">Code on screen?</strong> Start with the error-code lookup.</li>
-          <li><strong className="text-[#0A1628]">Buying next?</strong> The licence chooser rules types in or out.</li>
-          <li><strong className="text-[#0A1628]">Windows 10 machine?</strong> Check ESU eligibility before spending.</li>
+          <li><strong className="text-[#0A1628]">Code on screen?</strong> Lookup first.</li>
+          <li><strong className="text-[#0A1628]">Buying next?</strong> Licence chooser.</li>
+          <li><strong className="text-[#0A1628]">Windows 10?</strong> ESU check before spending.</li>
         </ul>
       </aside>
       </div>
@@ -62,9 +63,9 @@ export function ToolsHubPage() {
       <h2 className="ks-section-title mb-6">Guides, rules and a person</h2>
       <div className="grid md:grid-cols-3 gap-6">
         {[
-          { to: "/microsoft-licensing-rules", n: "04", cta: "See the rule dates", t: "Licensing rules tracker", d: "The rule dates behind these tools, checked against Microsoft's pages.", icon: (<><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></>) },
-          { to: "/blog/windows-activation-guides", n: "05", cta: "Read the guides", t: "Activation guides hub", d: "The long versions, organised by error code and problem type.", icon: (<><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></>) },
-          { to: "/support", n: "06", cta: "Ask support", t: "Ask support", d: "Send the order number, error code and a screenshot — replies within 24 hours.", icon: (<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>) },
+          { to: "/microsoft-licensing-rules", n: "04", cta: "See the rule dates", t: "Licensing rules tracker", d: "Rule dates, checked vs Microsoft.", icon: (<><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></>) },
+          { to: "/blog/windows-activation-guides", n: "05", cta: "Read the guides", t: "Activation guides hub", d: "Long versions, by code and problem.", icon: (<><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></>) },
+          { to: "/support", n: "06", cta: "Ask support", t: "Ask support", d: "Order number + code + screenshot → 24h reply.", icon: (<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>) },
         ].map((x) => (
           <Link key={x.to} to={x.to} className="ks-card group flex h-full flex-col p-6 bg-[#F6F9FC]" data-reveal>
             <span className="flex items-center justify-between mb-4">
@@ -86,7 +87,7 @@ export function ToolsHubPage() {
       </div>
       <div className="mt-14">
       <CtaBand bare eyebrow="Got your answer?" title="Now match the licence to the machine"
-        lede="If a tool pointed you at a licence type, the catalog groups listings the same way — binding rule first, live price on the card. If it told you not to buy, that answer stands too."
+        lede="Binding rule first, live price on the card. Told not to buy? That stands too."
         primary={{ label: "Browse products", to: "/products" }}
         secondary={{ label: "Read the guides", to: "/blog" }}
         aside={[

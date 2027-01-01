@@ -1,17 +1,11 @@
-import { useState, useEffect, type CSSProperties } from "react";
+import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import SoftwarePortfolio from "../components/SoftwarePortfolio";
 import { pushEvent } from "../tracking";
 import { SITE, api } from "../site-config";
 import { B2B_FAQS } from "../data/faq";
+import { Verdict, Rail, Split, Cards, Plates, Docs, Fold } from "../components/R7";
 
-
-const solutions = [
-  {n:"Quoted per order", d:"From 5 keys, priced by product mix and quantity. No published table, because SKU costs move."},
-  {n:"One thread per order", d:"Quote, invoice, delivery record and activation help stay on the same email thread."},
-  {n:"Invoice and records", d:"Every business order includes an invoice and a delivery record listing the keys supplied."},
-  {n:"Licence-type check", d:"We map seats to OEM, perpetual or IoT before pricing — and say when Retail or Volume fits better."},
-];
 
 const INDUSTRIES = [
   { img: "/assets/images/about/industries/factory.webp", name: "Factory Automation" },
@@ -115,7 +109,7 @@ export default function B2bPage() {
       <div id="enterprise-b2b" className="ks-dark-glow text-white"><div className="ks-container py-14 md:py-20 lg:grid lg:grid-cols-[1fr_400px] lg:gap-16 lg:items-center">
         <div>
         <p className="ks-eyebrow mb-4" style={{color:"#9CC3E5",letterSpacing:".06em"}}>For business · From 5 keys</p><h1 className="ks-h1 font-bold mb-4 max-w-3xl" style={{color:"#FFFFFF"}}>{t("b2b.title")}</h1>
-        <p className="text-lg leading-relaxed text-[#D7E3F0] max-w-2xl mb-8">{t("b2b.desc")}</p>
+        <p className="text-lg leading-relaxed text-[#D7E3F0] max-w-2xl mb-8">From 5 keys. Invoice + delivery record on every order. Written quote in 24 hours.</p>
         <a href="#quote-form" className="group inline-flex min-h-[52px] items-center gap-2 bg-white text-[#0A1628] px-7 rounded-full font-semibold text-base no-underline hover:bg-[#EAF2FA] transition">{t("b2b.contact")} <span className="ks-arrow" aria-hidden="true">→</span></a>
         <p className="text-sm text-[#B9CBE0] mt-3">Written quote within 24 hours. An inquiry does not place an order.</p>
         <p className="text-sm mt-6">Buying to resell? <a href="/resellers" className="text-white font-semibold underline underline-offset-4 hover:text-[#B9C9E2]">See our Reseller Programme — trade pricing after approval</a></p>
@@ -137,52 +131,40 @@ export default function B2bPage() {
         <div className="ks-container py-12">
           <p className="ks-eyebrow mb-2">In short</p>
           <h2 id="b2b-qa-heading" className="text-[26px] sm:text-[30px] font-bold leading-[1.18] text-[#0A1628] mb-3">How business ordering works</h2>
-          <p className="text-[17px] leading-relaxed text-[#2B3A4F] max-w-3xl mb-8">
-            <strong className="text-[#0A1628]">Send the seat count and product mix; the written quote comes back within 24 hours.</strong> Quotes start at 5 keys and run to fleet orders, priced per order rather than from a published table.
-          </p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-            {[["Invoice + delivery record","Every order includes both, listing the keys supplied."],
-              ["PO and wire","PO purchasing supported; larger orders can pay by wire."],
-              ["Keys by email, CSV on request","Formatted key list after payment, ready for install tools."],
-              ["14-day cover","A key that fails through no fault of yours is replaced or refunded."]].map(([h,d]) => (
-              <div key={h} className="ks-card bg-[#F6F9FC] p-5" data-reveal>
-                <p className="font-bold text-[#0A1628] mb-1"><span aria-hidden="true" className="text-[#107C41] mr-1.5">✓</span>{h}</p>
-                <p className="text-[15px] leading-relaxed text-[#33475E]">{d}</p>
-              </div>
-            ))}
-          </div>
-          <p className="text-[15px] leading-relaxed text-[#41546B] max-w-3xl">One limit worth knowing before you ask: a bulk order here is individual OEM, perpetual or IoT licences, not a Microsoft Volume agreement — if your estate needs agreement rights, the quote will say so.</p>
-          <p className="text-[15px] mt-4"><a href="/b2b/how-it-works" className="text-[#0B5AA3] font-semibold underline underline-offset-4">How it works, step by step</a> — inquiry, quote, PO, delivery and the paperwork that comes with it.</p>
+<Verdict sub="Priced per order, not from a published table. An inquiry places no order.">Seat count in. <em>Written quote back in 24 hours.</em></Verdict>
+          <Rail label="How business ordering works" steps={[
+            ["Send seats + mix", "Form below or WhatsApp"],
+            ["Written quote · 24 h", "Itemised by licence type"],
+            ["PO, wire or card", "Wire for orders above 20 keys"],
+            ["Keys + record", "Email list, CSV on request, invoice"],
+          ]} />
+          <Split yesT="Every order includes" noT="This is not"
+            yes={["Invoice + delivery record", "Keys by email, CSV on request", "14-day replace-or-refund cover"]}
+            no={["A Microsoft Volume agreement", "Transferable Retail rights", "A published price table"]} />
+          <Fold title="The limit, in full">
+            <p>One limit worth knowing before you ask: a bulk order here is individual OEM, perpetual or IoT licences, not a Microsoft Volume agreement — if your estate needs agreement rights, the quote will say so. <a href="/b2b/how-it-works">How it works, step by step</a> — inquiry, quote, PO, delivery and the paperwork that comes with it.</p>
+          </Fold>
         </div>
       </section>
 
       {/* Who is this for */}
-      <section className="ks-container pt-14 md:pt-16">
+      <section className="ks-container pt-10 md:pt-14">
         <p className="ks-eyebrow mb-2"><span className="ks-chapter-num">01</span> Who it serves</p>
         <div className="ks-card bg-[#F6F9FC] p-6 sm:p-8" data-reveal>
           <h2 className="ks-section-title mb-6">Who KeyStarter B2B is for</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-[15px] text-[#33475E] leading-relaxed">
-            <div>
-              <p className="font-bold text-[16px] text-[#0A1628] mb-1.5">IT teams &amp; MSPs</p>
-              Provision client fleets and employee machines with keys delivered by email plus CSV export for automated install tools.
-            </div>
-            <div>
-              <p className="font-bold text-[16px] text-[#0A1628] mb-1.5">Small &amp; mid-size offices</p>
-              Licence 5-50 desktops that keep their motherboards, with one invoice and a delivery record instead of a drawer of retail boxes.
-            </div>
-            <div>
-              <p className="font-bold text-[16px] text-[#0A1628] mb-1.5">Embedded &amp; IoT builders</p>
-              Licence fixed-function devices — kiosks, terminals, industrial panels — on IoT Enterprise LTSC tiers matched to the hardware class.
-            </div>
-          </div>
+<Cards cols={3} items={[
+            ["users", "IT teams & MSPs", "Client fleets by email + CSV for install tools."],
+            ["brief", "Small & mid-size offices", "5–50 desktops, one invoice, one delivery record."],
+            ["cpu", "Embedded & IoT builders", "Kiosks and panels on LTSC tiers matched to hardware."],
+          ]} />
         </div>
       </section>
 
       {/* License-type comparison (question H2) */}
-      <section className="ks-container pt-14 md:pt-16">
+      <section className="ks-container pt-10 md:pt-14">
         <p className="ks-eyebrow mb-2"><span className="ks-chapter-num">02</span> Licence types</p>
         <h2 className="ks-section-title mb-3">Which License Types Fit Business Deployment?</h2>
-        <p className="ks-lede mb-8">The three licence families behave differently once machines change hands. Only the OEM column is sold in this catalog; Retail and Volume are shown so the comparison is honest — if your fleet needs those rights, we will say so in the quote.</p>
+        <Verdict sub="Retail and Volume shown for honesty — if your fleet needs those rights, the quote says so.">Only the OEM column <em>is sold here.</em></Verdict>
         <div className="ks-table-wrap ks-compare-wrap" data-reveal>
           <table className="ks-table ks-compare min-w-[640px]">
             <thead>
@@ -196,21 +178,27 @@ export default function B2bPage() {
             <tbody>
               <tr className="border-b border-[#e8e8ed]">
                 <td className="p-4 font-bold text-[#1d1d1f]">Best for</td>
-                <td className="p-4 ks-rec">New builds, refurbs, fixed-function devices</td>
-                <td className="p-4">Single machines that may need to move</td>
-                <td className="p-4">Teams from 5 seats with central purchasing</td>
+                <td className="p-4 ks-rec">New builds, refurbs, fixed devices</td>
+                <td className="p-4">Machines that may move</td>
+                <td className="p-4">Central purchasing, 5+ seats</td>
               </tr>
               <tr className="border-b border-[#e8e8ed]">
                 <td className="p-4 font-bold text-[#1d1d1f]">Machine binding</td>
-                <td className="p-4 ks-rec">Tied to the first PC it activates on</td>
+                <td className="p-4 ks-rec">First PC it activates on</td>
                 <td className="p-4">Transferable to another machine</td>
-                <td className="p-4">Assigned per your license agreement</td>
+                <td className="p-4">Per your agreement</td>
+              </tr>
+              <tr className="border-b border-[#e8e8ed]">
+                <td className="p-4 font-bold text-[#1d1d1f]">You need it if…</td>
+                <td className="p-4 ks-rec">machines stay as built</td>
+                <td className="p-4">licences must move</td>
+                <td className="p-4">you need agreement rights</td>
               </tr>
               <tr>
                 <td className="p-4 font-bold text-[#1d1d1f]">Typical buyer</td>
-                <td className="p-4 ks-rec">System builders, refurbishers, kiosk &amp; IoT</td>
-                <td className="p-4">Small offices, individual professionals</td>
-                <td className="p-4">IT departments, MSPs, growing teams</td>
+                <td className="p-4 ks-rec">Builders, refurbishers, IoT</td>
+                <td className="p-4">Small offices, professionals</td>
+                <td className="p-4">IT departments, MSPs</td>
               </tr>
             </tbody>
           </table>
@@ -221,70 +209,52 @@ export default function B2bPage() {
       </section>
 
       {/* Volume pricing (question H2) */}
-      <section className="ks-band-surface mt-14 md:mt-16"><div className="ks-container py-14 md:py-16">
+      <section className="ks-band-surface mt-14 md:mt-16"><div className="ks-container py-10 md:py-14">
         <p className="ks-eyebrow mb-2"><span className="ks-chapter-num">03</span> Volume pricing</p>
         <h2 className="ks-section-title mb-3">How Does Volume Pricing Work?</h2>
-        <p className="ks-lede mb-8">Pricing is quoted per order because SKU costs move and product mix matters as much as quantity. Send seat count and editions, and the written quote — itemised by licence type — comes back within 24 hours.</p>
-        <div className="ks-plate grid-cols-2 md:grid-cols-4">
-          {[["5–20","Small office refresh"],["21–50","Department rollout"],["51–200","Fleet provisioning"],["200+","Programme pricing"]].map(([b,n]) => (
-            <div key={b} data-reveal>
-              <p className="ks-plate-k">Seats</p>
-              <p className="ks-num text-[30px] font-bold leading-none text-[#0A1628]">{b}</p>
-              <p className="text-[14.5px] text-[#33475E] mt-2">{n} — tiered volume discount, quoted per order.</p>
-              <a href="#quote-form" className="inline-flex min-h-[44px] items-center mt-2 text-sm font-semibold text-[#0B5AA3] underline underline-offset-4">Request pricing <span className="ks-arrow" aria-hidden="true">→</span></a>
-            </div>
-          ))}
-        </div>
+        <Verdict sub="SKU costs move; mix matters as much as quantity. Itemised quote within 24 hours.">No price table. <em>Quoted per order.</em></Verdict>
+<Plates items={[
+          ["5–20", "Seats", "small office refresh"],
+          ["21–50", "Seats", "department rollout"],
+          ["51–200", "Seats", "fleet provisioning"],
+          ["200+", "Seats", "programme pricing"],
+        ]} />
+        <p className="text-[15px]"><a href="#quote-form" className="font-semibold text-[#0B5AA3] underline underline-offset-4">Request pricing for your seat count <span className="ks-arrow" aria-hidden="true">→</span></a></p>
         <p className="ks-statusline mt-4"><span className="ks-dot" aria-hidden="true" />Written quote within 24 hours · Itemised by licence type · Validity stated</p>
       </div></section>
 
       {/* Invoicing / PO / delivery (question H2) */}
-      <section className="ks-container pt-14 md:pt-16">
+      <section className="ks-container pt-10 md:pt-14">
         <p className="ks-eyebrow mb-2"><span className="ks-chapter-num">04</span> Paperwork &amp; delivery</p>
-        <h2 className="ks-section-title mb-8">How Do Invoicing, Purchase Orders &amp; Delivery Work?</h2>
-        <div className="ks-stack max-w-3xl">
-          {[
-            { s: "1", t: "Request a quote", d: "Form below or WhatsApp — company, seat count, product mix. An inquiry does not place an order.", m: "Seat count · Product mix · Company" },
-            { s: "2", t: "Written quote in 24h", d: "Itemised by product and licence type, with validity stated — including when the honest answer is a licence we do not sell.", m: "Itemised · Validity stated · No obligation" },
-            { s: "3", t: "Pay your way", d: "Card checkout; wire transfer for orders above 20 keys; PO-based procurement supported.", m: "Card · Wire (20+) · Purchase order" },
-            { s: "4", t: "Keys by email", d: "Formatted key list after payment, CSV export on request, invoice and delivery record included.", m: "Key list · CSV on request · Invoice + record" },
-          ].map((step, i) => (
-            <div key={step.s} className="ks-stack-card" style={{ "--i": i } as CSSProperties}>
-              <div className="flex items-start gap-5">
-                <span className="ks-num text-[34px] font-bold leading-none text-[#0B5AA3]" aria-hidden="true">{step.s.padStart(2,"0")}</span>
-                <div>
-                  <p className="text-[19px] font-bold text-[#0A1628] mb-1.5">{step.t}</p>
-                  <p className="text-[15.5px] text-[#33475E] leading-relaxed max-w-[56ch]">{step.d}</p>
-                  <p className="ks-statusline mt-3">{step.m}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        <h2 className="ks-section-title mb-6">How Do Invoicing, Purchase Orders &amp; Delivery Work?</h2>
+<Verdict sub="Quote, invoice and delivery record — the three papers procurement asks for.">Paperwork first. <em>Keys follow payment.</em></Verdict>
+        <Docs items={[
+          ["Written quote", ["Itemised by licence type", "Validity stated", "“Do not buy here” when true"], "Back within 24 hours, no obligation."],
+          ["Invoice", ["Buyer + licence types", "Seat count + order reference", "PO number when you give one"], "Card, wire (20+) or purchase order."],
+          ["Delivery record", ["Keys supplied, listed", "CSV export on request", "Masked here: XXXXX-XXXXX-…"], "File it; activation help stays on the thread."],
+        ]} />
       </section>
-      <div className="ks-container py-16">
+      <div className="ks-container py-10">
         <h2 className="ks-section-title mb-8">{t("b2b.solutions")}</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
-          {solutions.map((s,i) => (
-            <div key={i} className="ks-card bg-white p-6 border-l-[3px] border-l-[#0F6CBD]" data-reveal>
-              <h3 className="font-bold text-[17px] text-[#0A1628] mb-2">{s.n}</h3>
-              <p className="text-[15px] leading-relaxed text-[#41546B]">{s.d}</p>
-            </div>
-          ))}
-        </div>
+<Cards cols={4} items={[
+          ["doc", "Quoted per order", "From 5 keys, by mix and quantity."],
+          ["chat", "One thread per order", "Quote, invoice, record, help — same thread."],
+          ["layers", "Invoice and records", "Keys supplied, listed on every order."],
+          ["eye", "Licence-type check", "Mapped before pricing; Retail/Volume named when better."],
+        ]} />
         <div className="mb-12 ks-card bg-[#F6F9FC] p-6 sm:p-8">
           <p className="ks-eyebrow mb-2"><span className="ks-chapter-num">05</span> Evidence</p>
           <h2 className="ks-section-title mb-3">Windows, Office, Server &amp; IoT Licensing — and the Ecosystems We Support</h2>
-          <p className="ks-lede mb-8">We sell Microsoft Windows, Office, Server and IoT keys. The brands below are environments and platforms our integration work touches; listing them does not make us their reseller. </p>
+          <p className="ks-lede mb-6">Brands our integration work touches — listing them does not make us their reseller.</p>
           <SoftwarePortfolio iconOnly />
         </div>
         <div className="mb-12">
           <h2 className="ks-section-title mb-3">Industries We Serve</h2>
-          <p className="ks-lede mb-8">Where the devices we licence actually run: factories, clinics, vehicles, warehouses and terminals.</p>
+          <p className="ks-lede mb-6">Where the devices we licence actually run.</p>
           <div className="ks-plate grid-cols-2 lg:grid-cols-4">
             {INDUSTRIES.map((s) => (
               <div key={s.img} className="group" data-reveal>
-                <div className="h-20 overflow-hidden rounded-xl bg-[#EEF5FC] mb-3">
+                <div className="h-14 overflow-hidden rounded-xl bg-[#EEF5FC] mb-3">
                   <img src={s.img} alt="" className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" loading="lazy" />
                 </div>
                 <p className="text-[15.5px] font-bold text-[#0A1628]">{s.name}</p>
@@ -296,10 +266,10 @@ export default function B2bPage() {
           <p className="ks-eyebrow mb-2">Before the form</p>
           <h2 className="ks-section-title mb-4">What the paperwork proves</h2>
           <div className="ks-index">
-            {[["Invoice + delivery record","Every order lists the keys supplied, so procurement can file it without asking us.","/b2b/how-it-works","Included"],
-              ["PO and wire","Purchase-order procurement supported; wire transfer for orders above 20 keys.","/b2b/how-it-works","Payment"],
+            {[["Invoice + delivery record","Keys supplied, listed for procurement.","/b2b/how-it-works","Included"],
+              ["PO and wire","PO supported; wire above 20 keys.","/b2b/how-it-works","Payment"],
               ["14-day cover","A key that fails through no fault of yours is replaced or refunded.","/refund","Cover"],
-              ["Retail / Volume honesty","We sell OEM, perpetual and IoT licences — not a Microsoft Volume agreement. If your estate needs agreement rights, the quote says so.","/faq","Limits"]].map(([h,d,to,tag]) => (
+              ["Retail / Volume honesty","OEM, perpetual, IoT — not a Volume agreement.","/faq","Limits"]].map(([h,d,to,tag]) => (
               <a key={h} href={to} className="ks-index-row">
                 <span className="ks-index-t">{h}</span>
                 <span className="ks-index-s">{tag}</span>
@@ -310,7 +280,7 @@ export default function B2bPage() {
         </div>
         <div id="quote-form" className="py-14 pb-32 md:pb-14 border-t border-[#D5E0EC]">
           <h2 className="ks-section-title mb-4">{t("b2b.ready")}</h2>
-          <p className="ks-lede mb-8">An inquiry starts a conversation — it does not place an order. <a href="/b2b/how-it-works" className="text-[#1E3A5F] underline">How it works, step by step</a>.</p>
+          <p className="ks-lede mb-8">An inquiry places no order. <a href="/b2b/how-it-works" className="text-[#1E3A5F] underline">How it works</a>.</p>
   {formStatus === "sent" ? (
     <div className="ks-status-ok max-w-xl mx-auto text-center" role="status">
     <p className="font-bold">Quote request sent.</p><p className="text-[15px] text-[#33475E] mt-2">Thank you! Our team will contact you within 24 hours.</p>
@@ -383,7 +353,7 @@ export default function B2bPage() {
             <div>
               <p className="ks-eyebrow mb-3" style={{color:"#9CC3E5"}}>Ready when you are</p>
               <h2 className="text-[26px] sm:text-[32px] font-bold leading-[1.15] mb-3 max-w-2xl">Send the seat count. The quote does the rest.</h2>
-              <p className="text-[15.5px] leading-relaxed text-[#D7E3F0] mb-7 max-w-[62ch]">Written quote within 24 hours, itemised by licence type, with invoice and delivery record on every order. An inquiry does not place an order.</p>
+              <p className="text-[15.5px] leading-relaxed text-[#D7E3F0] mb-7 max-w-[62ch]">Itemised quote in 24 hours. Invoice + delivery record included.</p>
               <div className="flex flex-wrap gap-3">
                 <a href="#quote-form" className="inline-flex min-h-[52px] items-center gap-2 bg-white text-[#0A1628] px-7 rounded-full font-semibold text-[15.5px] no-underline hover:bg-[#EAF2FA] transition">Request a volume quote <span className="ks-arrow" aria-hidden="true">→</span></a>
                 <a href="/products" className="inline-flex min-h-[52px] items-center px-7 rounded-full font-semibold text-[15.5px] text-white border border-white/40 no-underline hover:bg-white/10 transition">Browse products</a>

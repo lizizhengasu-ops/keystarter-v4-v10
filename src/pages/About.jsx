@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { CLIENTS } from "../data/clients";
 import SoftwarePortfolio from "../components/SoftwarePortfolio";
-import { QuickAnswer } from "../components/QuickAnswer";
+import { Verdict, Rail, Plates, Timeline, Fold, Cards } from "../components/R7";
 import CtaBand from "../components/CtaBand";
 
 const ADVANTAGES = [
@@ -81,7 +81,7 @@ export default function AboutPage() {
   return (
     <div className="bg-white text-[#1d1d1f] antialiased">
       <section className="ks-glow border-b border-[#D5E0EC]">
-        <div className="ks-container py-12 md:py-16 lg:grid lg:grid-cols-[1fr_340px] lg:gap-14 lg:items-start">
+        <div className="ks-container py-10 md:py-14 lg:grid lg:grid-cols-[1fr_340px] lg:gap-14 lg:items-start">
         <div className="min-w-0">
           <p className="ks-eyebrow ks-eyebrow-ink mb-3">About KeyStarter</p>
           <h1 className="ks-h1 font-bold mb-4">{t("about.title")}</h1>
@@ -105,17 +105,47 @@ export default function AboutPage() {
         </div>
             </section>
 
-      <QuickAnswer title="How an order runs">
-        <p>
-          <strong>Pay, and the key is emailed to the address on your order — usually within 10 minutes.</strong> Sticker products for IoT and Server ship physically instead, and we confirm timing by email. Support answers within 24 hours from Shenzhen (GMT+8), and business orders include an invoice and a delivery record. Dead on arrival? A key that refuses to activate through no fault of yours gets swapped, or the money comes back, within 14 days under the <a href="/refund">refund policy</a>.
-        </p>
-      </QuickAnswer>
+<section aria-labelledby="quick-answer-heading" className="ks-band-surface">
+        <div className="ks-container py-12 md:py-14">
+          <p className="ks-eyebrow mb-2">In short</p>
+          <h2 id="quick-answer-heading" className="text-[26px] sm:text-[30px] font-bold leading-[1.18] text-[#0A1628] mb-3">How an order runs</h2>
+          <Verdict>Pay → key by email. <em>Usually 10 minutes.</em></Verdict>
+          <Rail label="How an order runs" steps={[
+            ["Pay", "Card checkout, TLS throughout"],
+            ["Key by email", "Usually within 10 minutes"],
+            ["Activate", "Edition matched, board bound"],
+            ["14-day cover", "Swap or refund if it refuses"],
+          ]} />
+          <p className="text-[15px] text-[#41546B]">IoT / Server stickers ship physically — timing confirmed by email. Business orders: invoice + delivery record.</p>
+          <Fold title="How an order runs, in full">
+            <p><strong>Pay, and the key is emailed to the address on your order — usually within 10 minutes.</strong> Sticker products for IoT and Server ship physically instead, and we confirm timing by email. Support answers within 24 hours from Shenzhen (GMT+8), and business orders include an invoice and a delivery record. Dead on arrival? A key that refuses to activate through no fault of yours gets swapped, or the money comes back, within 14 days under the <a href="/refund">refund policy</a>.</p>
+          </Fold>
+        </div>
+      </section>
 
-      <section className="px-6 py-16">
+      <section className="px-6 py-10 md:py-12">
         <div className="max-w-5xl mx-auto grid lg:grid-cols-[1fr_320px] gap-10 items-start">
         <div>
           <p className="ks-eyebrow mb-3">Who answers</p>
           <h2 className="ks-section-title mb-5">A real person, not a ticket queue</h2>
+<Verdict sub="Orders, licensing questions and corrections — read by a person, order problems first.">Shenzhen, GMT+8. <em>Reply within 24 hours.</em></Verdict>
+          <Plates items={[
+            ["2023", "Founded", "Shenzhen LogiCtech Technology Co., Ltd."],
+            ["GMT+8", "Timezone", "深圳市络基刻科技有限公司"],
+            ["24 h", "Reply", "same Shenzhen day or next morning"],
+            ["14 days", "Cover", "replacement or refund"],
+          ]} />
+          <p className="text-[15.5px] text-[#33475E]">Write to <a href="mailto:admin@keys-starter.com" className="text-[#1E3A5F] font-semibold underline underline-offset-2">admin@keys-starter.com</a> — that person reads it.</p>
+          <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#e8e8ed] mt-8">
+            <h3 className="text-[17px] font-bold text-[#0A1628] mb-2">Corrections</h3>
+            <Rail label="How corrections work" steps={[
+              ["Spot it", "Wrong date, loose rule, stale step"],
+              ["Email us", "Page address + what you found"],
+              ["We check", "Against Microsoft documentation"],
+              ["Fixed + reply", "Within 24 hours, either way"],
+            ]} />
+          </div>
+          <Fold title="Who answers, and corrections — in full">
           <div className="space-y-4 text-[15.5px] leading-[1.75] text-[#33475E] max-w-[72ch]">
             <p>
               KeyStarter is run by Shenzhen LogiCtech Technology Co., Ltd. (深圳市络基刻科技有限公司) from
@@ -145,6 +175,7 @@ export default function AboutPage() {
               lines is wrong, that is exactly the kind of correction we want to hear about.
             </p>
           </div>
+          </Fold>
         </div>
         <aside className="ks-card bg-[#F6F9FC] p-6 lg:sticky lg:top-24" aria-label="Operator evidence">
           <p className="ks-eyebrow mb-3">Evidence</p>
@@ -158,14 +189,20 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="px-6 py-16">
+      <section className="px-6 py-10 md:py-12">
         <div className="max-w-4xl mx-auto">
           <p className="ks-eyebrow mb-3">{t("about.whoweare_label")}</p>
           <h2 className="ks-section-title mb-5">{t("about.whoweare_title")}</h2>
-          <div className="space-y-4 text-[15.5px] leading-[1.75] text-[#33475E] max-w-[72ch]">
+<Timeline items={[
+            ["2023", "Shenzhen LogiCtech founded", "IT and industry software / hardware integration."],
+            ["Store", "KeyStarter opens", "Windows + Office for PCs, IoT for devices, Server/SQL for business."],
+            ["Projects", "Integration work", "Device selection, deployment, after-sales — across the vendor lines below."],
+            ["Rule", "Limits stated up front", "Wrong licence type is the top reason a key disappoints."],
+          ]} />
+          <Fold title="What KeyStarter does, in full">
             <p>{t("about.whoweare_p1")}</p>
             <p>{t("about.whoweare_p2")}</p>
-          </div>
+          </Fold>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8">
             {ADVANTAGES.map((item, i) => (
               <div key={item.title} className="ks-card bg-[#F6F9FC] p-5">
@@ -180,20 +217,20 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="px-6 py-16 bg-white border-y border-[#e8e8ed]">
+      <section className="px-6 py-10 md:py-12 bg-white border-y border-[#e8e8ed]">
         <div className="max-w-5xl mx-auto">
           <p className="ks-eyebrow mb-3">{t("about.eco_label")}</p>
           <h2 className="ks-section-title mb-3">{t("about.eco_title")}</h2>
-          <p className="text-[15.5px] leading-relaxed text-[#41546B] max-w-2xl mb-8">{t("about.eco_desc")}</p>
+          <p className="text-[15.5px] leading-relaxed text-[#41546B] max-w-2xl mb-8">Microsoft keys in the store; these lines in integration projects.</p>
           <SoftwarePortfolio iconOnly />
         </div>
       </section>
 
-      <section className="px-6 py-16 bg-white border-y border-[#e8e8ed]">
+      <section className="px-6 py-10 md:py-12 bg-white border-y border-[#e8e8ed]">
         <div className="max-w-5xl mx-auto">
           <p className="ks-eyebrow mb-3">{t("about.team_label")}</p>
           <h2 className="ks-section-title mb-3">{t("about.team_title")}</h2>
-          <p className="text-[15.5px] leading-relaxed text-[#41546B] max-w-2xl mb-8">{t("about.team_desc")}</p>
+          <p className="text-[15.5px] leading-relaxed text-[#41546B] max-w-2xl mb-8">Split by job. Whoever answers can see your order record.</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {TEAM_ROLES.map((item, i) => (
               <div key={item.role} className="bg-white rounded-2xl border border-[#D5E0EC] p-5">
@@ -209,7 +246,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="px-6 py-16">
+      <section className="px-6 py-10 md:py-12">
         <div className="max-w-4xl mx-auto">
           <p className="ks-eyebrow mb-3">{t("about.cert_label")}</p>
           <h2 className="ks-section-title mb-6">{t("about.cert_title")}</h2>
@@ -237,11 +274,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="px-6 py-16">
+      <section className="px-6 py-10 md:py-12">
         <div className="max-w-5xl mx-auto">
           <p className="ks-eyebrow mb-3">{t("about.clients_eyebrow")}</p>
           <h2 className="ks-section-title mb-3">{t("about.clients_title")}</h2>
-          <p className="text-[15.5px] leading-relaxed text-[#41546B] max-w-2xl mb-8">{t("about.clients_desc")}</p>
+          <p className="text-[15.5px] leading-relaxed text-[#41546B] max-w-2xl mb-8">Past customers. A logo means a past order, not an endorsement.</p>
           <div className={"ks-marquee" + (logosPaused ? " ks-marquee-paused" : "")}>
             <div className="ks-marquee-track">
               {[false, true].map((dup) => (
@@ -262,7 +299,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="px-6 py-16">
+      <section className="px-6 py-10 md:py-12">
         <div className="max-w-4xl mx-auto">
           <p className="ks-eyebrow mb-3">{t("about.industries_label")}</p>
           <h2 className="ks-section-title mb-6">{t("about.industries_title")}</h2>
@@ -276,7 +313,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="px-6 pb-16">
+      <section className="px-6 pb-10">
         <div className="max-w-4xl mx-auto ks-plate grid-cols-3">
           <div><p className="ks-plate-k">Catalog</p><p className="ks-num text-[30px] font-bold leading-none text-[#0A1628]">30</p><p className="ks-plate-n">Listings, limits stated up front</p></div>
           <div><p className="ks-plate-k">Volume</p><p className="ks-num text-[30px] font-bold leading-none text-[#0A1628]">5–5,000+</p><p className="ks-plate-n">Seats per order, written quote</p></div>
@@ -284,7 +321,7 @@ export default function AboutPage() {
         </div>
       </section>
       <CtaBand eyebrow="Talk to the people behind the keys" title="Questions first, order second"
-        lede="Licensing questions, corrections and order problems are read by a real person in Shenzhen (GMT+8), with replies within 24 hours. Or start from the catalog — every listing states its limits before its price."
+        lede="A real person in Shenzhen (GMT+8), replies within 24 hours. Or start from the catalog."
         primary={{ label: "Contact support", to: "/support" }}
         secondary={{ label: "Browse products", to: "/products" }}
         aside={[
