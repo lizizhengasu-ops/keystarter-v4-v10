@@ -87,7 +87,7 @@ export default function SupportPage() {
         <div>
         <p className="ks-eyebrow mb-2">In short</p>
         <h2 id="quick-answer-heading" className="text-[26px] sm:text-[30px] font-bold leading-[1.18] text-[#0A1628] mb-3">Before you write to us</h2>
-<Verdict sub="The error code on your screen names the fix.">Most failures are <em>an edition mismatch.</em></Verdict>
+<Verdict sub="The error code on your screen names the fix.">Most activation failures turn out to be the wrong edition</Verdict>
         <Rail label="Three checks before you write" steps={[
           ["Edition matches?", "Home vs Pro · Office 2019 vs 2021"],
           ["Type the key by hand", "Pasted text carries stray spaces"],
@@ -129,7 +129,7 @@ export default function SupportPage() {
         <div className="ks-card ks-support-copy bg-white p-6 sm:p-7 text-[15px] leading-7 text-[#2B3A4F]">
           <p className="ks-eyebrow mb-2">Self-help first</p>
           <h2 className="text-[24px] font-bold text-[#0A1628] mb-3">Reading the error code</h2>
-<Verdict>The prefix tells you <em>where it broke.</em></Verdict>
+<Verdict>Reading the first half of the error code</Verdict>
           <div className="ks7-anatomy" role="img" aria-label="Error code anatomy: 0xC004 points at the licence or activation channel; the last four characters name the specific cause.">
             <span className="seg hot"><b>0xC004</b><span>licence / activation channel</span></span>
             <span className="arr" aria-hidden="true">→</span>

@@ -302,7 +302,7 @@ export default function BlogPage() {
       <div className="ks-glow border-b border-[#D5E0EC]"><div className="ks-container pt-8 pb-2 sm:pt-12 lg:grid lg:grid-cols-[1fr_340px] lg:gap-14 lg:items-start"><div className="min-w-0">
         <p className="ks-eyebrow ks-eyebrow-ink mb-3">Guides &amp; News</p>
         <h1 className="ks-h1 font-bold mb-3">{t("blog.title")}</h1>
-        <Verdict sub="Activation fixes, licence comparisons, buying notes — from real customer questions.">Start from the symptom. <em>Not the product name.</em></Verdict>
+        <Verdict sub="Activation fixes, licence comparisons, buying notes — from real customer questions.">Find the guide that matches what your screen is showing</Verdict>
 <p className="text-sm text-[#41546B] mb-4">{posts.length} {t("blog.articles", "articles")} · read the code → confirm the edition → touch the key.</p>
 
         {/* Search */}
@@ -349,7 +349,7 @@ export default function BlogPage() {
         <ul className="space-y-3.5 text-[15px] leading-relaxed text-[#33475E]">
           <li><Link to="/blog/windows-activation-guides" className="font-semibold text-[#0B5AA3] underline underline-offset-2">Activation guides hub</Link> — by error code and problem type.</li>
           <li><Link to="/tools/error-code-lookup" className="font-semibold text-[#0B5AA3] underline underline-offset-2">Error code lookup</Link> — the code on your screen, explained.</li>
-          <li><Link to="/tools/license-chooser" className="font-semibold text-[#0B5AA3] underline underline-offset-2">Which licence type fits?</Link> — three questions, straight answer.</li>
+          <li><Link to="/tools/license-chooser" className="font-semibold text-[#0B5AA3] underline underline-offset-2">Which licence type fits?</Link> — three questions about the machine and how it will be used.</li>
         </ul>
       </aside>
       </div></div>
@@ -358,7 +358,7 @@ export default function BlogPage() {
           ["warn", "Error code on screen", "0xC004… → meaning + next step", "/tools/error-code-lookup"],
           ["swap", "Edition mismatch", "Home key, Pro install (or reverse)", "/blog/windows-activation-guides"],
           ["mail", "Wrong account", "Key redeemed where you cannot reach it", "/support"],
-          ["key", "Which licence fits?", "Three questions, straight answer", "/tools/license-chooser"],
+          ["key", "Which licence fits?", "Three questions about binding and transfer", "/tools/license-chooser"],
         ]} />
       </div>
       <div className="ks-container py-8 sm:py-10">

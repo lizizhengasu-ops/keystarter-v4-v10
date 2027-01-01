@@ -27,7 +27,7 @@ export function ToolsHubPage() {
       <p className="ks-eyebrow mb-3">Free tools · No email needed · Runs in your browser</p>
       <h1 className={h1}>Tools</h1>
       <div className="lg:grid lg:grid-cols-[1fr_340px] lg:gap-14 lg:items-start">
-      <Verdict sub="No email. Runs in your browser. Two of three can tell you not to buy — deliberately.">One question each. <em>One straight answer.</em></Verdict>
+      <Verdict sub="Nothing to sign up for; each tool runs in your browser, and two of them may tell you not to buy.">Three small tools for the questions we get asked most</Verdict>
       <aside className="hidden lg:block ks-card bg-[#F6F9FC] p-6 mb-8" aria-label="How to pick a tool">
         <p className="ks-eyebrow mb-3">Which one first?</p>
         <ul className="space-y-3 text-[15px] leading-relaxed text-[#33475E]">

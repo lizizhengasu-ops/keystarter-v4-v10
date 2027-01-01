@@ -89,7 +89,7 @@ const CATEGORIES: Record<string, CatMeta> = {
 /* R7: the buyer guide as visuals first; the full copy folds below. */
 function CatVisual({ slug }: { slug: string }) {
   if (slug === "windows") return (<>
-    <Verdict>Three questions decide it. <em>Everything else is paperwork.</em></Verdict>
+    <Verdict>Answer these three and the right key is usually obvious</Verdict>
     <Decide items={[
       ["Will this motherboard stay?", "OEM fits. Reinstall freely.", "Transferable Retail wanted. Not listed — stop."],
       ["Need BitLocker, RDP host or domain join?", "Buy Pro. Features, not speed.", "Home. Same speed, same hardware."],
@@ -119,7 +119,7 @@ function CatVisual({ slug }: { slug: string }) {
     ]} />
   </>);
   if (slug === "office") return (<>
-    <Verdict sub="The two keys are not interchangeable in either direction.">Pick the version you will <em>actually install.</em></Verdict>
+    <Verdict sub="The two keys are not interchangeable in either direction.">Buy the version that matches the Windows already on the PC</Verdict>
     <Matrix head={["", "Office 2019", "Office 2021"]} hi={2} caption="Office 2019 versus 2021" rows={[
       ["Word, Excel, PowerPoint, Outlook", "✓", "✓"],
       ["Access and Publisher", "✓", "✓"],
@@ -139,7 +139,7 @@ function CatVisual({ slug }: { slug: string }) {
     ]} />
   </>);
   if (slug === "server-sql") return (<>
-    <Verdict sub="Server licence, core count and client access are three separate questions.">Count first. <em>Buy second.</em></Verdict>
+    <Verdict sub="Server licence, core count and client access are three separate questions.">Count cores and users before you order</Verdict>
     <Decide items={[
       ["Counted the physical cores?", "16-core listing may fit — check the hardware.", "Count before ordering; guessing is expensive."],
       ["Who connects to it?", "People → user CALs. Shared machines → device CALs.", "CALs are separate unless stated otherwise."],
@@ -157,7 +157,7 @@ function CatVisual({ slug }: { slug: string }) {
     ]} />
   </>);
   return (<>
-    <Verdict sub="Release must match certification; tier follows the hardware class.">Two choices, in order: <em>release, then tier.</em></Verdict>
+    <Verdict sub="Release must match certification; tier follows the hardware class.">Release first, then the hardware tier</Verdict>
     <Matrix head={["Tier", "Built for", "Watch out"]} caption="IoT Enterprise tiers" rows={[
       ["Entry", "Signage, simple kiosks", "Cost-sensitive single-purpose devices"],
       ["Value", "Industrial PCs, POS terminals", "Everyday workloads"],

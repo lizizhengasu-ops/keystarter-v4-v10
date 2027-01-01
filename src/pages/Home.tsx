@@ -438,7 +438,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
         <div className="ks-container py-12 md:py-14">
           <p className="ks-eyebrow mb-2">In short</p>
           <h2 id="quick-answer-heading" className="text-[26px] sm:text-[30px] font-bold leading-[1.18] text-[#0A1628] mb-3">What we sell, and what we don&apos;t</h2>
-          <Verdict>Three families. <em>One binding rule each.</em></Verdict>
+          <Verdict>What we sell, and the rule each licence lives by</Verdict>
           <Matrix head={["", "OEM Windows", "Perpetual Office", "IoT / Server"]} caption="The three licence families sold here" rows={[
             ["Binds to", "One motherboard", "One Windows PC", "One device"],
             ["Moves to a new machine?", "—", "—", "—"],
@@ -689,7 +689,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
           <div className="ks-chapter max-w-3xl">
             <p className="ks-eyebrow"><span className="ks-chapter-num">03</span> {t("home.compare.title")}</p>
             <h2 className="ks-section-title" data-reveal>{t("home.compare.subtitle")}</h2>
-            <Verdict sub="Read the binding row first. Then pick a card.">Binding beats <em>edition name.</em></Verdict>
+            <Verdict sub="The binding row in the table above matters more than the edition name.">Check what the key binds to before you compare editions</Verdict>
           </div>
 
           <div className="ks-table-wrap ks-compare-wrap" data-reveal>
@@ -740,7 +740,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
           <div className="ks-chapter max-w-3xl">
             <p className="ks-eyebrow"><span className="ks-chapter-num">04</span> {t("home.support.help_guides")}</p>
             <h2 className="ks-section-title" data-reveal>{t("home.support.tech_center")}</h2>
-            <p className="ks-lede">Most errors have a known fix. Check before you write.</p>
+            <p className="ks-lede">Most error codes have a known fix; check yours before writing to us.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
@@ -863,7 +863,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
             <p className="ks-eyebrow"><span className="ks-chapter-num">07</span> Payment and records</p>
             <h2 className="ks-section-title" data-reveal>How payment, delivery and invoices work</h2>
           </div>
-          <Verdict sub="Four layers, in this order. Nothing else arrives, nothing else is needed.">Pay → email → activate → <em>file the invoice.</em></Verdict>
+          <Verdict sub="This is everything that arrives after payment, in order.">From payment to an activated PC, and the paperwork after</Verdict>
           <DeliveryDiagram />
           <Docs items={[
             ["Delivery email", ["From: KeyStarter orders", "Key: XXXXX-XXXXX-… (masked)", "Edition + binding rule stated"], "Keep this email — it is your licence drawer."],
@@ -882,7 +882,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
           <div className="ks-cta-grid">
             <div>
               <p className="ks-eyebrow mb-3" style={{color:"#9CC3E5"}}>08 — Next step</p>
-              <h2 className="text-[28px] sm:text-[36px] font-bold leading-[1.12] mb-3 max-w-2xl">Start with the machine. The key follows.</h2>
+              <h2 className="text-[28px] sm:text-[36px] font-bold leading-[1.12] mb-3 max-w-2xl">Start with the machine you are licensing.</h2>
               <p className="text-[15.5px] leading-relaxed text-[#D7E3F0] mb-7 max-w-[62ch]">Binding rule before price. 14-day cover. Teams from five keys.</p>
               <div className="flex flex-wrap gap-3">
                 <Link to="/products" className="inline-flex min-h-[52px] items-center gap-2 bg-white text-[#0A1628] px-7 rounded-full font-semibold text-[15.5px] no-underline hover:bg-[#EAF2FA] transition">Browse products <span className="ks-arrow" aria-hidden="true">→</span></Link>

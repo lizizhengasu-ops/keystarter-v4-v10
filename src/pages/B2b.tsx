@@ -131,7 +131,7 @@ export default function B2bPage() {
         <div className="ks-container py-12">
           <p className="ks-eyebrow mb-2">In short</p>
           <h2 id="b2b-qa-heading" className="text-[26px] sm:text-[30px] font-bold leading-[1.18] text-[#0A1628] mb-3">How business ordering works</h2>
-<Verdict sub="Priced per order, not from a published table. An inquiry places no order.">Seat count in. <em>Written quote back in 24 hours.</em></Verdict>
+<Verdict sub="Priced per order, not from a published table. An inquiry places no order.">Tell us how many seats; we reply with a written quote within a day</Verdict>
           <Rail label="How business ordering works" steps={[
             ["Send seats + mix", "Form below or WhatsApp"],
             ["Written quote · 24 h", "Itemised by licence type"],
@@ -164,7 +164,7 @@ export default function B2bPage() {
       <section className="ks-container pt-10 md:pt-14">
         <p className="ks-eyebrow mb-2"><span className="ks-chapter-num">02</span> Licence types</p>
         <h2 className="ks-section-title mb-3">Which License Types Fit Business Deployment?</h2>
-        <Verdict sub="Retail and Volume shown for honesty — if your fleet needs those rights, the quote says so.">Only the OEM column <em>is sold here.</em></Verdict>
+        <Verdict sub="Retail and Volume shown for honesty — if your fleet needs those rights, the quote says so.">Of the three licence types below, we only sell OEM</Verdict>
         <div className="ks-table-wrap ks-compare-wrap" data-reveal>
           <table className="ks-table ks-compare min-w-[640px]">
             <thead>
@@ -212,7 +212,7 @@ export default function B2bPage() {
       <section className="ks-band-surface mt-14 md:mt-16"><div className="ks-container py-10 md:py-14">
         <p className="ks-eyebrow mb-2"><span className="ks-chapter-num">03</span> Volume pricing</p>
         <h2 className="ks-section-title mb-3">How Does Volume Pricing Work?</h2>
-        <Verdict sub="SKU costs move; mix matters as much as quantity. Itemised quote within 24 hours.">No price table. <em>Quoted per order.</em></Verdict>
+        <Verdict sub="SKU costs move; mix matters as much as quantity. Itemised quote within 24 hours.">Why there is no published price list for volume orders</Verdict>
 <Plates items={[
           ["5–20", "Seats", "small office refresh"],
           ["21–50", "Seats", "department rollout"],
@@ -227,7 +227,7 @@ export default function B2bPage() {
       <section className="ks-container pt-10 md:pt-14">
         <p className="ks-eyebrow mb-2"><span className="ks-chapter-num">04</span> Paperwork &amp; delivery</p>
         <h2 className="ks-section-title mb-6">How Do Invoicing, Purchase Orders &amp; Delivery Work?</h2>
-<Verdict sub="Quote, invoice and delivery record — the three papers procurement asks for.">Paperwork first. <em>Keys follow payment.</em></Verdict>
+<Verdict sub="Quote, invoice and delivery record — the three papers procurement asks for.">The documents your procurement team will ask for</Verdict>
         <Docs items={[
           ["Written quote", ["Itemised by licence type", "Validity stated", "“Do not buy here” when true"], "Back within 24 hours, no obligation."],
           ["Invoice", ["Buyer + licence types", "Seat count + order reference", "PO number when you give one"], "Card, wire (20+) or purchase order."],
@@ -352,7 +352,7 @@ export default function B2bPage() {
           <div className="ks-cta-grid">
             <div>
               <p className="ks-eyebrow mb-3" style={{color:"#9CC3E5"}}>Ready when you are</p>
-              <h2 className="text-[26px] sm:text-[32px] font-bold leading-[1.15] mb-3 max-w-2xl">Send the seat count. The quote does the rest.</h2>
+              <h2 className="text-[26px] sm:text-[32px] font-bold leading-[1.15] mb-3 max-w-2xl">Send the seat count and we will price it in writing.</h2>
               <p className="text-[15.5px] leading-relaxed text-[#D7E3F0] mb-7 max-w-[62ch]">Itemised quote in 24 hours. Invoice + delivery record included.</p>
               <div className="flex flex-wrap gap-3">
                 <a href="#quote-form" className="inline-flex min-h-[52px] items-center gap-2 bg-white text-[#0A1628] px-7 rounded-full font-semibold text-[15.5px] no-underline hover:bg-[#EAF2FA] transition">Request a volume quote <span className="ks-arrow" aria-hidden="true">→</span></a>

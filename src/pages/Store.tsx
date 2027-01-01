@@ -248,7 +248,7 @@ export default function StorePage() {
           </div>
         )}
 <div className="ks-chapter max-w-3xl mt-12"><p className="ks-eyebrow"><span className="ks-chapter-num">03</span> Before you order</p><h2 className="ks-section-title" data-reveal>Read the binding rule, then the price</h2></div>
-<Verdict sub="Edition, binding, dates, counting — in that order, before any card.">Four checks. <em>Then the cart.</em></Verdict>
+<Verdict sub="Edition, binding, dates, counting — in that order, before any card.">Four things to check before you add anything to the cart</Verdict>
         <Rail label="Four checks before the cart" steps={[
           ["Edition ✓", "Read it in Settings on the target machine"],
           ["Binding ✓", "OEM dies with the board; stickers stay on the device"],

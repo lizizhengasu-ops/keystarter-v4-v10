@@ -17,7 +17,7 @@ export default function FaqPage() {
 <section aria-labelledby="quick-answer-heading">
           <p className="ks-eyebrow mb-2">In short</p>
           <h2 id="quick-answer-heading" className="text-[26px] sm:text-[30px] font-bold leading-[1.18] text-[#0A1628] mb-3">The short version</h2>
-          <Verdict>One key. <em>One device.</em></Verdict>
+          <Verdict>Each key activates one device, unless the listing is a multi-PC pack</Verdict>
           <Plates items={[
             ["10 min", "Key by email", "usually, after payment"],
             ["OEM", "Windows binds", "to the first motherboard"],
