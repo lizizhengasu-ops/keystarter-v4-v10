@@ -18,6 +18,7 @@ import { BUYBOX_COPY } from "../data/deai-copy-buybox";
 import { IncludesWont } from "../components/IncludesWont";
 import Portal from "../Portal";
 import { Verdict, Rail, Fold, Cards, PromiseRow, DeliveryDiagram } from "../components/R7";
+import { KeySpecimen, RouteTrack, IndexRows } from "../components/R10";
 import { FieldRows, PathBar, CommandBar, bindingLine } from "../components/R9";
 
 // Per-SKU copy written for the de-AI batch (2026-12-30), split by family
@@ -254,6 +255,7 @@ const [reviews, setReviews] = useState([]);
         </Fold>
       </section>
       <section aria-labelledby="activation-notes-heading" className="ks-card bg-[#F6F9FC] p-5 sm:p-6">
+        <KeySpecimen note="This licence arrives as five groups of five characters, by email. The specimen stays masked; yours arrives in full." />
         <p className="ks-eyebrow mb-2">After payment</p><h2 id="activation-notes-heading" className="text-[24px] font-bold text-[#0A1628] mb-3">{headingFor(slug || "", ["Activation notes", "Before you activate", "Getting it activated", "Activation, in order"])}</h2>
         <Rail label="Activation steps" steps={activationSteps(slug || "")} />
         {/office|bundle/.test(slug || "") ? <PathBar steps={["setup.office.com","Sign in","Redeem the key","Install Office"]} /> : <><PathBar steps={["Settings","System","Activation","Change product key"]} /><CommandBar cmd="slmgr /dlv" note="Shows the licence channel and activation state already on this PC, before you change anything." /></>}
@@ -524,6 +526,7 @@ const [reviews, setReviews] = useState([]);
 
       {displayProduct && relatedGuides.length > 0 && (
         <section aria-labelledby="related-guides-heading" className="ks-container pb-12 pt-2">
+          <RouteTrack title="ACTIVATION ROUTE" stations={[["Payment clears","order confirmed"],["Key by email","usually within 10 minutes"],["Settings","System, then Activation"],["Change product key","type the 25 characters"],["Activated","bound to this machine"]]} />
           <p className="ks-eyebrow mb-2">Read next</p><h2 id="related-guides-heading" className="text-[24px] font-bold text-[#0A1628] mb-4">{headingFor(slug || "", ["Related Guides", "Read next", "Guides for this licence", "Before you install"])}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             {relatedGuides.map(function(g){return(
@@ -553,6 +556,7 @@ const [reviews, setReviews] = useState([]);
         return (
         <section aria-labelledby="related-products-heading" className="ks-container pb-4 pt-2">
           <p className="ks-eyebrow mb-2">Same family</p>
+          <IndexRows rows={[["Which licence type fits","Four questions, including buy nothing where that is the answer","/tools/license-chooser"],["Error code on screen","Meaning and next step before a second key","/tools/error-code-lookup"],["Five or more PCs","Written volume quote within 24 hours","/b2b"]]} />
           <h2 id="related-products-heading" className="text-[24px] font-bold text-[#0A1628] mb-5">Related products</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {rel.map((p: any) => (

@@ -1559,3 +1559,108 @@ details>summary{cursor:pointer}
   .ks-table-wrap::after,.ks7-matrix-wrap::after{content:"Scroll \2192";position:absolute;top:8px;right:8px;z-index:2;pointer-events:none;background:rgba(10,22,40,.82);color:#fff;font-size:11px;font-weight:600;line-height:1;padding:5px 9px;border-radius:999px}
   .ks-footer{padding-bottom:88px}
 }
+
+/* ============================================================
+   R10 atlas layer (2027-01-02): editorial scale + the product
+   as specimen. Award-site practice (type-first hero, scroll
+   as narrative, contents-page footer, one motion signature)
+   adapted to a licence shop: numerals, rules and the masked
+   key carry pages; prose stays, but stops being the layout.
+   Native scroll-driven animation only (view timeline, no JS),
+   reduced-motion and coarse pointers get the static page.
+   ============================================================ */
+:root{--r10-ease:cubic-bezier(.19,1,.22,1);--r10-rule:rgba(10,22,40,.16);--r10-paper:#F7F5F0}
+main h1{font-size:clamp(2.35rem,5.2vw,4.35rem);line-height:.98;letter-spacing:-.035em;text-wrap:balance}
+main h2,.ks-section-title{font-size:clamp(1.65rem,3.1vw,2.6rem);line-height:1.04;letter-spacing:-.028em;text-wrap:balance}
+main h3{letter-spacing:-.016em}
+.ks-lede{font-size:clamp(1.05rem,1.4vw,1.22rem);line-height:1.55;max-width:62ch}
+/* chapter marks return as atlas folios: mono numeral + rule, not a label pill */
+.ks-eyebrow{display:flex;align-items:center;gap:14px;font-family:var(--ks-font-mono);font-size:13px;letter-spacing:.04em;color:var(--ks-ink-600)}
+.ks-eyebrow .ks-chapter-num{display:inline;font-weight:700;color:var(--ks-primary)}
+.ks-eyebrow::after{content:"";height:1px;flex:0 1 120px;background:var(--r10-rule)}
+/* section rhythm: chapters separated by a double rule, uneven air */
+main>section+section,main>div>section+section{border-top:1px solid var(--r10-rule)}
+.ks7-section{padding-top:84px;padding-bottom:64px}
+@media(max-width:767px){.ks7-section{padding-top:52px;padding-bottom:40px}}
+/* catalogue cards become plates: taller stage, title and price at plate scale */
+.ks-card{padding-top:22px}
+.ks-card h3{font-size:1.28rem;line-height:1.18}
+.ks-card .ks-price{font-size:1.75rem;font-weight:650;letter-spacing:-.02em}
+.ks-card img{will-change:transform}
+.ks-stage,.ks-stage-office,.ks-stage-server{border-bottom:1px solid var(--r10-rule)}
+/* tables read as atlas plates: sticky head, row rules deepen */
+main thead th{position:sticky;top:64px;background:#fff;z-index:2;border-bottom:2px solid var(--ks-ink-900)}
+main tbody td{border-bottom:1px solid rgba(10,22,40,.08)}
+/* article: drop cap, pull quotes, numbered chapters — prose as print */
+.article-body{max-width:72ch}
+.article-body>p:first-of-type::first-letter{float:left;font-size:3.4em;line-height:.82;padding:6px 12px 0 0;font-weight:650;color:var(--ks-ink-900)}
+.article-body blockquote{border:0;margin:36px 0;padding:0 0 0 28px;border-left:3px solid var(--ks-primary);font-size:1.35em;line-height:1.4;font-weight:560;color:var(--ks-ink-900);letter-spacing:-.014em}
+.article-body h2{margin-top:2.2em;padding-top:.9em;border-top:2px solid var(--ks-ink-900)}
+.article-body img{border:1px solid var(--r10-rule)}
+/* fact strip: a contents ticker of real terms, pauses on hover */
+.r10-strip{overflow:hidden;border-top:2px solid var(--ks-ink-900);border-bottom:1px solid var(--r10-rule);background:#fff}
+.r10-strip-track{display:flex;width:max-content;animation:r10-ticker 46s linear infinite}
+.r10-strip:hover .r10-strip-track{animation-play-state:paused}
+.r10-strip-item{padding:13px 26px 12px;font-family:var(--ks-font-mono);font-size:13.5px;letter-spacing:.02em;color:var(--ks-ink-800);white-space:nowrap;border-right:1px solid rgba(10,22,40,.09)}
+@keyframes r10-ticker{to{transform:translateX(-50%)}}
+/* key specimen */
+.r10-specimen{margin:30px 0;border-top:3px solid var(--ks-ink-900);border-bottom:1px solid var(--r10-rule);padding:26px 0 20px}
+.r10-specimen-key{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-start}
+.r10-specimen-group{display:flex;flex-direction:column;gap:8px}
+.r10-specimen-group+.r10-specimen-group{position:relative;padding-left:18px}
+.r10-specimen-group+.r10-specimen-group::before{content:"–";position:absolute;left:-4px;top:2px;font-size:clamp(1.6rem,4vw,2.9rem);color:var(--ks-ink-400)}
+.r10-specimen-chars{font-family:var(--ks-font-mono);font-size:clamp(1.6rem,4.4vw,3.1rem);font-weight:700;letter-spacing:.08em;color:var(--ks-ink-900);line-height:1}
+.r10-specimen-group:last-child .r10-specimen-chars{color:var(--ks-primary)}
+.r10-specimen-note{font-size:13px;color:var(--ks-ink-500);max-width:16ch;line-height:1.35}
+.r10-specimen figcaption{margin-top:18px;font-size:14.5px;color:var(--ks-ink-600);max-width:64ch}
+/* route track */
+.r10-route{margin:30px 0}
+.r10-route-title{font-family:var(--ks-font-mono);font-size:13px;letter-spacing:.04em;color:inherit;opacity:.72;margin:0 0 14px}
+.r10-route-track{list-style:none;margin:0;padding:22px 0 0;border-top:2px solid currentColor;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:26px}
+.r10-station{position:relative;display:flex;flex-direction:column;gap:4px}
+.r10-station::before{content:"";position:absolute;top:-29px;left:0;width:12px;height:12px;background:transparent;border:3px solid currentColor}
+.r10-station-end::before{background:var(--ks-primary);border-color:var(--ks-primary)}
+.r10-station-n{font-family:var(--ks-font-mono);font-size:2rem;font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--ks-ink-400)}
+.r10-station-end .r10-station-n{-webkit-text-stroke-color:var(--ks-primary)}
+.r10-station-t{font-weight:650;color:inherit;letter-spacing:-.01em}
+.r10-station-d{font-size:13.5px;color:inherit;opacity:.72;line-height:1.45}
+@media(max-width:639px){.r10-route-track{grid-template-columns:1fr 1fr;gap:20px}}
+/* edition ladder */
+.r10-ladder{margin:26px 0;border-top:2px solid var(--ks-ink-900)}
+.r10-rung{display:grid;grid-template-columns:170px 1fr 1.2fr;gap:20px;align-items:center;padding:15px 0;border-bottom:1px solid rgba(10,22,40,.09)}
+.r10-rung-name{font-weight:650;font-size:1.12rem;color:var(--ks-ink-900);letter-spacing:-.012em}
+.r10-rung-bar{height:14px;background:#E9E5DA;display:block}
+.r10-rung-bar span{display:block;height:100%;background:var(--ks-ink-900)}
+.r10-rung:last-child .r10-rung-bar span{background:var(--ks-primary)}
+.r10-rung-d{font-size:14.5px;color:var(--ks-ink-600)}
+@media(max-width:767px){.r10-rung{grid-template-columns:1fr;gap:6px;padding:13px 0}}
+/* tail index */
+.r10-index{border-top:3px solid var(--ks-ink-900);margin:26px 0}
+.r10-index-row{display:grid;grid-template-columns:84px 1fr 1.4fr 32px;gap:20px;align-items:baseline;padding:20px 4px;border-bottom:1px solid rgba(10,22,40,.1);text-decoration:none;transition:background .18s var(--r10-ease)}
+.r10-index-row:hover{background:var(--r10-paper)}
+.r10-index-n{font-family:var(--ks-font-mono);font-size:1.9rem;font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--ks-ink-400)}
+.r10-index-row:hover .r10-index-n{-webkit-text-stroke-color:var(--ks-primary)}
+.r10-index-t{font-size:1.3rem;font-weight:650;letter-spacing:-.016em;color:var(--ks-ink-900)}
+.r10-index-d{color:var(--ks-ink-600);font-size:15px}
+.r10-index-go{color:var(--ks-primary);font-weight:700;transition:transform .2s var(--r10-ease)}
+.r10-index-row:hover .r10-index-go{transform:translateX(5px)}
+@media(max-width:767px){.r10-index-row{grid-template-columns:52px 1fr 24px}.r10-index-d{grid-column:2}.r10-index-n{font-size:1.4rem}.r10-index-t{font-size:1.12rem}}
+/* footer wordmark as outlined plate, fills on hover (fine pointers) */
+.ks-foot-mark{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55);letter-spacing:-.02em;transition:color .3s var(--r10-ease)}
+@media(hover:hover) and (pointer:fine){.ks-foot-mark-wrap:hover .ks-foot-mark{color:#fff}}
+/* guarantee strip becomes a numbered contents line */
+.ks-guarantee{border-top:3px solid var(--ks-ink-900)}
+.ks-guarantee-icon{background:transparent!important;color:var(--ks-primary)!important;font-weight:800}
+/* scroll-driven narrative: heads and plates settle as they enter.
+   Progressive only; unsupported browsers and reduced motion see
+   the finished page, first screen is never hidden. */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    main section h2{animation:r10-rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+    .r10-rung-bar span{transform-origin:left;animation:r10-grow linear both;animation-timeline:view();animation-range:entry 10% entry 70%}
+    .r10-specimen-chars{animation:r10-rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  }
+}
+@keyframes r10-rise{from{opacity:.25;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes r10-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.r10-strip-track{animation:none}.r10-index-go{transition:none}}

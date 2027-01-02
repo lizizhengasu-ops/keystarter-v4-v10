@@ -10,6 +10,8 @@ import { CLIENTS } from '../data/clients';
 import { BLOG_ARTICLES } from "../data/blog-articles";
 import SoftwarePortfolio from '../components/SoftwarePortfolio';
 import { DeliveryLine, bindingLine } from '../components/R9';
+import { AtlasStrip, KeySpecimen, EditionLadder, RouteTrack, IndexRows } from "../components/R10";
+
 import { HOME_FAQS } from "../data/home-faqs";
 import { useCart } from "../data/CartContext";
 import { products } from "../data/products";
@@ -334,6 +336,8 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
         </div>
       </section>
 
+      <AtlasStrip />
+      <section className="bg-white"><div className="ks-container"><KeySpecimen /></div></section>
       {heroPersona === "retail" && (
 <section id="store" className={`py-14 md:py-20 bg-white ${heroPersona!=="retail"?"persona-hidden":""}`}>
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
@@ -517,7 +521,8 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
     static grid of 6 reviews — removes the scroll animation and 12 duplicated
     cards entirely. Full 24-review dataset stays in src/data/testimonials.ts
     for a future dedicated reviews page. */}
-      {heroPersona === "retail" && (
+      {heroPersona === "retail" && (<>
+<section className="bg-white"><div className="ks-container py-4"><p className="ks-eyebrow"><span className="ks-chapter-num">ATLAS</span> Capability, drawn to scale</p><h2 className="ks-section-title">Which Windows family, by what it can do</h2><EditionLadder /></div></section>
 <section id="testimonials" className={`py-10 md:py-14 ks-band-warm ${heroPersona!=="retail"?"persona-hidden":""}`}>
         <div className="ks-container">
           <div className="ks-chapter grid lg:grid-cols-[1fr_300px] gap-6 lg:gap-14 items-end">
@@ -568,7 +573,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
           </Fold>
         </div>
       </section>
-)}
+</>)}
 
 
      
@@ -854,7 +859,8 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
 )}
 
 
-      <section id="trusted-secure" className="py-14 md:py-20 bg-white">
+      <section className="bg-white"><div className="ks-container py-4"><RouteTrack title="ACTIVATION ROUTE" stations={[["Payment clears","order confirmed"],["Key by email","usually within 10 minutes"],["Settings","System, then Activation"],["Change product key","type the 25 characters"],["Activated","bound to this machine"]]} /><IndexRows rows={[["Which licence type fits","Four questions, including buy nothing where that is the answer","/tools/license-chooser"],["Error code on screen","Meaning and next step before a second key","/tools/error-code-lookup"],["Five or more PCs","Written volume quote within 24 hours","/b2b"]]} /></div></section>
+<section id="trusted-secure" className="py-14 md:py-20 bg-white">
         <div className="ks-container">
           <div className="ks-chapter max-w-3xl">
             <p className="ks-eyebrow"><span className="ks-chapter-num">07</span> Payment and records</p>
