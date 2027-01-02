@@ -61,7 +61,7 @@ function onWheel(e: WheelEvent) {
   if (!enabled || e.ctrlKey || e.metaKey) return; // pinch-zoom untouched
   if (location.pathname.startsWith("/cart")) return;
   if (document.body.style.overflow === "hidden") return; // drawer/modal open
-  const el = e.target as HTMLElement | null;
+  const el = e.target instanceof HTMLElement ? e.target : null;
   if (el?.closest("textarea, select, [data-native-scroll]")) return;
   // Nested scrollable region under the pointer keeps native behaviour.
   for (let n: HTMLElement | null = el; n && n !== document.body; n = n.parentElement) {
@@ -109,7 +109,7 @@ export function initScrollDamping() {
   window.addEventListener("touchstart", () => stopAnim(), { passive: true });
   // In-page anchors glide with the same damping (CSS smooth is off above).
   document.addEventListener("click", (e) => {
-    const a = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
+    const a = e.target instanceof HTMLElement ? e.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
     if (!a) return;
     const id = a.getAttribute("href")!.slice(1);
     const el = id && document.getElementById(id);
