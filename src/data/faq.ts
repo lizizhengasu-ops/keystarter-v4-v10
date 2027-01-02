@@ -68,10 +68,13 @@ export const B2B_FAQS: FAQItem[] = [
 // Reseller programme FAQ (2026-12-29). No public discount/commission figures:
 // trade pricing is confirmed after approval, per product line and volume.
 export const RESELLER_FAQS: FAQItem[] = [
-  {q:"How do I get reseller (trade) pricing?", a:"Apply with your company details, country, website or sales channel and expected monthly volume. Applications are reviewed individually, and approved resellers receive a wholesale price list for the product lines and volumes they applied for. We reply within one business day."},
-  {q:"Is there a minimum order or monthly volume?", a:"There is no published minimum to apply. Volume pricing starts from 5 keys, and your expected monthly volume is part of how trade pricing is quoted — tell us your realistic volume and we price against it."},
-  {q:"How fast are keys delivered to resellers?", a:"Keys are delivered by email, typically within 10 minutes for standard orders after payment is confirmed. Bulk orders can be supplied as a formatted key list with CSV export for automated provisioning."},
-  {q:"Do reseller orders include an invoice?", a:"Yes — an invoice and a delivery record with every order, for your accounting and licence files. PO purchasing is supported; larger orders can pay by wire."},
-  {q:"What happens if a key fails to activate for my customer?", a:"Our standard policy applies: keys that fail to activate through no fault of the buyer are replaced free of charge or refunded within 14 days. Activation guides and our support team are available for escalation."},
-  {q:"Can I set my own resale prices?", a:"Yes — approved resellers buy at trade pricing and sell at prices they set for their market. Licences must be resold in line with Microsoft's licence terms for each product, and you must present yourself accurately as an independent reseller, not as Microsoft or a Microsoft authorized distributor."}
+  {q:"How do I get reseller (trade) pricing?", a:"Apply with your company details, country, sales channel and expected monthly volume. Applications are reviewed individually; approved resellers receive a wholesale price list for the lines and volumes they applied for. We reply within 24 hours."},
+  {q:"Is there a minimum order or monthly volume?", a:"No published minimum to apply. Volume pricing starts from 5 keys, and your expected monthly volume is part of how trade pricing is quoted — tell us your realistic volume and we price against it."},
+  {q:"Can I set my own resale prices?", a:"Yes. You buy at trade pricing and sell at prices you set for your market, in line with Microsoft's licence terms for each product."},
+  {q:"How are keys delivered?", a:"By email, typically within 10 minutes of payment for standard orders. Bulk orders can be supplied as a formatted key list with CSV export for automated provisioning."},
+  {q:"Do orders include an invoice?", a:"Yes, an invoice and a delivery record with every order. PO purchasing is supported; larger orders can pay by wire."},
+  {q:"What happens if a key fails to activate for my customer?", a:"Our standard policy applies: replaced free of charge or refunded within 14 days when the failure is through no fault of the buyer. Activation guides and our support team are available for escalation."},
+  {q:"Is there a partner agreement?", a:"Terms are confirmed in writing before your first order: pricing, delivery format and the licence limits for each SKU."},
+  {q:"Are there geographic restrictions?", a:"Tell us your market in the application; where a product carries a regional limitation it is stated before you order."},
+  {q:"How is this different from B2B volume licensing?", a:"B2B is for licences your own team uses. The reseller programme is for licences you sell on to your customers, with trade pricing quoted against your monthly volume."}
 ];
