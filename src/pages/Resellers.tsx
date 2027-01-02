@@ -116,7 +116,7 @@ export default function ResellersPage() {
   return (
     <div className="bg-[#f5f5f7] text-[#1d1d1f] antialiased">
       <div className="bg-[#1E3A5F] text-white px-6 sm:px-12 py-20 text-center">
-        <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-4">Become a KeyStarter Reseller</h1>
+        <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-4" style={{ color: "#fff" }}>Become a KeyStarter Reseller</h1>
         <p className="text-lg font-light max-w-2xl mx-auto mb-8">
           Wholesale Microsoft licence keys for IT providers, computer stores and integrators — trade pricing, bulk delivery and activation support.
         </p>
