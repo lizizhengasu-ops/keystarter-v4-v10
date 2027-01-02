@@ -48,6 +48,7 @@ const B2bHowItWorksPage = lazy(() => import("./pages/B2bHowItWorks"));
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useTranslation } from "react-i18next";
 import { pushEvent } from "./tracking";
+import { initScrollDamping, initCursorFollow, resetScrollDamping } from "./motion";
 import { SITE, api } from "./site-config";
 
 const KS_TERMINAL = SITE.design === "terminal";
@@ -89,6 +90,12 @@ function Layout({ children }: { children: any }) {
 
 
   useEffect(() => {
+    initScrollDamping();
+    initCursorFollow();
+  }, []);
+
+  useEffect(() => {
+    resetScrollDamping();
     window.scrollTo(0, 0);
     pushEvent("page_view", { page_path: location.pathname, page_title: document.title });
     setSearchOpen(false);
