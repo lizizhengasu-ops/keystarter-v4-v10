@@ -13,10 +13,11 @@
 //   smaller TAU = tighter/snappier, larger = floatier.
 export const MOTION = {
   scrollTauMs: 165,
-  cursorTauMs: 100,
-  cursorRingPx: 36,
-  cursorDotPx: 6,
-  cursorHoverScale: 1.7,
+  cursorTauMs: 85,
+  cursorRingPx: 40,
+  cursorDotPx: 8,
+  cursorHoverScale: 1.55,
+  cursorStretchMax: 0.45, // velocity stretch along travel direction
 } as const;
 
 let target = 0;
@@ -125,12 +126,16 @@ export function initScrollDamping() {
   });
 }
 
-/* ---- Cursor follow: small dot + trailing ring, native cursor kept ---- */
+/* ---- Cursor follow v2 (Tony 2027-01-02: v1 brand-blue ring too pale) ----
+   Cuberto-style contextual follower, self-written: deep-ink ring with a
+   white halo outline (visible on any background), velocity stretch along
+   travel direction, hover morphs to a filled ink disc. Native cursor kept. */
 export function initCursorFollow() {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (document.querySelector(".ks-cursor-ring")) return;
 
+  const INK = "#0A1628";
   const ring = document.createElement("div");
   ring.className = "ks-cursor-ring";
   ring.setAttribute("aria-hidden", "true");
@@ -141,47 +146,67 @@ export function initCursorFollow() {
     "position:fixed;top:0;left:0;pointer-events:none;z-index:9998;border-radius:9999px;opacity:0;will-change:transform;";
   ring.style.cssText =
     base +
-    `width:${MOTION.cursorRingPx}px;height:${MOTION.cursorRingPx}px;border:1.5px solid rgba(15,108,189,.55);transition:opacity .25s;`;
+    `width:${MOTION.cursorRingPx}px;height:${MOTION.cursorRingPx}px;` +
+    `border:2.5px solid ${INK};background:rgba(10,22,40,0);` +
+    "box-shadow:0 0 0 1.5px rgba(255,255,255,.95),0 0 18px rgba(15,108,189,.45),inset 0 0 0 1.5px rgba(255,255,255,.95);" +
+    "transition:opacity .25s,background .22s;";
   dot.style.cssText =
     base +
-    `width:${MOTION.cursorDotPx}px;height:${MOTION.cursorDotPx}px;background:rgba(15,108,189,.85);transition:opacity .25s;`;
+    `width:${MOTION.cursorDotPx}px;height:${MOTION.cursorDotPx}px;background:${INK};` +
+    "box-shadow:0 0 0 1.5px rgba(255,255,255,.95);transition:opacity .25s,background .22s;";
   document.body.append(ring, dot);
 
-  let mx = -100, my = -100, rx = -100, ry = -100, scale = 1, scaleT = 1;
+  let mx = -100, my = -100, rx = -100, ry = -100, px = -100, py = -100;
+  let scale = 1, scaleT = 1, angle = 0, stretch = 0, hovering = false;
   let cRaf = 0, cLast = 0, visible = false;
 
   const draw = (t: number) => {
     const dt = Math.min(50, t - cLast || 16.7);
     cLast = t;
     const k = 1 - Math.exp(-dt / MOTION.cursorTauMs);
+    px = rx; py = ry;
     rx += (mx - rx) * k;
     ry += (my - ry) * k;
+    const vx = rx - px, vy = ry - py;
+    const speed = Math.hypot(vx, vy);
+    if (speed > 0.4) angle = Math.atan2(vy, vx);
+    const stretchT = Math.min(MOTION.cursorStretchMax, speed / 90);
+    stretch += (stretchT - stretch) * Math.min(1, dt / 70);
     scale += (scaleT - scale) * Math.min(1, dt / 90);
-    ring.style.transform = `translate(${rx - MOTION.cursorRingPx / 2}px,${ry - MOTION.cursorRingPx / 2}px) scale(${scale})`;
+    const sx = scale * (1 + stretch), sy = scale * (1 - stretch * 0.55);
+    ring.style.transform =
+      `translate(${rx - MOTION.cursorRingPx / 2}px,${ry - MOTION.cursorRingPx / 2}px)` +
+      ` rotate(${angle}rad) scale(${sx},${sy})`;
     dot.style.transform = `translate(${mx - MOTION.cursorDotPx / 2}px,${my - MOTION.cursorDotPx / 2}px)`;
-    if (Math.abs(mx - rx) > 0.1 || Math.abs(my - ry) > 0.1 || Math.abs(scaleT - scale) > 0.01) {
+    if (Math.abs(mx - rx) > 0.1 || Math.abs(my - ry) > 0.1 ||
+        Math.abs(scaleT - scale) > 0.01 || stretch > 0.005) {
       cRaf = requestAnimationFrame(draw);
     } else cRaf = 0;
   };
   const kick = () => {
     if (!cRaf) { cLast = performance.now(); cRaf = requestAnimationFrame(draw); }
   };
+  const setHover = (on: boolean) => {
+    if (on === hovering) return;
+    hovering = on;
+    scaleT = on ? MOTION.cursorHoverScale : 1;
+    ring.style.background = on ? "rgba(10,22,40,.92)" : "rgba(10,22,40,0)";
+    dot.style.background = on ? "#FFFFFF" : INK;
+  };
 
   window.addEventListener("mousemove", (e) => {
     mx = e.clientX; my = e.clientY;
     if (!visible) {
       visible = true;
-      rx = mx; ry = my;
+      rx = px = mx; ry = py = my;
       ring.style.opacity = "1"; dot.style.opacity = "1";
     }
     const t = e.target as HTMLElement | null;
-    const interactive = !!t?.closest("a, button, [role='button'], input, select, textarea, label, summary");
-    scaleT = interactive ? MOTION.cursorHoverScale : 1;
-    ring.style.borderColor = interactive ? "rgba(15,108,189,.9)" : "rgba(15,108,189,.55)";
+    setHover(!!t?.closest("a, button, [role='button'], input, select, textarea, label, summary"));
     kick();
   }, { passive: true });
-  window.addEventListener("mousedown", () => { scaleT = 0.8; kick(); }, { passive: true });
-  window.addEventListener("mouseup", () => { scaleT = 1; kick(); }, { passive: true });
+  window.addEventListener("mousedown", () => { scaleT = 0.75; kick(); }, { passive: true });
+  window.addEventListener("mouseup", () => { scaleT = hovering ? MOTION.cursorHoverScale : 1; kick(); }, { passive: true });
   document.documentElement.addEventListener("mouseleave", () => {
     visible = false;
     ring.style.opacity = "0"; dot.style.opacity = "0";
