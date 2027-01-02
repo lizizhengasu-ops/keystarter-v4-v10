@@ -158,7 +158,7 @@ export default function ResellersPage() {
       {/* 1 · Hero: positioning + field ledger + routing rows */}
       <div className="bg-[#1E3A5F] text-white px-6 sm:px-12 pt-16 pb-12">
         <div className="max-w-5xl mx-auto">
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-4" style={{ color: "#fff" }}>Become a KeyStarter Reseller</h1>
+          <h1 className="text-[32px] sm:text-[35px] lg:text-5xl leading-[1.08] font-bold tracking-tight mb-4" style={{ color: "#fff" }}>Become a KeyStarter Reseller</h1>
           <p className="text-lg font-light max-w-2xl mb-8">
             Wholesale Microsoft licence keys for IT providers, computer stores and integrators. You sell to your
             customers at prices you set; we supply the keys, the invoice and the delivery record behind every order.

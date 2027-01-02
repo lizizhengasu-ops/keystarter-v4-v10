@@ -192,7 +192,7 @@ export default function StorePage() {
                 <div className="ks-prod-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                   {retail.map((x, i) => card(x, i))}
                   {retail.length % 3 === 1 && (
-                    <div className="ks-card ks-spotlight bg-[#F6F9FC] p-6 sm:p-8 flex flex-col justify-center sm:col-span-2" data-reveal>
+                    <div className="ks-card ks-spotlight ks-store-cta bg-[#F6F9FC] p-6 sm:p-8 flex flex-col justify-center sm:col-span-2" data-reveal>
                       <p className="ks-eyebrow mb-3">Not sure which fits?</p>
                       <p className="text-xl sm:text-2xl font-bold leading-snug text-[#0A1628] mb-4">Answer three questions before the cart.</p>
                       <div className="ks-plate grid-cols-1 sm:grid-cols-3 mb-6">

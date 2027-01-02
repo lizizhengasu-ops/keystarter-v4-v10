@@ -1530,3 +1530,30 @@ details>summary{cursor:pointer}
 .r9-portfolio-brand img{height:20px;max-width:76px;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .2s var(--r9-ease),opacity .2s var(--r9-ease)}
 .r9-portfolio-brand:hover img{filter:none;opacity:1}
 @media(max-width:767px){.r9-portfolio-row{grid-template-columns:1fr;gap:8px}}
+
+/* Tri-device isolation (2027-01-02 audit): phone/pad fixes scoped by
+   width/pointer so the 1440 fine-pointer desktop render is unchanged. */
+/* P1-1: /products mid CTA card spans the full phone grid row (the
+   two-column compact grid otherwise squeezes it to ~145px and the
+   nowrap buttons overflow the page); buttons go full-width and wrap. */
+@media (max-width:639px){
+  .ks-prod-grid>.ks-store-cta{grid-column:1/-1}
+  .ks-store-cta .ks-btn-primary,.ks-store-cta .ks-btn-secondary{width:100%;white-space:normal;text-align:center}
+}
+/* P2 touch targets >=44px on coarse pointers / below desktop width. */
+@media (pointer:coarse),(max-width:1023px){
+  .ks-footer ul a,.r9-foot-fields a{display:inline-flex;align-items:center;min-height:44px}
+  .ks-footer ul>li+li{margin-top:0}
+  .ks-footer a[aria-label="Facebook"]{display:inline-flex;min-width:44px;min-height:44px;align-items:center;justify-content:center}
+  details>summary{min-height:44px}
+  summary:not(.faq-question){padding-top:10px;padding-bottom:10px}
+  button.rounded-full{min-height:44px}
+  .ks-anchor-strip a{display:inline-flex;align-items:center;min-height:44px}
+}
+/* P2: horizontal-scroll hint on wide tables + footer safe padding so
+   the WhatsApp float never permanently covers footer links at page end. */
+@media (max-width:1023px){
+  .ks-table-wrap,.ks7-matrix-wrap{position:relative}
+  .ks-table-wrap::after,.ks7-matrix-wrap::after{content:"Scroll \2192";position:absolute;top:8px;right:8px;z-index:2;pointer-events:none;background:rgba(10,22,40,.82);color:#fff;font-size:11px;font-weight:600;line-height:1;padding:5px 9px;border-radius:999px}
+  .ks-footer{padding-bottom:88px}
+}
