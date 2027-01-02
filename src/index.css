@@ -1542,7 +1542,9 @@ details>summary{cursor:pointer}
 }
 /* P2 touch targets >=44px on coarse pointers / below desktop width. */
 @media (pointer:coarse),(max-width:1023px){
-  .ks-footer ul a,.r9-foot-fields a{display:inline-flex;align-items:center;min-height:44px}
+  .ks-footer ul a,.r9-foot-fields a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+  .ks-header a[href="/"]{display:inline-flex;align-items:center;min-height:44px}
+  .ks-skip{min-height:44px}
   .ks-footer ul>li+li{margin-top:0}
   .ks-footer a[aria-label="Facebook"]{display:inline-flex;min-width:44px;min-height:44px;align-items:center;justify-content:center}
   details>summary{min-height:44px}
