@@ -18,7 +18,7 @@ export default function RulesPage() {
       <p className="text-xs text-[#6e6e73] mb-8">Last checked against Microsoft sources: {data.updated}. Found a date we have wrong? <Link className="text-[#1E3A5F] underline" to="/support">Tell us</Link> — corrections go on this page with the source.</p>
 
       <div className="overflow-x-auto mb-10">
-        <table className="w-full text-sm border border-[#e8e8ed] rounded-2xl overflow-hidden">
+        <table className="w-full text-sm ks7-matrix">
           <thead><tr className="bg-[#f5f5f7] text-left"><th className="p-3 font-bold">Date</th><th className="p-3 font-bold">Rule</th><th className="p-3 font-bold">Status</th></tr></thead>
           <tbody>
             {entries.map((e) => (
@@ -34,7 +34,7 @@ export default function RulesPage() {
 
       <div className="grid gap-4">
         {entries.map((e) => (
-          <section key={e.id} id={e.id} className="bg-white rounded-2xl border border-[#e8e8ed] p-6">
+          <section key={e.id} id={e.id} className="border-t-2 border-[#201D18] py-6">
             <p className="text-xs font-mono text-[#6e6e73] mb-1">{e.date} · {e.status}</p>
             <h2 className="text-lg font-bold mb-2">{e.topic}</h2>
             <p className="text-sm leading-relaxed mb-3">{e.what}</p>

@@ -1,7 +1,7 @@
 // v6.1.23f
 declare const __BUILD_TIME__: string;
 import { BrowserRouter, Routes, Route, Link, useLocation, Navigate } from "react-router-dom";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import SearchOverlay from "./SearchOverlay";
 import WooCartFlyout from "./components/WooCartFlyout";
 import SeoManager from "./components/SeoManager";
@@ -81,7 +81,7 @@ function Layout({ children }: { children: any }) {
   const location = useLocation();
   const [searchOpen, setSearchOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
-  const [scrollPct, setScrollPct] = useState(0);
+  const progressRef = useRef<HTMLDivElement>(null);
   const [navOpen, setNavOpen] = useState(false);
   const [newsMsg, setNewsMsg] = useState("");
   const { t } = useTranslation();
@@ -105,9 +105,23 @@ function Layout({ children }: { children: any }) {
   }, [searchOpen]);
 
   useEffect(() => {
-    const h = () => { const s = document.documentElement; setScrollPct((s.scrollTop / (s.scrollHeight - s.clientHeight)) * 100); };
-    window.addEventListener("scroll", h);
-    return () => window.removeEventListener("scroll", h);
+    /* R6: CSS scroll-timeline drives the progress bar where supported;
+       this rAF fallback writes the transform directly (no setState
+       re-render per scroll frame). */
+    if (typeof CSS !== "undefined" && CSS.supports && CSS.supports("animation-timeline: scroll()")) return;
+    let raf = 0;
+    const h = () => {
+      if (raf) return;
+      raf = window.requestAnimationFrame(() => {
+        raf = 0;
+        const d = document.documentElement;
+        const max = d.scrollHeight - d.clientHeight;
+        if (progressRef.current) progressRef.current.style.transform = "scaleX(" + (max > 0 ? d.scrollTop / max : 0) + ")";
+      });
+    };
+    h();
+    window.addEventListener("scroll", h, { passive: true });
+    return () => { window.removeEventListener("scroll", h); if (raf) cancelAnimationFrame(raf); };
   }, []);
 
   useEffect(() => {
@@ -126,7 +140,8 @@ function Layout({ children }: { children: any }) {
       <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
       <WooCartFlyout open={cartOpen} onClose={() => setCartOpen(false)} />
       {!KS_TERMINAL && <NavDrawer open={navOpen} onClose={() => setNavOpen(false)} isHomepage={location.pathname === "/"} />}
-      <div className="fixed top-0 left-0 right-0 h-[2px] bg-[#1E3A5F] z-[9999]" style={{ transform: `scaleX(${scrollPct / 100})`, transformOrigin: "left", transition: "transform 0.1s" }} />
+      <a href="#main-content" className="ks-skip">Skip to content</a>
+      <div ref={progressRef} aria-hidden="true" className="ks-progress fixed top-0 left-0 right-0 h-[2px] bg-[#0F6CBD] z-[9999]" />
 
       {KS_TERMINAL ? (
         <Suspense fallback={null}>
@@ -201,7 +216,7 @@ function Layout({ children }: { children: any }) {
       <AnimInit />
 
       {/* V5.2: Page enter animation */}
-      <main className={"page-enter flex-1 min-h-[1100px]" + (KS_TERMINAL ? "" : " pt-16")}>
+      <main id="main-content" className={"page-enter flex-1 min-h-[1100px]" + (KS_TERMINAL ? "" : " pt-16")}>
         <Suspense fallback={<div className="ks-container py-14" aria-hidden="true"><div className="shimmer h-5 w-32 mb-5 rounded" /><div className="shimmer h-11 w-2/3 max-w-xl mb-4 rounded" /><div className="shimmer h-4 w-1/2 max-w-md mb-10 rounded" /><div className="grid sm:grid-cols-3 gap-6"><div className="shimmer aspect-[4/3] rounded-2xl" /><div className="shimmer aspect-[4/3] rounded-2xl" /><div className="shimmer aspect-[4/3] rounded-2xl" /></div></div>}>
           {children}
         </Suspense>
@@ -214,17 +229,17 @@ function Layout({ children }: { children: any }) {
       ) : (<>
       <section aria-label="Delivery and guarantee" className="ks-guarantee">
         <div className="ks-container py-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-4">
-          {[["14-day replacement or refund","A key that fails through no fault of yours is swapped or refunded."],["Key by email","Sent to your order email after payment — keep that email."],["Invoice on request","Business orders get an invoice and a delivery record."],["Support in your timezone","Replies within 24 hours from Shenzhen (GMT+8)."]].map(([h,d]) => (
+          {[["14-day replacement or refund","Swapped or refunded, no fault of yours."],["Key by email","To your order email. Keep it."],["Invoice on request","With a delivery record for business."],["Support in your timezone","Within 24 hours, Shenzhen (GMT+8)."]].map(([h,d]) => (
             <div key={h} className="flex items-start gap-2.5"><span aria-hidden="true" className="ks-guarantee-icon inline-flex items-center justify-center">✓</span><p className="text-[13.5px] leading-snug text-[#41546B]"><strong className="block text-[14.5px] text-[#0A1628]">{h}</strong>{d}</p></div>
           ))}
         </div>
       </section>
-      <footer className="ks-dark-glow ks-footer text-white pt-11 pb-7" style={{borderRadius:0}}>
+      <footer className="ks-dark-glow ks-footer text-white" style={{borderRadius:0}}>
       <div className="ks-container">
-        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 pb-7">
+        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-5 pb-6">
           <div>
             <p className="text-2xl font-extrabold tracking-tight">{t("brand.name")} <span className="text-sm font-bold text-[#9CC3E5] align-middle ml-1">{t("brand.partner")}</span></p>
-            <p className="text-[15px] leading-relaxed text-[#B9CBE0] mt-2 max-w-[52ch]">Windows and Office keys, with the licence limits stated up front — binding rule first, price second, key by email after payment.</p>
+            <p className="text-[15px] leading-relaxed text-[#B9CBE0] mt-2 max-w-[52ch]">Licence limits are stated up front, with the binding rule before the price.</p>
           </div>
           <div className="w-full max-w-[460px] lg:pt-1">
             <p className="text-sm text-[#B9CBE0] mb-4">Support within 24 hours · Shenzhen (GMT+8)</p>
@@ -243,7 +258,7 @@ function Layout({ children }: { children: any }) {
           </div>
           </div>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-7 pb-7 border-b border-white/10">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-6 pb-6 border-b border-white/10">
           <div>
             <h3 className="text-sm font-semibold text-white mb-3">Products</h3>
             <ul className="space-y-2">
@@ -287,7 +302,10 @@ function Layout({ children }: { children: any }) {
             </ul>
           </div>
         </div>
-        <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between mt-6 pt-5"><p className="text-sm text-white/80">{t("footer.rights_ext")}</p><p className="text-sm text-[#B9CBE0]">OEM Windows · Perpetual Office · IoT &amp; Server</p></div>
+        <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between mt-4 pt-4"><p className="text-sm text-white/85">{t("footer.rights_ext")}</p><p className="ks-statusline" style={{color:"#B9CBE0"}}><span className="ks-dot" aria-hidden="true" />Shenzhen (GMT+8) · Support within 24 hours · OEM Windows · Perpetual Office · IoT &amp; Server</p></div>
+        <p className="r9-foot-fields"><span>Operator <b>Shenzhen LogiCtech Technology Co., Ltd.</b></span><span>Support <b>within 24 hours, Shenzhen (GMT+8)</b></span><span>Catalogue <b>30 listings</b></span><span>Guides <b>185 articles</b></span></p>
+        <p className="r9-foot-fields" style={{borderTop:0,paddingTop:0}}><span>Tools:</span><Link to="/tools/error-code-lookup">Error code lookup</Link><Link to="/tools/license-chooser">Which licence type fits?</Link><Link to="/tools/esu-checker">Windows 10 ESU check</Link></p>
+        <div className="ks-foot-mark-wrap" aria-hidden="true"><p className="ks-foot-mark">KEYS-STARTER</p></div>
       </div>
     </footer>
       </>)}

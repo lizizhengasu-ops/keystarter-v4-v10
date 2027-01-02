@@ -36,19 +36,19 @@ export default function DownloadsPage() {
         <p className="text-[#5b6270] mb-4">The installer is free. The key is the product. Download from Microsoft directly. Match the edition to your key. Never use a file-sharing site, whatever a search result promises you.</p>
         <p className="text-[#5b6270] mb-10">Keys are emailed after payment, usually within 10 minutes. IoT Enterprise and Server/SQL sticker products ship physically, and timing for those is confirmed by email before anything leaves. Keep the delivery email — it records what was supplied.</p>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="border-t-2 border-[#201D18]">
           {ITEMS.map(function (item) {
             return (
-              <div key={item.title} className="bg-white rounded-xl p-6 border border-[#e2e6eb]">
-                <h2 className="font-bold text-lg mb-2">{item.title}</h2>
-                <p className="text-sm text-[#5b6270] mb-4 leading-relaxed">{item.body}</p>
-                <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#1E3A5F] hover:underline">{item.cta} &rarr;</a>
+              <div key={item.title} className="py-6 border-b border-[#DEDEDA] grid sm:grid-cols-[240px_1fr] gap-3 sm:gap-8">
+                <h2 className="font-bold text-lg mb-2">{item.title}<span className="block text-[13px] font-semibold text-[#655E54] mt-1">Source: Microsoft, direct</span></h2>
+                <div><p className="text-sm text-[#5b6270] mb-4 leading-relaxed">{item.body}</p>
+                <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#1E3A5F] hover:underline">{item.cta} &rarr;</a></div>
               </div>
             );
           })}
         </div>
 
-        <div className="bg-white rounded-xl p-6 border border-[#e2e6eb] mt-4">
+        <div className="border-t-2 border-[#201D18] py-6 mt-8">
           <h2 className="font-bold text-lg mb-2">Before you enter the key</h2>
           <ul className="text-sm text-[#5b6270] leading-relaxed list-disc pl-5 space-y-1.5">
             <li>Confirm the installed edition first (Settings &gt; System &gt; About on Windows). Edition mismatch is the most common activation failure we see.</li>
@@ -58,7 +58,7 @@ export default function DownloadsPage() {
           </ul>
         </div>
 
-        <div className="bg-white rounded-xl p-6 border border-[#e2e6eb] mt-4">
+        <div className="border-t-2 border-[#201D18] py-6 mt-8">
           <h2 className="font-bold text-lg mb-2">Media, language and architecture</h2>
           <p className="text-sm text-[#5b6270] leading-relaxed mb-3">A USB stick made by Microsoft's media tool beats an ISO of unknown origin every time. Choose the language the machine's users actually read. Display language and keyboard layout are separate choices. Confuse them and you get a desktop nobody can type a password into. Architecture matters too: these keys are for 64-bit Windows on x86 hardware unless the product page says otherwise, and an ARM device is a different conversation entirely.</p>
           <p className="text-sm text-[#5b6270] leading-relaxed">For IoT Enterprise and server stickers, the image must match the edition on the label — LTSC year, tier baseline, Standard versus Datacenter. A consumer download will not accept those keys, and evaluation media carries its own clock. Confirm the exact image with us before a fleet image is frozen; rebuilding twenty terminals because the first one used the wrong media is a rite of passage nobody needs twice.</p>

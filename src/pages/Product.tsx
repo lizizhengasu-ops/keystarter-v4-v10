@@ -17,6 +17,8 @@ import type { DeaiCopy } from "../data/deai-copy-windows";
 import { BUYBOX_COPY } from "../data/deai-copy-buybox";
 import { IncludesWont } from "../components/IncludesWont";
 import Portal from "../Portal";
+import { Verdict, Rail, Fold, Cards, PromiseRow, DeliveryDiagram } from "../components/R7";
+import { FieldRows, PathBar, CommandBar, bindingLine } from "../components/R9";
 
 // Per-SKU copy written for the de-AI batch (2026-12-30), split by family
 // and dynamically imported (2026-12-31 JS split): a product page only
@@ -84,6 +86,23 @@ function headingFor(slug: string, options: string[]): string {
   let h = 0;
   for (let i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) >>> 0;
   return options[h % options.length];
+}
+
+/* R7: long per-SKU copy becomes conclusion + visual + folded original.
+   The lead paragraph is untouched (snapshot/LCP contract). */
+function firstSentence(v: string | string[]): string {
+  const t = Array.isArray(v) ? v[0] : v;
+  const m = t.match(/^[^.!?]+[.!?]/);
+  return (m ? m[0] : t).trim();
+}
+function wordClip(t: string, n: number): string {
+  const w = t.split(/\s+/);
+  return w.length <= n ? t : w.slice(0, n).join(" ").replace(/[,;:]$/,"");
+}
+function activationSteps(slug: string): [string, string][] {
+  if (/^office-/.test(slug)) return [["Remove trials", "Uninstall trial Office first"], ["Redeem", "At Microsoft's setup page"], ["Sign in", "The account that owns it"], ["Open an app", "Confirm it says activated"]];
+  if (/iot|svr|sql/.test(slug)) return [["Sticker arrives", "Physical delivery, plan postage"], ["Match the device", "Tier / cores checked first"], ["Enter the key", "On the target hardware"], ["File the sticker", "With the asset record"]];
+  return [["Settings", "Open Windows Settings"], ["System → Activation", "Find Change product key"], ["Enter the key", "Edition must match the install"], ["Activated", "Bound to this motherboard"]];
 }
 
 const SECOND_IMAGE_SLUGS = new Set([
@@ -209,16 +228,16 @@ const [reviews, setReviews] = useState([]);
   const leftCol = deai ? (
     <div className="md:col-span-2">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <section aria-labelledby="fit-heading" className="ks-card bg-[#F6F9FC] p-5 sm:p-6">
-          <h2 id="fit-heading" className="text-xl font-bold mb-4 text-[#0A1628]">{headingFor(slug || "", ["Who this is for", "Good fit if", "Buy it if", "Suited to"])}</h2>
+        <section aria-labelledby="fit-heading" className="ks-card bg-[#F6F9FC] p-5 sm:p-6" style={{borderTop:"3px solid #107C41"}}>
+          <h2 id="fit-heading" className="text-[22px] font-bold mb-4 text-[#0A1628]">{headingFor(slug || "", ["Who this is for", "Good fit if", "Buy it if", "Suited to"])}</h2>
           <ul className="space-y-2">
             {deai.fit.map(function(f:string,i:number){return(
               <li key={i} className="flex items-start gap-2.5 text-[15px] leading-relaxed text-[#2B3A4F]"><span className="text-[#107C41] font-bold text-lg leading-snug" aria-hidden="true">{"\u2713"}</span>{f}</li>
             );})}
           </ul>
         </section>
-        <section aria-labelledby="skip-heading" className="ks-card bg-white p-5 sm:p-6">
-          <h2 id="skip-heading" className="text-xl font-bold mb-4 text-[#0A1628]">{headingFor(slug || "", ["Skip it if", "Who should skip it", "Not for", "Walk away if"])}</h2>
+        <section aria-labelledby="skip-heading" className="ks-card bg-[#FFFBF2] p-5 sm:p-6" style={{borderTop:"3px solid #B25F00"}}>
+          <h2 id="skip-heading" className="text-[22px] font-bold mb-4 text-[#0A1628]">{headingFor(slug || "", ["Skip it if", "Who should skip it", "Not for", "Walk away if"])}</h2>
           <ul className="space-y-2">
             {deai.skip.map(function(f:string,i:number){return(
               <li key={i} className="flex items-start gap-2.5 text-[15px] leading-relaxed text-[#2B3A4F]"><span className="text-[#9A6700] mt-0.5">{"\u2715"}</span>{f}</li>
@@ -228,16 +247,19 @@ const [reviews, setReviews] = useState([]);
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
       <section aria-labelledby="diff-heading" className="ks-card bg-white p-5 sm:p-6">
-        <p className="ks-eyebrow mb-2">In context</p><h2 id="diff-heading" className="text-[22px] font-bold text-[#0A1628] mb-3">{headingFor(slug || "", ["How it differs", "Versus the alternatives", "Where it sits", "The difference"])}</h2>
-        {deaiList(deai.diff).map(function(d:string,i:number){return(
-          <p key={i} className="text-[15.5px] leading-[1.7] text-[#33475E] mb-3">{d}</p>
-        );})}
+        <p className="ks-eyebrow mb-2">In context</p><h2 id="diff-heading" className="text-[24px] font-bold text-[#0A1628] mb-3">{headingFor(slug || "", ["How it differs", "Versus the alternatives", "Where it sits", "The difference"])}</h2>
+        <Verdict>{wordClip(firstSentence(deai.diff), 18)}</Verdict>
+        <Fold title="The difference, in full">
+          {deaiList(deai.diff).map(function(d:string,i:number){return(<p key={i}>{d}</p>);})}
+        </Fold>
       </section>
       <section aria-labelledby="activation-notes-heading" className="ks-card bg-[#F6F9FC] p-5 sm:p-6">
-        <p className="ks-eyebrow mb-2">After payment</p><h2 id="activation-notes-heading" className="text-[22px] font-bold text-[#0A1628] mb-3">{headingFor(slug || "", ["Activation notes", "Before you activate", "Getting it activated", "Activation, in order"])}</h2>
-        {deaiList(deai.activation).map(function(d:string,i:number){return(
-          <p key={i} className="text-[15.5px] leading-[1.7] text-[#33475E] mb-3">{d}</p>
-        );})}
+        <p className="ks-eyebrow mb-2">After payment</p><h2 id="activation-notes-heading" className="text-[24px] font-bold text-[#0A1628] mb-3">{headingFor(slug || "", ["Activation notes", "Before you activate", "Getting it activated", "Activation, in order"])}</h2>
+        <Rail label="Activation steps" steps={activationSteps(slug || "")} />
+        {/office|bundle/.test(slug || "") ? <PathBar steps={["setup.office.com","Sign in","Redeem the key","Install Office"]} /> : <><PathBar steps={["Settings","System","Activation","Change product key"]} /><CommandBar cmd="slmgr /dlv" note="Shows the licence channel and activation state already on this PC, before you change anything." /></>}
+        <Fold title="Activation notes, in full">
+          {deaiList(deai.activation).map(function(d:string,i:number){return(<p key={i}>{d}</p>);})}
+        </Fold>
       </section>
       </div>
     </div>
@@ -249,28 +271,29 @@ const [reviews, setReviews] = useState([]);
   const reqRows = (details?.requirements || []).filter(function(r:any){return !["Display","Monitor","Internet","Browser","MS Account"].includes(r.l)});
   const reqCol = reqRows.length > 0 ? (
     <div className="md:col-span-2 mt-8 pt-8 border-t border-[#e8e8ed]">
-      <p className="ks-eyebrow mb-2">Hardware floor</p><h2 id="requirements-heading" className="text-[22px] font-bold text-[#0A1628] mb-4">{headingFor(slug || "", ["System Requirements", "Hardware floor", "What the machine needs", "Requirements"])}</h2>
-      <div className="bg-[#F6F9FC] border border-[#D5E0EC] rounded-2xl p-5 sm:p-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
-          {reqRows.map(function(r:any,i:number){return(
-            <div key={i} className="flex justify-between gap-4 py-2.5 border-b border-[#E7EEF6] last:border-0 text-[14.5px]">
-              <span className="text-[#41546B] font-semibold">{r.l}</span>
-              <span className="text-right text-[#0A1628] font-medium">{r.v}</span>
-            </div>
-          );})}
-        </div>
+      <p className="ks-eyebrow mb-2">Hardware floor</p><h2 id="requirements-heading" className="text-[24px] font-bold text-[#0A1628] mb-4">{headingFor(slug || "", ["System Requirements", "Hardware floor", "What the machine needs", "Requirements"])}</h2>
+      <div className="ks-plate grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+        {reqRows.map(function(r:any,i:number){return(
+          <div key={i}>
+            <p className="ks-plate-k">{r.l}</p>
+            <p className="ks-plate-v">{r.v}</p>
+          </div>
+        );})}
       </div>
+      <p className="ks-statusline mt-4"><span className="ks-dot" aria-hidden="true" />As Microsoft states it · <strong>A key does not waive the floor</strong></p>
     </div>
   ) : null;
 
   const notesCol = notes ? (
     <div className="md:col-span-2 mt-8 pt-8 border-t border-[#e8e8ed]">
-      <p className="ks-eyebrow mb-2">Fine print</p><h2 className="text-[22px] font-bold text-[#0A1628] mb-3">{headingFor(slug || "", ["Worth knowing", "Fine print, plainly", "Records and lifecycle", "Before checkout"])}</h2>
-      <div className="grid md:grid-cols-2 gap-x-10">
-      {notes.map(function(n:string,i:number){return(
-        <p key={i} className="text-[15.5px] leading-[1.7] text-[#33475E] mb-3 border-l-[3px] border-[#D5E0EC] pl-4">{n}</p>
-      );})}
-      </div>
+      <p className="ks-eyebrow mb-2">Records</p><h2 className="text-[24px] font-bold text-[#0A1628] mb-3">{headingFor(slug || "", ["Worth knowing", "Fine print, plainly", "Records and lifecycle", "Before checkout"])}</h2>
+      <Cards cols={3} items={notes.slice(0, 3).map(function(n: string, i: number): [string, string, string] {
+        return [["mail", "cal", "gear"][i % 3], wordClip(firstSentence(n).replace(/[.!?]$/, ""), 7), wordClip(n.split(/\.\s+/).slice(1).join(". "), 13) || "Details in the fold below."];
+      })} />
+      <Fold title="Records and lifecycle, in full">
+        {notes.map(function(n: string, i: number) { return (<p key={i}>{n}</p>); })}
+      </Fold>
+      <PromiseRow />
     </div>
   ) : null;
 
@@ -412,7 +435,8 @@ const [reviews, setReviews] = useState([]);
       {displayProduct && 
       <div className="ks-container pb-28 lg:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-6 lg:gap-8 items-stretch">
-        <div className="ks-card ks-card-static ks-product-stage-card flex h-full flex-col p-4 sm:p-5 bg-white">{imageBlock}<div className="mt-4 lg:mt-0 pt-4"><p className="text-[15px] font-semibold text-[#0A1628]">What you receive: the licence key by email.</p><p className="text-[13px] leading-relaxed text-[#46586E] mt-1 max-w-[56ch]">The installer is a free Microsoft download. The binding rule below decides whether this licence fits your machine.</p></div></div>
+        <div className="ks-card ks-card-static ks-product-stage-card flex h-full flex-col p-4 sm:p-5 bg-white">{imageBlock}<div className="mt-4 lg:mt-0 pt-4"><p className="text-[15px] font-semibold text-[#0A1628]">What you receive: the licence key by email.</p><p className="text-[13px] leading-relaxed text-[#46586E] mt-1 max-w-[56ch]">Installer: free Microsoft download. Binding rule below decides the fit.</p>
+          <FieldRows rows={[["Delivered as","Licence key by email, usually within 10 minutes of payment"],["Key shown as","XXXXX-XXXXX-XXXXX-XXXXX-XXXXX (yours in full, in the email)"],["Binding",bindingLine(displayProduct!.specs?.type || "", displayProduct!.name)],["Paperwork","Invoice and delivery record on request"]]} /></div></div>
         <div className="ks-card ks-card-static flex h-full flex-col p-6 sm:p-7 bg-white">
           {displayProduct!.specs?.type && <div className="text-xs text-[#1E3A5F] font-semibold uppercase tracking-wider mb-3">{displayProduct!.specs.type}</div>}
           <h1 className="text-[32px] md:text-4xl font-bold leading-[1.12] mb-3">{displayProduct!.name}</h1>
@@ -441,7 +465,7 @@ const [reviews, setReviews] = useState([]);
           {descBlock}
           <ul className="text-[15px] leading-relaxed text-[#2B3A4F] space-y-2.5 mb-5" aria-label="Delivery and guarantee">
             <li className="flex gap-2"><span aria-hidden="true" className="font-bold text-[#107C41]">✓</span>Key by email after payment; invoice on request</li>
-            <li className="flex gap-2"><span aria-hidden="true" className="font-bold text-[#107C41]">✓</span>14-day replacement or refund if the key fails through no fault of yours</li>
+            <li className="flex gap-2"><span aria-hidden="true" className="font-bold text-[#107C41]">✓</span>14-day replacement or refund cover</li>
             <li className="flex gap-2"><span aria-hidden="true" className="font-bold text-[#107C41]">✓</span>{(((slug && BUYBOX_COPY[slug]?.buy) || "Taxes are calculated and shown at checkout before you pay.").split(". ")[0] + ".")}</li>
           </ul>
           {slug && BUYBOX_COPY[slug]?.buy && BUYBOX_COPY[slug].buy.split(". ").length > 1 && (
@@ -466,6 +490,10 @@ const [reviews, setReviews] = useState([]);
           <a key={href} href={href}>{label}</a>
         ))}
       </nav>
+      <div className="mt-6">
+        <p className="ks-eyebrow mb-2">What arrives</p>
+        <DeliveryDiagram />
+      </div>
       <div className="ks-buybar hidden lg:flex items-center gap-5 px-6 py-3.5 mb-2">
         <p className="font-bold text-[#0A1628] truncate">{displayProduct!.name}</p>
         <span className="ks-price text-xl whitespace-nowrap">{displayProduct!.price > 0 ? new Intl.NumberFormat("en",{style:"currency",currency:"USD"}).format(displayProduct!.price) : "See checkout price"}</span>
@@ -484,7 +512,7 @@ const [reviews, setReviews] = useState([]);
 
       {displayProduct && slug && BUYBOX_COPY[slug]?.volume && (
         <section aria-labelledby="volume-quote-heading" className="ks-container py-10">
-          <div className="ks-band-dark flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 px-6 py-7 sm:px-8" data-reveal>
+          <div className="ks-band-dark ks-spotlight flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 px-6 py-7 sm:px-8" data-reveal>
             <div>
               <h2 id="volume-quote-heading" className="text-[22px] font-bold mb-2">{headingFor(slug || "", ["Need 5 or more licenses?", "Ordering for a fleet?", "Five-plus pricing", "Bulk order?"])}</h2>
               <p className="text-[15px] leading-relaxed text-[#D7E3F0] max-w-[58ch]">{BUYBOX_COPY[slug!].volume}</p>
@@ -496,7 +524,7 @@ const [reviews, setReviews] = useState([]);
 
       {displayProduct && relatedGuides.length > 0 && (
         <section aria-labelledby="related-guides-heading" className="ks-container pb-12 pt-2">
-          <p className="ks-eyebrow mb-2">Read next</p><h2 id="related-guides-heading" className="text-[22px] font-bold text-[#0A1628] mb-4">{headingFor(slug || "", ["Related Guides", "Read next", "Guides for this licence", "Before you install"])}</h2>
+          <p className="ks-eyebrow mb-2">Read next</p><h2 id="related-guides-heading" className="text-[24px] font-bold text-[#0A1628] mb-4">{headingFor(slug || "", ["Related Guides", "Read next", "Guides for this licence", "Before you install"])}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             {relatedGuides.map(function(g){return(
               <a key={g.href} href={g.href} className="ks-card group flex items-start gap-3 p-5 no-underline" data-reveal>
@@ -505,7 +533,7 @@ const [reviews, setReviews] = useState([]);
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                   </svg>
                 </div>
-                <div className="text-[15px] font-semibold leading-snug text-[#0A1628] group-hover:text-[#0B5AA3] transition-colors">{g.title}</div>
+                <div><p className="text-[15.5px] font-semibold leading-snug text-[#0A1628] group-hover:text-[#0B5AA3] transition-colors">{g.title}</p><p className="text-[14px] leading-relaxed text-[#41546B] mt-1">{g.desc}</p></div>
               </a>
             );})}
           </div>
@@ -529,8 +557,9 @@ const [reviews, setReviews] = useState([]);
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {rel.map((p: any) => (
               <Link key={p.slug} to={"/product/" + p.slug} className="ks-card group block p-5 no-underline" data-reveal>
+                <p className="mb-2"><span className="ks-chip">{/office/.test(p.slug) ? "Perpetual · 1 PC" : /iot|svr|sql/.test(p.slug) ? "Device-bound" : "OEM · board-bound"}</span></p>
                 <p className="font-bold text-[16.5px] leading-snug text-[#0A1628] mb-1.5 group-hover:text-[#0B5AA3] transition-colors">{p.n}</p>
-                <p className="text-[14.5px] leading-relaxed text-[#41546B] mb-3">{p.d}</p>
+                <p className="text-[14.5px] leading-relaxed text-[#41546B] mb-3">{wordClip(String(p.d || ""), 9)}</p>
                 <span className="text-sm font-semibold text-[#0B5AA3]">View product &amp; live price <span className="ks-arrow" aria-hidden="true">→</span></span>
               </Link>
             ))}
@@ -540,7 +569,7 @@ const [reviews, setReviews] = useState([]);
       })()}
       {displayProduct && (
         <section className="ks-container py-12 w-full"><div className="ks-form-panel max-w-3xl" data-reveal>
-          <p className="ks-eyebrow mb-2">Your turn</p><h2 className="text-[22px] font-bold text-[#0A1628] mb-5">{headingFor(slug || "", ["Bought this? Review it", "Leave a review", "Your turn to review", "Review your purchase"])}</h2>
+          <p className="ks-eyebrow mb-2">Your turn</p><h2 className="text-[24px] font-bold text-[#0A1628] mb-5">{headingFor(slug || "", ["Bought this? Review it", "Leave a review", "Your turn to review", "Review your purchase"])}</h2>
           <Suspense fallback={<div aria-hidden="true" className="min-h-[280px]" />}>
             <ReviewForm productId={getWooId(slug || "") || 0} />
           </Suspense></div>
@@ -548,16 +577,23 @@ const [reviews, setReviews] = useState([]);
       )}
       {displayProduct && (
         <section aria-label="Buy this licence" className="ks-container pb-16">
-          <div className="ks-band-dark px-6 py-9 sm:px-10 sm:py-11 flex flex-col md:flex-row md:items-center gap-6" data-reveal>
+          <div className="ks-band-dark ks-spotlight px-6 py-9 sm:px-10 sm:py-11" data-reveal>
+           <div className="ks-cta-grid">
             <div className="min-w-0">
               <p className="ks-eyebrow mb-2" style={{color:"#9CC3E5"}}>Decided?</p>
               <h2 className="text-[24px] sm:text-[28px] font-bold leading-tight mb-2">{displayProduct.name}</h2>
-              <p className="text-[15px] leading-relaxed text-[#D7E3F0] max-w-[56ch]">Key by email after payment, invoice on request, and a key that fails through no fault of yours is replaced or refunded within 14 days.</p>
-            </div>
-            <div className="md:ml-auto flex flex-wrap items-center gap-3 flex-none">
+              <p className="text-[15px] leading-relaxed text-[#D7E3F0] mb-6 max-w-[56ch]">Key by email · invoice on request · 14-day cover.</p>
+              <div className="flex flex-wrap items-center gap-4">
               <span className="ks-price text-2xl" style={{color:"#FFFFFF"}}>{displayProduct.price > 0 ? new Intl.NumberFormat("en",{style:"currency",currency:"USD"}).format(displayProduct.price) : "See checkout price"}</span>
               <button onClick={() => addToCart(displayProduct.slug, displayProduct.name, displayProduct.price)} className="inline-flex min-h-[52px] items-center bg-white text-[#0A1628] px-7 rounded-full font-semibold text-[15.5px] hover:bg-[#EAF2FA] transition">{t("product.add_to_cart")}</button>
+              </div>
             </div>
+            <div className="ks-cta-aside" aria-label="Before you order">
+              <div className="ks-cta-row"><span className="k">Edition</span><span className="v">Matches the installed edition</span></div>
+              <div className="ks-cta-row"><span className="k">Delivery</span><span className="v">Key by email after payment</span></div>
+              <div className="ks-cta-row"><span className="k">Cover</span><span className="v">14-day replacement or refund</span></div>
+            </div>
+           </div>
           </div>
         </section>
       )}

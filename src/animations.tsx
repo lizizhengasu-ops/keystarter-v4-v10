@@ -26,6 +26,29 @@ export default function AnimInit() {
     }
   }, []);
   useEffect(() => {
+    /* R6 spotlight: one delegated pointermove writes --mx/--my on the
+       hovered .ks-spotlight card only (no setState, rAF-throttled).
+       Hover devices only; CSS hides the effect elsewhere. */
+    if (!window.matchMedia("(hover: hover)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0; let ev: PointerEvent | null = null;
+    const onMove = (e: PointerEvent) => {
+      ev = e;
+      if (raf) return;
+      raf = window.requestAnimationFrame(() => {
+        raf = 0;
+        if (!ev) return;
+        const card = (ev.target as HTMLElement | null)?.closest?.(".ks-spotlight") as HTMLElement | null;
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (ev.clientX - r.left) + "px");
+        card.style.setProperty("--my", (ev.clientY - r.top) + "px");
+      });
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => { window.removeEventListener("pointermove", onMove); if (raf) cancelAnimationFrame(raf); };
+  }, []);
+  useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let cancelled = false;
     const ANIM_SELECTORS = ['.hero-title', '.hero-subtitle', '.hero-cta', '.hero-link-large', '.float-in', '.scale-in', '.section-title', '.card-item', '.stagger-item', '.hero-image', '.parallax-up', '.parallax-slow', '.stagger-cards', '.content-block', '.section-in', '.img-zoom', '.fade-up', '.divider', '.text-reveal'];

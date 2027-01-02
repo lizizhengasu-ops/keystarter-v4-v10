@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { SITE } from "../site-config";
+import { FieldRows } from "../components/R9";
 
 export default function LicensingPage() {
   const [active, setActive] = useState(0);
@@ -41,6 +42,7 @@ export default function LicensingPage() {
         </aside>
         <div className="ks-card bg-white p-6 sm:p-10">
           <div className="text-[15.5px] text-[#33475E] leading-[1.75]">
+            <FieldRows rows={[["Sold here","OEM Windows, perpetual Office, IoT and Server/SQL for fixed devices"],["Not sold here","Transferable Retail Windows, Microsoft 365 subscriptions, Volume agreements"],["If they differ","Microsoft licence terms govern over this page"]]} />
             <section id="s1" className="scroll-mt-24 border-b border-[#f5f5f7] last:border-0 pb-6 mb-6">
               <div className="flex items-start gap-3 mb-3">
                 <span className="mt-0.5 w-7 h-7 rounded-lg bg-[#1E3A5F]/10 text-[#1E3A5F] text-xs font-bold flex items-center justify-center flex-shrink-0">1</span>

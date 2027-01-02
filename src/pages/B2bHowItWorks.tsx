@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { FieldRows } from "../components/R9";
 
 /* B2B process page (UHC-assets batch, 2026-12-30). Five steps, low-pressure
    wording. Reply-time wording matches the existing /b2b page ("written
@@ -21,15 +22,15 @@ export default function B2bHowItWorksPage() {
       <p className="text-base text-[#515154] leading-relaxed mb-10 max-w-2xl">
         Five steps, written down so you know what happens after you press send. The short version: an inquiry is not an order, the quote is written and itemised, and nothing is charged until you confirm.
       </p>
-      <ol className="relative max-w-3xl border-l-2 border-[#e8e8ed] ml-4 space-y-10 pb-2">
+      <div className="max-w-3xl">
         {STEPS.map((s) => (
-          <li key={s.n} className="relative pl-10">
-            <span className="absolute -left-[19px] top-0 inline-flex w-9 h-9 rounded-full bg-[#1E3A5F] text-white text-sm font-bold items-center justify-center ring-4 ring-white">{s.n}</span>
+          <section key={s.n} className="border-t-2 border-[#201D18] py-6">
             <h2 className="text-lg font-bold mb-1.5">{s.t}</h2>
             <p className="text-[15px] text-[#515154] leading-relaxed">{s.d}</p>
-          </li>
+          </section>
         ))}
-      </ol>
+      </div>
+      <div className="max-w-3xl mt-4"><FieldRows rows={[["You send","Company, seat count, product mix"],["You get back","Written itemised quote within 24 hours"],["After payment","Key list by email, invoice, delivery record"],["If a key fails","Replacement first, refund if we cannot replace, within 14 days"]]} /></div>
       <section className="mt-12 max-w-3xl bg-[#f5f5f7] rounded-2xl p-6">
         <h2 className="text-lg font-bold mb-2">What this process does not do</h2>
         <ul className="text-sm leading-relaxed list-disc pl-5 space-y-1">

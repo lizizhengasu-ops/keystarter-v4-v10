@@ -8,6 +8,8 @@ import ProductImage from "../components/ProductImage";
 import { SPECIAL_OFFER_IDS } from "../data/constants";
 import { SITE, filterBySiteCatalog } from "../site-config";
 import CtaBand from "../components/CtaBand";
+import { Verdict, Decide, Matrix, Timeline, Split, Rail, Fold, Cards, Plates } from "../components/R7";
+import { SupportLine, NextRows, bindingLine } from "../components/R9";
 
 // Category landing pages for /product-category/:slug (SEO landing routes).
 // Copy blocks target the commercial keyword clusters; grid reuses the Store card.
@@ -84,6 +86,96 @@ const CATEGORIES: Record<string, CatMeta> = {
   },
 };
 
+
+/* R7: the buyer guide as visuals first; the full copy folds below. */
+function CatVisual({ slug }: { slug: string }) {
+  if (slug === "windows") return (<>
+    <Verdict>Answer these three and the right key is usually obvious</Verdict>
+    <Decide items={[
+      ["Will this motherboard stay?", "OEM fits. Reinstall freely.", "Transferable Retail wanted. Not listed — stop."],
+      ["Need BitLocker, RDP host or domain join?", "Buy Pro. Features, not speed.", "Home. Same speed, same hardware."],
+      ["Does the machine meet Windows 11 rules?", "TPM 2.0 + Secure Boot + CPU → Windows 11.", "Windows 10. Name reason + retirement date."],
+    ]} />
+    <Matrix head={["", "Home", "Pro"]} hi={2} caption="Windows Home versus Pro features" rows={[
+      ["Everyday, gaming, study", "✓", "✓"],
+      ["BitLocker encryption", "—", "✓"],
+      ["Remote Desktop host", "—", "✓"],
+      ["Hyper-V", "—", "✓"],
+      ["Domain join", "—", "✓"],
+      ["You need it if…", "one PC, one person", "managed / remote PC"],
+    ]} />
+    <Timeline items={[
+      ["14 Oct 2025", "Windows 10 support ended", "No default security updates."],
+      ["12 Oct 2027", "Consumer ESU ends", "Enrolled machines only."],
+      ["Before ordering", "Read the edition", "Settings → System → About."],
+    ]} />
+    <Split yesT="“Official” listing adds" noT="It does not add"
+      yes={["Order screenshot", "Asset-file paperwork", "Same edition, same activation"]}
+      no={["Transfer rights", "Different Windows", "Board-swap cover"]} />
+    <Rail label="Check your edition before checkout" steps={[
+      ["Settings", "Open Settings"],
+      ["System → About", "Edition line"],
+      ["Match the key", "Pro key ≠ Home install"],
+      ["Activate", "Covered if it refuses"],
+    ]} />
+  </>);
+  if (slug === "office") return (<>
+    <Verdict sub="The two keys are not interchangeable in either direction.">Buy the version that matches the Windows already on the PC</Verdict>
+    <Matrix head={["", "Office 2019", "Office 2021"]} hi={2} caption="Office 2019 versus 2021" rows={[
+      ["Word, Excel, PowerPoint, Outlook", "✓", "✓"],
+      ["Access and Publisher", "✓", "✓"],
+      ["Microsoft 365 cloud / Teams", "—", "—"],
+      ["Mac", "—", "—"],
+      ["Support ends", "14 Oct 2025", "13 Oct 2026"],
+      ["You need it if…", "matching an older standard", "keeping the PC for years"],
+    ]} />
+    <Split yesT="Every key includes" noT="Never included"
+      yes={["One Windows PC, paid once", "Redeem to a Microsoft account", "14-day replace-or-refund cover"]}
+      no={["Cloud storage or Teams", "Subscription feature updates", "Mac redemption"]} />
+    <Rail label="Redeem in the right order" steps={[
+      ["Remove trials", "Uninstall trial / subscription Office"],
+      ["Pick the account", "Whose Microsoft account owns it?"],
+      ["Redeem", "At Microsoft's setup page"],
+      ["Keep the record", "Account + key together"],
+    ]} />
+  </>);
+  if (slug === "server-sql") return (<>
+    <Verdict sub="Server licence, core count and client access are three separate questions.">Count cores and users before you order</Verdict>
+    <Decide items={[
+      ["Counted the physical cores?", "16-core listing may fit — check the hardware.", "Count before ordering; guessing is expensive."],
+      ["Who connects to it?", "People → user CALs. Shared machines → device CALs.", "CALs are separate unless stated otherwise."],
+      ["SQL inside one application?", "Runtime fits an embedded appliance.", "Free developer access needs full SQL licensing."],
+    ]} />
+    <Timeline items={[
+      ["Jan 2029", "Server IoT 2019 support ends", "Extended support horizon."],
+      ["Nov 2034", "Server IoT 2025 updates to", "Longest runway for new estates."],
+      ["Delivery", "Physical sticker ships", "Build postage into the plan; photograph it on arrival."],
+    ]} />
+    <Cards items={[
+      ["cpu", "Core count", "Of the actual hardware, not the VM wish."],
+      ["users", "CAL count", "People or shared devices — pick one basis."],
+      ["cal", "Support end date", "In the same asset record as the sticker."],
+    ]} />
+  </>);
+  return (<>
+    <Verdict sub="Release must match certification; tier follows the hardware class.">Release first, then the hardware tier</Verdict>
+    <Matrix head={["Tier", "Built for", "Watch out"]} caption="IoT Enterprise tiers" rows={[
+      ["Entry", "Signage, simple kiosks", "Cost-sensitive single-purpose devices"],
+      ["Value", "Industrial PCs, POS terminals", "Everyday workloads"],
+      ["High End", "Performance / GPU hardware", "Mission-critical machines"],
+      ["MultiLang", "One image, several languages", "Pointless for single-language fleets"],
+    ]} />
+    <Timeline items={[
+      ["9 Jan 2029", "LTSC 2019 support ends", "Only if certification pins you here."],
+      ["13 Jan 2032", "LTSC 2021 support ends", "Safe baseline for new estates."],
+      ["10 Oct 2034", "LTSC 2024 support ends", "Longest frozen baseline."],
+    ]} />
+    <Split yesT="LTSC gives you" noT="LTSC never gives"
+      yes={["Frozen feature set", "Security servicing", "Device-bound sticker licence"]}
+      no={["Feature updates", "A good general desktop", "Tier by project importance"]} />
+  </>);
+}
+
 export default function CategoryLandingPage() {
   const { t } = useTranslation();
   const { slug = "" } = useParams();
@@ -136,9 +228,9 @@ export default function CategoryLandingPage() {
         <aside className="hidden lg:block bg-white text-[#0A1628] rounded-[20px] p-6" aria-label="Before you choose">
           <p className="ks-eyebrow mb-4">Before you choose</p>
           <ul className="space-y-3.5 text-[15px] leading-relaxed text-[#33475E]">
-            <li><strong className="text-[#0A1628]">Edition first.</strong> Read the installed edition in Settings — a mismatched key reads as invalid.</li>
-            <li><strong className="text-[#0A1628]">Binding second.</strong> The rule on each card decides whether it fits the machine.</li>
-            <li><strong className="text-[#0A1628]">Price last.</strong> Live prices sit on the cards below; the guide under the grid explains the rest.</li>
+            <li><strong className="text-[#0A1628]">Edition.</strong> Read it in Settings first.</li>
+            <li><strong className="text-[#0A1628]">Binding.</strong> The rule on each card decides.</li>
+            <li><strong className="text-[#0A1628]">Price.</strong> Live, on the cards below.</li>
           </ul>
         </aside>
       </div></div>
@@ -149,8 +241,16 @@ export default function CategoryLandingPage() {
         {!loading && !error && catProducts.length === 0 ? (
           <div className="ks-empty">
             <h2>Nothing here right now</h2>
-            <p>Nothing in this category is on sale right now. The full catalog shows what is.</p>
-            <Link to="/products" className="ks-btn-primary no-underline">All Products</Link>
+            <p>Nothing in this category is on sale right now. The full catalog shows what is — or answer three questions and let the licence type point you at the right shelf.</p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link to="/products" className="ks-btn-primary no-underline">All Products</Link>
+              <Link to="/tools/license-chooser" className="ks-btn-secondary no-underline">Which licence type fits?</Link>
+            </div>
+            <div className="ks-index mt-8 text-left max-w-xl mx-auto">
+              {[["Windows keys","OEM, board-bound","/product-category/windows"],["Office keys","Perpetual, 1 PC","/product-category/office"],["IoT Enterprise","Device-bound tiers","/product-category/iot-enterprise"],["Server & SQL","Sticker delivery","/product-category/server-sql"]].filter(([, , to]) => to !== "/product-category/" + slug).map(([h,d,to]) => (
+                <Link key={to} to={to} className="ks-index-row"><span className="ks-index-t">{h}</span><span className="ks-index-d">{d}</span></Link>
+              ))}
+            </div>
           </div>
         ) : (
         <><p className="ks-eyebrow mb-2">On sale now</p><h2 className="ks-h2 font-bold mb-6">
@@ -171,7 +271,7 @@ export default function CategoryLandingPage() {
         )}
         {error && <div className="text-red-500 text-center py-8">{t("store.load_error")}</div>}
         {!loading && !error && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="ks-prod-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {catProducts.map((x, i) => {
               const isSpecial = SPECIAL_OFFER_IDS.includes(x.slug);
               const orig = isSpecial ? (SITE.priceAnchors?.[x.slug] || x.regularPrice || 0) : 0;
@@ -181,7 +281,7 @@ export default function CategoryLandingPage() {
                   {isSpecial && off > 0 && <div className="absolute top-0 right-0 bg-[#E8EEF5] text-[#0B5AA3] text-xs font-bold px-2 py-0.5 rounded-bl-lg">-{off}%</div>}
                   <Link to={"/product/"+x.slug} className="block">
                     <ProductImage slug={x.slug} name={x.name} eager={i < 2} />
-                    <h3 className="text-[17px] font-bold leading-snug text-[#0A1628] mt-3 mb-4 group-hover:text-[#0B5AA3] transition-colors">{x.name}</h3>
+                    <h3 className="text-[17px] font-bold leading-snug text-[#0A1628] mt-3 mb-2 group-hover:text-[#0B5AA3] transition-colors">{x.name}</h3><p className="r9-bindline mb-4">{bindingLine("", x.slug + " " + x.name)}</p>
                   </Link>
                   <div>
                     <div className="flex items-baseline justify-between mb-2">
@@ -192,7 +292,7 @@ export default function CategoryLandingPage() {
                         {off > 0 && <span className="text-xs text-[#6e6e73] line-through">{new Intl.NumberFormat("en", { style: "currency", currency: "USD" }).format(orig)}</span>}
                       </div>
                     </div>
-                    <div className="flex gap-2">
+                    <div className="ks-buyrow flex gap-2">
                       <button onClick={(e) => { e.stopPropagation(); addToCart(x.slug, x.name, x.price); }}
                         className="flex-1 min-h-[48px] border border-[#0F6CBD] text-sm font-semibold rounded-full transition text-[#0B5AA3] hover:bg-[#E8EEF5]">{t("product.add_to_cart")}</button>
                       <button onClick={(e) => { e.stopPropagation(); buyNow(x.slug, x.name, x.price); }}
@@ -211,15 +311,23 @@ export default function CategoryLandingPage() {
           <div>
             <p className="ks-eyebrow mb-2">Buyer guide</p>
             <h2 id="cat-guide-heading" className="ks-section-title mb-6">Choosing inside this category</h2>
-            <div className="ks-guide-copy text-[15.5px] leading-[1.75] text-[#33475E] max-w-[72ch]"
-              dangerouslySetInnerHTML={{ __html: meta.copyHtml }} />
+            {slug === "windows" && <SupportLine />}
+            <CatVisual slug={slug} />
+            <Fold title="Read the full guide, word for word">
+              <div dangerouslySetInnerHTML={{ __html: meta.copyHtml }} />
+            </Fold>
           </div>
           <aside className="ks-card bg-white p-6 lg:sticky lg:top-24" aria-label="Choosing help">
             <p className="ks-eyebrow mb-3">Not sure?</p>
-            <p className="font-bold text-[17px] text-[#0A1628] mb-2">Three questions sort the licence type</p>
-            <p className="text-[15px] leading-relaxed text-[#41546B] mb-5">How many PCs, whether the motherboard stays, and whether the licence ever has to move — including when the honest answer is a licence we do not sell.</p>
+            <p className="font-bold text-[17px] text-[#0A1628] mb-2">Licence type, sorted</p>
+            <p className="text-[15px] leading-relaxed text-[#41546B] mb-5">Including “do not buy here”.</p>
             <Link to="/tools/license-chooser" className="ks-btn-primary no-underline w-full">Answer three questions</Link>
-            <Link to="/support" className="ks-action-link inline-block mt-4 text-sm">Ask support instead <span className="ks-arrow" aria-hidden="true">→</span></Link>
+            <div className="ks-plate grid-cols-1 mt-6">
+              <div><p className="ks-plate-k">Edition</p><p className="ks-plate-v">Settings first</p></div>
+              <div><p className="ks-plate-k">Binding</p><p className="ks-plate-v">On every card</p></div>
+              <div><p className="ks-plate-k">Dates</p><p className="ks-plate-v">Dates before price</p></div>
+            </div>
+            <Link to="/support" className="ks-action-link inline-block mt-5 text-sm">Ask support instead <span className="ks-arrow" aria-hidden="true">→</span></Link>
           </aside>
         </div>
       </section>
@@ -238,17 +346,28 @@ export default function CategoryLandingPage() {
           ))}
         </div>
         <p className="ks-eyebrow mt-12 mb-3">Other categories</p>
-        <div className="flex flex-wrap gap-2.5">
-          {[["Windows keys","/product-category/windows"],["Office keys","/product-category/office"],["IoT Enterprise","/product-category/iot-enterprise"],["Server & SQL","/product-category/server-sql"],["All products","/products"]].filter(([,to]) => to !== "/product-category/" + slug).map(([label,to]) => (
-            <Link key={to} to={to} className="inline-flex min-h-[44px] items-center px-5 rounded-full border border-[#D5E0EC] bg-white text-[14.5px] font-semibold text-[#0A1628] no-underline hover:border-[#0F6CBD] hover:text-[#0B5AA3] transition">{label}</Link>
+        <div className="ks-plate grid-cols-2 lg:grid-cols-4">
+          {[["Windows keys","OEM · board-bound","/product-category/windows"],["Office keys","Perpetual · 1 PC","/product-category/office"],["IoT Enterprise","Device-bound tiers","/product-category/iot-enterprise"],["Server & SQL","Sticker delivery","/product-category/server-sql"]].filter(([, , to]) => to !== "/product-category/" + slug).map(([label,note,to]) => (
+            <Link key={to} to={to} className="group no-underline">
+              <p className="ks-plate-k">Category</p>
+              <p className="ks-plate-v group-hover:text-[#0B5AA3] transition-colors">{label}</p>
+              <p className="ks-plate-n">{note}</p>
+            </Link>
           ))}
         </div>
       </section>
 
+      <div className="ks-container pb-4"><NextRows rows={[{k:"Not sure which type",v:"Four questions about the machine and how it will be used",to:"/tools/license-chooser"},{k:"Error code on screen",v:"Meaning and next step before buying a second key",to:"/tools/error-code-lookup"},{k:"Five or more PCs",v:"Written volume quote within 24 hours",to:"/b2b"}]} /></div>
       <CtaBand eyebrow="Still deciding" title="Match the licence to the machine, then order"
         lede="Edition, binding rule and support dates are stated on every product page before the price. Buying for a team instead? Volume quotes start at five keys with a written quote within 24 hours."
         primary={{ label: "See all products", to: "/products" }}
-        secondary={{ label: "Get a volume quote", to: "/b2b" }} />
+        secondary={{ label: "Get a volume quote", to: "/b2b" }}
+        aside={[
+          { k: "Edition", v: "Matches the installed edition" },
+          { k: "Binding", v: "On the card, before price" },
+          { k: "Volume", v: "From 5 keys, written quote", to: "/b2b" },
+          { k: "Cover", v: "14-day replacement or refund", to: "/refund" },
+        ]} />
     </div>
   );
 }
