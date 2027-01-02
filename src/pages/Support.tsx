@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { SITE, api } from "../site-config";
 import { Verdict, Rail, Cards, Matrix, Fold } from "../components/R7";
 import { RouteTrack, IndexRows, TimeScale } from "../components/R10";
+import { CropPlate, SnapRail } from "../components/R12";
 import { CodeAnatomy, FieldRows, CommandBar } from "../components/R9";
 
 
@@ -201,7 +202,7 @@ export default function SupportPage() {
         </div>
         <section aria-labelledby="support-selfhelp-heading" className="mt-14">
           <p className="ks-eyebrow mb-2">While you wait</p>
-          <RouteTrack title="SUPPORT ROUTE" stations={[["Copy the code","exactly as shown, e.g. 0xC004F074"],["Look it up","meaning before remedy"],["Write once","order number, code, screenshot"],["Reply","within 24 hours, GMT+8"]]} />
+          <SnapRail title="Write once, sideways" items={[["Code","Copy it exactly, e.g. 0xC004F074."],["Order","The order number from your email."],["Shot","A screenshot of the activation screen."],["Send","One message with all three."]]} /><RouteTrack title="SUPPORT ROUTE" stations={[["Copy the code","exactly as shown, e.g. 0xC004F074"],["Look it up","meaning before remedy"],["Write once","order number, code, screenshot"],["Reply","within 24 hours, GMT+8"]]} />
         <h2 id="support-selfhelp-heading" className="ks-section-title mb-6">Self-help that solves most cases</h2>
           <div className="ks-index">
             {[["Error code lookup","Code in → meaning + next step.","/tools/error-code-lookup","Tool"],
@@ -219,7 +220,7 @@ export default function SupportPage() {
       </div></div>
       <div className="ks-container pb-4"><h2 className="text-xl font-bold text-[#0A1628] mb-2">Before you send, the three things that speed up the reply</h2>
         <FieldRows rows={[["Order number","From the delivery email"],["Error code","Exactly as shown on screen, for example 0xC004F074"],["Screenshot","The message itself, not a summary of it"],["Reply","Within 24 hours from Shenzhen (GMT+8); order problems first"]]} /></div>
-      <section className="bg-white"><div className="ks-container py-4"><TimeScale /><IndexRows rows={[["Which licence type fits","Four questions, including buy nothing where that is the answer","/tools/license-chooser"],["Error code on screen","Meaning and next step before a second key","/tools/error-code-lookup"],["Five or more PCs","Written volume quote within 24 hours","/b2b"]]} /></div></section>
+      <section className="bg-white"><div className="ks-container py-4"><CropPlate glyph="24h" label="The reply clock" rows={[["Window","Within 24 hours, GMT+8."],["First","Order problems before general questions."],["Record","Your key stays on the order record."]]} /><TimeScale /><IndexRows rows={[["Which licence type fits","Four questions, including buy nothing where that is the answer","/tools/license-chooser"],["Error code on screen","Meaning and next step before a second key","/tools/error-code-lookup"],["Five or more PCs","Written volume quote within 24 hours","/b2b"]]} /></div></section>
       <CtaBand dark={false} eyebrow="Still unresolved?" title="A person reads every message"
         lede="Reply within 24 hours (GMT+8). 14-day cover. Order problems first."
         primary={{ label: "Back to the form", to: "/support" }}

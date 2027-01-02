@@ -7,6 +7,7 @@ import { pushEvent } from "../tracking";
 import { api } from "../site-config";
 import { Verdict, EntryCards } from "../components/R7";
 import { AtlasStrip, RouteTrack, IndexRows, TimeScale } from "../components/R10";
+import { CropPlate, SnapRail } from "../components/R12";
 
 type Post = {
   id: number;
@@ -457,7 +458,7 @@ export default function BlogPage() {
 
         <section aria-labelledby="blog-tail-heading" className="mt-16 ks-band-dark ks-spotlight px-6 py-10 sm:px-10"><div className="ks-cta-grid"><div>
           <p className="ks-eyebrow mb-3" style={{color:"#9CC3E5"}}>Keep the dates straight</p>
-          <TimeScale /><RouteTrack title="READING ROUTE" stations={[["Find the symptom","error code or edition name"],["Read the fix","steps in order, no detours"],["Check the dates","support horizons stated"],["Buy only if needed","binding rule before price"]]} />
+          <CropPlate glyph="24h" label="Guides on a clock" rows={[["Checked","Dates and support horizons stated."],["Answered","Support replies within 24 hours."],["Honest","Buy only if the guide says you need to."]]} /><SnapRail title="How to use a guide" items={[["Symptom","Start from the code on screen."],["Fix","Steps in order, no detours."],["Dates","Check the support horizon."],["Decision","Binding rule before price."]]} /><TimeScale /><RouteTrack title="READING ROUTE" stations={[["Find the symptom","error code or edition name"],["Read the fix","steps in order, no detours"],["Check the dates","support horizons stated"],["Buy only if needed","binding rule before price"]]} />
           <h2 id="blog-tail-heading" className="text-[26px] sm:text-[32px] font-bold leading-[1.15] mb-3 max-w-2xl">Licence dates and guide updates, occasionally</h2>
           <p className="text-[15.5px] leading-relaxed text-[#D7E3F0] mb-7 max-w-[62ch]">One email when something material changes. No weekly noise.</p>
           <form onSubmit={subscribe} className="flex flex-col sm:flex-row gap-3 max-w-xl">

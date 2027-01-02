@@ -19,6 +19,7 @@ import { IncludesWont } from "../components/IncludesWont";
 import Portal from "../Portal";
 import { Verdict, Rail, Fold, Cards, PromiseRow, DeliveryDiagram } from "../components/R7";
 import { KeySpecimen, RouteTrack, IndexRows, BindingMap, TimeScale } from "../components/R10";
+import { CropPlate, SnapRail } from "../components/R12";
 import { FieldRows, PathBar, CommandBar, bindingLine } from "../components/R9";
 
 // Per-SKU copy written for the de-AI batch (2026-12-30), split by family
@@ -255,7 +256,7 @@ const [reviews, setReviews] = useState([]);
         </Fold>
       </section>
       <section aria-labelledby="activation-notes-heading" className="ks-card bg-[#F6F9FC] p-5 sm:p-6">
-        <KeySpecimen note="This licence arrives as five groups of five characters, by email. The specimen stays masked; yours arrives in full." /><BindingMap />
+        <KeySpecimen note="This licence arrives as five groups of five characters, by email. The specimen stays masked; yours arrives in full." /><BindingMap /><CropPlate glyph="25" label="This licence, at plate scale" rows={[["Arrival","By email after payment clears."],["Entry","Settings, System, Activation, change key."],["Bound","To this machine on activation."]]} />
         <p className="ks-eyebrow mb-2">After payment</p><h2 id="activation-notes-heading" className="text-[24px] font-bold text-[#0A1628] mb-3">{headingFor(slug || "", ["Activation notes", "Before you activate", "Getting it activated", "Activation, in order"])}</h2>
         <Rail label="Activation steps" steps={activationSteps(slug || "")} />
         {/office|bundle/.test(slug || "") ? <PathBar steps={["setup.office.com","Sign in","Redeem the key","Install Office"]} /> : <><PathBar steps={["Settings","System","Activation","Change product key"]} /><CommandBar cmd="slmgr /dlv" note="Shows the licence channel and activation state already on this PC, before you change anything." /></>}
@@ -556,7 +557,7 @@ const [reviews, setReviews] = useState([]);
         return (
         <section aria-labelledby="related-products-heading" className="ks-container pb-4 pt-2">
           <p className="ks-eyebrow mb-2">Same family</p>
-          <TimeScale /><IndexRows rows={[["Which licence type fits","Four questions, including buy nothing where that is the answer","/tools/license-chooser"],["Error code on screen","Meaning and next step before a second key","/tools/error-code-lookup"],["Five or more PCs","Written volume quote within 24 hours","/b2b"]]} />
+          <SnapRail title="After checkout, sideways" items={[["Payment clears","Order confirmed first."],["Key arrives","Usually within 10 minutes."],["You activate","Type the 25 characters once."],["We stay","Reply within 24 hours if it stalls."]]} /><TimeScale /><IndexRows rows={[["Which licence type fits","Four questions, including buy nothing where that is the answer","/tools/license-chooser"],["Error code on screen","Meaning and next step before a second key","/tools/error-code-lookup"],["Five or more PCs","Written volume quote within 24 hours","/b2b"]]} />
           <h2 id="related-products-heading" className="text-[24px] font-bold text-[#0A1628] mb-5">Related products</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {rel.map((p: any) => (

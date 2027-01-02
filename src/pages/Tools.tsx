@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import CtaBand from "../components/CtaBand";
 import { FieldRows, CodeAnatomy, CommandBar, SupportLine } from "../components/R9";
 import { RouteTrack, IndexRows, BindingMap } from "../components/R10";
+import { CropPlate, SnapRail } from "../components/R12";
 import { Verdict, Plates } from "../components/R7";
 
 /* Tools hub + three pure-front-end tools (UHC-assets batch, 2026-12-30).
@@ -76,7 +77,7 @@ export function ToolsHubPage() {
         ))}
       </div>
       <div className="mt-14">
-      <section className="bg-white"><div className="ks-container py-4"><BindingMap /><RouteTrack title="DIAGNOSIS ROUTE" stations={[["Read the screen","code, edition, date"],["Run the tool","one answer, with its limit"],["Act once","fix, wait, or buy — in that order"]]} /><IndexRows rows={[["Which licence type fits","Four questions, including buy nothing where that is the answer","/tools/license-chooser"],["Error code on screen","Meaning and next step before a second key","/tools/error-code-lookup"],["Five or more PCs","Written volume quote within 24 hours","/b2b"]]} /></div></section>
+      <section className="bg-white"><div className="ks-container py-4"><CropPlate glyph="0x" label="Codes, cropped" rows={[["Copy","Exactly as shown on screen."],["Meaning","Before any remedy or purchase."],["Order","Fix, wait, or buy — in that order."]]} /><SnapRail title="Three tools, one pass" items={[["Error code","Meaning and next step."],["Chooser","Four questions, buy-nothing included."],["ESU check","Whether extended updates apply."],["Then act","Once, with the limit stated."]]} /><BindingMap /><RouteTrack title="DIAGNOSIS ROUTE" stations={[["Read the screen","code, edition, date"],["Run the tool","one answer, with its limit"],["Act once","fix, wait, or buy — in that order"]]} /><IndexRows rows={[["Which licence type fits","Four questions, including buy nothing where that is the answer","/tools/license-chooser"],["Error code on screen","Meaning and next step before a second key","/tools/error-code-lookup"],["Five or more PCs","Written volume quote within 24 hours","/b2b"]]} /></div></section>
       <CtaBand bare eyebrow="Got your answer?" title="Now match the licence to the machine"
         lede="Binding rule first, live price on the card. Told not to buy? That stands too."
         primary={{ label: "Browse products", to: "/products" }}

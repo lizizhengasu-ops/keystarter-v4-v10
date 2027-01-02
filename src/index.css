@@ -1779,3 +1779,51 @@ main td,main th{font-variant-numeric:tabular-nums}
 @keyframes r11-station{from{opacity:.3;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes r11-plate{from{clip-path:inset(4% 3% 4% 3%)}to{clip-path:inset(0 0 0 0)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.r10-route-track::before{transform:none}.r10-index-row,.ks-card .ks-price::after{transition:none}}
+
+/* R12 crop plate, snap rail, numeral typography, micro-interactions */
+@view-transition{navigation:auto}
+::selection{background:var(--ks-primary);color:#fff}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+body{font-variant-numeric:tabular-nums}
+.r12-plate{position:relative;overflow:hidden;border-top:2px solid currentColor;border-bottom:1px solid var(--ks-border);margin:34px 0;padding:26px 0 30px;min-height:230px}
+.r12-plate-glyph{position:absolute;right:-.08em;top:50%;transform:translateY(-54%);font-size:clamp(11rem,26vw,21rem);font-weight:850;letter-spacing:-.07em;line-height:.8;color:transparent;-webkit-text-stroke:2px var(--ks-primary);opacity:.34;pointer-events:none;user-select:none}
+.r12-plate figcaption{position:relative;max-width:620px;display:flex;flex-direction:column}
+.r12-plate-label{font-family:var(--ks-font-mono);font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--ks-primary);margin-bottom:14px}
+.r12-plate-row{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:18px;padding:11px 0;border-top:1px solid var(--ks-border);font-size:16px;line-height:1.45}
+.r12-plate-row b{color:inherit}
+.r12-plate-row span{opacity:.84}
+.r12-rail-wrap{margin:34px 0}
+.r12-rail-title{display:flex;justify-content:space-between;gap:16px;font-family:var(--ks-font-mono);font-size:13px;font-weight:800;letter-spacing:.06em;color:inherit;border-top:2px solid currentColor;padding-top:14px;margin:0 0 6px}
+.r12-rail-title span{color:var(--ks-primary);font-weight:700}
+.r12-rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--ks-primary) transparent;padding-bottom:12px}
+.r12-rail:focus-visible{outline:3px solid var(--ks-primary);outline-offset:3px}
+.r12-rail-item{flex:0 0 min(330px,84%);scroll-snap-align:start;border-left:1px solid var(--ks-border);padding:20px 24px 8px;min-width:0}
+.r12-rail-item:first-child{border-left:0;padding-left:0}
+.r12-rail-n{font-family:var(--ks-font-mono);font-size:2rem;font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--ks-ink-500);line-height:1}
+.r12-rail-end .r12-rail-n{-webkit-text-stroke-color:var(--ks-primary)}
+.r12-rail-item h3{font-size:1.35rem;line-height:1.2;margin:14px 0 8px;color:inherit}
+.r12-rail-item p{font-size:15.5px;line-height:1.55;opacity:.84;margin:0}
+main a:not([class]){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:text-underline-offset .28s ease,text-decoration-thickness .28s ease}
+main a:not([class]):hover{text-underline-offset:6px;text-decoration-thickness:2px}
+details>summary{cursor:pointer}
+details>summary::marker{color:var(--ks-primary)}
+.ks-card img{transition:transform .45s ease}
+.ks-card:hover img{transform:scale(1.035)}
+button:active{transform:translateY(1px)}
+@media(max-width:767px){.r12-plate{min-height:200px}.r12-plate-row{grid-template-columns:minmax(0,118px) minmax(0,1fr);gap:12px;font-size:15px}.r12-rail-item{padding:18px 18px 6px}}
+@supports (animation-timeline: scroll()){
+ @media (prefers-reduced-motion:no-preference){
+  body::before{content:"";position:fixed;inset:0 auto auto 0;height:3px;width:100%;background:var(--ks-primary);transform-origin:left;z-index:90;pointer-events:none;animation:r12-progress linear both;animation-timeline:scroll(root)}
+  .r12-plate-glyph{animation:r12-crop linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+ }
+}
+@keyframes r12-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes r12-crop{from{transform:translate(4%,-54%)}to{transform:translate(-3%,-54%)}}
+@media(prefers-reduced-motion:reduce){.ks-card img,main a:not([class]){transition:none}button:active{transform:none}}
+
+.ks-band-dark .r12-plate-label,.ks-band-dark .r12-rail-title span{color:#9CC3E5}
+.ks-band-dark .r12-plate-glyph{-webkit-text-stroke-color:#9CC3E5}
+.ks-band-dark .r12-rail-n{-webkit-text-stroke-color:#9CC3E5}
+.r12-rail-wrap,.r12-plate{min-width:0;max-width:100%}
+.ks-cta-grid>*{min-width:0}
