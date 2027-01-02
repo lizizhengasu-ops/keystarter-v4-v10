@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { SITE_FAQS as faqs } from "../data/faq";
 import { Verdict, Plates, Fold } from "../components/R7";
-import { KeySpecimen, IndexRows } from "../components/R10";
+import { KeySpecimen, IndexRows, BindingMap } from "../components/R10";
 import { Link } from "react-router-dom";
 import CtaBand from "../components/CtaBand";
 import { NextRows } from "../components/R9";
@@ -63,7 +63,7 @@ export default function FaqPage() {
         <Link to="/tools/error-code-lookup" className="ks-action-link inline-block mt-4 text-sm">Look up an error code first <span className="ks-arrow" aria-hidden="true">→</span></Link>
       </aside>
       </div>
-      <div className="ks-container pb-4"><KeySpecimen note="Most answers below are about this object: where it binds, how fast it arrives, what happens if it will not activate." /><IndexRows rows={[["Which licence type fits","Four questions, including buy nothing where that is the answer","/tools/license-chooser"],["Error code on screen","Meaning and next step before a second key","/tools/error-code-lookup"],["Five or more PCs","Written volume quote within 24 hours","/b2b"]]} /><NextRows rows={[{k:"Which type fits?",v:"Four questions, including “buy nothing” where that is the answer",to:"/tools/license-chooser"},{k:"Error code on screen",v:"Look it up before buying a second key",to:"/tools/error-code-lookup"},{k:"Still stuck",v:"Send order number, code and screenshot; reply within 24 hours",to:"/support"}]} /></div>
+      <div className="ks-container pb-4"><BindingMap /><KeySpecimen note="Most answers below are about this object: where it binds, how fast it arrives, what happens if it will not activate." /><IndexRows rows={[["Which licence type fits","Four questions, including buy nothing where that is the answer","/tools/license-chooser"],["Error code on screen","Meaning and next step before a second key","/tools/error-code-lookup"],["Five or more PCs","Written volume quote within 24 hours","/b2b"]]} /><NextRows rows={[{k:"Which type fits?",v:"Four questions, including “buy nothing” where that is the answer",to:"/tools/license-chooser"},{k:"Error code on screen",v:"Look it up before buying a second key",to:"/tools/error-code-lookup"},{k:"Still stuck",v:"Send order number, code and screenshot; reply within 24 hours",to:"/support"}]} /></div>
       <CtaBand dark={false} eyebrow="Answered?" title="Choose by machine, not by edition name"
         lede="Binding rule before price. Teams from five keys."
         primary={{ label: "Browse products", to: "/products" }}

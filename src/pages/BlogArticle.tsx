@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { IndexRows } from "../components/R10";
+import { IndexRows, TimeScale } from "../components/R10";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { stripTags, sanitizeHtml } from "../utils/html";
@@ -191,7 +191,7 @@ export default function BlogArticlePage() {
         {slug ? <SourcesChecked slug={slug} /> : null}
         <section aria-labelledby="related-guides-heading" className="mt-14">
           <p className="ks-eyebrow mb-2">Keep reading</p>
-          <IndexRows rows={[["Which licence type fits","Four questions, including buy nothing where that is the answer","/tools/license-chooser"],["Error code on screen","Meaning and next step before a second key","/tools/error-code-lookup"],["Five or more PCs","Written volume quote within 24 hours","/b2b"]]} />
+          <TimeScale /><IndexRows rows={[["Which licence type fits","Four questions, including buy nothing where that is the answer","/tools/license-chooser"],["Error code on screen","Meaning and next step before a second key","/tools/error-code-lookup"],["Five or more PCs","Written volume quote within 24 hours","/b2b"]]} />
           <h2 id="related-guides-heading" className="text-[24px] font-bold text-[#0A1628] mb-5">Related guides</h2>
           <div className="grid sm:grid-cols-2 gap-4">
             {[["Activation guides hub","By error code and problem type.","/blog/windows-activation-guides"],

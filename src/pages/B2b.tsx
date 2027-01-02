@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import SoftwarePortfolio from "../components/SoftwarePortfolio";
 import { SeatBand, FieldRows } from "../components/R9";
-import { AtlasStrip, RouteTrack, IndexRows } from "../components/R10";
+import { AtlasStrip, RouteTrack, IndexRows, SeatScale, TimeScale } from "../components/R10";
 import { pushEvent } from "../tracking";
 import { SITE, api } from "../site-config";
 import { B2B_FAQS } from "../data/faq";
@@ -224,7 +224,7 @@ export default function B2bPage() {
           ["200+", "Seats", "programme pricing"],
         ]} />
         <SeatBand />
-        <RouteTrack title="QUOTE ROUTE" stations={[["You send","seat count and product mix"],["We reply","itemised quote within 24 hours"],["You approve","one order, one invoice"],["Keys arrive","by email, with delivery record"]]} />
+        <SeatScale /><RouteTrack title="QUOTE ROUTE" stations={[["You send","seat count and product mix"],["We reply","itemised quote within 24 hours"],["You approve","one order, one invoice"],["Keys arrive","by email, with delivery record"]]} />
         <p className="text-[15px]"><a href="#quote-form" className="font-semibold text-[#0B5AA3] underline underline-offset-4">Request pricing for your seat count <span className="ks-arrow" aria-hidden="true">→</span></a></p>
         <p className="ks-statusline mt-4"><span className="ks-dot" aria-hidden="true" />Written quote within 24 hours · Itemised by licence type · Validity stated</p>
       </div></section>
@@ -284,7 +284,7 @@ export default function B2bPage() {
             ))}
           </div>
         </div>
-        <div className="ks-container"><IndexRows rows={[["How it works","Inquiry, quote, PO, delivery, paperwork","/b2b/how-it-works"],["Reselling instead","Trade pricing after approval","/resellers"],["One PC only","Retail cards, live price, key by email","/products"]]} /></div>
+        <div className="ks-container"><TimeScale /><IndexRows rows={[["How it works","Inquiry, quote, PO, delivery, paperwork","/b2b/how-it-works"],["Reselling instead","Trade pricing after approval","/resellers"],["One PC only","Retail cards, live price, key by email","/products"]]} /></div>
         <div id="quote-form" className="py-14 pb-32 md:pb-14 border-t border-[#D5E0EC]">
           <h2 className="ks-section-title mb-4">{t("b2b.ready")}</h2>
           <p className="ks-lede mb-8">An inquiry places no order. <a href="/b2b/how-it-works" className="text-[#1E3A5F] underline">How it works</a>.</p>

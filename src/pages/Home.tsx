@@ -10,7 +10,7 @@ import { CLIENTS } from '../data/clients';
 import { BLOG_ARTICLES } from "../data/blog-articles";
 import SoftwarePortfolio from '../components/SoftwarePortfolio';
 import { DeliveryLine, bindingLine } from '../components/R9';
-import { AtlasStrip, KeySpecimen, EditionLadder, RouteTrack, IndexRows } from "../components/R10";
+import { AtlasStrip, KeySpecimen, EditionLadder, RouteTrack, IndexRows, BindingMap, TimeScale } from "../components/R10";
 
 import { HOME_FAQS } from "../data/home-faqs";
 import { useCart } from "../data/CartContext";
@@ -337,7 +337,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
       </section>
 
       <AtlasStrip />
-      <section className="bg-white"><div className="ks-container"><KeySpecimen /></div></section>
+      <section className="bg-white"><div className="ks-container"><KeySpecimen /><BindingMap /></div></section>
       {heroPersona === "retail" && (
 <section id="store" className={`py-14 md:py-20 bg-white ${heroPersona!=="retail"?"persona-hidden":""}`}>
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
@@ -859,7 +859,7 @@ const serverCount = catalogSkus.filter(s => s.category === "server").length;
 )}
 
 
-      <section className="bg-white"><div className="ks-container py-4"><RouteTrack title="ACTIVATION ROUTE" stations={[["Payment clears","order confirmed"],["Key by email","usually within 10 minutes"],["Settings","System, then Activation"],["Change product key","type the 25 characters"],["Activated","bound to this machine"]]} /><IndexRows rows={[["Which licence type fits","Four questions, including buy nothing where that is the answer","/tools/license-chooser"],["Error code on screen","Meaning and next step before a second key","/tools/error-code-lookup"],["Five or more PCs","Written volume quote within 24 hours","/b2b"]]} /></div></section>
+      <section className="bg-white"><div className="ks-container py-4"><TimeScale /><RouteTrack title="ACTIVATION ROUTE" stations={[["Payment clears","order confirmed"],["Key by email","usually within 10 minutes"],["Settings","System, then Activation"],["Change product key","type the 25 characters"],["Activated","bound to this machine"]]} /><IndexRows rows={[["Which licence type fits","Four questions, including buy nothing where that is the answer","/tools/license-chooser"],["Error code on screen","Meaning and next step before a second key","/tools/error-code-lookup"],["Five or more PCs","Written volume quote within 24 hours","/b2b"]]} /></div></section>
 <section id="trusted-secure" className="py-14 md:py-20 bg-white">
         <div className="ks-container">
           <div className="ks-chapter max-w-3xl">

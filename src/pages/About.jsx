@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { CLIENTS } from "../data/clients";
 import SoftwarePortfolio from "../components/SoftwarePortfolio";
 import { Verdict, Rail, Plates, Timeline, Fold, Cards } from "../components/R7";
-import { KeySpecimen, IndexRows } from "../components/R10";
+import { KeySpecimen, IndexRows, TimeScale, BindingMap } from "../components/R10";
 import CtaBand from "../components/CtaBand";
 import { DeliveryLine, FieldRows } from "../components/R9";
 
@@ -109,7 +109,7 @@ export default function AboutPage() {
           <h2 id="quick-answer-heading" className="text-[26px] sm:text-[30px] font-bold leading-[1.18] text-[#0A1628] mb-3">How an order runs</h2>
           <Verdict>After payment the key arrives by email, usually within 10 minutes</Verdict>
           <DeliveryLine />
-          <KeySpecimen note="The whole business is this object, delivered correctly: right edition, right binding, on the record." />
+          <KeySpecimen note="The whole business is this object, delivered correctly: right edition, right binding, on the record." /><TimeScale />
           <Rail label="How an order runs" steps={[
             ["Pay", "Card checkout, TLS throughout"],
             ["Key by email", "Usually within 10 minutes"],
@@ -320,7 +320,7 @@ export default function AboutPage() {
           <div><p className="ks-plate-k">Support</p><p className="ks-num text-[30px] font-bold leading-none text-[#0A1628]">GMT+8</p><p className="ks-plate-n">Shenzhen base, 24h replies</p></div>
         </div>
       </section>
-      <div className="ks-container pb-4"><IndexRows rows={[["Which licence type fits","Four questions, including buy nothing where that is the answer","/tools/license-chooser"],["Error code on screen","Meaning and next step before a second key","/tools/error-code-lookup"],["Five or more PCs","Written volume quote within 24 hours","/b2b"]]} /><h2 className="text-xl font-bold text-[#0A1628] mb-2">Writing to us</h2><FieldRows rows={[["Email","admin@keys-starter.com"],["Timezone","Shenzhen (GMT+8)"],["Reply","Within 24 hours; order problems first"],["Operator","Shenzhen LogiCtech Technology Co., Ltd."]]} /></div>
+      <div className="ks-container pb-4"><BindingMap /><IndexRows rows={[["Which licence type fits","Four questions, including buy nothing where that is the answer","/tools/license-chooser"],["Error code on screen","Meaning and next step before a second key","/tools/error-code-lookup"],["Five or more PCs","Written volume quote within 24 hours","/b2b"]]} /><h2 className="text-xl font-bold text-[#0A1628] mb-2">Writing to us</h2><FieldRows rows={[["Email","admin@keys-starter.com"],["Timezone","Shenzhen (GMT+8)"],["Reply","Within 24 hours; order problems first"],["Operator","Shenzhen LogiCtech Technology Co., Ltd."]]} /></div>
       <CtaBand eyebrow="Talk to the people behind the keys" title="Questions first, order second"
         lede="A real person in Shenzhen (GMT+8), replies within 24 hours. Or start from the catalog."
         primary={{ label: "Contact support", to: "/support" }}

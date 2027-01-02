@@ -9,7 +9,7 @@ import { SPECIAL_OFFER_IDS } from "../data/constants";
 import { SITE, filterBySiteCatalog } from "../site-config";
 import CtaBand from "../components/CtaBand";
 import { Verdict, Decide, Matrix, Timeline, Split, Rail, Fold, Cards, Plates } from "../components/R7";
-import { EditionLadder, RouteTrack } from "../components/R10";
+import { EditionLadder, RouteTrack, BindingMap, TimeScale } from "../components/R10";
 import { SupportLine, NextRows, bindingLine } from "../components/R9";
 
 // Category landing pages for /product-category/:slug (SEO landing routes).
@@ -311,7 +311,7 @@ export default function CategoryLandingPage() {
         <div className="ks-container py-14 md:py-16 grid lg:grid-cols-[1fr_340px] gap-10 items-start">
           <div>
             <p className="ks-eyebrow mb-2">Buyer guide</p>
-            <EditionLadder />
+            <EditionLadder /><BindingMap />
             <h2 id="cat-guide-heading" className="ks-section-title mb-6">Choosing inside this category</h2>
             {slug === "windows" && <SupportLine />}
             <CatVisual slug={slug} />
@@ -359,7 +359,7 @@ export default function CategoryLandingPage() {
         </div>
       </section>
 
-      <div className="ks-container pb-4"><RouteTrack title="ACTIVATION ROUTE" stations={[["Payment clears","order confirmed"],["Key by email","usually within 10 minutes"],["Settings","System, then Activation"],["Change product key","type the 25 characters"],["Activated","bound to this machine"]]} /><NextRows rows={[{k:"Not sure which type",v:"Four questions about the machine and how it will be used",to:"/tools/license-chooser"},{k:"Error code on screen",v:"Meaning and next step before buying a second key",to:"/tools/error-code-lookup"},{k:"Five or more PCs",v:"Written volume quote within 24 hours",to:"/b2b"}]} /></div>
+      <div className="ks-container pb-4"><TimeScale /><RouteTrack title="ACTIVATION ROUTE" stations={[["Payment clears","order confirmed"],["Key by email","usually within 10 minutes"],["Settings","System, then Activation"],["Change product key","type the 25 characters"],["Activated","bound to this machine"]]} /><NextRows rows={[{k:"Not sure which type",v:"Four questions about the machine and how it will be used",to:"/tools/license-chooser"},{k:"Error code on screen",v:"Meaning and next step before buying a second key",to:"/tools/error-code-lookup"},{k:"Five or more PCs",v:"Written volume quote within 24 hours",to:"/b2b"}]} /></div>
       <CtaBand eyebrow="Still deciding" title="Match the licence to the machine, then order"
         lede="Edition, binding rule and support dates are stated on every product page before the price. Buying for a team instead? Volume quotes start at five keys with a written quote within 24 hours."
         primary={{ label: "See all products", to: "/products" }}

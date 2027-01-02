@@ -3,7 +3,7 @@ import CtaBand from "../components/CtaBand";
 import { useTranslation } from "react-i18next";
 import { SITE, api } from "../site-config";
 import { Verdict, Rail, Cards, Matrix, Fold } from "../components/R7";
-import { RouteTrack, IndexRows } from "../components/R10";
+import { RouteTrack, IndexRows, TimeScale } from "../components/R10";
 import { CodeAnatomy, FieldRows, CommandBar } from "../components/R9";
 
 
@@ -219,7 +219,7 @@ export default function SupportPage() {
       </div></div>
       <div className="ks-container pb-4"><h2 className="text-xl font-bold text-[#0A1628] mb-2">Before you send, the three things that speed up the reply</h2>
         <FieldRows rows={[["Order number","From the delivery email"],["Error code","Exactly as shown on screen, for example 0xC004F074"],["Screenshot","The message itself, not a summary of it"],["Reply","Within 24 hours from Shenzhen (GMT+8); order problems first"]]} /></div>
-      <section className="bg-white"><div className="ks-container py-4"><IndexRows rows={[["Which licence type fits","Four questions, including buy nothing where that is the answer","/tools/license-chooser"],["Error code on screen","Meaning and next step before a second key","/tools/error-code-lookup"],["Five or more PCs","Written volume quote within 24 hours","/b2b"]]} /></div></section>
+      <section className="bg-white"><div className="ks-container py-4"><TimeScale /><IndexRows rows={[["Which licence type fits","Four questions, including buy nothing where that is the answer","/tools/license-chooser"],["Error code on screen","Meaning and next step before a second key","/tools/error-code-lookup"],["Five or more PCs","Written volume quote within 24 hours","/b2b"]]} /></div></section>
       <CtaBand dark={false} eyebrow="Still unresolved?" title="A person reads every message"
         lede="Reply within 24 hours (GMT+8). 14-day cover. Order problems first."
         primary={{ label: "Back to the form", to: "/support" }}
