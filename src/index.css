@@ -1742,7 +1742,7 @@ main td,main th{font-variant-numeric:tabular-nums}
 .r11-time-track span{display:block;height:100%;background:currentColor;position:relative}
 .r11-time-row:last-child .r11-time-track span{background:var(--ks-primary)}
 .r11-time-d{font-size:15px;line-height:1.5;opacity:.85}
-.r11-bind-row{display:grid;grid-template-columns:190px 90px 190px 1fr;gap:18px;align-items:center;padding:15px 0;border-bottom:1px solid var(--r10-rule)}
+.r11-bind-row{display:grid;grid-template-columns:minmax(0,190px) 90px minmax(0,190px) minmax(0,1fr);gap:18px;align-items:center;padding:15px 0;border-bottom:1px solid var(--r10-rule)}
 .r11-bind-a{font-weight:650;font-size:1.08rem;letter-spacing:-.012em}
 .r11-bind-wire{position:relative;height:2px;background:currentColor;opacity:.55}
 .r11-bind-wire i{position:absolute;right:-1px;top:50%;width:11px;height:11px;background:var(--ks-primary);transform:translateY(-50%)}
@@ -1751,12 +1751,13 @@ main td,main th{font-variant-numeric:tabular-nums}
 .r11-bind-off .r11-bind-wire{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='2'%3E%3Crect width='6' height='2' fill='%237A7264'/%3E%3C/svg%3E");background-repeat:repeat-x;background-color:transparent;height:2px}
 .r11-bind-off .r11-bind-wire i{background:transparent;border:2px solid var(--ks-danger)}
 .r11-bind-off .r11-bind-b{color:var(--ks-danger)}
-.r11-seats-track{position:relative;height:44px;border-bottom:2px solid currentColor;margin:6px 8px 0}
+.r11-seats-track{position:relative;height:44px;border-bottom:2px solid currentColor;margin:6px 36px 0}
 .r11-seat{position:absolute;bottom:0;transform:translateX(-50%);text-align:center}
 .r11-seat i{display:block;width:2px;height:16px;background:currentColor;margin:0 auto 5px}
 .r11-seat b{font-family:var(--ks-font-mono);font-size:1.25rem;font-variant-numeric:tabular-nums}
 .r11-seat:last-child b{color:var(--ks-primary)}
 .r11-seats-d{font-size:15px;opacity:.85;margin:14px 0 0}
+@media(max-width:1023px){.r11-bind-row{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr)}.r11-bind-d{grid-column:1/-1}}
 @media(max-width:767px){
  .r11-time-row{grid-template-columns:104px 1fr;gap:14px}.r11-time-d{grid-column:2}.r11-time-n{font-size:1.9rem}
  .r11-bind-row{grid-template-columns:1fr 44px 1fr;gap:12px}.r11-bind-d{grid-column:1/-1}
